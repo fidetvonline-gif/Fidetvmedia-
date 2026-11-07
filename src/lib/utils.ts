@@ -66,3 +66,20 @@ export function getHighQualityImage(url?: string, category?: string, title?: str
 
   return trimmed;
 }
+
+export function sanitizePublicError(err: any): string {
+  const msg = typeof err === 'string' ? err : (err?.message || '');
+  const lower = msg.toLowerCase();
+  if (
+    lower.includes('exceed_egress_quota') ||
+    lower.includes('quota') ||
+    lower.includes('restricted') ||
+    lower.includes('violation') ||
+    lower.includes('database error') ||
+    lower.includes('supabase') ||
+    lower.includes('egress')
+  ) {
+    return 'Service is temporarily operating in cached mode. Please try again shortly.';
+  }
+  return msg;
+}
