@@ -24,8 +24,10 @@ export const SEO = ({
   tags = []
 }: SEOProps) => {
   const siteName = "FideTV Media";
-  const canonicalUrl = url.startsWith('http') ? url : `https://fidetv.online${url}`;
+  const canonicalUrl = url.startsWith('http') ? url : `https://fidetv.online${url.startsWith('/') ? '' : '/'}${url}`;
+  const absoluteImage = image.startsWith('http') ? image : `https://fidetv.online${image.startsWith('/') ? '' : '/'}${image}`;
   const fullTitle = title ? `${title} | FideTV Media` : "FideTV Media – Live Streaming, Breaking News & Broadcasting Network";
+  const ogTitle = type === 'article' && title ? title : fullTitle;
   const metaDesc = description 
     ? description.substring(0, 160).trim()
     : "FideTV Media is a certified digital broadcasting network. Watch 24/7 live TV streams, trending news, video downloads, and professional digital media services.";
@@ -39,7 +41,7 @@ export const SEO = ({
     },
     "headline": title ? title.substring(0, 110) : siteName,
     "description": metaDesc,
-    "image": [image],
+    "image": [absoluteImage],
     "datePublished": publishedTime || new Date().toISOString(),
     "dateModified": modifiedTime || publishedTime || new Date().toISOString(),
     "inLanguage": "en",
@@ -94,10 +96,10 @@ export const SEO = ({
 
       {/* Open Graph */}
       <meta property="og:type" content={type} />
-      <meta property="og:title" content={fullTitle} />
+      <meta property="og:title" content={ogTitle} />
       <meta property="og:description" content={metaDesc} />
       <meta property="og:url" content={canonicalUrl} />
-      <meta property="og:image" content={image} />
+      <meta property="og:image" content={absoluteImage} />
       <meta property="og:site_name" content={siteName} />
       {publishedTime && <meta property="article:published_time" content={publishedTime} />}
       {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
@@ -107,9 +109,9 @@ export const SEO = ({
 
       {/* Twitter Card */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={fullTitle} />
+      <meta name="twitter:title" content={ogTitle} />
       <meta name="twitter:description" content={metaDesc} />
-      <meta name="twitter:image" content={image} />
+      <meta name="twitter:image" content={absoluteImage} />
 
       {/* Structured Data JSON-LD for Google Rich Results */}
       <script type="application/ld+json">

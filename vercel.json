@@ -6,6 +6,19 @@
     { "source": "/sitemap.xml", "destination": "/sitemap.xml" },
     { "source": "/robots.txt", "destination": "/robots.txt" },
     { "source": "/icon.svg", "destination": "/icon.svg" },
+    { "source": "/feed", "destination": "/server.js" },
+    { "source": "/rss.xml", "destination": "/server.js" },
+    {
+      "source": "/news/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|Twitterbot|WhatsApp|LinkedInBot|Discordbot|Slackbot|TelegramBot|Pinterest|Embedly|Quora|vkShare|W3C_Validator).*"
+        }
+      ],
+      "destination": "/server.js"
+    },
     { "source": "/api/(.*)", "destination": "/server.js" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],

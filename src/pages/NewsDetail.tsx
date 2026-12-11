@@ -340,12 +340,19 @@ export default function NewsDetail() {
     ? item.content
     : `${item.excerpt || item.description}\n\n---\n\n### 📰 Story Overview & Background\n\n${item.description || item.excerpt || 'Official reporting from the FideTV News Desk.'}\n\n---\n\n### 📡 Editorial Dispatch & Broadcast Notes\n\n* **Category**: ${item.category || 'News'}\n* **Source**: FideTV News Desk Network\n* **Broadcast Availability**: Continuous stream coverage and live viewer commentary available in the FideTV Live section.`;
 
+  const rawCoverImage = item.image_url || (item as any).cover_image;
+  const normalizedCoverInput =
+    typeof rawCoverImage === 'string' && rawCoverImage.trim().startsWith('/')
+      ? `https://fidetv.online${rawCoverImage.trim()}`
+      : rawCoverImage;
+  const resolvedCoverImage = getHighQualityImage(normalizedCoverInput, item.category, item.title);
+
   return (
     <div className="min-h-screen bg-background pb-32">
       <SEO 
         title={item.title} 
         description={item.excerpt || item.description}
-        image={item.image_url || 'https://fidetv.online/icon.svg'}
+        image={resolvedCoverImage}
         url={`/news/${item.slug || item.id}`}
         type="article"
         publishedTime={item.created_at}

@@ -25,6 +25,7 @@ import fs from "fs/promises";
 import rateLimit from "express-rate-limit";
 import { analyzeMedia, handleMediaDownload } from "./server/media/index.js";
 import meetingRoutes from "./src/services/api/meetingRoutes.js";
+import { getCachedRssFeedXml, findArticleBySlugOrId, injectArticleOgIntoHtml, buildCrawlerFallbackHtml } from "./server/rssFeed.js";
 
 dotenv.config();
 
@@ -56,9 +57,56 @@ app.get("/robots.txt", (req, res) => {
   });
 });
 
+// Top-level public RSS 2.0 feed routes (bypass SPA catch-all and require no auth)
+app.get(["/feed", "/rss.xml"], async (req, res) => {
+  try {
+    const selfUrl = req.path === "/rss.xml"
+      ? "https://fidetv.online/rss.xml"
+      : "https://fidetv.online/feed";
+    const xml = await getCachedRssFeedXml(selfUrl);
+    res.setHeader("Content-Type", "application/rss+xml; charset=utf-8");
+    res.setHeader("Cache-Control", "public, max-age=300, s-maxage=600");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.status(200).send(xml);
+  } catch (err: any) {
+    console.error("[RSS Feed Error]", err?.message || err);
+    res.status(500).type("text/plain").send("Error generating RSS feed");
+  }
+});
 
 // Check if we are running in a serverless environment (like Vercel)
 const isVercel = process.env.VERCEL === '1' || !!process.env.VERCEL_URL;
+
+// In Vercel serverless mode, serve per-article Open Graph HTML for crawler requests to /news/:slug
+if (isVercel) {
+  app.get("/news/:slug", async (req, res, next) => {
+    try {
+      const slug = decodeURIComponent(String(req.params.slug || ""));
+      const article = await findArticleBySlugOrId(slug);
+      if (!article) return next();
+
+      const candidateHtmlPaths = [
+        path.join(process.cwd(), "dist", "index.html"),
+        path.join(process.cwd(), "build", "index.html"),
+        path.join(process.cwd(), "index.html"),
+      ];
+
+      for (const htmlPath of candidateHtmlPaths) {
+        try {
+          const rawHtml = await fs.readFile(htmlPath, "utf-8");
+          const updatedHtml = injectArticleOgIntoHtml(rawHtml, article);
+          return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).send(updatedHtml);
+        } catch {
+          // Try next path
+        }
+      }
+
+      return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).send(buildCrawlerFallbackHtml(article));
+    } catch {
+      return next();
+    }
+  });
+}
 
 // Safe IP extractor that never throws in serverless / proxy environments
 const getSafeClientIp = (req: express.Request) => {
@@ -2884,7 +2932,23 @@ export async function initApp(startServer = true) {
       },
       appType: "spa",
     });
-    
+
+    app.get("/news/:slug", async (req, res, next) => {
+      try {
+        const slug = decodeURIComponent(String(req.params.slug || ""));
+        const article = await findArticleBySlugOrId(slug);
+        if (!article) return next();
+
+        const indexPath = path.resolve(process.cwd(), 'index.html');
+        let html = await fs.readFile(indexPath, 'utf-8');
+        html = await vite.transformIndexHtml(req.originalUrl, html);
+        html = injectArticleOgIntoHtml(html, article);
+        return res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).send(html);
+      } catch {
+        return next();
+      }
+    });
+
     app.use(vite.middlewares);
 
     app.use(/(.*)/, async (req, res, next) => {
@@ -2931,6 +2995,17 @@ export async function initApp(startServer = true) {
       try {
         // Verify index.html exists before sending
         await fs.access(indexHtmlPath);
+        if (req.path.startsWith('/news/')) {
+          const parts = req.path.split('/').filter(Boolean);
+          if (parts.length === 2 && parts[0] === 'news') {
+            const article = await findArticleBySlugOrId(decodeURIComponent(parts[1]));
+            if (article) {
+              const rawHtml = await fs.readFile(indexHtmlPath, 'utf-8');
+              const updatedHtml = injectArticleOgIntoHtml(rawHtml, article);
+              return res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).send(updatedHtml);
+            }
+          }
+        }
         console.log(`[SPA Fallback] Serving index.html for: ${req.path}`);
         res.sendFile(indexHtmlPath);
       } catch (err) {
