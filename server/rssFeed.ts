@@ -23,6 +23,11 @@ export interface RssNewsRow {
 let cachedRssXml: string | null = null;
 let cachedAt = 0;
 
+export function invalidateRssFeedCache(): void {
+  cachedRssXml = null;
+  cachedAt = 0;
+}
+
 function getSupabaseReadClient(): SupabaseClient | null {
   const url = process.env.VITE_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
@@ -204,6 +209,7 @@ async function loadLocalWireFallback(limit = 50): Promise<RssNewsRow[]> {
 }
 
 export async function fetchNewsRowsForRss(limit = 50): Promise<RssNewsRow[]> {
+  let dbRows: RssNewsRow[] = [];
   const client = getSupabaseReadClient();
   if (client) {
     try {
@@ -214,15 +220,38 @@ export async function fetchNewsRowsForRss(limit = 50): Promise<RssNewsRow[]> {
         .order('created_at', { ascending: false })
         .limit(limit);
 
-      if (!error && Array.isArray(data) && data.length > 0) {
-        return data;
+      if (!error && Array.isArray(data)) {
+        dbRows = data;
       }
     } catch (err: any) {
       console.warn('[RSS] Supabase news query warning:', err?.message || err);
     }
   }
 
-  return loadLocalWireFallback(limit);
+  // Merge with synced local wire articles (matching /news parity) so newly ingested posts appear immediately
+  const localRows = await loadLocalWireFallback(limit);
+  const byKey = new Map<string, RssNewsRow>();
+
+  for (const row of localRows) {
+    if (!row || !row.title) continue;
+    const key = (row.slug && String(row.slug).trim()) || generateSlug(row.title) || String(row.id);
+    byKey.set(key, row);
+  }
+
+  // Supabase rows always take precedence over local fallback for matching slug/id
+  for (const row of dbRows) {
+    if (!row || !row.title) continue;
+    const key = (row.slug && String(row.slug).trim()) || generateSlug(row.title) || String(row.id);
+    byKey.set(key, row);
+  }
+
+  return Array.from(byKey.values())
+    .sort((a, b) => {
+      const ta = new Date(a.created_at || a.updated_at || 0).getTime();
+      const tb = new Date(b.created_at || b.updated_at || 0).getTime();
+      return tb - ta;
+    })
+    .slice(0, limit);
 }
 
 export function generateRssXml(items: RssNewsRow[], selfUrl = `${SITE_BASE_URL}/feed`): string {
@@ -277,9 +306,17 @@ export function generateRssXml(items: RssNewsRow[], selfUrl = `${SITE_BASE_URL}/
   return lines.join('\n') + '\n';
 }
 
-export async function getCachedRssFeedXml(selfUrl = `${SITE_BASE_URL}/feed`): Promise<string> {
+export async function getCachedRssFeedXml(
+  selfUrl = `${SITE_BASE_URL}/feed`,
+  forceRefresh = false
+): Promise<string> {
   const now = Date.now();
-  if (cachedRssXml && now - cachedAt < FEED_CACHE_TTL_MS && selfUrl === `${SITE_BASE_URL}/feed`) {
+  if (
+    !forceRefresh &&
+    cachedRssXml &&
+    now - cachedAt < FEED_CACHE_TTL_MS &&
+    selfUrl === `${SITE_BASE_URL}/feed`
+  ) {
     return cachedRssXml;
   }
 

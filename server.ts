@@ -63,9 +63,15 @@ app.get(["/feed", "/rss.xml"], async (req, res) => {
     const selfUrl = req.path === "/rss.xml"
       ? "https://fidetv.online/rss.xml"
       : "https://fidetv.online/feed";
-    const xml = await getCachedRssFeedXml(selfUrl);
+    const forceRefresh = req.query.refresh === "true" || req.query.refresh === "1";
+    const xml = await getCachedRssFeedXml(selfUrl, forceRefresh);
     res.setHeader("Content-Type", "application/rss+xml; charset=utf-8");
-    res.setHeader("Cache-Control", "public, max-age=300, s-maxage=600");
+    res.setHeader(
+      "Cache-Control",
+      forceRefresh
+        ? "no-store, no-cache, must-revalidate"
+        : "public, max-age=300, s-maxage=300, stale-while-revalidate=60"
+    );
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.status(200).send(xml);
   } catch (err: any) {

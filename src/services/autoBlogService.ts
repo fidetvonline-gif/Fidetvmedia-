@@ -5,6 +5,7 @@ import fs from 'fs/promises';
 import path from 'path';
 import { SupabaseClient } from '@supabase/supabase-js';
 import { validateAndEnrichNewsCover, getContentSpecificImage } from '../../server/media/newsImageValidator.js';
+import { invalidateRssFeedCache } from '../../server/rssFeed.js';
 
 const isValidUuid = (val?: string | null): boolean => {
   if (!val) return false;
@@ -216,6 +217,7 @@ export class AutoBlogService {
           { event: '*', schema: 'public', table: 'news' },
           async (payload: any) => {
             console.log('[AutoBlogService] Real-time DB change detected on server:', payload.eventType);
+            invalidateRssFeedCache();
             // Refresh from DB to ensure we have the latest sorted state
             await this.pullFromSupabase();
           }
@@ -306,6 +308,7 @@ export class AutoBlogService {
       
       // Broadcast update to all connected clients immediately
       if (syncedCount > 0) {
+        invalidateRssFeedCache();
         console.log(`[AutoBlogService] Broadcasting ${syncedCount} new articles to 'realtime' channel...`);
         const broadcastChannel = this.supabase.channel('realtime');
         broadcastChannel.subscribe((status) => {
@@ -1326,6 +1329,9 @@ At **FideTV Media**, our commitment is to provide transparent, continuous insigh
 
       await this.persistPosts();
       this.lastSyncTime = new Date().toISOString();
+      if (addedCount > 0 || dbSyncedCount > 0) {
+        invalidateRssFeedCache();
+      }
 
       // Step D: Trigger dynamic search engine indexing ping
       this.pingSearchEngineIndexing().catch(err => {
@@ -1456,7 +1462,8 @@ At **FideTV Media**, our commitment is to provide transparent, continuous insigh
         });
       
       if (error) throw error;
-      
+
+      invalidateRssFeedCache();
       return true;
     } catch (err) {
       console.error("[AutoBlogService] Process error:", err);
