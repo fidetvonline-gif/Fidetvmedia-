@@ -1106,7 +1106,8 @@ At **FideTV Media**, our commitment is to provide transparent, continuous insigh
             .from('news')
             .select('id, slug, title, excerpt, description, content, category, tags, image_url, is_published, created_at, author_id')
             .eq('is_published', true)
-            .order('created_at', { ascending: false });
+            .order('created_at', { ascending: false })
+            .limit(60);
 
           if (!dbError && Array.isArray(dbRows)) {
             for (const row of dbRows) {
@@ -1321,6 +1322,18 @@ At **FideTV Media**, our commitment is to provide transparent, continuous insigh
           console.warn('[AutoBlogService] Mass sync to Supabase notice:', syncDbErr.message);
         }
       }
+
+      // Deduplicate and sort newest first BEFORE slicing so fresh stories are never truncated by old DB rows
+      const uniquePostsMap = new Map<string, AutoBlogPost>();
+      for (const p of this.posts) {
+        const key = p.slug || p.id;
+        if (!uniquePostsMap.has(key)) {
+          uniquePostsMap.set(key, p);
+        }
+      }
+      this.posts = Array.from(uniquePostsMap.values()).sort(
+        (a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()
+      );
 
       // Keep maximum 60 most recent posts
       if (this.posts.length > 60) {

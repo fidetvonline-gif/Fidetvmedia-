@@ -215,16 +215,18 @@ export async function fetchNewsRowsForRss(limit = 50): Promise<RssNewsRow[]> {
     try {
       const { data, error } = await client
         .from('news')
-        .select('id, slug, title, excerpt, description, category, image_url, image_urls, is_published, created_at, updated_at')
+        .select('id, slug, title, excerpt, description, category, image_url, image_urls, is_published, created_at')
         .eq('is_published', true)
         .order('created_at', { ascending: false })
         .limit(limit);
 
-      if (!error && Array.isArray(data)) {
+      if (error) {
+        console.warn('[RSS] Supabase news query error:', error.message || error);
+      } else if (Array.isArray(data)) {
         dbRows = data;
       }
     } catch (err: any) {
-      console.warn('[RSS] Supabase news query warning:', err?.message || err);
+      console.warn('[RSS] Supabase news query exception:', err?.message || err);
     }
   }
 
@@ -340,7 +342,7 @@ export async function findArticleBySlugOrId(slug: string): Promise<RssNewsRow | 
     try {
       const { data: bySlug } = await client
         .from('news')
-        .select('id, slug, title, excerpt, description, category, image_url, image_urls, is_published, created_at, updated_at')
+        .select('id, slug, title, excerpt, description, category, image_url, image_urls, is_published, created_at')
         .eq('slug', cleanSlug)
         .eq('is_published', true)
         .maybeSingle();
@@ -351,7 +353,7 @@ export async function findArticleBySlugOrId(slug: string): Promise<RssNewsRow | 
       if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cleanSlug)) {
         const { data: byId } = await client
           .from('news')
-          .select('id, slug, title, excerpt, description, category, image_url, image_urls, is_published, created_at, updated_at')
+          .select('id, slug, title, excerpt, description, category, image_url, image_urls, is_published, created_at')
           .eq('id', cleanSlug)
           .eq('is_published', true)
           .maybeSingle();
