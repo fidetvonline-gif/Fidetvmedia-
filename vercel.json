@@ -2,12 +2,17 @@
   "version": 2,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "functions": {
+    "api/*.ts": {
+      "includeFiles": "{data,public}/auto_blogs.json"
+    }
+  },
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "/sitemap.xml" },
     { "source": "/robots.txt", "destination": "/robots.txt" },
     { "source": "/icon.svg", "destination": "/icon.svg" },
-    { "source": "/feed", "destination": "/server.js" },
-    { "source": "/rss.xml", "destination": "/server.js" },
+    { "source": "/feed", "destination": "/api/feed" },
+    { "source": "/rss.xml", "destination": "/api/feed?format=rss" },
     {
       "source": "/news/(.*)",
       "has": [
@@ -17,13 +22,29 @@
           "value": ".*(facebookexternalhit|Facebot|Twitterbot|WhatsApp|LinkedInBot|Discordbot|Slackbot|TelegramBot|Pinterest|Embedly|Quora|vkShare|W3C_Validator).*"
         }
       ],
-      "destination": "/server.js"
+      "destination": "/api/og?slug=$1"
     },
     { "source": "/api/(.*)", "destination": "/server.js" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "trailingSlash": false,
   "headers": [
+    {
+      "source": "/feed",
+      "headers": [
+        { "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=600" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    },
+    {
+      "source": "/rss.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=600" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    },
     {
       "source": "/sitemap.xml",
       "headers": [
