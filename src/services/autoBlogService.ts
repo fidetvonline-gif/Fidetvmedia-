@@ -6,6 +6,15 @@ import path from 'path';
 import { SupabaseClient } from '@supabase/supabase-js';
 import { validateAndEnrichNewsCover, getContentSpecificImage } from '../../server/media/newsImageValidator.js';
 import { invalidateRssFeedCache } from '../../server/rssFeed.js';
+import { recordSupabaseEgress, recordCacheHit, markQuotaRestricted } from '../../server/egressMonitor.js';
+
+export const NEWS_LIST_COLUMNS =
+  'id, slug, title, excerpt, description, category, tags, image_url, image_urls, read_time, source_name, is_published, created_at, author_id';
+export const NEWS_DETAIL_COLUMNS =
+  'id, slug, title, excerpt, description, content, category, tags, image_url, image_urls, read_time, source_name, is_published, created_at, author_id';
+
+const DB_PULL_CACHE_TTL_MS = 10 * 60 * 1000; // 600 seconds
+const AUTO_SYNC_INTERVAL_MS = 60 * 60 * 1000; // 60 minutes
 
 const isValidUuid = (val?: string | null): boolean => {
   if (!val) return false;
@@ -102,7 +111,7 @@ export class AutoBlogService {
   private syncIntervalHandle: NodeJS.Timeout | null = null;
   private lastPingReport: any = null;
   private resolvedAuthorUuid: string = '143abd8f-1acf-47ff-b24b-94f4c70f96cf';
-  private channel: any = null;
+  private lastDbPullAt = 0;
 
   constructor(supabaseClient: SupabaseClient | null = null) {
     this.supabase = supabaseClient;
@@ -160,38 +169,28 @@ export class AutoBlogService {
     if (this.initializedPromise) return this.initializedPromise;
     
     this.initializedPromise = (async () => {
-      console.log('[AutoBlogService] Initializing automated blog news & sync engine...');
+      console.log('[AutoBlogService] Initializing cached news & autoblog engine...');
       await this.loadPersistedPosts();
       
-      // Always pull latest from Supabase immediately on startup to ensure we aren't using stale bundled data
+      // Pull lightweight list metadata from Supabase once on startup (600s cached)
       await this.pullFromSupabase().catch(err => console.error('[AutoBlogService] Startup DB pull failed:', err));
 
-      // Trigger immediate background sync if stale or low post count (more aggressive)
-      if (this.isStale(1) || this.posts.length < 10) {
-        console.log('[AutoBlogService] Initial news sync triggered on startup...');
-        this.syncLatestNews().catch(err => console.warn('[AutoBlogService] Initial sync notice:', err.message));
-      }
-
-      // Schedule periodic automated news update cycle every 3 minutes
-      if (!this.syncIntervalHandle && typeof setInterval !== 'undefined') {
+      // Schedule periodic automated news update cycle every 60 minutes (container mode only)
+      if (!this.syncIntervalHandle && typeof setInterval !== 'undefined' && !process.env.VERCEL) {
         this.syncIntervalHandle = setInterval(() => {
-          console.log('[AutoBlogService] Triggering scheduled automated news update cycle (3m)...');
+          console.log('[AutoBlogService] Triggering scheduled automated news update cycle (60m)...');
           this.syncLatestNews().catch(err => {
             console.warn('[AutoBlogService] Scheduled sync notice:', err.message);
           });
-        }, 3 * 60 * 1000);
+        }, AUTO_SYNC_INTERVAL_MS);
       }
-
-      // Initialize real-time listener to keep server cache in sync with DB
-      this.setupRealtimeListener();
     })();
 
     return this.initializedPromise;
   }
 
   /**
-   * Ensures that the service has pulled latest data from Supabase at least once.
-   * Crucial for serverless environments.
+   * Ensures that the service has loaded local/cached data without hammering Supabase.
    */
   public async ensureInitialized() {
     if (!this.initializedPromise) {
@@ -199,81 +198,68 @@ export class AutoBlogService {
     }
     await this.initializedPromise;
     
-    // If we have very few posts, force one more pull to be safe
-    if (this.posts.length < 5) {
+    // Respect 600s cache TTL before re-querying Supabase
+    if (Date.now() - this.lastDbPullAt >= DB_PULL_CACHE_TTL_MS) {
       await this.pullFromSupabase().catch(() => {});
-    }
-  }
-
-  private setupRealtimeListener() {
-    if (!this.supabase) return;
-
-    try {
-      console.log('[AutoBlogService] Setting up server-side real-time listener for "news" table...');
-      this.channel = this.supabase
-        .channel('server-news-sync')
-        .on(
-          'postgres_changes',
-          { event: '*', schema: 'public', table: 'news' },
-          async (payload: any) => {
-            console.log('[AutoBlogService] Real-time DB change detected on server:', payload.eventType);
-            invalidateRssFeedCache();
-            // Refresh from DB to ensure we have the latest sorted state
-            await this.pullFromSupabase();
-          }
-        )
-        .subscribe();
-    } catch (err) {
-      console.error('[AutoBlogService] Real-time setup failed:', err);
+    } else {
+      recordCacheHit('news_list_memory');
     }
   }
 
   /**
    * Check whether the cached news is stale (older than maxAgeMinutes, or never synced)
    */
-  public isStale(maxAgeMinutes = 1): boolean {
+  public isStale(maxAgeMinutes = 10): boolean {
     if (!this.lastSyncTime) return true;
     const ageMs = Date.now() - new Date(this.lastSyncTime).getTime();
     return ageMs > maxAgeMinutes * 60 * 1000;
   }
 
   /**
-   * Fast synchronization from Supabase database only (no external feed scraping).
-   * Ensures the local posts array matches the database state.
+   * Lightweight list synchronization from Supabase (NO full article content selected, max 30 rows, 600s TTL).
    */
-  public async pullFromSupabase(): Promise<number> {
+  public async pullFromSupabase(force = false): Promise<number> {
     if (!this.supabase) return 0;
-    
+
+    const now = Date.now();
+    if (!force && this.lastDbPullAt > 0 && now - this.lastDbPullAt < DB_PULL_CACHE_TTL_MS && this.posts.length > 0) {
+      recordCacheHit('news_list_db_pull');
+      return 0;
+    }
+
     let syncedCount = 0;
     try {
       const { data: dbRows, error: dbError } = await this.supabase
         .from('news')
-        .select('id, slug, title, excerpt, description, content, category, tags, image_url, image_urls, is_published, created_at, author_id')
+        .select(NEWS_LIST_COLUMNS)
         .eq('is_published', true)
         .order('created_at', { ascending: false })
-        .limit(60);
+        .limit(30);
 
       if (dbError) throw dbError;
+      this.lastDbPullAt = now;
       if (!dbRows || !Array.isArray(dbRows)) return 0;
 
-      // Merge DB rows into posts without filtering out local posts
+      recordSupabaseEgress('news_list_pull', dbRows);
 
       for (const row of dbRows) {
         const rowSlug = row.slug || this.generateSlug(row.title) || row.id;
-        
+        const existingIdx = this.posts.findIndex(p => p.id === row.id || p.slug === rowSlug);
+        const existingContent = existingIdx >= 0 ? this.posts[existingIdx].content : '';
+
         const formattedDbPost: AutoBlogPost = {
           id: row.id,
           slug: rowSlug,
           title: row.title,
-          excerpt: row.excerpt || row.description || (row.content ? row.content.substring(0, 160) + '...' : ''),
+          excerpt: row.excerpt || row.description || '',
           description: row.description || row.excerpt || '',
-          content: row.content || '',
+          content: existingContent || '',
           category: row.category || 'News',
           tags: row.tags || ['Broadcasting', 'News'],
           image_url: row.image_url || 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=800',
           image_urls: row.image_urls || (row.image_url ? [row.image_url] : []),
-          read_time: '4 min read',
-          source_name: 'FideTV Media',
+          read_time: row.read_time || '4 min read',
+          source_name: row.source_name || 'FideTV Media',
           author_id: row.author_id || 'fidetv_admin',
           is_published: true,
           created_at: row.created_at || new Date().toISOString(),
@@ -283,7 +269,6 @@ export class AutoBlogService {
           }
         };
 
-        const existingIdx = this.posts.findIndex(p => p.id === row.id || p.slug === rowSlug);
         if (existingIdx >= 0) {
           this.posts[existingIdx] = { ...this.posts[existingIdx], ...formattedDbPost };
         } else {
@@ -294,46 +279,26 @@ export class AutoBlogService {
 
       // Final sort and limit
       this.posts.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
-      
-      // Deduplicate by slug to be extra safe
-      const uniqueMap = new Map();
+
+      // Deduplicate by slug
+      const uniqueMap = new Map<string, AutoBlogPost>();
       this.posts.forEach(p => {
         if (!uniqueMap.has(p.slug)) uniqueMap.set(p.slug, p);
       });
-      this.posts = Array.from(uniqueMap.values());
+      this.posts = Array.from(uniqueMap.values()).slice(0, 60);
 
-      if (this.posts.length > 100) this.posts = this.posts.slice(0, 100);
-      
       this.lastSyncTime = new Date().toISOString();
-      
-      // Broadcast update to all connected clients immediately
+
       if (syncedCount > 0) {
         invalidateRssFeedCache();
-        console.log(`[AutoBlogService] Broadcasting ${syncedCount} new articles to 'realtime' channel...`);
-        const broadcastChannel = this.supabase.channel('realtime');
-        broadcastChannel.subscribe((status) => {
-          if (status === 'SUBSCRIBED') {
-            broadcastChannel.send({
-              type: 'broadcast',
-              event: 'news-updated',
-              payload: { 
-                count: syncedCount, 
-                timestamp: this.lastSyncTime,
-                message: 'New articles have been synchronized'
-              }
-            }).then(() => {
-              console.log('[AutoBlogService] Broadcast sent successfully.');
-            }).catch(err => {
-              console.warn('[AutoBlogService] Broadcast send failed:', err.message);
-            });
-          }
-        });
       }
 
       return syncedCount;
     } catch (err: any) {
       if (err?.message?.includes('exceed_egress_quota') || err?.message?.includes('restricted') || err?.code === 'PGRST301') {
-        console.warn('[AutoBlogService] Supabase egress quota exceeded. Operating on robust local blog cache.');
+        markQuotaRestricted();
+        this.lastDbPullAt = now;
+        console.warn('[AutoBlogService] Supabase egress quota exceeded. Operating on local/server cache.');
       } else {
         console.error('[AutoBlogService] pullFromSupabase error:', err.message);
       }
@@ -1099,85 +1064,17 @@ At **FideTV Media**, our commitment is to provide transparent, continuous insigh
     let dbSyncedCount = 0;
 
     try {
-      // Step A: Pull all existing news rows from Supabase database to ensure exact parity
-      if (this.supabase) {
-        try {
-          const { data: dbRows, error: dbError } = await this.supabase
-            .from('news')
-            .select('id, slug, title, excerpt, description, content, category, tags, image_url, is_published, created_at, author_id')
-            .eq('is_published', true)
-            .order('created_at', { ascending: false })
-            .limit(60);
-
-          if (!dbError && Array.isArray(dbRows)) {
-            for (const row of dbRows) {
-              const rowSlug = row.slug || this.generateSlug(row.title) || row.id;
-
-              // Validate/enrich cover image
-              const validatedImage = await validateAndEnrichNewsCover(
-                row.image_url,
-                row.title,
-                row.content || row.description,
-                row.category
-              );
-
-              // Update in database if slug was missing or image was improved
-              if (!row.slug || (validatedImage.validUrl !== row.image_url && !row.image_url)) {
-                await this.supabase
-                  .from('news')
-                  .update({
-                    slug: rowSlug,
-                    image_url: validatedImage.validUrl,
-                    image_urls: [validatedImage.validUrl]
-                  })
-                  .eq('id', row.id);
-              }
-
-              const formattedDbPost: AutoBlogPost = {
-                id: row.id,
-                slug: rowSlug,
-                title: row.title,
-                excerpt: row.excerpt || row.description || (row.content ? row.content.substring(0, 160) + '...' : ''),
-                description: row.description || row.excerpt || '',
-                content: row.content || '',
-                category: row.category || 'News',
-                tags: row.tags || ['Broadcasting', 'News'],
-                image_url: validatedImage.validUrl,
-                image_urls: [validatedImage.validUrl],
-                read_time: '4 min read',
-                source_name: 'FideTV Media',
-                author_id: row.author_id || 'fidetv_admin',
-                is_published: true,
-                created_at: row.created_at || new Date().toISOString(),
-                profiles: {
-                  username: 'FideTV News Desk',
-                  avatar_url: 'https://api.dicebear.com/7.x/bottts/svg?seed=FideTV_NewsDesk'
-                }
-              };
-
-              // Merge into this.posts if not present
-              const existingIdx = this.posts.findIndex(p => p.id === row.id || p.slug === rowSlug);
-              if (existingIdx >= 0) {
-                this.posts[existingIdx] = { ...this.posts[existingIdx], ...formattedDbPost };
-              } else {
-                this.posts.unshift(formattedDbPost);
-                dbSyncedCount++;
-              }
-            }
-            console.log(`[AutoBlogService] Synchronized ${dbRows.length} items from Supabase database.`);
-          }
-        } catch (dbErr: any) {
-          console.warn('[AutoBlogService] Supabase pull error:', dbErr.message);
-        }
-      }
+      // Step A: Refresh lightweight list metadata from Supabase (respects 600s cache, NO content column)
+      dbSyncedCount = await this.pullFromSupabase(false);
 
       // Step B: Ingest candidate news items from live feeds
       const rawItems = await this.fetchRawFeeds();
       console.log(`[AutoBlogService] Processing ${rawItems.length} candidate news items from live feeds...`);
 
+      // Filter candidates against in-memory posts first
+      const newCandidates: { item: RawFeedItem; tempSlug: string }[] = [];
       for (const item of rawItems) {
-        if (addedCount >= 50) break;
-
+        if (newCandidates.length >= 20) break;
         const tempSlug = this.generateSlug(item.title);
         const normalizedIncoming = item.title.toLowerCase().replace(/[^a-z0-9]/g, '').trim();
         const incomingWords = item.title.toLowerCase().split(/\s+/).slice(0, 5).join(' ');
@@ -1185,18 +1082,52 @@ At **FideTV Media**, our commitment is to provide transparent, continuous insigh
         const alreadyExists = this.posts.some(p => {
           const normalizedExisting = p.title.toLowerCase().replace(/[^a-z0-9]/g, '').trim();
           const existingWords = p.title.toLowerCase().split(/\s+/).slice(0, 5).join(' ');
-          
-          return p.slug === tempSlug || 
-                 p.id === item.link || 
-                 normalizedExisting === normalizedIncoming ||
-                 (incomingWords.length > 10 && existingWords === incomingWords);
+          return (
+            p.slug === tempSlug ||
+            p.id === item.link ||
+            normalizedExisting === normalizedIncoming ||
+            (incomingWords.length > 10 && existingWords === incomingWords)
+          );
         });
-        
-        if (alreadyExists) {
+
+        if (!alreadyExists && tempSlug) {
+          newCandidates.push({ item, tempSlug });
+        }
+      }
+
+      // Single lightweight batch query checking ONLY slug & title in Supabase (no full rows!)
+      const existingDbSlugs = new Set<string>();
+      const existingDbTitles = new Set<string>();
+      if (this.supabase && newCandidates.length > 0) {
+        try {
+          const candidateSlugs = newCandidates.map(c => c.tempSlug);
+          const { data: existingRows, error: checkErr } = await this.supabase
+            .from('news')
+            .select('slug, title')
+            .in('slug', candidateSlugs)
+            .limit(50);
+
+          if (!checkErr && Array.isArray(existingRows)) {
+            recordSupabaseEgress('autoblog_slug_check', existingRows);
+            for (const row of existingRows) {
+              if (row.slug) existingDbSlugs.add(row.slug);
+              if (row.title) existingDbTitles.add(String(row.title).toLowerCase().replace(/[^a-z0-9]/g, '').trim());
+            }
+          }
+        } catch (checkErr: any) {
+          console.warn('[AutoBlogService] Lightweight slug check notice:', checkErr?.message || checkErr);
+        }
+      }
+
+      const batchPayloads: Record<string, any>[] = [];
+      const targetAuthorId = this.supabase ? await this.getValidAuthorUuid() : 'fidetv-newsbot';
+
+      for (const { item, tempSlug } of newCandidates) {
+        const normalizedIncoming = item.title.toLowerCase().replace(/[^a-z0-9]/g, '').trim();
+        if (existingDbSlugs.has(tempSlug) || existingDbTitles.has(normalizedIncoming)) {
           continue;
         }
 
-        // Image validation utility to ensure valid, non-random, content-specific imagery
         const validatedCover = await validateAndEnrichNewsCover(
           item.imageUrl,
           item.title,
@@ -1211,18 +1142,12 @@ At **FideTV Media**, our commitment is to provide transparent, continuous insigh
 
         const id = crypto.randomUUID();
         let slug = this.generateSlug(generated.title) || tempSlug;
-        
-        // Check for slug conflict in local cache AND Supabase
-        let slugExists = this.posts.some(p => p.slug === slug);
-        if (!slugExists && this.supabase) {
-          const { data } = await this.supabase.from('news').select('id').eq('slug', slug).maybeSingle();
-          if (data) slugExists = true;
-        }
-
-        if (slugExists) {
+        if (this.posts.some(p => p.slug === slug) || existingDbSlugs.has(slug)) {
           slug = `${slug}-${Date.now().toString(36).substring(4)}`;
         }
+        existingDbSlugs.add(slug);
 
+        const createdAt = new Date().toISOString();
         const newPost: AutoBlogPost = {
           id,
           slug,
@@ -1238,9 +1163,9 @@ At **FideTV Media**, our commitment is to provide transparent, continuous insigh
           source_name: item.sourceName,
           source_url: item.link,
           region: item.region || 'Global',
-          author_id: 'fidetv-newsbot',
+          author_id: targetAuthorId,
           is_published: true,
-          created_at: new Date().toISOString(),
+          created_at: createdAt,
           profiles: {
             username: 'FideTV News Desk',
             avatar_url: 'https://api.dicebear.com/7.x/bottts/svg?seed=FideTV_NewsDesk',
@@ -1250,76 +1175,39 @@ At **FideTV Media**, our commitment is to provide transparent, continuous insigh
         this.posts.unshift(newPost);
         addedCount++;
 
-        // Sync new post to Supabase database
-        if (this.supabase) {
-          try {
-            console.log('[AutoBlogService] Upserting to Supabase:', newPost.id, newPost.title.substring(0, 50));
-            const targetAuthorId = isValidUuid(newPost.author_id) ? newPost.author_id : (await this.getValidAuthorUuid());
-            const upsertPayload: Record<string, any> = {
-              id: newPost.id,
-              slug: newPost.slug || newPost.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-              title: newPost.title,
-              excerpt: newPost.excerpt || '',
-              description: newPost.description || '',
-              content: newPost.content || '',
-              category: newPost.category || 'News',
-              tags: Array.from(new Set(newPost.tags || [])),
-              image_url: newPost.image_url || '',
-              image_urls: newPost.image_urls || [],
-              is_published: true,
-              created_at: newPost.created_at,
-              author_id: targetAuthorId
-            };
-
-            const { error: upsertError } = await this.supabase.from('news').upsert(upsertPayload, { onConflict: 'id' });
-            
-            if (upsertError) {
-              const logEntry = `[${new Date().toISOString()}] Supabase upsert error for ${newPost.id} (slug: ${newPost.slug}): ${JSON.stringify(upsertError, null, 2)}\n`;
-              fs.appendFile('upsert_errors.log', logEntry).catch(() => {});
-              console.warn(`[AutoBlogService] Supabase upsert notice for ${newPost.id}:`, upsertError.message || upsertError);
-            }
-          } catch (dbErr: any) {
-            console.warn('[AutoBlogService] Supabase news upsert notice for:', newPost.title, dbErr.message || dbErr);
-          }
-        }
+        batchPayloads.push({
+          id: newPost.id,
+          slug: newPost.slug,
+          title: newPost.title,
+          excerpt: newPost.excerpt || '',
+          description: newPost.description || '',
+          content: newPost.content || '',
+          category: newPost.category || 'News',
+          tags: Array.from(new Set(newPost.tags || [])),
+          image_url: newPost.image_url || '',
+          image_urls: newPost.image_urls || [],
+          is_published: true,
+          created_at: newPost.created_at,
+          author_id: targetAuthorId
+        });
       }
 
-      // Step C: Push any posts from this.posts that are missing in Supabase
-      if (this.supabase) {
+      // Single batched insert/upsert to Supabase — do NOT re-read inserted rows (.select() omitted)
+      if (this.supabase && batchPayloads.length > 0) {
         try {
-          const syncCandidates = this.posts.slice(0, 20);
-          for (const post of syncCandidates) {
-            const targetAuthorId = isValidUuid(post.author_id) ? post.author_id : (await this.getValidAuthorUuid());
-            const candidatePayload: Record<string, any> = {
-              id: post.id,
-              slug: post.slug,
-              title: post.title,
-              excerpt: post.excerpt,
-              description: post.description,
-              content: post.content,
-              category: post.category,
-              tags: Array.from(new Set(post.tags || [])),
-              image_url: post.image_url,
-              image_urls: post.image_urls || [post.image_url],
-              is_published: true,
-              created_at: post.created_at,
-              author_id: targetAuthorId
-            };
-            await this.supabase.from('news').upsert(candidatePayload, { onConflict: 'id' });
-          }
+          console.log(`[AutoBlogService] Batch-inserting ${batchPayloads.length} new posts to Supabase...`);
+          const { error: upsertError } = await this.supabase
+            .from('news')
+            .upsert(batchPayloads, { onConflict: 'slug', ignoreDuplicates: true });
 
-          // Broadcast real-time update
-          try {
-            await this.supabase.channel('realtime').send({
-              type: 'broadcast',
-              event: 'news-updated',
-              payload: { timestamp: new Date().toISOString(), totalPosts: this.posts.length }
-            });
-          } catch (bErr) {
-            // Ignore broadcast fallback
+          if (upsertError) {
+            if (String(upsertError.message || '').includes('exceed_egress_quota')) {
+              markQuotaRestricted();
+            }
+            console.warn('[AutoBlogService] Batch upsert notice:', upsertError.message || upsertError);
           }
-        } catch (syncDbErr: any) {
-          console.warn('[AutoBlogService] Mass sync to Supabase notice:', syncDbErr.message);
+        } catch (dbErr: any) {
+          console.warn('[AutoBlogService] Batch upsert exception:', dbErr?.message || dbErr);
         }
       }
 
@@ -1346,10 +1234,12 @@ At **FideTV Media**, our commitment is to provide transparent, continuous insigh
         invalidateRssFeedCache();
       }
 
-      // Step D: Trigger dynamic search engine indexing ping
-      this.pingSearchEngineIndexing().catch(err => {
-        console.warn('[AutoBlogService] Indexing ping notice:', err.message);
-      });
+      // Step C: Trigger dynamic search engine indexing ping only when new posts were added
+      if (addedCount > 0) {
+        this.pingSearchEngineIndexing().catch(err => {
+          console.warn('[AutoBlogService] Indexing ping notice:', err.message);
+        });
+      }
 
       console.log(`[AutoBlogService] Sync cycle complete. Added ${addedCount} feed posts, synced ${dbSyncedCount} DB posts. Total active: ${this.posts.length}`);
     } catch (err: any) {
@@ -1373,16 +1263,45 @@ At **FideTV Media**, our commitment is to provide transparent, continuous insigh
     limit?: number;
     page?: number;
   }): {
-    posts: AutoBlogPost[];
+    posts: Omit<AutoBlogPost, 'content'>[];
     total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
     categories: string[];
     lastSync: string | null;
   } {
     let result = [...this.posts];
 
     if (filter?.category && filter.category !== 'All') {
-      const catLower = filter.category.toLowerCase();
-      result = result.filter(p => p.category?.toLowerCase() === catLower);
+      const s = filter.category.toLowerCase().trim();
+      result = result.filter(p => {
+        const c = (p.category || '').toLowerCase().trim();
+        if (!c) return false;
+        if (c === s || s.includes(c) || c.includes(s)) return true;
+        if (s.includes('breaking') || s.includes('global')) {
+          return c.includes('global') || c.includes('world') || c.includes('news') || c.includes('nigeria') || c.includes('politics') || c.includes('africa');
+        }
+        if (s.includes('broadcasting') || s.includes('media')) {
+          return c.includes('broadcast') || c.includes('stream') || c.includes('tv') || c.includes('media') || c.includes('journal');
+        }
+        if (s.includes('tech') || s.includes('ai')) {
+          return c.includes('tech') || c.includes('ai') || c.includes('digital') || c.includes('software');
+        }
+        if (s.includes('entertainment') || s.includes('culture')) {
+          return c.includes('entertainment') || c.includes('music') || c.includes('movie') || c.includes('culture') || c.includes('lifestyle');
+        }
+        if (s.includes('sports')) {
+          return c.includes('sport') || c.includes('football') || c.includes('fifa') || c.includes('match');
+        }
+        if (s.includes('creator')) {
+          return c.includes('creator') || c.includes('production') || c.includes('video') || c.includes('studio');
+        }
+        if (s.includes('platform')) {
+          return c.includes('platform') || c.includes('update') || c.includes('release');
+        }
+        return false;
+      });
     }
 
     if (filter?.search) {
@@ -1391,14 +1310,14 @@ At **FideTV Media**, our commitment is to provide transparent, continuous insigh
         p =>
           p.title.toLowerCase().includes(q) ||
           p.excerpt?.toLowerCase().includes(q) ||
-          p.content?.toLowerCase().includes(q) ||
           p.tags?.some(t => t.toLowerCase().includes(q))
       );
     }
 
     const total = result.length;
-    const page = filter?.page || 1;
-    const limit = filter?.limit || 20;
+    const page = Math.max(1, filter?.page || 1);
+    const limit = Math.min(Math.max(1, filter?.limit || 24), 30);
+    const totalPages = Math.max(1, Math.ceil(total / limit));
     const startIndex = (page - 1) * limit;
 
     const categories = [
@@ -1411,26 +1330,44 @@ At **FideTV Media**, our commitment is to provide transparent, continuous insigh
       'Sports & Live Events'
     ];
 
+    // Strip full article content from list payloads to keep response & egress lightweight
+    const lightweightPosts = result.slice(startIndex, startIndex + limit).map(({ content: _omit, ...rest }) => rest);
+
     return {
-      posts: result.slice(startIndex, startIndex + limit),
+      posts: lightweightPosts,
       total,
+      page,
+      limit,
+      totalPages,
       categories,
       lastSync: this.lastSyncTime
     };
   }
 
+  public getSitemapEntries(limit = 60): Array<Pick<AutoBlogPost, 'id' | 'slug' | 'title' | 'image_url' | 'created_at' | 'updated_at'>> {
+    return this.posts.slice(0, Math.min(Math.max(1, limit), 60)).map(p => ({
+      id: p.id,
+      slug: p.slug,
+      title: p.title,
+      image_url: p.image_url,
+      created_at: p.created_at,
+      updated_at: p.updated_at,
+    }));
+  }
+
   public getPostBySlugOrId(slugOrId: string): {
     post: AutoBlogPost | null;
-    relatedPosts: AutoBlogPost[];
+    relatedPosts: Omit<AutoBlogPost, 'content'>[];
   } {
     const post =
       this.posts.find(p => p.slug === slugOrId || p.id === slugOrId) || null;
 
-    let relatedPosts: AutoBlogPost[] = [];
+    let relatedPosts: Omit<AutoBlogPost, 'content'>[] = [];
     if (post) {
       relatedPosts = this.posts
         .filter(p => p.id !== post.id && (p.category === post.category || true))
-        .slice(0, 3);
+        .slice(0, 3)
+        .map(({ content: _omit, ...rest }) => rest);
     }
 
     return { post, relatedPosts };
@@ -1445,7 +1382,7 @@ At **FideTV Media**, our commitment is to provide transparent, continuous insigh
       sourcesCount: NEWS_SOURCES.length,
       nigeriaNewsCount: this.nigeriaNewsCache.length,
       lastPingReport: this.lastPingReport,
-      syncIntervalMinutes: 30
+      syncIntervalMinutes: 60
     };
   }
 

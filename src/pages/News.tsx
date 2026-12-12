@@ -27,6 +27,7 @@ import DisplayInlineAds from '@/components/DisplayInlineAds';
 import { cn, getHighQualityImage } from '@/lib/utils';
 import { getClientContentImage } from '@/lib/imageValidator';
 import { useNewsSync } from '@/hooks/useNewsSync';
+import { newsSyncService } from '@/services/newsSyncService';
 
 const CORE_CATEGORIES = [
   'All',
@@ -70,12 +71,18 @@ const matchesCategory = (category: string | undefined, selected: string) => {
   return false;
 };
 
+const NEWS_PAGE_SIZE = 24;
+
 export default function News() {
-  const { news, isSyncing, refreshNews, lastSyncTime } = useNewsSync();
+  const { news, isSyncing, refreshNews } = useNewsSync();
   const [filteredNews, setFilteredNews] = useState<NewsType[]>([]);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [layoutMode, setLayoutMode] = useState<'magazine' | 'grid' | 'list'>('magazine');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [totalStories, setTotalStories] = useState(0);
+  const [loadingPage, setLoadingPage] = useState(false);
 
   const dynamicCategories = React.useMemo(() => {
     const set = new Set<string>(CORE_CATEGORIES);
@@ -87,17 +94,53 @@ export default function News() {
     return Array.from(set);
   }, [news]);
 
+  // Reset to page 1 when filters change
   useEffect(() => {
-    let filtered = [...news];
-    if (selectedCategory !== 'All') {
-      filtered = filtered.filter(n => matchesCategory(n.category, selectedCategory));
-    }
-    if (searchQuery) {
-        const q = searchQuery.toLowerCase();
-        filtered = filtered.filter(n => n.title.toLowerCase().includes(q) || n.excerpt?.toLowerCase().includes(q));
-    }
-    setFilteredNews(filtered);
-  }, [news, selectedCategory, searchQuery]);
+    setCurrentPage(1);
+  }, [selectedCategory, searchQuery]);
+
+  // Fetch cached paginated slice (24 items max per page)
+  useEffect(() => {
+    let cancelled = false;
+    const loadPage = async () => {
+      setLoadingPage(true);
+      try {
+        const res = await newsSyncService.fetchPaginatedNews({
+          page: currentPage,
+          limit: NEWS_PAGE_SIZE,
+          category: selectedCategory,
+          search: searchQuery,
+        });
+        if (!cancelled) {
+          if (res.posts.length > 0 || selectedCategory !== 'All' || searchQuery) {
+            setFilteredNews(res.posts);
+            setTotalPages(res.totalPages || 1);
+            setTotalStories(res.total || res.posts.length);
+          } else {
+            let fallback = [...news];
+            if (selectedCategory !== 'All') {
+              fallback = fallback.filter(n => matchesCategory(n.category, selectedCategory));
+            }
+            if (searchQuery) {
+              const q = searchQuery.toLowerCase();
+              fallback = fallback.filter(n => n.title.toLowerCase().includes(q) || n.excerpt?.toLowerCase().includes(q));
+            }
+            setTotalStories(fallback.length);
+            setTotalPages(Math.max(1, Math.ceil(fallback.length / NEWS_PAGE_SIZE)));
+            const start = (currentPage - 1) * NEWS_PAGE_SIZE;
+            setFilteredNews(fallback.slice(start, start + NEWS_PAGE_SIZE));
+          }
+        }
+      } finally {
+        if (!cancelled) setLoadingPage(false);
+      }
+    };
+
+    loadPage();
+    return () => {
+      cancelled = true;
+    };
+  }, [currentPage, selectedCategory, searchQuery, news]);
 
   const featuredPost = filteredNews.length > 0 ? filteredNews[0] : null;
   const standardPosts = filteredNews.length > 1 ? filteredNews.slice(1) : [];
@@ -225,7 +268,7 @@ export default function News() {
           <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end">
              <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl glass border border-emerald-500/20 text-[10px] font-bold text-emerald-400 uppercase tracking-widest">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                {filteredNews.length} Stories Live
+                {totalStories || filteredNews.length} Stories • Page {currentPage}/{totalPages}
              </div>
              <button
               onClick={() => refreshNews(true)}
@@ -238,7 +281,7 @@ export default function News() {
           </div>
         </div>
 
-        {isSyncing && filteredNews.length === 0 ? (
+        {(isSyncing || loadingPage) && filteredNews.length === 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             {[1, 2, 3, 4, 5, 6].map(i => (
               <div key={i} className="aspect-[4/5] rounded-[3rem] glass animate-pulse" />
@@ -492,6 +535,34 @@ export default function News() {
                      </Link>
                    </motion.div>
                  ))}
+              </div>
+            )}
+            {/* Pagination Controls */}
+            {totalPages > 1 && (
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-12 border-t border-border-custom">
+                <button
+                  onClick={() => {
+                    setCurrentPage(p => Math.max(1, p - 1));
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  disabled={currentPage <= 1 || loadingPage}
+                  className="px-5 py-3 rounded-2xl glass border border-border-custom text-xs font-bold uppercase tracking-wider text-foreground hover:border-primary disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer"
+                >
+                  Previous
+                </button>
+                <span className="px-5 py-3 rounded-2xl glass border border-border-custom text-xs font-black uppercase tracking-widest text-text-muted">
+                  Page {currentPage} of {totalPages}
+                </span>
+                <button
+                  onClick={() => {
+                    setCurrentPage(p => Math.min(totalPages, p + 1));
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  disabled={currentPage >= totalPages || loadingPage}
+                  className="px-5 py-3 rounded-2xl glass border border-border-custom text-xs font-bold uppercase tracking-wider text-foreground hover:border-primary disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer"
+                >
+                  Next
+                </button>
               </div>
             )}
           </div>

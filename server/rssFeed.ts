@@ -2,9 +2,13 @@ import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import fs from 'fs/promises';
 import path from 'path';
 import { getContentSpecificImage, extractYouTubeThumbnail } from './media/newsImageValidator.js';
+import { recordSupabaseEgress, recordCacheHit, markQuotaRestricted } from './egressMonitor.js';
 
 const SITE_BASE_URL = 'https://fidetv.online';
-const FEED_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+const FEED_CACHE_TTL_MS = 10 * 60 * 1000; // 600 seconds (10 minutes)
+const RSS_FEED_LIMIT = 20;
+const OG_ARTICLE_CACHE_TTL_MS = 10 * 60 * 1000; // 600 seconds
+const NEWS_METADATA_COLUMNS = 'id, slug, title, excerpt, description, category, image_url, image_urls, is_published, created_at';
 
 export interface RssNewsRow {
   id: string;
@@ -20,12 +24,14 @@ export interface RssNewsRow {
   updated_at?: string | null;
 }
 
-let cachedRssXml: string | null = null;
-let cachedAt = 0;
+const rssXmlCache = new Map<string, { xml: string; cachedAt: number }>();
+let cachedFeedRows: { rows: RssNewsRow[]; cachedAt: number } | null = null;
+const ogArticleCache = new Map<string, { article: RssNewsRow | null; cachedAt: number }>();
 
 export function invalidateRssFeedCache(): void {
-  cachedRssXml = null;
-  cachedAt = 0;
+  rssXmlCache.clear();
+  cachedFeedRows = null;
+  ogArticleCache.clear();
 }
 
 function getSupabaseReadClient(): SupabaseClient | null {
@@ -208,21 +214,27 @@ async function loadLocalWireFallback(limit = 50): Promise<RssNewsRow[]> {
   return [];
 }
 
-export async function fetchNewsRowsForRss(limit = 50): Promise<RssNewsRow[]> {
+export async function fetchNewsRowsForRss(limit = RSS_FEED_LIMIT): Promise<RssNewsRow[]> {
+  const safeLimit = Math.min(Math.max(1, limit), RSS_FEED_LIMIT);
   let dbRows: RssNewsRow[] = [];
   const client = getSupabaseReadClient();
   if (client) {
     try {
       const { data, error } = await client
         .from('news')
-        .select('id, slug, title, excerpt, description, category, image_url, image_urls, is_published, created_at')
+        .select(NEWS_METADATA_COLUMNS)
         .eq('is_published', true)
         .order('created_at', { ascending: false })
-        .limit(limit);
+        .limit(safeLimit);
 
       if (error) {
-        console.warn('[RSS] Supabase news query error:', error.message || error);
+        const msg = String(error.message || error);
+        if (msg.includes('exceed_egress_quota') || msg.includes('restricted')) {
+          markQuotaRestricted();
+        }
+        console.warn('[RSS] Supabase news query error:', msg);
       } else if (Array.isArray(data)) {
+        recordSupabaseEgress('rss_feed_list', data);
         dbRows = data;
       }
     } catch (err: any) {
@@ -231,7 +243,7 @@ export async function fetchNewsRowsForRss(limit = 50): Promise<RssNewsRow[]> {
   }
 
   // Merge with synced local wire articles (matching /news parity) so newly ingested posts appear immediately
-  const localRows = await loadLocalWireFallback(limit);
+  const localRows = await loadLocalWireFallback(safeLimit);
   const byKey = new Map<string, RssNewsRow>();
 
   for (const row of localRows) {
@@ -253,7 +265,7 @@ export async function fetchNewsRowsForRss(limit = 50): Promise<RssNewsRow[]> {
       const tb = new Date(b.created_at || b.updated_at || 0).getTime();
       return tb - ta;
     })
-    .slice(0, limit);
+    .slice(0, safeLimit);
 }
 
 export function generateRssXml(items: RssNewsRow[], selfUrl = `${SITE_BASE_URL}/feed`): string {
@@ -264,7 +276,7 @@ export function generateRssXml(items: RssNewsRow[], selfUrl = `${SITE_BASE_URL}/
       const tb = new Date(b.created_at || 0).getTime();
       return tb - ta;
     })
-    .slice(0, 50);
+    .slice(0, RSS_FEED_LIMIT);
 
   const lastBuildDate = sorted.length > 0
     ? toRfc822Date(sorted[0].updated_at || sorted[0].created_at)
@@ -313,68 +325,93 @@ export async function getCachedRssFeedXml(
   forceRefresh = false
 ): Promise<string> {
   const now = Date.now();
-  if (
-    !forceRefresh &&
-    cachedRssXml &&
-    now - cachedAt < FEED_CACHE_TTL_MS &&
-    selfUrl === `${SITE_BASE_URL}/feed`
-  ) {
-    return cachedRssXml;
+  const cachedEntry = rssXmlCache.get(selfUrl);
+  if (!forceRefresh && cachedEntry && now - cachedEntry.cachedAt < FEED_CACHE_TTL_MS) {
+    recordCacheHit('rss_feed_xml');
+    return cachedEntry.xml;
   }
 
-  const rows = await fetchNewsRowsForRss(50);
+  let rows: RssNewsRow[];
+  if (!forceRefresh && cachedFeedRows && now - cachedFeedRows.cachedAt < FEED_CACHE_TTL_MS) {
+    recordCacheHit('rss_feed_rows');
+    rows = cachedFeedRows.rows;
+  } else {
+    rows = await fetchNewsRowsForRss(RSS_FEED_LIMIT);
+    cachedFeedRows = { rows, cachedAt: now };
+  }
+
   const xml = generateRssXml(rows, selfUrl);
-
-  if (selfUrl === `${SITE_BASE_URL}/feed`) {
-    cachedRssXml = xml;
-    cachedAt = now;
-  }
-
+  rssXmlCache.set(selfUrl, { xml, cachedAt: now });
   return xml;
 }
 
 export async function findArticleBySlugOrId(slug: string): Promise<RssNewsRow | null> {
   if (!slug || !slug.trim()) return null;
   const cleanSlug = slug.trim();
+  const now = Date.now();
+
+  const cached = ogArticleCache.get(cleanSlug);
+  if (cached && now - cached.cachedAt < OG_ARTICLE_CACHE_TTL_MS) {
+    recordCacheHit('og_article_meta');
+    return cached.article;
+  }
 
   const client = getSupabaseReadClient();
   if (client) {
     try {
-      const { data: bySlug } = await client
+      const { data: bySlug, error: slugErr } = await client
         .from('news')
-        .select('id, slug, title, excerpt, description, category, image_url, image_urls, is_published, created_at')
+        .select(NEWS_METADATA_COLUMNS)
         .eq('slug', cleanSlug)
         .eq('is_published', true)
+        .limit(1)
         .maybeSingle();
 
-      if (bySlug) return bySlug;
+      if (slugErr && String(slugErr.message || '').includes('exceed_egress_quota')) {
+        markQuotaRestricted();
+      }
+      if (bySlug) {
+        recordSupabaseEgress('og_article_meta', bySlug);
+        if (ogArticleCache.size > 200) ogArticleCache.clear();
+        ogArticleCache.set(cleanSlug, { article: bySlug, cachedAt: now });
+        return bySlug;
+      }
 
       // Also check UUID id match if slug looks like a UUID
       if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cleanSlug)) {
         const { data: byId } = await client
           .from('news')
-          .select('id, slug, title, excerpt, description, category, image_url, image_urls, is_published, created_at')
+          .select(NEWS_METADATA_COLUMNS)
           .eq('id', cleanSlug)
           .eq('is_published', true)
+          .limit(1)
           .maybeSingle();
-        if (byId) return byId;
+        if (byId) {
+          recordSupabaseEgress('og_article_meta', byId);
+          if (ogArticleCache.size > 200) ogArticleCache.clear();
+          ogArticleCache.set(cleanSlug, { article: byId, cachedAt: now });
+          return byId;
+        }
       }
     } catch {
       // Fall through to local wire fallback
     }
   }
 
-  const localPosts = await loadLocalWireFallback(100);
+  const localPosts = await loadLocalWireFallback(60);
   const normalized = generateSlug(cleanSlug);
-  return (
+  const matched =
     localPosts.find(
       (p) =>
         p.slug === cleanSlug ||
         p.id === cleanSlug ||
         (p.slug && generateSlug(p.slug) === normalized) ||
         generateSlug(p.title) === normalized
-    ) || null
-  );
+    ) || null;
+
+  if (ogArticleCache.size > 200) ogArticleCache.clear();
+  ogArticleCache.set(cleanSlug, { article: matched, cachedAt: now });
+  return matched;
 }
 
 export function injectArticleOgIntoHtml(html: string, article: RssNewsRow): string {

@@ -145,6 +145,8 @@ export default function Admin() {
   const [newsGallery, setNewsGallery] = useState<string[]>([]);
   const [isAutoSyncing, setIsAutoSyncing] = useState(false);
   const [autoSyncMsg, setAutoSyncMsg] = useState<string | null>(null);
+  const [egressStatus, setEgressStatus] = useState<any | null>(null);
+  const [loadingEgress, setLoadingEgress] = useState(false);
 
   // AUTO SLUG GENERATOR
   useEffect(() => {
@@ -238,7 +240,6 @@ export default function Admin() {
       .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, () => fetchProfiles())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'events' }, () => fetchEvents())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'ad_units' }, () => fetchAdUnits())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'news' }, () => fetchNews())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'services' }, () => fetchServices())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'portfolio_items' }, () => fetchPortfolio())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'tv_channels' }, () => fetchChannels())
@@ -1124,10 +1125,31 @@ export default function Admin() {
     }
   };
 
+  const fetchEgressStatus = async () => {
+    setLoadingEgress(true);
+    try {
+      const res = await fetch('/api/news/egress-status');
+      if (res.ok) {
+        const data = await parseResponseJson(res);
+        setEgressStatus(data);
+      }
+    } catch {
+      // ignore egress check failure
+    } finally {
+      setLoadingEgress(false);
+    }
+  };
+
+  useEffect(() => {
+    if (activeTab === 'news') {
+      void fetchEgressStatus();
+    }
+  }, [activeTab]);
+
   const fetchNews = async () => {
     let combinedNews: any[] = [];
     try {
-      const res = await fetch('/api/news/posts');
+      const res = await fetch('/api/news/posts?limit=30');
       const data = await parseResponseJson(res);
       if (data && Array.isArray(data.posts)) {
         combinedNews = data.posts;
@@ -1137,7 +1159,11 @@ export default function Admin() {
     }
 
     try {
-      const { data } = await supabase.from('news').select('*, profiles(username)').order('created_at', { ascending: false });
+      const { data } = await supabase
+        .from('news')
+        .select('id, slug, title, excerpt, description, category, tags, image_url, image_urls, is_published, created_at, profiles(username)')
+        .order('created_at', { ascending: false })
+        .limit(30);
       if (data) {
         const existingIds = new Set(combinedNews.map(n => n.slug || n.id));
         for (const item of data) {
@@ -1152,8 +1178,9 @@ export default function Admin() {
     }
 
     if (combinedNews.length > 0) {
-      setNews(combinedNews);
+      setNews(combinedNews.slice(0, 30));
     }
+    void fetchEgressStatus();
   };
 
   const fetchCommunities = async () => {
@@ -3239,6 +3266,52 @@ INSERT INTO public.site_settings (key, value) VALUES ('showreel_url', 'https://w
 
           {activeTab === 'news' && (
             <div className="space-y-8">
+              {/* Supabase Egress Quota Monitor & Alert */}
+              {egressStatus && (
+                <div
+                  className={cn(
+                    "rounded-[2.5rem] p-6 sm:p-8 border flex flex-col md:flex-row justify-between items-start md:items-center gap-6 shadow-sm",
+                    egressStatus.isWarning
+                      ? "bg-red-500/10 border-red-500/40"
+                      : "bg-surface border-border-custom"
+                  )}
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      {egressStatus.isWarning ? (
+                        <ShieldAlert className="w-4 h-4 text-red-500" />
+                      ) : (
+                        <Activity className="w-4 h-4 text-emerald-500" />
+                      )}
+                      <span
+                        className={cn(
+                          "text-[11px] font-black uppercase tracking-widest",
+                          egressStatus.isWarning ? "text-red-500" : "text-emerald-500"
+                        )}
+                      >
+                        Supabase Free Quota Monitor ({egressStatus.month})
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-display font-bold text-foreground">
+                      Tracked DB Payload: {egressStatus.trackedMB?.toFixed(2) ?? '0.00'} MB ({egressStatus.trackedGB?.toFixed(3) ?? '0.000'} GB / {egressStatus.freeLimitGB ?? 5} GB free)
+                    </h3>
+                    <p className="text-xs text-text-muted max-w-2xl leading-relaxed">
+                      {egressStatus.alertMessage
+                        ? egressStatus.alertMessage
+                        : `Alert threshold set at 3.50 GB (70% of 5 GB monthly limit). Current cache hit rate: ${egressStatus.cacheHitRatePercent ?? 100}% (${egressStatus.totalCacheHits ?? 0} cache hits vs ${egressStatus.totalQueries ?? 0} DB queries).`}
+                    </p>
+                  </div>
+                  <button
+                    onClick={fetchEgressStatus}
+                    disabled={loadingEgress}
+                    className="px-5 py-3 bg-background hover:bg-surface-bright border border-border-custom text-foreground text-xs font-bold rounded-2xl flex items-center gap-2 transition-all cursor-pointer shrink-0"
+                  >
+                    <RefreshCw className={cn("w-4 h-4", loadingEgress && "animate-spin")} />
+                    <span>Refresh Usage</span>
+                  </button>
+                </div>
+              )}
+
               {/* Automated News & Blog Wire Manager */}
               <div className="bg-surface border border-border-custom rounded-[2.5rem] p-6 sm:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 shadow-sm">
                 <div className="space-y-2">
@@ -3315,7 +3388,7 @@ INSERT INTO public.site_settings (key, value) VALUES ('showreel_url', 'https://w
                        >
                          <ExternalLink className="w-4 h-4" />
                        </Link>
-                       <button onClick={() => { 
+                       <button onClick={async () => { 
                          setEditingId(n.id); 
                          setTitle(n.title); 
                          setSlug(n.slug); 
@@ -3323,11 +3396,32 @@ INSERT INTO public.site_settings (key, value) VALUES ('showreel_url', 'https://w
                          setNewsGallery((n as any).image_urls || []);
                          setDescription(n.description || '');
                          setExcerpt(n.excerpt || '');
-                         setContent(n.content); 
+                         setContent(n.content || ''); 
                          setBlogCategory(n.category || 'News');
                          setBlogTags(n.tags || []);
                          setIsPublished(n.is_published); 
-                         setIsEditing(true); 
+                         setIsEditing(true);
+                         if (!n.content) {
+                           try {
+                             const res = await fetch(`/api/news/posts/${encodeURIComponent(n.slug || n.id)}`);
+                             if (res.ok) {
+                               const data = await parseResponseJson(res);
+                               if (data?.post?.content) {
+                                 setContent(data.post.content);
+                                 return;
+                               }
+                             }
+                             const { data: singleRow } = await supabase
+                               .from('news')
+                               .select('id, content')
+                               .eq('id', n.id)
+                               .limit(1)
+                               .maybeSingle();
+                             if (singleRow?.content) {
+                               setContent(singleRow.content);
+                             }
+                           } catch {}
+                         }
                        }} className="p-2 text-foreground/40 hover:text-foreground bg-background rounded-lg transition-colors shadow-inner"><Edit2 className="w-4 h-4" /></button>
                        <button onClick={() => handleDelete('news', n.id)} className="p-2 text-foreground/40 hover:text-red-500 bg-background rounded-lg transition-colors shadow-inner"><Trash2 className="w-4 h-4" /></button>
                     </div>

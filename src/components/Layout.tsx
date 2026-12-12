@@ -119,13 +119,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       }
     });
 
-    // Targeted refetching is handled in individual components
-    const channel = supabase.channel('content-sync')
-      .subscribe();
-
     return () => {
       subscription.unsubscribe();
-      supabase.removeChannel(channel);
     };
   }, []);
 

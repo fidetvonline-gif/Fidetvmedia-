@@ -1,4 +1,3 @@
-import { supabase } from '@/lib/supabase';
 import { News as NewsType } from '@/types';
 import { safeLocalStorage } from '@/lib/storage';
 import { getHighQualityImage } from '@/lib/utils';
@@ -6,16 +5,29 @@ import AUTO_BLOGS from '@/data/auto_blogs.json';
 
 type NewsChangeListener = (news: NewsType[]) => void;
 
+export interface PaginatedNewsResponse {
+  posts: NewsType[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  categories?: string[];
+  lastSync?: string | null;
+}
+
+const CLIENT_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes client-side cache cooldown
+const DEFAULT_PAGE_SIZE = 24;
+const MAX_PAGE_SIZE = 30;
+
 class NewsSyncService {
   private static instance: NewsSyncService | null = null;
   private currentNews: NewsType[] = [];
   private listeners: Set<NewsChangeListener> = new Set();
-  private channel: any = null;
   private isInitialized = false;
   private isSyncing = false;
   private lastSyncTime: string | null = null;
-  private pollIntervalHandle: any = null;
-  private visibilityListenerAdded = false;
+  private lastFetchedAt = 0;
+  private pageCache = new Map<string, { data: PaginatedNewsResponse; fetchedAt: number }>();
 
   private constructor() {
     safeLocalStorage.removeItem('fidetv_live_blogs_v3');
@@ -30,258 +42,158 @@ class NewsSyncService {
   }
 
   private loadInitialNews(): NewsType[] {
-    const seed = (AUTO_BLOGS as any[]) || [];
-    try {
-      const cached = safeLocalStorage.getItem('fidetv_live_blogs_v3');
-      if (cached) {
-        const parsed = JSON.parse(cached);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          const combined = [...parsed, ...seed];
-          const map = new Map();
-          for (const item of combined) {
-            if (item && item.id && !map.has(item.id)) {
-              map.set(item.id, item);
-            }
-          }
-          return Array.from(map.values());
-        }
-      }
-    } catch {
-      // Fallback
-    }
-    return seed;
+    const seed = Array.isArray(AUTO_BLOGS) ? (AUTO_BLOGS as any[]) : [];
+    return seed.slice(0, MAX_PAGE_SIZE).map((r) => this.formatListRecord(r));
   }
 
   /**
-   * Initializes real-time subscriptions with Supabase & periodic auto-polling
+   * Initializes news service once per session using cached server API (no polling, no Supabase realtime).
    */
   public init() {
     if (this.isInitialized) return;
     this.isInitialized = true;
-
-    console.log('[NewsSyncService] Initializing news auto-updater and real-time subscription...');
-
-    // Perform initial fetch & sync
-    this.refreshNews();
-
-    // 1. Auto-polling interval: fetch fresh articles every 10 seconds while page is open
-    if (!this.pollIntervalHandle && typeof window !== 'undefined') {
-      this.pollIntervalHandle = window.setInterval(() => {
-        this.refreshNews();
-      }, 10 * 1000);
-    }
-
-    // 2. Tab focus & visibility handler: refresh if inactive for >3 minutes
-    if (!this.visibilityListenerAdded && typeof document !== 'undefined') {
-      this.visibilityListenerAdded = true;
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') {
-          const now = Date.now();
-          const lastSync = this.lastSyncTime ? new Date(this.lastSyncTime).getTime() : 0;
-          if (now - lastSync > 3 * 60 * 1000) {
-            console.log('[NewsSyncService] Tab regained visibility, auto-refreshing news feed...');
-            this.refreshNews();
-          }
-        }
-      });
-    }
-
-    try {
-      // Create real-time channel as requested ('realtime')
-      // We use a robust subscription strategy to ensure both DB changes and broadcasts are captured
-      console.log('[NewsSyncService] Establishing connection to "realtime" channel...');
-      
-      this.channel = supabase
-        .channel('realtime', {
-          config: {
-            broadcast: { self: true },
-            presence: { key: 'news-viewer' }
-          }
-        })
-        .on(
-          'postgres_changes',
-          { event: '*', schema: 'public', table: 'news' },
-          (payload: any) => {
-            console.log('%c[NewsSyncService] DB EVENT RECEIVED:', 'color: #10b981; font-weight: bold;', payload.eventType, payload.new?.title);
-            this.handleRealtimeEvent(payload);
-          }
-        )
-        .on('broadcast', { event: 'news-updated' }, (payload: any) => {
-          console.log('%c[NewsSyncService] BROADCAST RECEIVED:', 'color: #3b82f6; font-weight: bold;', payload);
-          // When a broadcast is received, it means the server has finished a sync cycle
-          // We trigger a refresh to get the latest data from the API
-          this.refreshNews(true);
-        })
-        .subscribe((status: string, err?: any) => {
-          if (status === 'SUBSCRIBED') {
-            console.log('%c[NewsSyncService] Real-time connection established successfully.', 'color: #10b981;');
-          } else if (status === 'CLOSED') {
-            console.warn('[NewsSyncService] Real-time connection closed, retrying...');
-          } else if (status === 'CHANNEL_ERROR') {
-            // Socket closures (such as 1006 during idle/tab sleep) are normal transient events; handle gracefully
-            console.warn('[NewsSyncService] Real-time channel notice:', err?.message || err || 'socket reconnecting');
-            // Immediately refresh news and keep resilient fallback polling active
-            this.refreshNews();
-            this.setupFallbackPolling(20000);
-          }
-        });
-    } catch (err: any) {
-      console.warn('[NewsSyncService] Realtime setup notice (falling back to polling):', err?.message || err);
-      this.setupFallbackPolling(30000);
-    }
+    void this.refreshNews(false);
   }
 
-  private setupFallbackPolling(ms: number) {
-    if (this.pollIntervalHandle) {
-      clearInterval(this.pollIntervalHandle);
-    }
-    this.pollIntervalHandle = setInterval(() => {
-      console.log('[NewsSyncService] Fallback polling triggered...');
-      this.refreshNews();
-    }, ms);
-  }
-
-
-  private handleRealtimeEvent(payload: any) {
-    const { eventType, new: newRecord, old: oldRecord } = payload;
-
-    if (eventType === 'INSERT' && newRecord) {
-      if (newRecord.is_published === false) return;
-      console.log('[NewsSyncService] Handling INSERT event for:', newRecord.title);
-      const formatted: NewsType = this.formatDbRecord(newRecord);
-      
-      // Ensure we don't have duplicates
-      const filtered = this.currentNews.filter(n => n.id !== formatted.id && n.slug !== formatted.slug);
-      this.currentNews = [formatted, ...filtered];
-      
-      // Persist locally
-      this.persistToCache();
-      this.notifyListeners();
-    } else if (eventType === 'UPDATE' && newRecord) {
-      if (newRecord.is_published === false) {
-        // If it was published but now unpublished, remove it
-        this.currentNews = this.currentNews.filter(n => n.id !== newRecord.id);
-      } else {
-        console.log('[NewsSyncService] Handling UPDATE event for:', newRecord.title);
-        const formatted: NewsType = this.formatDbRecord(newRecord);
-        this.currentNews = this.currentNews.map(n => 
-          (n.id === formatted.id || (formatted.slug && n.slug === formatted.slug)) ? formatted : n
-        );
-      }
-      this.persistToCache();
-      this.notifyListeners();
-    } else if (eventType === 'DELETE' && oldRecord) {
-      console.log('[NewsSyncService] Handling DELETE event for ID:', oldRecord.id);
-      this.currentNews = this.currentNews.filter(n => n.id !== oldRecord.id);
-      this.persistToCache();
-      this.notifyListeners();
-    } else {
-      console.log('[NewsSyncService] Unknown realtime event type, triggering full refresh.');
-      this.refreshNews(true);
-    }
-  }
-
-  private formatDbRecord(record: any): NewsType {
-    const slug = record.slug || record.title?.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || record.id;
+  private formatListRecord(record: any): NewsType {
+    const slug =
+      record.slug ||
+      record.title
+        ?.toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') ||
+      record.id;
+    const excerpt = record.excerpt || record.description || '';
     return {
       id: record.id,
       slug,
       title: record.title,
-      excerpt: record.excerpt || record.description || (record.content ? record.content.substring(0, 160) + '...' : ''),
-      description: record.description || record.excerpt || '',
-      content: record.content || '',
+      excerpt,
+      description: record.description || excerpt,
+      // List items intentionally omit full body content to minimize payload egress
+      content: '',
       category: record.category || 'News',
       tags: Array.from(new Set(record.tags || ['Broadcasting', 'News'])),
       image_url: record.image_url || getHighQualityImage(undefined, record.category, record.title),
       image_urls: record.image_urls || (record.image_url ? [record.image_url] : []),
       author_id: record.author_id || 'fidetv_admin',
       is_published: record.is_published ?? true,
-      created_at: record.created_at || new Date().toISOString(),
+      created_at: record.created_at || record.published_at || new Date().toISOString(),
+      read_time: record.read_time,
+      source_name: record.source_name,
       profiles: record.profiles || {
         username: 'FideTV News Desk',
-        avatar_url: 'https://api.dicebear.com/7.x/bottts/svg?seed=FideTV_NewsDesk'
-      }
-    };
-  }
-
-  private persistToCache() {
-    // Disabled persistent caching for rapid updates
+        avatar_url: 'https://api.dicebear.com/7.x/bottts/svg?seed=FideTV_NewsDesk',
+      },
+    } as NewsType;
   }
 
   /**
-   * Fetch and synchronize news from both server API and Supabase
+   * Fetch cached paginated news list from backend /api/news/posts (never queries Supabase directly).
+   */
+  public async fetchPaginatedNews(params?: {
+    page?: number;
+    limit?: number;
+    category?: string;
+    search?: string;
+    force?: boolean;
+  }): Promise<PaginatedNewsResponse> {
+    const page = Math.max(1, params?.page || 1);
+    const limit = Math.min(Math.max(1, params?.limit || DEFAULT_PAGE_SIZE), MAX_PAGE_SIZE);
+    const category = params?.category && params.category !== 'All' ? params.category : '';
+    const search = params?.search?.trim() || '';
+    const force = Boolean(params?.force);
+
+    const cacheKey = `${page}:${limit}:${category}:${search}`;
+    const now = Date.now();
+    const cached = this.pageCache.get(cacheKey);
+    if (!force && cached && now - cached.fetchedAt < CLIENT_CACHE_TTL_MS) {
+      return cached.data;
+    }
+
+    const qs = new URLSearchParams();
+    qs.set('page', String(page));
+    qs.set('limit', String(limit));
+    if (category) qs.set('category', category);
+    if (search) qs.set('search', search);
+    if (force) qs.set('refresh', 'true');
+
+    try {
+      const res = await fetch(`/api/news/posts?${qs.toString()}`, force ? { cache: 'no-store' } : undefined);
+      if (res.ok) {
+        const data = await res.json();
+        const rawPosts = Array.isArray(data?.posts) ? data.posts : Array.isArray(data) ? data : [];
+        const formattedPosts = rawPosts.map((r: any) => this.formatListRecord(r));
+        const total = typeof data?.total === 'number' ? data.total : formattedPosts.length;
+        const totalPages =
+          typeof data?.totalPages === 'number'
+            ? data.totalPages
+            : Math.max(1, Math.ceil(total / limit));
+
+        const result: PaginatedNewsResponse = {
+          posts: formattedPosts,
+          total,
+          page: typeof data?.page === 'number' ? data.page : page,
+          limit,
+          totalPages,
+          categories: data?.categories,
+          lastSync: data?.lastSync || new Date().toISOString(),
+        };
+
+        if (this.pageCache.size > 40) this.pageCache.clear();
+        this.pageCache.set(cacheKey, { data: result, fetchedAt: now });
+
+        if (!category && !search && page === 1 && formattedPosts.length > 0) {
+          this.currentNews = formattedPosts;
+          this.lastFetchedAt = now;
+          this.lastSyncTime = result.lastSync || new Date().toISOString();
+          this.notifyListeners();
+        }
+
+        return result;
+      }
+    } catch (e) {
+      console.warn('[NewsSyncService] Cached /api/news/posts fetch warning:', e);
+    }
+
+    // Fallback to in-memory seed if API is unreachable
+    const fallbackPool = this.currentNews.length > 0 ? this.currentNews : this.loadInitialNews();
+    const total = fallbackPool.length;
+    const totalPages = Math.max(1, Math.ceil(total / limit));
+    const start = (page - 1) * limit;
+    return {
+      posts: fallbackPool.slice(start, start + limit),
+      total,
+      page,
+      limit,
+      totalPages,
+    };
+  }
+
+  /**
+   * Fetch cached news headlines from server API (respects 5-min client cache & 600s CDN cache).
    */
   public async refreshNews(force = false): Promise<NewsType[]> {
+    const now = Date.now();
+    if (!force && this.lastFetchedAt > 0 && now - this.lastFetchedAt < CLIENT_CACHE_TTL_MS && this.currentNews.length > 0) {
+      return this.currentNews;
+    }
     if (this.isSyncing && !force) return this.currentNews;
     this.isSyncing = true;
 
     try {
-      console.log(`[NewsSyncService] Syncing news wire (force=${force})...`);
-      let combined: NewsType[] = [];
-      
-      // 1. Fetch from Supabase database directly
-      try {
-        const { data: dbNews, error: dbError } = await supabase
-          .from('news')
-          .select('*')
-          .eq('is_published', true)
-          .order('created_at', { ascending: false })
-          .limit(60);
-        if (!dbError && dbNews && dbNews.length > 0) {
-          combined.push(...dbNews.map(r => this.formatDbRecord(r)));
-        }
-      } catch (e) {
-        console.warn('[NewsSyncService] Supabase direct fetch warning:', e);
-      }
+      const result = await this.fetchPaginatedNews({
+        page: 1,
+        limit: DEFAULT_PAGE_SIZE,
+        force,
+      });
 
-      // 2. Fetch from backend /api/news endpoint to catch latest live feed dispatches
-      try {
-        const url = force ? '/api/news?refresh=true' : '/api/news';
-        const res = await fetch(url, { cache: 'no-store' });
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            combined.push(...data.map((r: any) => this.formatDbRecord(r)));
-          }
-        }
-      } catch (e) {
-        console.warn('[NewsSyncService] Backend /api/news warning:', e);
-      }
-
-      // 3. Fallback to bundled data if completely empty
-      if (combined.length === 0 && this.currentNews.length === 0) {
-        combined = (AUTO_BLOGS as any[]) || [];
-      }
-
-      // 3. Strict deduplication by slug, id, and normalized title
-      if (combined.length > 0) {
-        const uniqueMap = new Map<string, NewsType>();
-        
-        // Always add existing news first so posts never disappear
-        for (const item of this.currentNews) {
-          const key = item.slug || item.id || (item.title ? item.title.toLowerCase().trim() : '');
-          if (key) uniqueMap.set(key, item);
-        }
-
-        // Add fresh items (overwriting if needed)
-        for (const item of combined) {
-          const key = item.slug || item.id || (item.title ? item.title.toLowerCase().trim() : Math.random().toString());
-          
-          // Ensure image_url is properly validated and high-resolution
-          const finalItem = {
-            ...item,
-            image_url: item.image_url || getHighQualityImage(undefined, item.category, item.title)
-          };
-          uniqueMap.set(key, finalItem);
-        }
-
-        const deduplicated = Array.from(uniqueMap.values());
-        // Sort by created_at descending
-        deduplicated.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
-        
-        this.currentNews = deduplicated;
-        this.lastSyncTime = new Date().toISOString();
-        this.persistToCache();
+      if (result.posts.length > 0) {
+        this.currentNews = result.posts;
+        this.lastFetchedAt = Date.now();
+        this.lastSyncTime = result.lastSync || new Date().toISOString();
+      } else if (this.currentNews.length === 0) {
+        this.currentNews = this.loadInitialNews();
       }
 
       this.notifyListeners();
@@ -292,24 +204,25 @@ class NewsSyncService {
   }
 
   /**
-   * Force trigger full bidirectional synchronization across app environment and domain database
+   * Manual admin/user refresh trigger via server sync endpoint.
    */
   public async triggerFullSync(): Promise<{ success: boolean; message: string; count: number }> {
     try {
       const res = await fetch('/api/news/sync', { method: 'POST' });
       const data = await res.json();
-      await this.refreshNews();
+      this.pageCache.clear();
+      await this.refreshNews(true);
       return {
         success: data.success ?? true,
         message: data.message || 'News synchronization completed successfully.',
-        count: this.currentNews.length
+        count: this.currentNews.length,
       };
     } catch (err: any) {
-      await this.refreshNews();
+      await this.refreshNews(false);
       return {
         success: false,
         message: err.message || 'Sync failed',
-        count: this.currentNews.length
+        count: this.currentNews.length,
       };
     }
   }
@@ -324,7 +237,6 @@ class NewsSyncService {
 
   public subscribe(listener: NewsChangeListener): () => void {
     this.listeners.add(listener);
-    // Call immediately with current state
     listener(this.currentNews);
 
     return () => {
@@ -333,7 +245,7 @@ class NewsSyncService {
   }
 
   private notifyListeners() {
-    this.listeners.forEach(listener => {
+    this.listeners.forEach((listener) => {
       try {
         listener(this.currentNews);
       } catch (e) {
@@ -343,15 +255,8 @@ class NewsSyncService {
   }
 
   public destroy() {
-    if (this.pollIntervalHandle) {
-      clearInterval(this.pollIntervalHandle);
-      this.pollIntervalHandle = null;
-    }
-    if (this.channel) {
-      supabase.removeChannel(this.channel);
-      this.channel = null;
-    }
     this.listeners.clear();
+    this.pageCache.clear();
     this.isInitialized = false;
   }
 }

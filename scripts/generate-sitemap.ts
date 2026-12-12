@@ -50,7 +50,7 @@ async function fetchPostsFromSupabase(): Promise<any[]> {
       .select('id, title, slug, image_url, created_at, is_published')
       .eq('is_published', true)
       .order('created_at', { ascending: false })
-      .limit(1000);
+      .limit(100);
 
     if (error) {
       console.warn('[Generate Sitemap] Supabase query error:', error.message);

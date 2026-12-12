@@ -21,7 +21,7 @@ export default async function handler(
       'Cache-Control',
       forceRefresh
         ? 'no-store, no-cache, must-revalidate'
-        : 'public, max-age=300, s-maxage=300, stale-while-revalidate=60'
+        : 'public, max-age=600, s-maxage=600, stale-while-revalidate=120'
     );
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.end(xml);

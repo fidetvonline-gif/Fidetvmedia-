@@ -19,13 +19,14 @@ import { createClient } from "@supabase/supabase-js";
 import { ChannelIngestionService } from "./src/services/channelIngestionService.js";
 import { YouTubeIngestionService } from "./src/services/youtubeIngestionService.js";
 import { M3UService } from "./src/services/m3uService.js";
-import { AutoBlogService } from "./src/services/autoBlogService.js";
+import { AutoBlogService, NEWS_DETAIL_COLUMNS } from "./src/services/autoBlogService.js";
 import multer from "multer";
 import fs from "fs/promises";
 import rateLimit from "express-rate-limit";
 import { analyzeMedia, handleMediaDownload } from "./server/media/index.js";
 import meetingRoutes from "./src/services/api/meetingRoutes.js";
 import { getCachedRssFeedXml, findArticleBySlugOrId, injectArticleOgIntoHtml, buildCrawlerFallbackHtml } from "./server/rssFeed.js";
+import { getEgressSummary, recordSupabaseEgress, recordCacheHit, markQuotaRestricted } from "./server/egressMonitor.js";
 
 dotenv.config();
 
@@ -70,7 +71,7 @@ app.get(["/feed", "/rss.xml"], async (req, res) => {
       "Cache-Control",
       forceRefresh
         ? "no-store, no-cache, must-revalidate"
-        : "public, max-age=300, s-maxage=300, stale-while-revalidate=60"
+        : "public, max-age=600, s-maxage=600, stale-while-revalidate=120"
     );
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.status(200).send(xml);
@@ -194,6 +195,7 @@ const supabaseRateLimiter = async (req: express.Request, res: express.Response, 
   // Skip tracking for common high-frequency GET requests to avoid DB bloat
   const p = req.path || '';
   if (req.method === 'GET' && (
+    p.startsWith('/news') ||
     p.startsWith('/blog') || 
     p.startsWith('/channels') || 
     p.startsWith('/health') ||
@@ -311,8 +313,7 @@ export async function initApp(startServer = true) {
       { url: '/policies', changefreq: 'yearly', priority: '0.4' }
     ];
 
-    const blogData = autoBlogService.getAllPosts({ limit: 1000 });
-    const posts = blogData.posts || [];
+    const posts = autoBlogService.getSitemapEntries(60);
 
     let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
     xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n`;
@@ -2690,28 +2691,36 @@ export async function initApp(startServer = true) {
   // Fast mount for serverless environments
   app.use("/api", apiRouter);
 
-  // Automated Blog & News Endpoints
+  const ARTICLE_DETAIL_CACHE_TTL_MS = 10 * 60 * 1000; // 600 seconds
+  const articleDetailCache = new Map<string, { post: any; relatedPosts: any[]; cachedAt: number }>();
+
+  // Automated Blog & News Endpoints (Cached 600s, lightweight list columns only)
   apiRouter.get("/news", async (req, res) => {
     try {
-      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
-      
-      // Ensure we have pulled latest from Supabase before serving
-      await autoBlogService.ensureInitialized();
-      
       const forceRefresh = req.query.refresh === 'true';
-      const isStale = autoBlogService.isStale(2); // Check if stale (> 2 mins)
-      const currentPosts = autoBlogService.getAllPosts({ limit: 5 });
+      res.setHeader(
+        'Cache-Control',
+        forceRefresh
+          ? 'no-store, no-cache, must-revalidate'
+          : 'public, max-age=300, s-maxage=600, stale-while-revalidate=120'
+      );
 
-      if (forceRefresh || currentPosts.posts.length < 5) {
-        console.log('[API /news] Immediate sync triggered (forceRefresh or low count)...');
-        autoBlogService.syncLatestNews().catch(err => console.warn('[API /news] Sync warning:', err.message));
-      } else if (isStale) {
-        console.log('[API /news] News cache is stale (>2 mins). Scheduling background sync...');
-        autoBlogService.syncLatestNews().catch(err => console.warn('[API /news] Background sync warning:', err.message));
+      await autoBlogService.ensureInitialized();
+      if (forceRefresh) {
+        await autoBlogService.pullFromSupabase(true);
       }
-      
-      const limit = req.query.limit ? parseInt(req.query.limit as string, 10) : 40;
-      const postsData = autoBlogService.getAllPosts({ limit });
+
+      const requestedLimit = req.query.limit ? parseInt(req.query.limit as string, 10) : 24;
+      const requestedPage = req.query.page ? parseInt(req.query.page as string, 10) : 1;
+      const limit = Number.isFinite(requestedLimit) ? Math.min(Math.max(1, requestedLimit), 30) : 24;
+      const page = Number.isFinite(requestedPage) ? Math.max(1, requestedPage) : 1;
+
+      const postsData = autoBlogService.getAllPosts({
+        category: req.query.category as string,
+        search: req.query.search as string,
+        page,
+        limit,
+      });
       res.json(postsData.posts);
     } catch (error) {
       console.warn('[API /news] Handled gracefully:', error);
@@ -2719,13 +2728,14 @@ export async function initApp(startServer = true) {
     }
   });
 
-  // Dedicated sync endpoint for client triggers, webhooks, or admin actions
+  // Dedicated sync endpoint for manual/cron/admin triggers (never run on visitor page views)
   apiRouter.all("/news/sync", async (req, res) => {
     try {
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
       console.log('[API /news/sync] Triggering manual news sync from live feeds and database...');
       const syncResult = await autoBlogService.syncLatestNews();
-      const updatedPosts = autoBlogService.getAllPosts({ limit: 40 });
+      articleDetailCache.clear();
+      const updatedPosts = autoBlogService.getAllPosts({ limit: 24 });
       res.json({
         success: true,
         message: `Successfully updated news (${syncResult.addedCount} new articles ingested).`,
@@ -2738,25 +2748,54 @@ export async function initApp(startServer = true) {
     }
   });
 
+  apiRouter.get("/news/egress-status", async (_req, res) => {
+    try {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+      const summary = await getEgressSummary();
+      res.json(summary);
+    } catch (error: any) {
+      res.status(500).json({ error: error.message || 'Failed to compute egress status' });
+    }
+  });
+
   apiRouter.get("/news/nigeria", async (req, res) => {
     try {
-      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
-      const posts = await autoBlogService.getNigeriaNews(req.query.refresh === 'true');
-      res.json(posts);
+      const forceRefresh = req.query.refresh === 'true';
+      res.setHeader(
+        'Cache-Control',
+        forceRefresh
+          ? 'no-store, no-cache, must-revalidate'
+          : 'public, max-age=300, s-maxage=600, stale-while-revalidate=120'
+      );
+      const posts = await autoBlogService.getNigeriaNews(forceRefresh);
+      res.json(posts.map(({ content: _omit, ...rest }) => rest));
     } catch (error: any) {
       res.status(500).json({ error: error.message || 'Failed to fetch Nigeria news' });
     }
   });
 
-  const handleGetPosts = (req: express.Request, res: express.Response) => {
+  const handleGetPosts = async (req: express.Request, res: express.Response) => {
     try {
-      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+      const forceRefresh = req.query.refresh === 'true';
+      res.setHeader(
+        'Cache-Control',
+        forceRefresh
+          ? 'no-store, no-cache, must-revalidate'
+          : 'public, max-age=300, s-maxage=600, stale-while-revalidate=120'
+      );
+      await autoBlogService.ensureInitialized();
+      if (forceRefresh) {
+        await autoBlogService.pullFromSupabase(true);
+      }
+
       const { category, search, page, limit } = req.query;
+      const parsedPage = page ? parseInt(page as string, 10) : 1;
+      const parsedLimit = limit ? parseInt(limit as string, 10) : 24;
       const result = autoBlogService.getAllPosts({
         category: category as string,
         search: search as string,
-        page: page ? parseInt(page as string, 10) : 1,
-        limit: limit ? parseInt(limit as string, 10) : 20
+        page: Number.isFinite(parsedPage) ? Math.max(1, parsedPage) : 1,
+        limit: Number.isFinite(parsedLimit) ? Math.min(Math.max(1, parsedLimit), 30) : 24
       });
       res.json(result);
     } catch (error: any) {
@@ -2771,57 +2810,101 @@ export async function initApp(startServer = true) {
   const handleGetPostBySlug = async (req: express.Request, res: express.Response) => {
     try {
       const slugParam = req.params.slug;
-      const slug = Array.isArray(slugParam) ? slugParam[0] : (slugParam || '');
+      const slug = (Array.isArray(slugParam) ? slugParam[0] : (slugParam || '')).trim();
       if (!slug) return res.status(400).json({ error: 'Slug is required' });
 
-      let result = autoBlogService.getPostBySlugOrId(slug);
-      
-      // Fallback to Supabase if not found in memory
-      if (!result.post) {
-        const adminClient = getSupabaseAdmin();
-        if (adminClient) {
-          try {
-            const { data: dbRow } = await adminClient
-              .from('news')
-              .select('*')
-              .or(`slug.eq.${slug},id.eq.${slug}`)
-              .maybeSingle();
+      res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=600, stale-while-revalidate=120');
 
-            if (dbRow) {
-              const formattedPost = {
-                id: dbRow.id,
-                slug: dbRow.slug || dbRow.id,
-                title: dbRow.title,
-                excerpt: dbRow.excerpt || dbRow.description || (dbRow.content ? dbRow.content.substring(0, 160) + '...' : ''),
-                description: dbRow.description || dbRow.excerpt || '',
-                content: dbRow.content || dbRow.description || dbRow.excerpt || '',
-                category: dbRow.category || 'News',
-                tags: dbRow.tags || ['Broadcasting', 'News'],
-                image_url: dbRow.image_url || 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=800',
-                image_urls: dbRow.image_urls || (dbRow.image_url ? [dbRow.image_url] : []),
-                read_time: dbRow.read_time || '4 min read',
-                source_name: dbRow.source_name || 'FideTV Media',
-                author_id: dbRow.author_id || 'fidetv_admin',
-                is_published: true,
-                created_at: dbRow.created_at || new Date().toISOString(),
-                profiles: {
-                  username: 'FideTV News Desk',
-                  avatar_url: 'https://api.dicebear.com/7.x/bottts/svg?seed=FideTV_NewsDesk'
-                }
-              };
-              const related = autoBlogService.getAllPosts({ limit: 4 }).posts.filter((p: any) => p.id !== formattedPost.id).slice(0, 3);
-              return res.json({ post: formattedPost, relatedPosts: related });
-            }
-          } catch (dbErr) {
-            console.warn('[API /news/posts/:slug] Supabase fallback warning:', dbErr);
+      const now = Date.now();
+      const cachedDetail = articleDetailCache.get(slug);
+      if (cachedDetail && now - cachedDetail.cachedAt < ARTICLE_DETAIL_CACHE_TTL_MS) {
+        recordCacheHit('news_detail');
+        return res.json({ post: cachedDetail.post, relatedPosts: cachedDetail.relatedPosts });
+      }
+
+      await autoBlogService.ensureInitialized();
+      const memoryResult = autoBlogService.getPostBySlugOrId(slug);
+      if (memoryResult.post && memoryResult.post.content && memoryResult.post.content.trim().length > 40) {
+        recordCacheHit('news_detail_memory');
+        if (articleDetailCache.size > 150) articleDetailCache.clear();
+        articleDetailCache.set(slug, { ...memoryResult, cachedAt: now });
+        return res.json(memoryResult);
+      }
+
+      // Fetch full content ONLY for this single article from Supabase (600s cached)
+      const adminClient = getSupabaseAdmin();
+      if (adminClient) {
+        try {
+          let dbRow: any = null;
+          let dbError: any = null;
+
+          const bySlugRes = await adminClient
+            .from('news')
+            .select(NEWS_DETAIL_COLUMNS)
+            .eq('slug', slug)
+            .eq('is_published', true)
+            .limit(1)
+            .maybeSingle();
+
+          dbRow = bySlugRes.data;
+          dbError = bySlugRes.error;
+
+          if (!dbRow && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slug)) {
+            const byIdRes = await adminClient
+              .from('news')
+              .select(NEWS_DETAIL_COLUMNS)
+              .eq('id', slug)
+              .eq('is_published', true)
+              .limit(1)
+              .maybeSingle();
+            dbRow = byIdRes.data;
+            dbError = byIdRes.error;
           }
+
+          if (dbError && String(dbError.message || '').includes('exceed_egress_quota')) {
+            markQuotaRestricted();
+          }
+
+          if (dbRow) {
+            recordSupabaseEgress('news_detail', dbRow);
+            const formattedPost = {
+              id: dbRow.id,
+              slug: dbRow.slug || dbRow.id,
+              title: dbRow.title,
+              excerpt: dbRow.excerpt || dbRow.description || (dbRow.content ? dbRow.content.substring(0, 160) + '...' : ''),
+              description: dbRow.description || dbRow.excerpt || '',
+              content: dbRow.content || dbRow.description || dbRow.excerpt || '',
+              category: dbRow.category || 'News',
+              tags: dbRow.tags || ['Broadcasting', 'News'],
+              image_url: dbRow.image_url || 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=800',
+              image_urls: dbRow.image_urls || (dbRow.image_url ? [dbRow.image_url] : []),
+              read_time: dbRow.read_time || '4 min read',
+              source_name: dbRow.source_name || 'FideTV Media',
+              author_id: dbRow.author_id || 'fidetv_admin',
+              is_published: true,
+              created_at: dbRow.created_at || new Date().toISOString(),
+              profiles: {
+                username: 'FideTV News Desk',
+                avatar_url: 'https://api.dicebear.com/7.x/bottts/svg?seed=FideTV_NewsDesk'
+              }
+            };
+            const related = autoBlogService.getAllPosts({ limit: 4 }).posts.filter((p: any) => p.id !== formattedPost.id).slice(0, 3);
+            if (articleDetailCache.size > 150) articleDetailCache.clear();
+            articleDetailCache.set(slug, { post: formattedPost, relatedPosts: related, cachedAt: now });
+            return res.json({ post: formattedPost, relatedPosts: related });
+          }
+        } catch (dbErr) {
+          console.warn('[API /news/posts/:slug] Supabase detail query warning:', dbErr);
         }
       }
 
-      if (!result.post) {
-        return res.status(404).json({ error: 'Post not found' });
+      if (memoryResult.post) {
+        if (articleDetailCache.size > 150) articleDetailCache.clear();
+        articleDetailCache.set(slug, { ...memoryResult, cachedAt: now });
+        return res.json(memoryResult);
       }
-      res.json(result);
+
+      return res.status(404).json({ error: 'Post not found' });
     } catch (error: any) {
       console.error('[API /news/posts/:slug] Error:', error);
       res.status(500).json({ error: error.message || 'Failed to fetch news article' });
@@ -2832,6 +2915,7 @@ export async function initApp(startServer = true) {
     try {
       console.log('[API] Manual/Admin trigger: Ingesting news & writing news posts...');
       const syncResult = await autoBlogService.syncLatestNews();
+      articleDetailCache.clear();
       const updatedPosts = autoBlogService.getAllPosts({ limit: 20 });
       res.json({
         success: true,

@@ -53,6 +53,7 @@ CREATE TABLE IF NOT EXISTS news (
   image_url TEXT,
   image_urls TEXT[] DEFAULT '{}',
   is_published BOOLEAN DEFAULT false,
+  published_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
   read_time TEXT DEFAULT '4 min read',
   source_name TEXT DEFAULT 'FideTV Media',
   source_url TEXT,
@@ -61,6 +62,12 @@ CREATE TABLE IF NOT EXISTS news (
   created_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT now()
 );
+
+CREATE INDEX IF NOT EXISTS idx_news_published_at_desc ON news (published_at DESC);
+CREATE INDEX IF NOT EXISTS idx_news_created_at_desc ON news (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_news_slug ON news (slug);
+CREATE INDEX IF NOT EXISTS idx_news_category ON news (category);
+CREATE INDEX IF NOT EXISTS idx_news_published_created_desc ON news (is_published, created_at DESC) WHERE is_published = true;
 
 -- 4. Events Table (Live Schedule)
 CREATE TABLE IF NOT EXISTS events (

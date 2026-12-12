@@ -141,7 +141,8 @@ export default function Home() {
         .from('tv_channels')
         .select('*')
         .order('order_index', { ascending: true })
-        .order('created_at', { ascending: false });
+        .order('created_at', { ascending: false })
+        .limit(50);
         
       if (!error && data && data.length > 0) {
         const mappedChannels = data.map((ch: any) => ({
@@ -179,7 +180,7 @@ export default function Home() {
 
   const fetchSiteSettings = async () => {
     try {
-      const { data, error } = await supabase.from('site_settings').select('*');
+      const { data, error } = await supabase.from('site_settings').select('key, value').limit(50);
       if (!error && data) {
         const settings = data.reduce((acc: any, curr: any) => {
           acc[curr.key] = curr.value;
@@ -213,7 +214,7 @@ export default function Home() {
         setLatestNews(liveItems.slice(0, 3));
         return;
       }
-      const response = await fetch('/api/news', { cache: 'no-store' });
+      const response = await fetch('/api/news?limit=3');
       const data = await parseResponseJson(response);
       if (Array.isArray(data) && data.length > 0) {
         setLatestNews(data.slice(0, 3).map((item: any) => ({
@@ -222,7 +223,7 @@ export default function Home() {
           title: item.title,
           excerpt: item.excerpt || item.description,
           description: item.description || item.excerpt,
-          content: item.content,
+          content: '',
           category: item.category || 'Editorial',
           image_url: item.image_url || item.urlToImage || 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=800',
           created_at: item.created_at || item.publishedAt || new Date().toISOString(),
@@ -253,7 +254,8 @@ export default function Home() {
         .from('portfolio_items')
         .select('*')
         .eq('is_featured', true)
-        .order('created_at', { ascending: false });
+        .order('created_at', { ascending: false })
+        .limit(24);
 
       // Combine and format with deduplication by youtube_id
       const map = new Map<string, PortfolioItem>();

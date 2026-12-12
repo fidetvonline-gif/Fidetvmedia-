@@ -164,7 +164,7 @@ export default function NewsDetail() {
         } catch {}
       }
 
-      if (match) {
+      if (match && match.content && match.content.trim().length > 40) {
         setItem(match);
         const related = (liveArticles.length > 0 ? liveArticles : (AUTO_BLOGS as any[]))
           .filter(p => p.id !== match.id)
@@ -174,6 +174,15 @@ export default function NewsDetail() {
         fetchComments(match.id);
         fetchLikes(match.id);
         return;
+      }
+
+      if (match) {
+        // Show lightweight metadata immediately while loading full article content from cached detail endpoint
+        setItem(match);
+        const related = (liveArticles.length > 0 ? liveArticles : (AUTO_BLOGS as any[]))
+          .filter(p => p.id !== match.id)
+          .slice(0, 3);
+        setRelatedNews(related);
       }
 
       // 4. Query backend unified API
@@ -201,13 +210,35 @@ export default function NewsDetail() {
         console.warn('[NewsDetail] API fetch warning:', err);
       }
 
-      // 5. Query Supabase database directly
+      // 5. Query Supabase database directly ONLY for this single article
       try {
-        const { data: dbData, error: dbError } = await supabase
+        const SINGLE_ARTICLE_COLUMNS =
+          'id, slug, title, excerpt, description, content, category, tags, image_url, image_urls, read_time, source_name, author_id, is_published, created_at';
+        let dbData: any = null;
+        let dbError: any = null;
+
+        const bySlugRes = await supabase
           .from('news')
-          .select('*')
-          .or(`slug.eq.${targetSlug},id.eq.${targetSlug}`)
+          .select(SINGLE_ARTICLE_COLUMNS)
+          .eq('slug', targetSlug)
+          .eq('is_published', true)
+          .limit(1)
           .maybeSingle();
+
+        dbData = bySlugRes.data;
+        dbError = bySlugRes.error;
+
+        if (!dbData && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(targetSlug)) {
+          const byIdRes = await supabase
+            .from('news')
+            .select(SINGLE_ARTICLE_COLUMNS)
+            .eq('id', targetSlug)
+            .eq('is_published', true)
+            .limit(1)
+            .maybeSingle();
+          dbData = byIdRes.data;
+          dbError = byIdRes.error;
+        }
 
         if (dbData && !dbError) {
           const formatted: News = {
@@ -242,6 +273,13 @@ export default function NewsDetail() {
         console.warn('[NewsDetail] Supabase direct query warning:', dbErr);
       }
 
+      if (match) {
+        setLoading(false);
+        fetchComments(match.id);
+        fetchLikes(match.id);
+        return;
+      }
+
       setNotFound(true);
     } catch (err) {
       console.error('[NewsDetail] Unexpected error in fetchNewsDetail:', err);
@@ -253,13 +291,29 @@ export default function NewsDetail() {
 
   const fetchRelatedNews = async (currentId: string) => {
     try {
+      const cachedList = newsSyncService.getNews().filter(n => n.id !== currentId);
+      if (cachedList.length >= 3) {
+        setRelatedNews(cachedList.slice(0, 3));
+        return;
+      }
+      const res = await fetch('/api/news/posts?limit=4');
+      if (res.ok) {
+        const payload = await res.json();
+        const posts = Array.isArray(payload?.posts) ? payload.posts : [];
+        const filtered = posts.filter((p: any) => p.id !== currentId).slice(0, 3);
+        if (filtered.length > 0) {
+          setRelatedNews(filtered);
+          return;
+        }
+      }
       const { data } = await supabase
         .from('news')
-        .select('*')
+        .select('id, slug, title, excerpt, category, image_url, created_at')
         .eq('is_published', true)
         .neq('id', currentId)
+        .order('created_at', { ascending: false })
         .limit(3);
-      if (data) setRelatedNews(data);
+      if (data) setRelatedNews(data as any);
     } catch {}
   };
 
