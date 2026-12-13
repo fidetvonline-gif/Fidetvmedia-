@@ -51,8 +51,6 @@ export default function CommunityDetail() {
 
   // Community Redesign & Connection States
   const [activeTab, setActiveTab] = useState<'feed' | 'chat' | 'voice'>('feed');
-  const [siteTotalVisits, setSiteTotalVisits] = useState(18542);
-  const [activeOnSite, setActiveOnSite] = useState(38);
   
   const [loungeMessages, setLoungeMessages] = useState<any[]>(() => {
     const defaultMessages = [
@@ -140,32 +138,7 @@ export default function CommunityDetail() {
     setIsMuted(!isMuted);
   };
 
-  // Site total & active users state ticks
-  useEffect(() => {
-    const fetchStats = async () => {
-      try {
-        const { count } = await supabase
-          .from('site_visits')
-          .select('*', { count: 'exact', head: true });
-        if (count !== null) {
-          setSiteTotalVisits(18542 + count);
-        }
-      } catch (err) {
-        console.warn("DB visits check skipped");
-      }
-      setActiveOnSite(Math.floor(Math.random() * 15) + 36);
-    };
-    fetchStats();
-
-    const metricInterval = setInterval(() => {
-      setActiveOnSite(prev => {
-        const delta = Math.random() > 0.5 ? 1 : -1;
-        const newVal = prev + delta;
-        return newVal < 28 ? 28 : newVal > 58 ? 58 : newVal;
-      });
-    }, 10000);
-    return () => clearInterval(metricInterval);
-  }, []);
+  // Audience is measured with Google Analytics; no fake visit/active counts or Supabase polling.
 
   useEffect(() => {
     supabase.auth.getSession()
@@ -795,7 +768,7 @@ export default function CommunityDetail() {
         <div className="lg:w-1/4 space-y-6">
           <div className="bg-surface rounded-3xl p-6 border border-border-custom shadow-xl">
             <h3 className="text-sm font-black uppercase tracking-widest text-foreground mb-4">About the Hub</h3>
-            <p className="text-sm text-foreground/70 leading-relaxed">{community.description}</p>
+            <p className="text-sm text-foreground/70 leading-relaxed">{community.description}</p><p className="text-xs text-text-muted mt-4">Audience measured with <Link to="/policies" className="text-primary hover:underline">Google Analytics</Link></p>
           </div>
           <div className="bg-surface rounded-3xl p-6 border border-border-custom shadow-xl">
              <h3 className="text-sm font-black uppercase tracking-widest text-foreground mb-4">Community Guidelines</h3>
