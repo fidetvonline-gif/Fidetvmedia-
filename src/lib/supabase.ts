@@ -42,25 +42,103 @@ const dummyClient = {
   removeChannel: () => {},
 };
 
+const STORAGE_KEY = 'fidetv-auth-token';
+const inMemoryLocks = new Map<string, Promise<unknown>>();
+
+const acquireInMemoryLock = async <R>(name: string, fn: () => Promise<R>): Promise<R> => {
+  const prev = inMemoryLocks.get(name) ?? Promise.resolve();
+  const next = prev.catch(() => undefined).then(() => fn());
+  inMemoryLocks.set(name, next);
+  try {
+    return await next;
+  } finally {
+    if (inMemoryLocks.get(name) === next) {
+      inMemoryLocks.delete(name);
+    }
+  }
+};
+
+const sanitizeStoredSession = () => {
+  try {
+    const raw = safeLocalStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || typeof parsed.access_token !== 'string') {
+      safeLocalStorage.removeItem(STORAGE_KEY);
+    }
+  } catch {
+    safeLocalStorage.removeItem(STORAGE_KEY);
+  }
+};
+
 export const getSupabase = () => {
-  console.log('DEBUG: import.meta.env keys:', Object.keys(import.meta.env));
-  console.log('DEBUG: VITE_SUPABASE_URL:', import.meta.env.VITE_SUPABASE_URL);
-  console.log('DEBUG: VITE_SUPABASE_ANON_KEY:', import.meta.env.VITE_SUPABASE_ANON_KEY);
   if (!supabaseClient && supabaseUrl && supabaseAnonKey) {
-    supabaseClient = createClient(supabaseUrl, supabaseAnonKey, {
+    sanitizeStoredSession();
+
+    const safeAuthFetch: typeof fetch = async (input, init) => {
+      const response = await fetch(input, init);
+      const urlStr = typeof input === 'string' ? input : input instanceof Request ? input.url : String(input);
+      if (
+        !response.ok &&
+        (response.status === 400 || response.status === 401 || response.status === 403) &&
+        urlStr.includes('/auth/v1/token') &&
+        urlStr.includes('grant_type=refresh_token')
+      ) {
+        // Clear stale/revoked refresh token immediately so subsequent auth calls don't loop on it
+        safeLocalStorage.removeItem(STORAGE_KEY);
+      }
+      return response;
+    };
+
+    const client = createClient(supabaseUrl, supabaseAnonKey, {
       auth: {
         autoRefreshToken: true,
         persistSession: true,
         detectSessionInUrl: true,
-        storageKey: 'fidetv-auth-token',
+        storageKey: STORAGE_KEY,
         storage: safeLocalStorage,
-        lock: async (name, acquireTimeout, fn) => {
-          // Bypass navigator.locks completely in nested iframe development sandboxes 
-          // to prevent multi-tab permission limits and lock-stealing error prompts.
-          return fn();
+        lock: async (name, _acquireTimeout, fn) => {
+          // Serialize auth operations in-memory without touching navigator.locks (blocked in nested iframes)
+          return acquireInMemoryLock(name, fn);
         }
+      },
+      global: {
+        fetch: safeAuthFetch,
       }
     });
+
+    const origGetSession = client.auth.getSession.bind(client.auth);
+    client.auth.getSession = async (...args: any[]) => {
+      try {
+        const res = await origGetSession(...args);
+        if (res?.error && /refresh token|invalid grant|jwt/i.test(res.error.message || '')) {
+          safeLocalStorage.removeItem(STORAGE_KEY);
+          return { data: { session: null }, error: null } as any;
+        }
+        return res;
+      } catch (err: any) {
+        if (/refresh token|invalid grant|jwt/i.test(err?.message || '')) {
+          safeLocalStorage.removeItem(STORAGE_KEY);
+        }
+        return { data: { session: null }, error: null } as any;
+      }
+    };
+
+    const origGetUser = client.auth.getUser.bind(client.auth);
+    client.auth.getUser = async (...args: any[]) => {
+      try {
+        const res = await origGetUser(...args);
+        if (res?.error && /refresh token|invalid grant|session_not_found/i.test(res.error.message || '')) {
+          safeLocalStorage.removeItem(STORAGE_KEY);
+          return { data: { user: null }, error: null } as any;
+        }
+        return res;
+      } catch {
+        return { data: { user: null }, error: null } as any;
+      }
+    };
+
+    supabaseClient = client;
   }
   return supabaseClient || dummyClient;
 };

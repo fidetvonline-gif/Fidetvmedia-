@@ -76,13 +76,13 @@ const UniversalPlayer: React.FC<UniversalPlayerProps> = ({
     }
 
     const watchdog = setTimeout(() => {
-      console.error(`[Universal Player] Signal Watchdog Timeout for: ${stream.url}`);
+      console.warn(`[Universal Player] Signal Watchdog Timeout for: ${stream?.url}`);
       setError('Signal acquisition is taking too long. This source might be heavily congested or restricted.');
       setLoading(false);
     }, 60000); // Increased to 60s for better tolerance on slow proxies
 
     return () => clearTimeout(watchdog);
-  }, [loading, retryKey]);
+  }, [loading, retryKey, stream?.type, stream?.url]);
 
   const handleReady = React.useCallback(() => {
     if (stream) {
@@ -94,12 +94,10 @@ const UniversalPlayer: React.FC<UniversalPlayerProps> = ({
   }, [stream]);
 
   const handleError = React.useCallback((e: any) => {
-    console.error(`[Universal Player] Playback error:`, e);
-    
     // Auto-fallback: If direct playback fails (e.g. CORS), try routing through proxy.
     // If proxy playback fails (e.g. Cloud Run IP blocked), it will hit this again and fail out.
     if (stream && !stream.needsProxy && failCount === 0) {
-      console.warn(`[Universal Player] Direct playback failure for ${stream.url}. Switching to Proxy Bridge...`);
+      console.warn(`[Universal Player] Direct playback failure for ${stream.url}. Switching to Proxy Bridge...`, e);
       setStream({ ...stream, needsProxy: true });
       setLoading(true);
       setError(null);
@@ -107,12 +105,18 @@ const UniversalPlayer: React.FC<UniversalPlayerProps> = ({
       setRetryKey(k => k + 1);
       return;
     }
+
+    console.warn(`[Universal Player] Playback error:`, e);
     
     // Check for specific common browser errors that are "silent"
-    const isProbablyCors = !stream.needsProxy && (e?.name === 'NotAllowedError' || e?.name === 'SecurityError');
+    const isProbablyCors = stream && !stream.needsProxy && (e?.name === 'NotAllowedError' || e?.name === 'SecurityError');
     if (isProbablyCors && failCount === 0) {
-        handleError('CORS restriction detected. Re-routing through bridge...');
-        return;
+      setStream({ ...stream, needsProxy: true });
+      setLoading(true);
+      setError(null);
+      setFailCount(1);
+      setRetryKey(k => k + 1);
+      return;
     }
     
     const msg = typeof e === 'string' ? e : (e?.message || 'Signal acquisition failed. This might be due to geographical restrictions or temporary downtime.');
@@ -177,6 +181,8 @@ const UniversalPlayer: React.FC<UniversalPlayerProps> = ({
                 <button 
                   onClick={(e) => {
                     e.stopPropagation();
+                    setError(null);
+                    setLoading(true);
                     setRetryKey(k => k + 1);
                   }}
                   className="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg text-white/60 text-[9px] font-black uppercase tracking-widest border border-white/5 transition-all"
@@ -211,7 +217,11 @@ const UniversalPlayer: React.FC<UniversalPlayerProps> = ({
             
             <div className="flex flex-wrap justify-center gap-4">
               <button 
-                onClick={() => setRetryKey(k => k + 1)}
+                onClick={() => {
+                  setError(null);
+                  setLoading(true);
+                  setRetryKey(k => k + 1);
+                }}
                 className="flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-full text-xs font-black uppercase tracking-widest hover:scale-105 active:scale-95 transition-all"
               >
                 <RefreshCw className="w-4 h-4" />

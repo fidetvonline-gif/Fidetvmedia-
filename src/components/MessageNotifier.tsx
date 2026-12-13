@@ -7,8 +7,10 @@ export default function MessageNotifier() {
   const location = useLocation();
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data: { user } }) => {
-      setUser(user);
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setUser(session?.user ?? null);
+    }).catch(() => {
+      setUser(null);
     });
 
     const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {

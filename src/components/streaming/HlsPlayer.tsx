@@ -72,11 +72,10 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({
       let networkErrorCount = 0;
       let mediaErrorCount = 0;
       let manifestErrorCount = 0;
+      let retryTimer: ReturnType<typeof setTimeout> | null = null;
 
       hls.on(Hls.Events.ERROR, (event, data) => {
         if (data.fatal) {
-          console.error(`[HlsPlayer] FATAL ERROR: ${data.details}`, data);
-          
           // Specific handling for manifest loading errors
           if (data.details === Hls.ErrorDetails.MANIFEST_LOAD_ERROR ||
               data.details === Hls.ErrorDetails.MANIFEST_PARSING_ERROR ||
@@ -94,27 +93,29 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({
             }
 
             if (manifestErrorCount <= 1) {
-              console.log(`[HlsPlayer] Proxy manifest error (${data.details}), retrying (${manifestErrorCount}/1)...`);
-              setTimeout(() => {
-                hls.loadSource(src);
+              console.warn(`[HlsPlayer] Proxy manifest error (${data.details}), retrying (${manifestErrorCount}/1)...`);
+              retryTimer = setTimeout(() => {
+                if (hlsRef.current === hls) {
+                  hls.loadSource(src);
+                }
               }, 1000);
               return;
             }
 
-             console.error(`[HlsPlayer] Critical manifest failure (${data.details}). Signal may be offline or protected.`);
-             onErrorRef.current?.(`Broadcast data unparseable or signal offline. (${data.details})`);
-             hls.destroy();
-             return;
+            console.warn(`[HlsPlayer] Critical manifest failure (${data.details}). Signal may be offline or protected.`);
+            onErrorRef.current?.(`Broadcast data unparseable or signal offline. (${data.details})`);
+            hls.destroy();
+            return;
           }
 
           switch (data.type) {
             case Hls.ErrorTypes.NETWORK_ERROR:
               networkErrorCount++;
               if (networkErrorCount <= 3) {
-                console.log(`[HlsPlayer] Fatal network error (${data.details}), retrying (${networkErrorCount}/3)...`);
+                console.warn(`[HlsPlayer] Fatal network error (${data.details}), retrying (${networkErrorCount}/3)...`);
                 hls.startLoad();
               } else {
-                console.error('[HlsPlayer] Network error recovery exhausted.');
+                console.warn('[HlsPlayer] Network error recovery exhausted:', data.details);
                 onErrorRef.current?.(`Signal network failure: ${data.details}`);
                 hls.destroy();
               }
@@ -122,16 +123,16 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({
             case Hls.ErrorTypes.MEDIA_ERROR:
               mediaErrorCount++;
               if (mediaErrorCount <= 2) {
-                console.log(`[HlsPlayer] Fatal media error (${data.details}), attempting recovery (${mediaErrorCount}/2)...`);
+                console.warn(`[HlsPlayer] Fatal media error (${data.details}), attempting recovery (${mediaErrorCount}/2)...`);
                 hls.recoverMediaError();
               } else {
-                console.error('[HlsPlayer] Media error recovery exhausted.');
+                console.warn('[HlsPlayer] Media error recovery exhausted:', data.details);
                 onErrorRef.current?.(`Signal decode failure: ${data.details}`);
                 hls.destroy();
               }
               break;
             default:
-              console.error(`[HlsPlayer] Unrecoverable fatal error: ${data.details}`);
+              console.warn(`[HlsPlayer] Unrecoverable fatal error: ${data.details}`);
               onErrorRef.current?.(`Unrecoverable signal error: ${data.details}`);
               hls.destroy();
               break;
@@ -143,6 +144,14 @@ const HlsPlayer: React.FC<HlsPlayerProps> = ({
           }
         }
       });
+
+      return () => {
+        if (retryTimer) clearTimeout(retryTimer);
+        if (hlsRef.current) {
+          hlsRef.current.destroy();
+          hlsRef.current = null;
+        }
+      };
     } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
       video.src = src;
       const readyHandler = () => {

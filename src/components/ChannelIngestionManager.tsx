@@ -22,6 +22,9 @@ export const ChannelIngestionManager = () => {
   const [discoveryReport, setDiscoveryReport] = useState<any>(null);
   const [triggeringDiscovery, setTriggeringDiscovery] = useState(false);
   const [triggeringExpansion, setTriggeringExpansion] = useState(false);
+  const [m3uUrl, setM3uUrl] = useState('https://iptv-org.github.io/iptv/index.m3u');
+  const [refreshingM3u, setRefreshingM3u] = useState(false);
+  const [m3uSyncResult, setM3uSyncResult] = useState<string | null>(null);
 
   useEffect(() => {
     fetchDiscoveredChannels();
@@ -86,6 +89,37 @@ export const ChannelIngestionManager = () => {
       alert('Expansion trigger failed.');
     } finally {
       setTriggeringExpansion(false);
+    }
+  };
+
+  const handleRefreshM3u = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!m3uUrl.trim()) return;
+    setRefreshingM3u(true);
+    setM3uSyncResult(null);
+    try {
+      const response = await fetch('/api/channels/refresh', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: JSON.stringify({ url: m3uUrl.trim(), syncToDb: true }),
+        credentials: 'include'
+      });
+      const data = await parseResponseJson(response);
+      if (!response.ok || !data?.success) {
+        throw new Error(data?.error || 'Failed to refresh M3U playlist');
+      }
+      localStorage.removeItem('fidetv_channels_cache_v4');
+      localStorage.removeItem('fidetv_channels_time_v4');
+      localStorage.removeItem('fidetv_channels_cache_v3');
+      localStorage.removeItem('fidetv_channels_time_v3');
+      setM3uSyncResult(`${data.message}${data.dbNote ? ` — ${data.dbNote}` : ''}`);
+    } catch (err: any) {
+      setM3uSyncResult(`Error: ${err.message || 'Failed to update playlist'}`);
+    } finally {
+      setRefreshingM3u(false);
     }
   };
 
@@ -163,6 +197,37 @@ export const ChannelIngestionManager = () => {
 
   return (
     <div className="space-y-6">
+      {/* Direct M3U Playlist Sync Card */}
+      <div className="bg-card-custom border border-border-custom rounded-xl p-6 shadow-sm">
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2 text-primary">
+            <Globe className="w-5 h-5" />
+            <h2 className="text-xl font-bold">M3U Channel Playlist Sync</h2>
+          </div>
+        </div>
+        <form onSubmit={handleRefreshM3u} className="flex flex-col md:flex-row gap-3">
+          <input
+            type="url"
+            value={m3uUrl}
+            onChange={(e) => setM3uUrl(e.target.value)}
+            placeholder="https://iptv-org.github.io/iptv/index.m3u"
+            className="flex-1 bg-background-custom border border-border-custom rounded-lg px-4 py-2.5 text-sm text-text-main focus:ring-1 focus:ring-primary outline-none font-mono"
+            required
+          />
+          <button
+            type="submit"
+            disabled={refreshingM3u}
+            className="px-6 py-2.5 bg-primary hover:bg-primary-hover text-white text-xs font-bold uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 transition-all disabled:opacity-50"
+          >
+            <RefreshCcw className={cn("w-4 h-4", refreshingM3u && "animate-spin")} />
+            {refreshingM3u ? 'Updating Playlist...' : 'Sync M3U Channels'}
+          </button>
+        </form>
+        {m3uSyncResult && (
+          <p className="mt-3 text-xs font-medium text-emerald-500">{m3uSyncResult}</p>
+        )}
+      </div>
+
       <div className="bg-card-custom border border-border-custom rounded-xl p-6 shadow-sm">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-2 text-primary">

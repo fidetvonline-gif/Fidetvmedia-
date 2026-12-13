@@ -30,8 +30,10 @@ export class ChannelIngestionService {
       // 1. Fetch and Parse
       const rawChannels = await M3UService.fetchAndParse(url);
       
-      // 2. Smart Filter (The Strategy)
-      const filteredChannels = M3UService.smartFilter(rawChannels);
+      // 2. Smart Filter (or playable filter when importing full M3U index)
+      const filteredChannels = options.validateAll === false
+        ? M3UService.filterPlayable(rawChannels).slice(0, 500)
+        : M3UService.smartFilter(rawChannels);
       console.log(`[Channel Ingestion] Strategy filtered: ${rawChannels.length} -> ${filteredChannels.length}`);
 
       if (options.dryRun) {
@@ -39,10 +41,13 @@ export class ChannelIngestionService {
       }
 
       // 3. Batch Check existing to avoid duplicates by Name or URL or EPG ID
-      // We already have UNIQUE(url) in DB, but we want to avoid name dupes too for that "Premium" feel.
-      const { data: existing } = await this.supabase
+      const { data: existing, error: existingErr } = await this.supabase
         .from('tv_channels')
-        .select('id, name, url, epg_id');
+        .select('id, name, url, epg_id')
+        .limit(1000);
+      if (existingErr) {
+        throw existingErr;
+      }
       
       const urlMap = new Map(existing?.map(c => [c.url, c]));
       const nameMap = new Map(existing?.map(c => [c.name.toLowerCase(), c]));
@@ -248,7 +253,8 @@ export class ChannelIngestionService {
       // Detect duplicates by URL, TVG-ID, or Name
       const { data: allChannels } = await this.supabase
         .from('tv_channels')
-        .select('id, name, url, category, epg_id');
+        .select('id, name, url, category, epg_id')
+        .limit(1000);
 
       if (allChannels) {
         const seenUrls = new Map<string, string>();
@@ -282,7 +288,7 @@ export class ChannelIngestionService {
       // Process in batches to avoid overwhelming services
       const { data: channelsToCheck } = await this.supabase
         .from('tv_channels')
-        .select('*')
+        .select('id, name, url, description, failure_count')
         .order('last_checked', { ascending: true, nullsFirst: true })
         .limit(100);
 

@@ -70,6 +70,7 @@ export class UniversalStreamService {
       'tubi.video',
       'tubi.io',
       'pluto.tv',
+      'jmp2.uk',
       'limex.tv',
       'redbull.com',
       'amagi.tv',

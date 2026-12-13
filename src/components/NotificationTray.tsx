@@ -32,8 +32,15 @@ export default function NotificationTray() {
     let channel: any;
 
     const setupRealtime = async () => {
-      const { data: { user } } = await supabase.auth.getUser();
-      setUser(user);
+      let currentUser: any = null;
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        currentUser = session?.user ?? null;
+      } catch {
+        currentUser = null;
+      }
+      setUser(currentUser);
+      const user = currentUser;
       
       if (user) {
         fetchNotifications(user.id);

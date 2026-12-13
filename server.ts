@@ -373,55 +373,8 @@ export async function initApp(startServer = true) {
     }
   });
 
-  // Background Automation Task (Consolidated)
-  let isAutomationRunning = false;
-  if (ingestService && !isVercel) {
-    console.log("[Background] Starting automation scheduler...");
-    
-    // Massive Ingestion: Only run this ONCE after 10 minutes if not already running
-    const expansionSources = [
-      { name: 'Global Index', url: 'https://iptv-org.github.io/iptv/index.m3u' },
-      { name: 'Nigeria', url: 'https://iptv-org.github.io/iptv/countries/ng.m3u' }
-    ];
-    
-    setTimeout(async () => {
-        if (isAutomationRunning) return;
-        isAutomationRunning = true;
-        console.log("[Background] Starting initial Database Expansion Cycle...");
-        try {
-          for (const source of expansionSources) {
-              try {
-                  await ingestService.importFromM3U(source.url, { validateAll: false });
-              } catch (e) {
-                  console.error(`[Background] Expansion failed for ${source.name}:`, e);
-              }
-          }
-          console.log("[Background] Running initial database optimization...");
-          lastAutomationReport = await ingestService.runFullAutomation();
-        } finally {
-          isAutomationRunning = false;
-        }
-    }, 10 * 60 * 1000);
-
-    // Schedule periodic runs - Only once every 12 hours
-    setInterval(async () => {
-      if (isAutomationRunning) return;
-      isAutomationRunning = true;
-      try {
-        console.log("[Background] Running scheduled automation cycle...");
-        lastAutomationReport = await ingestService.runFullAutomation();
-        
-        // Persistent Security Log Cleanup - Remove logs older than 24 hours
-        const admin = getSupabaseAdmin();
-        if (admin) {
-          const dayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-          await admin.from('api_request_logs').delete().lt('created_at', dayAgo);
-        }
-      } finally {
-        isAutomationRunning = false;
-      }
-    }, 2 * 60 * 60 * 1000);
-  }
+  // Background channel DB expansion & 2-hour health-check loops disabled to preserve Supabase free egress quota.
+  // Use POST /api/channels/refresh or POST /api/channels/trigger-check manually when needed.
 
   const apiRouter = express.Router();
 
@@ -2055,6 +2008,36 @@ export async function initApp(startServer = true) {
     }
   });
 
+  const isSafeExternalStreamUrl = (rawUrl: string): boolean => {
+    try {
+      const parsed = new URL(rawUrl);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
+      const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '');
+      if (
+        host === 'localhost' ||
+        host === '0.0.0.0' ||
+        host === '::1' ||
+        host.endsWith('.local') ||
+        host.startsWith('127.') ||
+        host.startsWith('10.') ||
+        host.startsWith('169.254.') ||
+        host.startsWith('192.168.') ||
+        host.startsWith('fc') ||
+        host.startsWith('fd') ||
+        host.startsWith('fe80:') ||
+        host.startsWith('::ffff:127.') ||
+        host.startsWith('::ffff:10.') ||
+        host.startsWith('::ffff:192.168.') ||
+        /^172\.(1[6-9]|2\d|3[0-1])\./.test(host)
+      ) {
+        return false;
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
   // 4. HLS/M3U8 Stream Proxy with Manifest Rewriting
   apiRouter.all("/proxy-stream", async (req, res) => {
     // Enable CORS with dynamic origin for withCredentials support
@@ -2076,17 +2059,21 @@ export async function initApp(startServer = true) {
     }
 
     const { url, referer } = req.query;
-    if (!url) {
+    if (!url || typeof url !== 'string') {
       console.warn("[Proxy] Missing URL parameter in request");
       return res.status(400).send("Proxy error: URL parameter is required");
     }
     
-    const streamUrl = url as string;
+    const streamUrl = url.trim();
+    if (!isSafeExternalStreamUrl(streamUrl)) {
+      console.warn(`[Proxy] Rejected disallowed stream URL: ${streamUrl}`);
+      return res.status(400).send("Proxy error: Valid public http/https stream URL is required");
+    }
     
     try {
       const urlObj = new URL(streamUrl);
       const targetOrigin = urlObj.origin;
-      let effectiveReferer = referer as string;
+      let effectiveReferer = typeof referer === 'string' && isSafeExternalStreamUrl(referer) ? referer : '';
       
       if (!effectiveReferer) {
         if (streamUrl.includes('redbull')) effectiveReferer = 'https://www.redbull.com/';
@@ -2134,6 +2121,11 @@ export async function initApp(startServer = true) {
       });
       
       const finalUrl = response.request?.res?.responseUrl || streamUrl;
+      if (!isSafeExternalStreamUrl(finalUrl)) {
+        response.data?.destroy?.();
+        return res.status(403).send("Proxy error: Redirected to disallowed target");
+      }
+
       const finalBaseUrl = finalUrl.substring(0, finalUrl.lastIndexOf('/') + 1);
       const contentType = String(response.headers['content-type'] || '').toLowerCase();
       const isManifest = contentType.includes('mpegurl') || 
@@ -2144,7 +2136,9 @@ export async function initApp(startServer = true) {
                         finalUrl.split('?')[0].toLowerCase().endsWith('.m3u');
 
       res.setHeader('X-Proxy-Source', 'AI-Studio-Stream-Bridge');
-      res.setHeader('Content-Type', contentType);
+      if (contentType) {
+        res.setHeader('Content-Type', contentType);
+      }
 
       // We should check the actual content for M3U structure if it's a text-like format
       const isTextLike = contentType.includes('text/') || contentType.includes('json') || contentType.includes('application/octet-stream') || isManifest;
@@ -2206,8 +2200,7 @@ export async function initApp(startServer = true) {
           }
 
           console.log(`[Proxy] Rewriting Manifest: ${finalUrl}`);
-          const appHostUrl = `${req.protocol}://${req.get('host')}`;
-          const lines = content.split('\n');
+          const lines = content.split(/\r?\n/);
           const rewrittenLines = lines.map(line => {
             const trimmed = line.trim();
             if (!trimmed) return line;
@@ -2220,8 +2213,9 @@ export async function initApp(startServer = true) {
               if (trimmed.includes('URI=')) {
                 return line.replace(/URI="?([^",\s]*)"?/g, (match, p1) => {
                   try {
+                    if (!p1 || p1.includes('/api/proxy-stream')) return match;
                     const abs = p1.startsWith('http') ? p1 : new URL(p1, finalBaseUrl).href;
-                    const proxiedUrl = `${appHostUrl}/api/proxy-stream?url=${encodeURIComponent(abs)}&referer=${encodeURIComponent(effectiveReferer)}`;
+                    const proxiedUrl = `/api/proxy-stream?url=${encodeURIComponent(abs)}&referer=${encodeURIComponent(effectiveReferer)}`;
                     // Keep quotes if original had them or if URL has special chars
                     return match.startsWith('URI="') ? `URI="${proxiedUrl}"` : `URI=${proxiedUrl}`;
                   } catch (e) { return match; }
@@ -2236,7 +2230,7 @@ export async function initApp(startServer = true) {
               if (trimmed.includes('/api/proxy-stream')) return line;
               
               const absoluteUrl = trimmed.startsWith('http') ? trimmed : new URL(trimmed, finalBaseUrl).href;
-              return `${appHostUrl}/api/proxy-stream?url=${encodeURIComponent(absoluteUrl)}&referer=${encodeURIComponent(effectiveReferer)}`;
+              return `/api/proxy-stream?url=${encodeURIComponent(absoluteUrl)}&referer=${encodeURIComponent(effectiveReferer)}`;
             } catch (e) { return line; }
           });
           
@@ -2343,7 +2337,7 @@ export async function initApp(startServer = true) {
     setInterval(() => {
       const admin = getSupabaseAdmin();
       const key = process.env.YOUTUBE_API_KEY || process.env.GEMINI_API_KEY;
-      if (admin && key && !isAutomationRunning) {
+      if (admin && key) {
          const service = new YouTubeIngestionService(admin, key);
          service.updateAllChannelStats().catch(err => console.error("Periodic stats update failed:", err));
       }
@@ -2584,47 +2578,96 @@ export async function initApp(startServer = true) {
     }
   });
 
+  // Helpers & cache for M3U and channel endpoints
+  const CHANNELS_CACHE_TTL_MS = 10 * 60 * 1000; // 600s
+  let channelsCache: { data: any[]; cachedAt: number; source: string } | null = null;
+  let localCatalogCache: { data: any[]; mtimeMs: number } | null = null;
+
+  const isSafeExternalM3uUrl = (rawUrl: string): boolean => {
+    try {
+      const parsed = new URL(rawUrl);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
+      const host = parsed.hostname.toLowerCase();
+      if (
+        host === 'localhost' ||
+        host === '0.0.0.0' ||
+        host === '::1' ||
+        host.endsWith('.local') ||
+        host.startsWith('127.') ||
+        host.startsWith('10.') ||
+        host.startsWith('169.254.') ||
+        host.startsWith('192.168.') ||
+        /^172\.(1[6-9]|2\d|3[0-1])\./.test(host)
+      ) {
+        return false;
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const loadLocalChannelsCatalog = async (): Promise<any[]> => {
+    const dataPath = path.join(process.cwd(), 'src', 'data', 'channels.json');
+    try {
+      const stat = await fs.stat(dataPath);
+      if (localCatalogCache && localCatalogCache.mtimeMs === stat.mtimeMs) {
+        return localCatalogCache.data;
+      }
+      const fileContent = await fs.readFile(dataPath, 'utf-8');
+      const parsed = JSON.parse(fileContent);
+      const list = Array.isArray(parsed) ? parsed : [];
+      localCatalogCache = { data: list, mtimeMs: stat.mtimeMs };
+      return list;
+    } catch {
+      return [];
+    }
+  };
+
   // 6. M3U Node.js Service Endpoint (Local JSON DB)
   apiRouter.get("/channels/local", async (req, res) => {
     try {
-      const { category, country, sourceUrl } = req.query;
+      const { category, country, search, sourceUrl, limit, page } = req.query;
       const dataPath = path.join(process.cwd(), 'src', 'data', 'channels.json');
-      
-      // Ensure directory exists
       await fs.mkdir(path.dirname(dataPath), { recursive: true });
 
-      let channels: any[] = [];
-      
-      // Try to read existing data first
-      try {
-        const fileContent = await fs.readFile(dataPath, 'utf-8');
-        channels = JSON.parse(fileContent);
-      } catch (e) {
-        console.log("[M3U API] No existing JSON database found. Initializing...");
-      }
+      res.setHeader('Cache-Control', sourceUrl ? 'no-store' : 'public, max-age=300, s-maxage=600, stale-while-revalidate=120');
+
+      let channels: any[] = await loadLocalChannelsCatalog();
 
       // If sourceUrl provided or database is empty, fetch fresh data
       if (sourceUrl || channels.length === 0) {
-        const urlToFetch = (sourceUrl as string) || 'https://iptv-org.github.io/iptv/index.m3u';
+        const urlToFetch = (typeof sourceUrl === 'string' && sourceUrl.trim()) ? sourceUrl.trim() : 'https://iptv-org.github.io/iptv/index.m3u';
+        if (!isSafeExternalM3uUrl(urlToFetch)) {
+          return res.status(400).json({ error: 'Invalid or disallowed playlist URL' });
+        }
         try {
-          channels = await M3UService.fetchAndParse(urlToFetch);
+          const parsed = await M3UService.fetchAndParse(urlToFetch, 'IPTV-org Index');
+          channels = M3UService.filterPlayable(parsed);
           await fs.writeFile(dataPath, JSON.stringify(channels, null, 2));
+          localCatalogCache = null;
+          channelsCache = null;
         } catch (fetchErr: any) {
-          console.error("[M3U API] Default fetch failed:", fetchErr.message);
-          // If we have no channels and fetch failed, return empty instead of 500
+          console.error("[M3U API] Fetch failed:", fetchErr.message);
           if (channels.length === 0) return res.json({ total_channels: 0, channels: [] });
         }
       }
 
-      // Apply Filtering
       const filtered = M3UService.filterChannels(channels, {
         category: category as string,
-        country: country as string
+        country: country as string,
+        search: search as string
       });
+
+      const parsedLimit = Math.min(Math.max(1, parseInt(String(limit || '500'), 10) || 500), 1000);
+      const parsedPage = Math.max(1, parseInt(String(page || '1'), 10) || 1);
+      const start = (parsedPage - 1) * parsedLimit;
 
       res.json({
         total_channels: filtered.length,
-        channels: filtered.slice(0, 500) // Return top 500 for performance
+        page: parsedPage,
+        limit: parsedLimit,
+        channels: filtered.slice(start, start + parsedLimit)
       });
     } catch (err: any) {
       console.error("[M3U API Error]", err);
@@ -2634,19 +2677,72 @@ export async function initApp(startServer = true) {
 
   apiRouter.post("/channels/refresh", async (req, res) => {
     try {
-      const { url } = req.body;
-      if (!url) return res.status(400).json({ error: "Playlist source URL required" });
-      
-      const channels = await M3UService.fetchAndParse(url);
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+      const rawUrl = typeof req.body?.url === 'string' && req.body.url.trim()
+        ? req.body.url.trim()
+        : 'https://iptv-org.github.io/iptv/index.m3u';
+
+      if (!isSafeExternalM3uUrl(rawUrl)) {
+        return res.status(400).json({ error: "Valid public http/https playlist source URL required" });
+      }
+
+      const parsed = await M3UService.fetchAndParse(rawUrl, 'IPTV-org Index');
+      if (parsed.length === 0) {
+        return res.status(502).json({ error: "No channels parsed from playlist URL" });
+      }
+
+      const playable = M3UService.filterPlayable(parsed);
       const dataPath = path.join(process.cwd(), 'src', 'data', 'channels.json');
-      
       await fs.mkdir(path.dirname(dataPath), { recursive: true });
-      await fs.writeFile(dataPath, JSON.stringify(channels, null, 2));
-      
-      res.json({ 
-        success: true, 
-        count: channels.length,
-        message: "Channel database synchronized successfully"
+      await fs.writeFile(dataPath, JSON.stringify(playable, null, 2));
+
+      localCatalogCache = null;
+      channelsCache = null;
+
+      let dbSyncedCount = 0;
+      let dbNote = 'Updated local channel catalog cache';
+      if (req.body?.syncToDb === true) {
+        const supabaseAdmin = getSupabaseAdmin();
+        if (supabaseAdmin) {
+          try {
+            const topRows = playable.slice(0, 250).map((c) => ({
+              name: c.name,
+              category: c.category,
+              url: c.url,
+              thumbnail: c.logo || null,
+              description: `Country: ${c.country || 'Global'}`,
+              is_active: true,
+              stream_type: c.stream_type?.toLowerCase() || 'hls'
+            }));
+            const { error } = await supabaseAdmin
+              .from('tv_channels')
+              .upsert(topRows, { onConflict: 'url', ignoreDuplicates: true });
+            if (error) {
+              if (String(error.message || '').includes('exceed_egress_quota')) {
+                markQuotaRestricted();
+                dbNote = 'Supabase is currently quota-restricted; updated local/CDN catalog instead.';
+              } else {
+                dbNote = `Supabase sync skipped: ${error.message}`;
+              }
+            } else {
+              dbSyncedCount = topRows.length;
+              dbNote = `Synced ${topRows.length} priority channels to Supabase`;
+            }
+          } catch (syncErr: any) {
+            dbNote = `Supabase sync skipped: ${syncErr.message}`;
+          }
+        }
+      }
+
+      res.json({
+        success: true,
+        url: rawUrl,
+        totalParsed: parsed.length,
+        count: playable.length,
+        dbSyncedCount,
+        dbNote,
+        updatedAt: new Date().toISOString(),
+        message: `Synchronized ${playable.length} playable channels from ${parsed.length} entries in playlist`
       });
     } catch (err: any) {
       res.status(500).json({ error: err.message });
@@ -2655,25 +2751,24 @@ export async function initApp(startServer = true) {
 
   apiRouter.post("/channels/import-to-db", async (req, res) => {
     try {
-      const dataPath = path.join(process.cwd(), 'src', 'data', 'channels.json');
-      const fileContent = await fs.readFile(dataPath, 'utf-8');
-      const channels = JSON.parse(fileContent);
-
+      const channels = await loadLocalChannelsCatalog();
       const supabaseAdmin = getSupabaseAdmin();
       if (!supabaseAdmin) throw new Error("Supabase Admin not configured");
 
-      const { data, error } = await supabaseAdmin.from('tv_channels').insert(channels.map((c: any) => ({
+      const batch = channels.slice(0, 250).map((c: any) => ({
         name: c.name,
         category: c.category,
         url: c.url,
-        thumbnail: c.logo,
+        thumbnail: c.logo || null,
         description: '',
         is_active: true
-      })));
+      }));
+      const { error } = await supabaseAdmin.from('tv_channels').upsert(batch, { onConflict: 'url', ignoreDuplicates: true });
 
       if (error) throw error;
 
-      res.json({ success: true, count: channels.length });
+      channelsCache = null;
+      res.json({ success: true, count: batch.length });
     } catch (err: any) {
       console.error("[M3U Import Error]", err);
       res.status(500).json({ error: err.message });
@@ -2948,19 +3043,104 @@ export async function initApp(startServer = true) {
 
   apiRouter.get("/channels", async (req, res) => {
     try {
-      const admin = getSupabaseAdmin();
-      if (!admin) {
-        throw new Error("Supabase Admin Bridge not configured");
+      const forceRefresh = req.query.refresh === 'true';
+      res.setHeader(
+        'Cache-Control',
+        forceRefresh
+          ? 'no-store, no-cache, must-revalidate'
+          : 'public, max-age=300, s-maxage=600, stale-while-revalidate=120'
+      );
+
+      const now = Date.now();
+      let combined: any[] = [];
+      let source = 'cache';
+
+      if (!forceRefresh && channelsCache && now - channelsCache.cachedAt < CHANNELS_CACHE_TTL_MS) {
+        recordCacheHit('tv_channels');
+        combined = channelsCache.data;
+      } else {
+        const dbList: any[] = [];
+        const admin = getSupabaseAdmin();
+        if (admin) {
+          try {
+            const { data, error } = await admin
+              .from('tv_channels')
+              .select('id, name, category, url, thumbnail, stream_type, is_active, order_index, description')
+              .eq('is_active', true)
+              .order('order_index')
+              .limit(500);
+
+            if (error) {
+              if (String(error.message || '').includes('exceed_egress_quota')) {
+                markQuotaRestricted();
+              }
+              console.warn('[API /channels] Supabase fallback to updated M3U catalog:', error.message);
+            } else if (data && data.length > 0) {
+              recordSupabaseEgress('tv_channels', data);
+              dbList.push(...data);
+            }
+          } catch (dbErr: any) {
+            console.warn('[API /channels] Supabase query warning:', dbErr.message);
+          }
+        }
+
+        const catalog = await loadLocalChannelsCatalog();
+        const urlMap = new Map<string, any>();
+
+        for (const ch of dbList) {
+          if (ch.url && !urlMap.has(ch.url)) {
+            urlMap.set(ch.url, ch);
+          }
+        }
+        for (const ch of catalog) {
+          if (ch.url && !urlMap.has(ch.url)) {
+            urlMap.set(ch.url, {
+              id: ch.id,
+              name: ch.name,
+              category: ch.category || 'General',
+              url: ch.url,
+              thumbnail: ch.logo || '',
+              logo: ch.logo || '',
+              country: ch.country || '',
+              stream_type: (ch.stream_type || 'hls').toLowerCase(),
+              is_active: true,
+              description: ch.country ? `${ch.category || 'Live TV'} • ${ch.country}` : (ch.category || 'Live TV Stream')
+            });
+          }
+        }
+
+        combined = Array.from(urlMap.values());
+        source = dbList.length > 0 ? 'database+m3u_catalog' : 'm3u_catalog';
+        channelsCache = { data: combined, cachedAt: now, source };
       }
-      
-      const { data, error } = await admin.from('tv_channels')
-        .select('*')
-        .eq('is_active', true)
-        .order('order_index')
-        .limit(1000);
-      
-      if (error) throw error;
-      res.json({ channels: data || [] });
+
+      const category = typeof req.query.category === 'string' ? req.query.category.trim() : '';
+      const country = typeof req.query.country === 'string' ? req.query.country.trim().toUpperCase() : '';
+      const search = typeof req.query.search === 'string' ? req.query.search.trim().toLowerCase() : '';
+      const requestedLimit = req.query.limit ? parseInt(String(req.query.limit), 10) : 500;
+      const limit = Number.isFinite(requestedLimit) ? Math.min(Math.max(1, requestedLimit), 1000) : 500;
+
+      let filtered = combined;
+      if (category && category !== 'All') {
+        filtered = filtered.filter((c) => (c.category || '').toLowerCase().includes(category.toLowerCase()));
+      }
+      if (country) {
+        filtered = filtered.filter((c) => (c.country || '').toUpperCase() === country);
+      }
+      if (search) {
+        filtered = filtered.filter(
+          (c) =>
+            (c.name || '').toLowerCase().includes(search) ||
+            (c.category || '').toLowerCase().includes(search) ||
+            (c.country || '').toLowerCase().includes(search)
+        );
+      }
+
+      res.json({
+        channels: filtered.slice(0, limit),
+        total: filtered.length,
+        source
+      });
     } catch (err: any) {
       console.error('[API Channels] Failure:', err.message);
       res.status(500).json({ error: 'Internal Server Error', message: err.message });

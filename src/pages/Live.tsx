@@ -45,7 +45,7 @@ export default function Live() {
         const { data: { session }, error: authError } = await supabase.auth.getSession();
         
         if (authError) {
-          console.error('[Live] Auth state check failed:', authError.message);
+          console.warn('[Live] Auth state check warning:', authError.message);
         }
 
         if (session?.user?.email === 'fidetvonline@gmail.com') {
@@ -53,42 +53,46 @@ export default function Live() {
           setIsAdmin(true);
         }
 
-        // Optimized fetch with LocalStorage Caching & Column Selection (0 MB egress on cache hit)
-        const cacheKey = 'fidetv_channels_cache_v3';
-        const cacheTimeKey = 'fidetv_channels_time_v3';
+        const cacheKey = 'fidetv_channels_cache_v4';
+        const cacheTimeKey = 'fidetv_channels_time_v4';
+        localStorage.removeItem('fidetv_channels_cache_v3');
+        localStorage.removeItem('fidetv_channels_time_v3');
         const cachedTime = localStorage.getItem(cacheTimeKey);
         const cachedData = localStorage.getItem(cacheKey);
 
-        let channelsToUse = [];
-        if (cachedData && cachedTime && (Date.now() - Number(cachedTime) < 20 * 60 * 1000)) {
+        let channelsToUse: any[] = [];
+        if (cachedData && cachedTime && (Date.now() - Number(cachedTime) < 10 * 60 * 1000)) {
           try {
             channelsToUse = JSON.parse(cachedData);
-            console.log(`[Live] Loaded ${channelsToUse.length} channels from local cache (0 MB egress).`);
           } catch {}
         }
 
         if (channelsToUse.length === 0) {
-          let { data, error } = await supabase
-            .from('tv_channels')
-            .select('id, name, category, url, thumbnail, stream_type, is_active, order_index, description')
-            .eq('is_active', true)
-            .order('order_index')
-            .range(0, 499);
-          
-          if (error || !data || data.length === 0) {
-            console.warn('[Live] Supabase access restricted or empty. Attempting Signal Bridge fallback...');
+          try {
+            const apiRes = await fetch('/api/channels?limit=500');
+            if (apiRes.ok) {
+              const apiData = await parseResponseJson(apiRes);
+              const list = Array.isArray(apiData) ? apiData : (apiData?.channels || apiData?.data || []);
+              if (Array.isArray(list) && list.length > 0) {
+                channelsToUse = list.slice(0, 500);
+              }
+            }
+          } catch (e) {
+            console.warn('[Live] /api/channels fetch warning:', e);
+          }
+
+          if (channelsToUse.length === 0) {
             try {
-              const fallbackRes = await fetch('/api/channels');
-              if (fallbackRes.ok) {
-                const fallbackData = await parseResponseJson(fallbackRes);
-                const list = Array.isArray(fallbackData) ? fallbackData : (fallbackData?.channels || fallbackData?.data || []);
-                channelsToUse = Array.isArray(list) ? list.slice(0, 500) : DEFAULT_CHANNELS;
+              const localRes = await fetch('/api/channels/local?limit=500');
+              if (localRes.ok) {
+                const localData = await parseResponseJson(localRes);
+                if (Array.isArray(localData?.channels) && localData.channels.length > 0) {
+                  channelsToUse = localData.channels.slice(0, 500);
+                }
               }
             } catch (e) {
-              console.error('[Live] Signal Bridge fallback failed:', e);
+              console.warn('[Live] /api/channels/local fallback warning:', e);
             }
-          } else {
-            channelsToUse = data;
           }
 
           if (!channelsToUse || channelsToUse.length === 0) {
@@ -120,11 +124,17 @@ export default function Live() {
           setActiveChannelId(selectedChannelIdFromQuery || channelsToUse[randomIndex].id);
         }
 
-        const { data: settingsData } = await supabase.from('site_settings').select('*');
-        if (settingsData) {
-          const direct = settingsData.find(s => s.key === 'direct_stream_hls_url')?.value;
-          if (direct) setDirectStreamUrl(direct);
-        }
+        try {
+          const { data: settingsData } = await supabase
+            .from('site_settings')
+            .select('key, value')
+            .eq('key', 'direct_stream_hls_url')
+            .limit(1);
+          if (settingsData) {
+            const direct = settingsData.find((s: any) => s.key === 'direct_stream_hls_url')?.value;
+            if (direct) setDirectStreamUrl(direct);
+          }
+        } catch {}
       } catch (err: any) {
         console.error('[Live] Signal Initialization Failure:', err);
       } finally {
@@ -234,33 +244,6 @@ export default function Live() {
 
   const handleChannelError = async (id: string) => {
     console.log(`[Live] Channel ${id} failed. Tracking for session blacklist.`);
-    
-    // Explicit Database Diagnostic Check
-    try {
-      console.log(`[Diagnostic] Verifying database access for channel: ${id}...`);
-      const { data, error, status, statusText } = await supabase
-        .from('tv_channels')
-        .select('*')
-        .eq('id', id)
-        .single();
-        
-      if (error) {
-        console.error(`[Diagnostic] Database Error Code: ${error.code}`);
-        console.error(`[Diagnostic] Database Error Details: ${error.message} - ${error.details || 'No details'}`);
-        if (error.code === 'PGRST116' || error.message.includes('row level security')) {
-            console.error('[Diagnostic] Conclusion: Supabase Row Level Security (RLS) is likely blocking access or the row does not exist.');
-        } else {
-            console.error('[Diagnostic] Conclusion: Database query failed, potential connectivity or network issue.');
-        }
-      } else if (data) {
-        console.log(`[Diagnostic] Database Check Passed. Row found for ${id}.`);
-        console.log(`[Diagnostic] Row URL: ${data.url}`);
-        console.log('[Diagnostic] Conclusion: Database is fully accessible. Failure is due to Media Signal Bridge or actual stream failure (e.g. CORS, offline source, HLS parser error).');
-      }
-    } catch (dbErr) {
-       console.error('[Diagnostic] Critical Network or Try/Catch Error while reaching Supabase:', dbErr);
-    }
-
     setFailedChannelIds(prev => new Set(prev).add(id));
     
     // Auto-skip logic with circuit breaker

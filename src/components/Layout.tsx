@@ -107,6 +107,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       if (session?.user) {
         checkProfile(session.user.id, session.user.email);
       }
+    }).catch(() => {
+      setUser(null);
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {

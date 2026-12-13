@@ -15,13 +15,16 @@ export default function FollowButton({ targetUserId, className, onFollowChange }
   const [currentUser, setCurrentUser] = useState<any>(null);
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data: { user } }) => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      const user = session?.user ?? null;
       setCurrentUser(user);
       if (user && user.id !== targetUserId) {
         checkFollowStatus(user.id);
       } else {
         setLoading(false);
       }
+    }).catch(() => {
+      setLoading(false);
     });
   }, [targetUserId]);
 

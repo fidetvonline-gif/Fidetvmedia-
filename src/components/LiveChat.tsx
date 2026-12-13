@@ -47,6 +47,8 @@ export default function LiveChat({
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
+    }).catch(() => {
+      setUser(null);
     });
 
     // Fetch initial messages

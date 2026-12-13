@@ -94,6 +94,8 @@ export default function Home() {
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user || null);
+    }).catch(() => {
+      setUser(null);
     });
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user || null);
@@ -107,19 +109,6 @@ export default function Home() {
     fetchTvChannels();
     checkAdmin();
 
-    // Listen for real-time channel changes
-    const channelListener = supabase
-      .channel('live-events')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'tv_channels' }, () => {
-        console.log('[Home] TV channels changed, refreshing...');
-        fetchTvChannels();
-      })
-      .on('broadcast', { event: 'channel-changed' }, (payload) => {
-        console.log('[Home] Channel broadcast received, refreshing...', payload);
-        fetchTvChannels();
-      })
-      .subscribe();
-
     newsSyncService.init();
     const unsubNews = newsSyncService.subscribe((updatedNews) => {
       if (updatedNews && updatedNews.length > 0) {
@@ -129,7 +118,6 @@ export default function Home() {
 
     return () => {
       subscription?.unsubscribe();
-      supabase.removeChannel(channelListener);
       unsubNews();
     };
   }, []);
@@ -137,28 +125,26 @@ export default function Home() {
   const fetchTvChannels = async () => {
     try {
       setLoadingChannels(true);
-      const { data, error } = await supabase
-        .from('tv_channels')
-        .select('*')
-        .order('order_index', { ascending: true })
-        .order('created_at', { ascending: false })
-        .limit(50);
-        
-      if (!error && data && data.length > 0) {
-        const mappedChannels = data.map((ch: any) => ({
-          id: ch.id,
-          name: ch.name,
-          category: ch.category || 'General',
-          thumbnail: ch.thumbnail,
-          url: ch.url,
-          icon: Tv,
-          description: ch.description || 'Watch live broadcast stream.',
-          isLive: ch.is_active ?? true
-        }));
-        setChannels(mappedChannels);
-      } else {
-        setChannels(DEFAULT_CHANNELS);
+      const res = await fetch('/api/channels?limit=24');
+      if (res.ok) {
+        const payload = await parseResponseJson(res);
+        const list = Array.isArray(payload) ? payload : (payload?.channels || []);
+        if (Array.isArray(list) && list.length > 0) {
+          const mappedChannels = list.map((ch: any) => ({
+            id: ch.id,
+            name: ch.name,
+            category: ch.category || 'General',
+            thumbnail: ch.thumbnail || ch.logo || '',
+            url: ch.url,
+            icon: Tv,
+            description: ch.description || 'Watch live broadcast stream.',
+            isLive: ch.is_active ?? true
+          }));
+          setChannels(mappedChannels);
+          return;
+        }
       }
+      setChannels(DEFAULT_CHANNELS);
     } catch (err) {
       console.error('Error fetching tv channels:', err);
       setChannels(DEFAULT_CHANNELS);
@@ -169,12 +155,12 @@ export default function Home() {
 
   const checkAdmin = async () => {
     try {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (user?.email === 'fidetvonline@gmail.com') {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session?.user?.email === 'fidetvonline@gmail.com') {
         setIsAdmin(true);
       }
     } catch (e) {
-      console.error(e);
+      console.warn(e);
     }
   };
 
