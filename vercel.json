@@ -3,7 +3,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/*.ts": {
+    "api/media/*.ts": { "maxDuration": 30 }, "api/video-download-proxy.ts": { "maxDuration": 30 }, "api/*.ts": {
       "includeFiles": "{data/auto_blogs.json,public/auto_blogs.json,public/data/channels.json}"
     }
   },
@@ -29,7 +29,7 @@
       ],
       "destination": "/api/og?slug=$1"
     },
-    { "source": "/api/((?!channels$|channels/local$|feed$|og$|sitemap-news$).*)", "destination": "/server.js" },
+    { "source": "/api/((?!channels$|channels/local$|feed$|og$|sitemap-news$|media/analyze$|video-download-proxy$).*)", "destination": "/server.js" },
     { "source": "/((?!api/|data/|assets/|sitemap\\.xml|sitemap-pages\\.xml|sitemap-news\\.xml|robots\\.txt|icon\\.svg|og-share\\.jpg|sw\\.js|sw-cleanup\\.js|workbox-|manifest\\.webmanifest|feed|rss\\.xml).*)", "destination": "/index.html" }
   ],
   "trailingSlash": false,
