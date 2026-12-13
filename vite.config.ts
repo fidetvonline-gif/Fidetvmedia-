@@ -105,25 +105,25 @@ export default defineConfig(({ mode }) => {
           ],
         },
         manifest: {
-          name: 'Fidetvmedia',
+          name: 'FideTV Media', id: '/', lang: 'en', categories: ['entertainment', 'news'], orientation: 'portrait-primary',
           short_name: 'FideTV',
           description: 'A full digital media platform featuring live streaming, media agency services, and an interactive community hub.',
-          theme_color: '#000000',
-          background_color: '#000000',
+          theme_color: '#0B0E13', start_url: '/?source=pwa', scope: '/', shortcuts: [{ name: 'Live TV', url: '/live', icons: [{ src: 'icon-192.svg', sizes: '192x192', type: 'image/svg+xml' }] }, { name: 'News', url: '/news', icons: [{ src: 'icon-192.svg', sizes: '192x192', type: 'image/svg+xml' }] }],
+          background_color: '#0B0E13',
           display: 'standalone',
           icons: [
             {
-              src: 'icon.svg',
+              src: 'icon-192.svg',
               sizes: '192x192',
               type: 'image/svg+xml'
             },
             {
-              src: 'icon.svg',
+              src: 'icon-512.svg',
               sizes: '512x512',
               type: 'image/svg+xml'
             },
             {
-              src: 'icon.svg',
+              src: 'icon-maskable.svg',
               sizes: '512x512',
               type: 'image/svg+xml',
               purpose: 'any maskable'
