@@ -391,8 +391,8 @@ export default function Home() {
   return (
     <div className="bg-[#0B0E13] text-[#F5F7FA]">
       <SEO
-        title="FideTV Media – Live TV Channels Nigeria, News & Studio Services"
-        description="Watch 9,528 live TV channels online, breaking Nigerian news, live streaming services, video production, and web design by FideTV Media."
+        title="FideTV Media – Innovative Media Agency, Live TV, News & Studio Services"
+        description="FideTV is an innovative media agency — live TV, news and production, breaking Nigerian news, live streaming services, video production, and web design by FideTV Media."
         url="/"
         schemaType="home"
       />
@@ -447,10 +447,10 @@ export default function Home() {
                 Digital Broadcast Network · CAC &amp; SMEDAN Registered
               </p>
               <h1 className="text-[36px] sm:text-[44px] md:text-[56px] font-display font-bold leading-[1.12] tracking-tight text-[#F5F7FA]">
-                Watch 9,528 live TV channels, news, and studio production.
+                An innovative media agency for live TV, news, and production.
               </h1>
               <p className="text-base text-[#9AA3AF] leading-[1.55] max-w-xl">
-                FideTV Media streams 9,528 live TV channels alongside daily news, video production, event live streaming, and web and digital services.
+                FideTV is an innovative agency that specializes in various services to help individuals and businesses — live TV, daily news, video production, event live streaming, and web and digital services.
               </p>
 
               <div className="pt-1 flex flex-wrap items-center gap-3">
@@ -482,9 +482,9 @@ export default function Home() {
               <div className="pt-6 border-t border-[#1E242E] grid grid-cols-3 gap-4 sm:gap-6 max-w-lg">
                 <div>
                   <p className="text-[24px] sm:text-[28px] font-display font-semibold text-[#F5F7FA] leading-[1.15] tabular-nums">
-                    9,528
+                    Live TV
                   </p>
-                  <p className="text-xs text-[#9AA3AF] mt-1">Live TV Channels</p>
+                  <p className="text-xs text-[#9AA3AF] mt-1">Broadcast, News & Services</p>
                 </div>
                 <div>
                   <p className="text-[18px] sm:text-[20px] font-display font-semibold text-[#F5F7FA] leading-[1.15] tabular-nums">
@@ -521,7 +521,7 @@ export default function Home() {
                     LIVE
                   </span>
                   <span className="px-2.5 py-1 rounded-[6px] bg-[#12161D] border border-[#1E242E] text-xs font-medium text-[#F5F7FA]">
-                    9,528 Channels
+                    Live Channels
                   </span>
                 </div>
 
@@ -560,7 +560,7 @@ export default function Home() {
               to="/live"
               className="min-h-[44px] px-5 inline-flex items-center justify-center gap-2 bg-[#F5F7FA] text-[#0B0E13] hover:bg-[#E5E7EB] text-sm font-semibold rounded-[6px] transition-colors duration-150 ease-out shrink-0"
             >
-              <span>All 9,528 Channels</span>
+              <span>All Channels</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
