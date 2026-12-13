@@ -27,7 +27,7 @@
       "destination": "/api/og?slug=$1"
     },
     { "source": "/api/((?!channels$|channels/local$|feed$|og$).*)", "destination": "/server.js" },
-    { "source": "/((?!api/|data/|assets/|sitemap\\.xml|robots\\.txt|icon\\.svg|feed|rss\\.xml).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|data/|assets/|sitemap\\.xml|robots\\.txt|icon\\.svg|sw\\.js|sw-cleanup\\.js|workbox-|manifest\\.webmanifest|feed|rss\\.xml).*)", "destination": "/index.html" }
   ],
   "trailingSlash": false,
   "headers": [
@@ -84,21 +84,45 @@
       ]
     },
     {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/sw-cleanup.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/workbox-(.*).js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
+    },
+    {
       "source": "/api/channels",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=600, stale-while-revalidate=120" }
+        { "key": "Cache-Control", "value": "public, max-age=0, s-maxage=300, must-revalidate" }
       ]
     },
     {
       "source": "/api/channels/local",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=600, stale-while-revalidate=120" }
+        { "key": "Cache-Control", "value": "public, max-age=0, s-maxage=300, must-revalidate" }
       ]
     },
     {
       "source": "/data/channels.json",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=600, stale-while-revalidate=120" }
+        { "key": "Cache-Control", "value": "public, max-age=0, s-maxage=300, must-revalidate" }
       ]
     },
     {

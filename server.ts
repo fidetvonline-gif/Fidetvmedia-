@@ -2686,7 +2686,7 @@ export async function initApp(startServer = true) {
     try {
       const { category, country, search, sourceUrl, limit, page } = req.query;
 
-      res.setHeader('Cache-Control', sourceUrl ? 'no-store' : 'public, max-age=300, s-maxage=600, stale-while-revalidate=120');
+      res.setHeader('Cache-Control', sourceUrl ? 'no-store' : 'public, max-age=0, s-maxage=300, must-revalidate');
 
       let channels: any[] = await loadLocalChannelsCatalog();
 
@@ -3103,7 +3103,7 @@ export async function initApp(startServer = true) {
         'Cache-Control',
         forceRefresh
           ? 'no-store, no-cache, must-revalidate'
-          : 'public, max-age=300, s-maxage=600, stale-while-revalidate=120'
+          : 'public, max-age=0, s-maxage=300, must-revalidate'
       );
 
       const now = Date.now();

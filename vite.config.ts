@@ -16,19 +16,35 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        injectRegister: 'inline',
-        includeAssets: ['icon.svg'],
+        injectRegister: null,
+        includeAssets: ['icon.svg', 'sw-cleanup.js'],
         workbox: {
+          cacheId: 'fidetv-pwa-v3',
+          skipWaiting: true,
+          clientsClaim: true,
+          importScripts: ['/sw-cleanup.js'],
           maximumFileSizeToCacheInBytes: 15 * 1024 * 1024, // 15MB
           cleanupOutdatedCaches: true,
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [/^\/feed$/, /^\/rss\.xml$/, /^\/sitemap\.xml$/, /^\/robots\.txt$/, /^\/api\//, /^\/data\//, /\.json$/],
           runtimeCaching: [
             {
+              urlPattern: /^https?:\/\/[^/]+\/data\//i,
+              handler: 'NetworkOnly',
+            },
+            {
+              urlPattern: /^https?:\/\/[^/]+\/api\//i,
+              handler: 'NetworkOnly',
+            },
+            {
+              urlPattern: /^https?:\/\/[^/]+\/(?:sw(?:-cleanup)?|workbox-[^/]+)\.js$/i,
+              handler: 'NetworkOnly',
+            },
+            {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'google-fonts-stylesheets',
+                cacheName: 'google-fonts-stylesheets-v3',
                 expiration: {
                   maxEntries: 10,
                   maxAgeSeconds: 60 * 60 * 24 * 365, // 1 year
@@ -39,7 +55,7 @@ export default defineConfig(({ mode }) => {
               urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'google-fonts-webfonts',
+                cacheName: 'google-fonts-webfonts-v3',
                 expiration: {
                   maxEntries: 20,
                   maxAgeSeconds: 60 * 60 * 24 * 365, // 1 year
@@ -50,7 +66,7 @@ export default defineConfig(({ mode }) => {
               urlPattern: /^https:\/\/images\.unsplash\.com\/.*/i,
               handler: 'StaleWhileRevalidate',
               options: {
-                cacheName: 'unsplash-images',
+                cacheName: 'unsplash-images-v3',
                 expiration: {
                   maxEntries: 50,
                   maxAgeSeconds: 60 * 60 * 24 * 30, // 30 days
@@ -61,7 +77,7 @@ export default defineConfig(({ mode }) => {
               urlPattern: /^https:\/\/cdn\.jsdelivr\.net\/.*/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'external-scripts',
+                cacheName: 'external-scripts-v3',
                 expiration: {
                   maxEntries: 10,
                   maxAgeSeconds: 60 * 60 * 24 * 30, // 30 days
@@ -72,14 +88,14 @@ export default defineConfig(({ mode }) => {
               urlPattern: /\.(?:js|css)$/,
               handler: 'StaleWhileRevalidate',
               options: {
-                cacheName: 'static-resources',
+                cacheName: 'static-resources-v3',
               },
             },
             {
               urlPattern: /\.(?:png|jpg|jpeg|svg|gif|ico|webp)$/,
               handler: 'StaleWhileRevalidate',
               options: {
-                cacheName: 'image-assets',
+                cacheName: 'image-assets-v3',
                 expiration: {
                   maxEntries: 100,
                   maxAgeSeconds: 60 * 60 * 24 * 30, // 30 days

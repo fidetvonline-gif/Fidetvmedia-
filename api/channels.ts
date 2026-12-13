@@ -154,7 +154,7 @@ export default async function handler(
       'Cache-Control',
       forceRefresh
         ? 'no-store, no-cache, must-revalidate'
-        : 'public, max-age=300, s-maxage=600, stale-while-revalidate=120'
+        : 'public, max-age=0, s-maxage=300, must-revalidate'
     );
     res.end(
       JSON.stringify({

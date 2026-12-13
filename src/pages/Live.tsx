@@ -61,7 +61,7 @@ export default function Live() {
         let channelsToUse: any[] = [];
 
         try {
-          const apiRes = await fetch('/api/channels?limit=10000');
+          const apiRes = await fetch('/api/channels?limit=10000', { cache: 'no-cache' });
           if (apiRes.ok) {
             const apiData = await parseResponseJson(apiRes);
             const list = Array.isArray(apiData) ? apiData : (apiData?.channels || apiData?.data || []);
@@ -75,7 +75,7 @@ export default function Live() {
 
         if (channelsToUse.length < 600) {
           try {
-            const staticRes = await fetch('/data/channels.json');
+            const staticRes = await fetch('/data/channels.json', { cache: 'no-cache' });
             if (staticRes.ok) {
               const staticData = await parseResponseJson(staticRes);
               const list = Array.isArray(staticData) ? staticData : (staticData?.channels || []);
@@ -90,7 +90,7 @@ export default function Live() {
 
         if (channelsToUse.length < 600) {
           try {
-            const localRes = await fetch('/api/channels/local?limit=10000');
+            const localRes = await fetch('/api/channels/local?limit=10000', { cache: 'no-cache' });
             if (localRes.ok) {
               const localData = await parseResponseJson(localRes);
               if (Array.isArray(localData?.channels) && localData.channels.length > channelsToUse.length) {
