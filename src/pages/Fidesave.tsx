@@ -18,8 +18,8 @@ export default function Fidesave() {
   return (
     <div className="min-h-screen bg-[#0B0E13] py-12 md:py-[72px] px-4 sm:px-6 lg:px-8">
       <SEO
-        title="FideSave – Online Video & Media Downloader"
-        description="FideSave by FideTV Media: Fast online video and audio downloader supporting HD formats across web platforms."
+        title="FideSave – Save Direct Media File Links"
+        description="FideSave by FideTV Media: Save direct media file links for your own, public-domain, or licensed content. YouTube and other platform page links can't be saved here."
         url="/fidesave"
       />
       <div className="max-w-[1200px] mx-auto space-y-12">
@@ -36,7 +36,7 @@ export default function Fidesave() {
             </h1>
           </div>
           <p className="text-[16px] text-[#9AA3AF] leading-[1.55]">
-            Analyze, preview, and download publicly accessible videos, audio tracks, and images at their source quality.
+            Analyze, preview, and download direct media file links for your own, public-domain, or licensed content.
           </p>
         </div>
 
@@ -55,9 +55,9 @@ export default function Fidesave() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2 p-5 bg-[#171D27] border border-[#1E242E] rounded-[8px]">
-              <h3 className="text-[16px] font-display font-semibold text-[#F5F7FA]">Universal Save Media</h3>
+              <h3 className="text-[16px] font-display font-semibold text-[#F5F7FA]">Save Direct Media Links</h3>
               <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">
-                Save public media links from YouTube, TikTok, Instagram, Facebook, X, Reddit, Vimeo, and direct file URLs straight to your device.
+                Save direct media file links for your own, public-domain, or licensed content straight to your device. YouTube and other platform page links can't be saved here — use the platform's own download options.
               </p>
             </div>
             <div className="space-y-2 p-5 bg-[#171D27] border border-[#1E242E] rounded-[8px]">
