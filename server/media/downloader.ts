@@ -21,14 +21,41 @@ export async function handleMediaDownload(req: Request, res: Response): Promise<
   }
 
   // VERCEL PAYLOAD LIMIT WORKAROUND
-  // Serverless functions on Vercel have a 4.5MB response limit. 
+  // Serverless functions on Vercel have a 4.5MB response limit.
   // Proxied downloads will crash with a 502 for files larger than 4.5MB.
   // We detect if we're on Vercel and force a 302 redirect for those environments.
   const isVercel = process.env.VERCEL === '1' || !!process.env.VERCEL_URL;
   if (isVercel) {
-    console.log(`[Vercel Download] Bypassing proxy to avoid 4.5MB limit. Redirecting to source: ${url}`);
-    res.redirect(302, url);
-    return;
+    const hasMediaExtension = /\.(mp4|mp3|webm|wav|ogg|m4a|flac|mov|avi|mkv|jpg|jpeg|png|webp|gif)(?:\?|$)/i.test(url);
+    const friendlyError = "That video couldn't be saved. Check the link, make sure it's your own or public content, and try again.";
+    try {
+      const headRes = await axios.head(url, {
+        timeout: 8000,
+        maxRedirects: 5,
+        validateStatus: (status) => status < 400
+      });
+      const headContentType = String(headRes.headers['content-type'] || '').toLowerCase();
+      const isMediaContentType =
+        headContentType.startsWith('video/') ||
+        headContentType.startsWith('audio/') ||
+        headContentType.startsWith('image/') ||
+        (headContentType.includes('application/octet-stream') && hasMediaExtension);
+      if (isMediaContentType || (!headContentType && hasMediaExtension)) {
+        console.log(`[Vercel Download] Bypassing proxy to avoid 4.5MB limit. Redirecting to source: ${url}`);
+        res.redirect(302, url);
+        return;
+      }
+      // text/html, application/json, text/* or any other non-media type
+      res.status(400).json({ error: friendlyError });
+      return;
+    } catch {
+      if (hasMediaExtension) {
+        res.redirect(302, url);
+        return;
+      }
+      res.status(400).json({ error: friendlyError });
+      return;
+    }
   }
 
   try {
