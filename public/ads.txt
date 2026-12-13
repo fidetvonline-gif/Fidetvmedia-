@@ -1,0 +1,4 @@
+# FideTV ads.txt - prepared for Google AdSense (application not yet submitted)
+# After Fidelis signs in to AdSense and receives a publisher ID, replace
+# pub-XXXXXXXXXXXXXXXX with that ID and remove the leading "# " on the next line:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
