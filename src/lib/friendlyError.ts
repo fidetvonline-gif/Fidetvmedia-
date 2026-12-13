@@ -94,7 +94,7 @@ export function getFriendlyErrorMessage(
     console.error(`[FriendlyError:${logLabel || context}]`, err);
   }
 
-  const lower = raw.toLowerCase();
+  const lower = raw.toLowerCase();   if (/restricted|exceed_egress_quota|egress|quota|project owner|upgrade|supabase/.test(lower)) {     console.error('[friendlyError] Technical error hidden from user:', raw);     return context === 'auth'       ? 'Login is temporarily unavailable. Please try again later.'       : 'This service is temporarily unavailable. Please try again later.';   }
 
   if (context === 'auth') {
     if (lower.includes('invalid login credentials') || lower.includes('invalid credentials')) {
