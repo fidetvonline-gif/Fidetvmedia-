@@ -17,7 +17,7 @@ export default defineConfig(({ mode }) => {
       VitePWA({
         registerType: 'autoUpdate',
         injectRegister: null,
-        includeAssets: ['icon.svg', 'sw-cleanup.js'],
+        includeAssets: ['icon.svg', 'icon-192.svg', 'icon-512.svg', 'icon-maskable.svg', 'ads.txt', 'sw-cleanup.js'],
         workbox: {
           cacheId: 'fidetv-pwa-v3',
           skipWaiting: true,
@@ -26,7 +26,7 @@ export default defineConfig(({ mode }) => {
           maximumFileSizeToCacheInBytes: 15 * 1024 * 1024, // 15MB
           cleanupOutdatedCaches: true,
           navigateFallback: '/index.html',
-          navigateFallbackDenylist: [/^\/feed$/, /^\/rss\.xml$/, /^\/sitemap\.xml$/, /^\/sitemap-news\.xml$/, /^\/sitemap-pages\.xml$/, /^\/robots\.txt$/, /^\/api\//, /^\/data\//, /\.json$/],
+          navigateFallbackDenylist: [/^\/ads\.txt$/, /^\/manifest\.webmanifest$/, /^\/sw\.js$/, /^\/feed$/, /^\/rss\.xml$/, /^\/sitemap\.xml$/, /^\/sitemap-news\.xml$/, /^\/sitemap-pages\.xml$/, /^\/robots\.txt$/, /^\/api\//, /^\/data\//, /\.json$/],
           runtimeCaching: [
             {
               urlPattern: /^https?:\/\/[^/]+\/data\//i,
