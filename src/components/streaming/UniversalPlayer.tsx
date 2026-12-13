@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { UniversalStreamService, NormalizedStream } from '../../lib/streaming';
 import HlsPlayer from './HlsPlayer';
 import ReactPlayer from 'react-player';
-import { AlertCircle, RefreshCw, Tv } from 'lucide-react';
+import { AlertCircle, RefreshCw, Tv, ExternalLink } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { YouTubeVideoPlayer } from './../YouTubeVideoPlayer';
 import { getFriendlyErrorMessage } from '@/lib/friendlyError';
