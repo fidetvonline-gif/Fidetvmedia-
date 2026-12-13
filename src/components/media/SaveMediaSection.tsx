@@ -89,7 +89,7 @@ function validateInput(urlStr: string): { valid: boolean; error?: string } {
   }
   try {
     const parsed = new URL(trimmed);
-    const host = parsed.hostname.toLowerCase();     const platformHosts = ['youtube.com', 'youtu.be', 'tiktok.com', 'instagram.com', 'facebook.com', 'x.com', 'twitter.com'];     if (platformHosts.some((platformHost) => host === platformHost || host.endsWith(`.${platformHost}`))) {       return { valid: false, error: "YouTube and other platform page links can't be saved here. Paste a direct media file link for your own, public-domain, or licensed content, or use the platform's own download options." };     }
+    const host = parsed.hostname.toLowerCase();     const platformHosts = ['youtube.com', 'youtu.be', 'tiktok.com', 'instagram.com', 'facebook.com', 'x.com', 'twitter.com', 'spotify.com', 'soundcloud.com', 'reddit.com'];     if (platformHosts.some((platformHost) => host === platformHost || host.endsWith(`.${platformHost}`))) {       return { valid: false, error: "YouTube and other platform page links can't be saved here. Paste a direct media file link for your own, public-domain, or licensed content, or use the platform's own download options." };     }
     if (host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host === '::1' || host.endsWith('.local') || host.endsWith('.internal')) {
       return { valid: false, error: 'This resource is not publicly accessible.' };
     }
@@ -304,7 +304,7 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
             Save Media from URL
           </h2>
           <p className="text-[14px] text-[#9AA3AF] leading-[1.55] max-w-2xl">
-            Paste any public link from YouTube, TikTok, Instagram, Facebook, X, Spotify, SoundCloud, Reddit, or direct MP4/MP3 URLs.
+            Paste a direct media file link (MP4, MP3, WebM, or image) for your own, public-domain, or licensed content. YouTube and other platform page links can't be saved here — use the platform's own download options.
           </p>
         </div>
 
