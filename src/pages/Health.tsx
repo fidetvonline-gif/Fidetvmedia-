@@ -40,12 +40,12 @@ export default function Health() {
               .select('*', { count: 'exact', head: true });
             
             if (tableError) {
-              stats.database.tables[table] = { status: 'failed', error: tableError.message };
+              stats.database.tables[table] = { status: 'failed', error: 'Temporarily unavailable' };
             } else {
               stats.database.tables[table] = { status: 'ok', count };
             }
           } catch (e: any) {
-            stats.database.tables[table] = { status: 'critical', error: e.message };
+            stats.database.tables[table] = { status: 'critical', error: 'Temporarily unavailable' };
           }
         }
 
@@ -61,7 +61,7 @@ export default function Health() {
             stats.network.proxy = { status: 'failed', code: proxyRes.status };
           }
         } catch (e: any) {
-          stats.network.proxy = { status: 'error', error: e.message };
+          stats.network.proxy = { status: 'error', error: 'Temporarily unavailable' };
         }
 
         // 4. Signal Bridge Check
@@ -72,10 +72,10 @@ export default function Health() {
             stats.network.bridge = { status: 'ok', count: Array.isArray(bridgeData) ? bridgeData.length : 0 };
           } else {
             const errData = await parseResponseJson(bridgeRes);
-            stats.network.bridge = { status: 'failed', error: errData.error || errData.message || bridgeRes.statusText };
+            stats.network.bridge = { status: 'failed', error: 'Temporarily unavailable' || bridgeRes.statusText };
           }
         } catch (e: any) {
-          stats.network.bridge = { status: 'error', error: e.message };
+          stats.network.bridge = { status: 'error', error: 'Temporarily unavailable' };
         }
 
         setResults(stats);
