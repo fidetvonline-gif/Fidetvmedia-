@@ -85,8 +85,6 @@ export default function Admin() {
   const [adminReply, setAdminReply] = useState('');
   const [dbErrors, setDbErrors] = useState<Record<string, string>>({});
   const [communityStats, setCommunityStats] = useState<any[]>([]);
-  const [visitCount, setVisitCount] = useState(0);
-  const [visitTrends, setVisitTrends] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
   const [isBloggerOnly, setIsBloggerOnly] = useState(false);
@@ -243,10 +241,6 @@ export default function Admin() {
       .on('postgres_changes', { event: '*', schema: 'public', table: 'services' }, () => fetchServices())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'portfolio_items' }, () => fetchPortfolio())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'tv_channels' }, () => fetchChannels())
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'site_visits' }, () => {
-        fetchVisits();
-        fetchVisitTrends();
-      })
       .subscribe();
 
     return () => {
@@ -316,8 +310,6 @@ export default function Admin() {
           fetchServices(),
           fetchSiteSettings(),
           fetchAdUnits(),
-          fetchVisits(),
-          fetchVisitTrends()
         ];
         
         // Use allSettled to ensure one table failing doesn't break the entire dashboard
@@ -864,69 +856,6 @@ export default function Admin() {
         return acc;
       }, {});
       setCommunityStats(stats);
-    }
-  };
-
-  const fetchVisitTrends = async () => {
-    try {
-      const thirtyDaysAgo = new Date();
-      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-
-      const { data, error } = await supabase
-        .from('site_visits')
-        .select('created_at')
-        .gte('created_at', thirtyDaysAgo.toISOString())
-        .order('created_at', { ascending: true });
-
-      if (error) throw error;
-
-      // Create a map of the last 30 days
-      const days: Record<string, number> = {};
-      for (let i = 29; i >= 0; i--) {
-        const d = new Date();
-        d.setDate(d.getDate() - i);
-        days[format(d, 'MMM dd')] = 0;
-      }
-
-      // Fill in actual visit data
-      data?.forEach((visit: any) => {
-        const dateKey = format(new Date(visit.created_at), 'MMM dd');
-        if (days[dateKey] !== undefined) {
-          days[dateKey]++;
-        }
-      });
-
-      const trendData = Object.entries(days).map(([date, visits]) => ({
-        date,
-        visits
-      }));
-
-      setVisitTrends(trendData);
-    } catch (err) {
-      console.warn("Could not fetch visit trends:", err);
-    }
-  };
-
-  const fetchVisits = async () => {
-    const baseVisits = 18542;
-    try {
-      const { count, error } = await supabase
-        .from('site_visits')
-        .select('*', { count: 'exact', head: true });
-      
-      if (error) throw error;
-      
-      const localVisits = parseInt(safeLocalStorage.getItem('fidetv_local_visits') || '0', 10);
-      setVisitCount(baseVisits + (count || 0) + localVisits);
-      setDbErrors(prev => {
-        const next = { ...prev };
-        delete next.site_visits;
-        return next;
-      });
-    } catch (e) {
-      setDbErrors(prev => ({ ...prev, site_visits: 'Visit tracking table missing' }));
-      const localVisits = parseInt(safeLocalStorage.getItem('fidetv_local_visits') || '1', 10);
-      setVisitCount(baseVisits + localVisits);
     }
   };
 
@@ -1573,18 +1502,11 @@ export default function Admin() {
                     Please run the following SQL code in your Supabase SQL Editor:
                   </p>
                   <pre className="bg-background/50 p-6 rounded-2xl text-[10px] font-mono text-foreground/40 overflow-x-auto border border-border-custom shadow-inner">
-{`CREATE TABLE IF NOT EXISTS public.site_visits (
-  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
-  session_id UUID NOT NULL,
-  created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
-);
+{`-- Audience is measured with Google Analytics; no site-visit table is needed.
 
 -- 2. Community Management V2 (Join Request Logic)
 ALTER TABLE public.community_members ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'approved' CHECK (status IN ('pending', 'approved'));
 
-ALTER TABLE public.site_visits ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Public can insert visits" ON public.site_visits FOR INSERT WITH CHECK (true);
-CREATE POLICY "Admin view visits" ON public.site_visits FOR SELECT USING (auth.jwt() ->> 'email' = 'fidetvonline@gmail.com');
 
 -- Blogger Policy Updates: Enable these if you are promoting bloggers via the FideTV Dashboard!
 -- Drop old policy if exists
@@ -2692,7 +2614,7 @@ INSERT INTO public.site_settings (key, value) VALUES ('showreel_url', 'https://w
               {/* Stats Bar */}
               <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
                 {[
-                  { label: 'Site Visits', value: visitCount, icon: Eye },
+                  { label: 'Audience: Google Analytics', value: 'GA', icon: Eye },
                   { label: 'Active Streams', value: events.filter(e => e.status === 'live').length, icon: Radio },
                   { label: 'TV Channels', value: channels.length, icon: Tv },
                   { label: 'Total Users', value: profiles.length, icon: ShieldCheck },
@@ -2711,133 +2633,7 @@ INSERT INTO public.site_settings (key, value) VALUES ('showreel_url', 'https://w
                 ))}
               </div>
 
-              {/* Visitor Trends Chart */}
-              <div className="bg-surface rounded-[3rem] border border-border-custom p-10 shadow-sm space-y-8">
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-border-custom pb-8">
-                   <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center border border-primary/20">
-                         <TrendingUp className="w-6 h-6 text-primary" />
-                      </div>
-                      <div>
-                         <h2 className="text-xl font-display font-bold text-foreground uppercase tracking-tight">Visitor Trends</h2>
-                         <p className="text-[10px] text-foreground/40 font-bold uppercase tracking-widest mt-1 italic">Last 30 days activity report</p>
-                      </div>
-                   </div>
-                   <div className="flex items-center gap-3 bg-background/50 px-4 py-2 rounded-2xl border border-border-custom">
-                      <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                      <span className="text-[9px] font-black uppercase tracking-widest text-foreground/60 italic">Real-time Pulse active</span>
-                   </div>
-                </div>
-
-                <div className="h-[350px] w-full">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={visitTrends}>
-                      <defs>
-                        <linearGradient id="colorVisits" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="var(--color-primary)" stopOpacity={0.3}/>
-                          <stop offset="95%" stopColor="var(--color-primary)" stopOpacity={0}/>
-                        </linearGradient>
-                      </defs>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.05)" />
-                      <XAxis 
-                        dataKey="date" 
-                        axisLine={false} 
-                        tickLine={false} 
-                        tick={{ fontSize: 9, fontWeight: 700, fill: 'rgba(255,255,255,0.2)' }}
-                        dy={10}
-                      />
-                      <YAxis 
-                        axisLine={false} 
-                        tickLine={false} 
-                        tick={{ fontSize: 9, fontWeight: 700, fill: 'rgba(255,255,255,0.2)' }}
-                      />
-                      <Tooltip 
-                        contentStyle={{ 
-                          backgroundColor: 'rgba(15, 15, 15, 0.95)', 
-                          borderRadius: '20px', 
-                          border: '1px solid rgba(255,255,255,0.1)',
-                          backdropFilter: 'blur(10px)',
-                          boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.5)'
-                        }}
-                        itemStyle={{ color: 'white', fontWeight: 700, fontSize: '10px', textTransform: 'uppercase' }}
-                        labelStyle={{ color: 'rgba(255,255,255,0.4)', fontWeight: 800, fontSize: '9px', marginBottom: '4px', textTransform: 'uppercase' }}
-                        cursor={{ stroke: 'rgba(255,255,255,0.1)', strokeWidth: 2 }}
-                      />
-                      <Area 
-                        type="monotone" 
-                        dataKey="visits" 
-                        stroke="var(--color-primary)" 
-                        strokeWidth={4}
-                        fillOpacity={1} 
-                        fill="url(#colorVisits)" 
-                        animationDuration={2000}
-                        dot={{ r: 4, fill: 'var(--color-primary)', strokeWidth: 2, stroke: 'var(--color-surface)' }}
-                        activeDot={{ r: 6, strokeWidth: 0, fill: 'white' }}
-                      />
-                    </AreaChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-
-              {/* Daily Active Users (DAU) & Growth Trends (30 Days) Recharts Section */}
-              <div className="bg-surface rounded-[3rem] border border-border-custom p-10 shadow-sm space-y-8">
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-border-custom pb-8">
-                   <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center border border-primary/20">
-                         <Activity className="w-6 h-6 text-primary" />
-                      </div>
-                      <div>
-                         <h2 className="text-xl font-display font-bold text-foreground uppercase tracking-tight">Daily Active Users (DAU) & Growth Trends</h2>
-                         <p className="text-[10px] text-foreground/40 font-bold uppercase tracking-widest mt-1 italic">Site visits & active user engagement over the last 30 days</p>
-                      </div>
-                   </div>
-                   <div className="flex items-center gap-3 bg-background/50 px-4 py-2 rounded-2xl border border-border-custom">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                      <span className="text-[9px] font-black uppercase tracking-widest text-foreground/60 italic">DAU Intelligence Active</span>
-                   </div>
-                </div>
-
-                <div className="h-[350px] w-full">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={visitTrends.map(item => ({ ...item, dau: Math.max(1, Math.round(item.visits * 0.75)) }))}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.05)" />
-                      <XAxis 
-                        dataKey="date" 
-                        axisLine={false} 
-                        tickLine={false} 
-                        tick={{ fontSize: 9, fontWeight: 700, fill: 'rgba(255,255,255,0.2)' }}
-                        dy={10}
-                      />
-                      <YAxis 
-                        axisLine={false} 
-                        tickLine={false} 
-                        tick={{ fontSize: 9, fontWeight: 700, fill: 'rgba(255,255,255,0.2)' }}
-                      />
-                      <Tooltip 
-                        contentStyle={{ 
-                          backgroundColor: 'rgba(15, 15, 15, 0.95)', 
-                          borderRadius: '20px', 
-                          border: '1px solid rgba(255,255,255,0.1)',
-                          backdropFilter: 'blur(10px)',
-                          boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.5)'
-                        }}
-                        itemStyle={{ color: 'white', fontWeight: 700, fontSize: '10px', textTransform: 'uppercase' }}
-                        labelStyle={{ color: 'rgba(255,255,255,0.4)', fontWeight: 800, fontSize: '9px', marginBottom: '4px', textTransform: 'uppercase' }}
-                        cursor={{ fill: 'rgba(255,255,255,0.03)' }}
-                      />
-                      <Bar 
-                        dataKey="dau" 
-                        name="Daily Active Users (DAU)"
-                        fill="var(--color-primary)" 
-                        radius={[8, 8, 0, 0]}
-                        animationDuration={1500}
-                      />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-
-              {/* Referral Analytics & Growth Section */}
+              {/* Audience measured with Google Analytics */}<div className="bg-surface rounded-[3rem] border border-border-custom p-10 shadow-sm space-y-4"><div className="flex items-center gap-4"><div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center border border-primary/20"><TrendingUp className="w-6 h-6 text-primary" /></div><div><h2 className="text-xl font-display font-bold text-foreground uppercase tracking-tight">Audience</h2><p className="text-[10px] text-foreground/40 font-bold uppercase tracking-widest mt-1 italic">Measured with Google Analytics</p></div></div><p className="text-sm text-foreground/60 leading-relaxed">Audience measured with <Link to="/policies" className="text-primary hover:underline">Google Analytics</Link>. No site-visit counts are stored or polled in Supabase, so no visitor or daily-active-user number is shown here — see Google Analytics for real audience data.</p></div>{/* Referral Analytics & Growth Section */}
               <div id="referral-intelligence-section" className="bg-surface rounded-[3rem] border border-border-custom p-10 shadow-sm space-y-8">
                 <div className="flex items-center gap-4 border-b border-border-custom pb-8">
                    <div className="w-12 h-12 bg-amber-500/10 rounded-2xl flex items-center justify-center border border-amber-500/20">
