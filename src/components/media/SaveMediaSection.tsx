@@ -248,7 +248,7 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
         const response = await fetch(directUrl, { mode: 'cors' });
         if (response.ok) {
           const blob = await response.blob();
-          blobUrl = URL.createObjectURL(blob);
+          const blobType = (blob.type || '').toLowerCase(); const hasMediaExtension = /\.(mp4|mp3|webm|wav|ogg|m4a|flac|mov|avi|mkv|jpg|jpeg|png|webp|gif)$/i.test(targetFilename); if (blobType.startsWith('video/') || blobType.startsWith('audio/') || blobType.startsWith('image/') || ((blobType === '' || blobType.startsWith('application/octet-stream')) && hasMediaExtension)) { blobUrl = URL.createObjectURL(blob); }
         }
       } catch (corsErr) {}
 
