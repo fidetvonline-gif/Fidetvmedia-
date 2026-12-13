@@ -124,27 +124,7 @@ function AnalyticsTracker() {
         safeSessionStorage.setItem('fidetv_referral', ref);
       }
 
-      // Use a session storage flag to avoid double counting page refreshes during the same session
-      const sessionTracked = safeSessionStorage.getItem('fidetv_tracked');
-      if (!sessionTracked) {
-        // Track locally
-        try {
-          const localVisits = parseInt(safeLocalStorage.getItem('fidetv_local_visits') || '0', 10);
-          safeLocalStorage.setItem('fidetv_local_visits', (localVisits + 1).toString());
-        } catch (e) {
-          // ignore localStorage failure in private modes
-        }
-
-        try {
-          const sessionId = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') 
-            ? crypto.randomUUID() 
-            : Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
-          await supabase.from('site_visits').insert({ session_id: sessionId });
-          safeSessionStorage.setItem('fidetv_tracked', 'true');
-        } catch (e) {
-          // Silently fail if table doesn't exist yet
-        }
-      }
+      // Audience is measured with Google Analytics; no Supabase visit counting (avoids egress).
     };
     trackVisit();
 
