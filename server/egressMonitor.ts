@@ -144,6 +144,11 @@ export function recordCacheHit(source: string): void {
   schedulePersist();
 }
 
+export function isQuotaRestricted(): boolean {
+  rollMonthIfNeeded();
+  return state.isRestricted;
+}
+
 export function markQuotaRestricted(): void {
   void ensureLoaded();
   rollMonthIfNeeded();

@@ -73,7 +73,7 @@ export default function Live() {
           console.warn('[Live] /api/channels fetch warning:', e);
         }
 
-        if (channelsToUse.length <= DEFAULT_CHANNELS.length) {
+        if (channelsToUse.length < 600) {
           try {
             const staticRes = await fetch('/data/channels.json');
             if (staticRes.ok) {
@@ -88,7 +88,7 @@ export default function Live() {
           }
         }
 
-        if (channelsToUse.length <= DEFAULT_CHANNELS.length) {
+        if (channelsToUse.length < 600) {
           try {
             const localRes = await fetch('/api/channels/local?limit=10000');
             if (localRes.ok) {

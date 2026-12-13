@@ -26,7 +26,8 @@ import rateLimit from "express-rate-limit";
 import { analyzeMedia, handleMediaDownload } from "./server/media/index.js";
 import meetingRoutes from "./src/services/api/meetingRoutes.js";
 import { getCachedRssFeedXml, findArticleBySlugOrId, injectArticleOgIntoHtml, buildCrawlerFallbackHtml } from "./server/rssFeed.js";
-import { getEgressSummary, recordSupabaseEgress, recordCacheHit, markQuotaRestricted } from "./server/egressMonitor.js";
+import { getEgressSummary, recordSupabaseEgress, recordCacheHit, markQuotaRestricted, isQuotaRestricted } from "./server/egressMonitor.js";
+import { BUNDLED_CHANNELS } from "./server/channelsCatalog.js";
 
 dotenv.config();
 
@@ -2652,7 +2653,7 @@ export async function initApp(startServer = true) {
         // Try next candidate path
       }
     }
-    return [];
+    return BUNDLED_CHANNELS;
   };
 
   const writeLocalChannelsCatalog = async (channels: any[]) => {
@@ -2715,7 +2716,7 @@ export async function initApp(startServer = true) {
         search: search as string
       });
 
-      const parsedLimit = Math.min(Math.max(1, parseInt(String(limit || '500'), 10) || 500), 10000);
+      const parsedLimit = Math.min(Math.max(1, parseInt(String(limit || '500'), 10) || 500), 15000);
       const parsedPage = Math.max(1, parseInt(String(page || '1'), 10) || 1);
       const start = (parsedPage - 1) * parsedLimit;
 
@@ -3115,23 +3116,31 @@ export async function initApp(startServer = true) {
       } else {
         const dbList: any[] = [];
         const admin = getSupabaseAdmin();
-        if (admin) {
+        if (admin && !isQuotaRestricted()) {
           try {
-            const { data, error } = await admin
-              .from('tv_channels')
-              .select('id, name, category, url, thumbnail, stream_type, is_active, order_index, description')
-              .eq('is_active', true)
-              .order('order_index')
-              .limit(500);
+            const pageSize = 1000;
+            const maxPages = 5;
+            for (let pageIndex = 0; pageIndex < maxPages; pageIndex++) {
+              const from = pageIndex * pageSize;
+              const to = from + pageSize - 1;
+              const { data, error } = await admin
+                .from('tv_channels')
+                .select('id, name, category, url, thumbnail, stream_type, is_active, order_index, description')
+                .eq('is_active', true)
+                .order('order_index')
+                .range(from, to);
 
-            if (error) {
-              if (String(error.message || '').includes('exceed_egress_quota')) {
-                markQuotaRestricted();
+              if (error) {
+                if (String(error.message || '').includes('exceed_egress_quota')) {
+                  markQuotaRestricted();
+                }
+                console.warn('[API /channels] Supabase fallback to bundled M3U catalog:', error.message);
+                break;
               }
-              console.warn('[API /channels] Supabase fallback to updated M3U catalog:', error.message);
-            } else if (data && data.length > 0) {
+              if (!data || data.length === 0) break;
               recordSupabaseEgress('tv_channels', data);
               dbList.push(...data);
+              if (data.length < pageSize) break;
             }
           } catch (dbErr: any) {
             console.warn('[API /channels] Supabase query warning:', dbErr.message);
@@ -3140,15 +3149,7 @@ export async function initApp(startServer = true) {
 
         let catalog = await loadLocalChannelsCatalog();
         if (catalog.length === 0) {
-          try {
-            const parsed = await M3UService.fetchAndParse('https://iptv-org.github.io/iptv/index.m3u', 'IPTV-org Index');
-            catalog = M3UService.filterPlayable(parsed);
-            if (catalog.length > 0) {
-              await writeLocalChannelsCatalog(catalog).catch(() => {});
-            }
-          } catch (m3uErr: any) {
-            console.warn('[API /channels] Live M3U fallback warning:', m3uErr?.message || m3uErr);
-          }
+          catalog = BUNDLED_CHANNELS;
         }
         const urlMap = new Map<string, any>();
 
@@ -3164,8 +3165,8 @@ export async function initApp(startServer = true) {
               name: ch.name,
               category: ch.category || 'General',
               url: ch.url,
-              thumbnail: ch.logo || '',
-              logo: ch.logo || '',
+              thumbnail: ch.logo || ch.thumbnail || '',
+              logo: ch.logo || ch.thumbnail || '',
               country: ch.country || '',
               stream_type: (ch.stream_type || 'hls').toLowerCase(),
               is_active: true,
@@ -3182,8 +3183,8 @@ export async function initApp(startServer = true) {
       const category = typeof req.query.category === 'string' ? req.query.category.trim() : '';
       const country = typeof req.query.country === 'string' ? req.query.country.trim().toUpperCase() : '';
       const search = typeof req.query.search === 'string' ? req.query.search.trim().toLowerCase() : '';
-      const requestedLimit = req.query.limit ? parseInt(String(req.query.limit), 10) : 500;
-      const limit = Number.isFinite(requestedLimit) ? Math.min(Math.max(1, requestedLimit), 10000) : 500;
+      const requestedLimit = req.query.limit ? parseInt(String(req.query.limit), 10) : 1000;
+      const limit = Number.isFinite(requestedLimit) ? Math.min(Math.max(1, requestedLimit), 15000) : 1000;
 
       let filtered = combined;
       if (category && category !== 'All') {

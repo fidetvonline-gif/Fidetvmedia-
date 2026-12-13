@@ -32,8 +32,10 @@ export const mergeChannels = (defaultChannels: any[], dbChannels: any[]) => {
             id: dbCh.id,
             name: dbCh.name,
             category: dbCh.category || 'General',
-            thumbnail: dbCh.thumbnail || 'https://images.unsplash.com/photo-1540655037529-dec987208707',
+            thumbnail: dbCh.thumbnail || dbCh.logo || 'https://images.unsplash.com/photo-1540655037529-dec987208707',
             url: dbCh.url,
+            country: dbCh.country || '',
+            stream_type: dbCh.stream_type || 'hls',
             icon: Tv,
             description: dbCh.description || 'Channel stream.',
             isLive: true

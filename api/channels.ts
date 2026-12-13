@@ -1,68 +1,71 @@
 import type { IncomingMessage, ServerResponse } from 'http';
 import fs from 'fs/promises';
-import path from 'path';
 import { createClient } from '@supabase/supabase-js';
-import { M3UService } from '../src/services/m3uService.js';
+import { BUNDLED_CHANNELS } from '../server/channelsCatalog.js';
+import { isQuotaRestricted, markQuotaRestricted, recordCacheHit, recordSupabaseEgress } from '../server/egressMonitor.js';
 
 const CACHE_TTL_MS = 10 * 60 * 1000;
 let cachedCatalog: { data: any[]; cachedAt: number; source: string } | null = null;
 
-async function loadBundledCatalog(): Promise<any[]> {
-  const candidates = [
-    path.join(process.cwd(), 'public', 'data', 'channels.json'),
-    path.join(process.cwd(), 'dist', 'data', 'channels.json'),
-    path.join(process.cwd(), 'src', 'data', 'channels.json'),
-    '/tmp/channels.json'
-  ];
-
-  for (const filePath of candidates) {
-    try {
-      const raw = await fs.readFile(filePath, 'utf-8');
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed;
-      }
-    } catch {
-      // Try next path
-    }
-  }
-
+async function loadStaticCatalog(): Promise<any[]> {
+  // Check /tmp cache only if manually refreshed in this lambda instance
   try {
-    const parsed = await M3UService.fetchAndParse('https://iptv-org.github.io/iptv/index.m3u', 'IPTV-org Index');
-    const playable = M3UService.filterPlayable(parsed).map((c) => ({
-      id: c.id,
-      name: c.name,
-      category: c.category || 'General',
-      url: c.url,
-      logo: c.logo || '',
-      country: c.country || '',
-      stream_type: String(c.stream_type || 'hls').toLowerCase()
-    }));
-    if (playable.length > 0) {
-      fs.writeFile('/tmp/channels.json', JSON.stringify(playable)).catch(() => {});
+    const raw = await fs.readFile('/tmp/channels.json', 'utf-8');
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.length > BUNDLED_CHANNELS.length) {
+      return parsed;
     }
-    return playable;
   } catch {
-    return [];
+    // Use statically bundled catalog compiled directly into this function
   }
+  return BUNDLED_CHANNELS;
 }
 
-async function fetchSupabaseChannels(): Promise<any[]> {
+async function fetchPaginatedSupabaseChannels(): Promise<any[]> {
+  if (isQuotaRestricted()) {
+    return [];
+  }
+
   const url = process.env.VITE_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
   if (!url || !key) return [];
 
   try {
     const supabase = createClient(url, key);
-    const { data, error } = await supabase
-      .from('tv_channels')
-      .select('id, name, category, url, thumbnail, stream_type, is_active, order_index, description')
-      .eq('is_active', true)
-      .order('order_index')
-      .limit(500);
+    const pageSize = 1000;
+    const maxPages = 5;
+    const rows: any[] = [];
 
-    if (error || !Array.isArray(data)) return [];
-    return data;
+    for (let pageIndex = 0; pageIndex < maxPages; pageIndex++) {
+      const from = pageIndex * pageSize;
+      const to = from + pageSize - 1;
+      const { data, error } = await supabase
+        .from('tv_channels')
+        .select('id, name, category, url, thumbnail, stream_type, is_active, order_index, description')
+        .eq('is_active', true)
+        .order('order_index')
+        .range(from, to);
+
+      if (error) {
+        if (String(error.message || '').includes('exceed_egress_quota')) {
+          markQuotaRestricted();
+        }
+        break;
+      }
+
+      if (!Array.isArray(data) || data.length === 0) {
+        break;
+      }
+
+      recordSupabaseEgress('tv_channels', data);
+      rows.push(...data);
+
+      if (data.length < pageSize) {
+        break;
+      }
+    }
+
+    return rows;
   } catch {
     return [];
   }
@@ -79,8 +82,8 @@ export default async function handler(
     const category = (reqUrl.searchParams.get('category') || '').trim();
     const country = (reqUrl.searchParams.get('country') || '').trim().toUpperCase();
     const search = (reqUrl.searchParams.get('search') || '').trim().toLowerCase();
-    const requestedLimit = parseInt(reqUrl.searchParams.get('limit') || '500', 10);
-    const limit = Number.isFinite(requestedLimit) ? Math.min(Math.max(1, requestedLimit), 10000) : 500;
+    const requestedLimit = parseInt(reqUrl.searchParams.get('limit') || '1000', 10);
+    const limit = Number.isFinite(requestedLimit) ? Math.min(Math.max(1, requestedLimit), 15000) : 1000;
     const page = Math.max(1, parseInt(reqUrl.searchParams.get('page') || '1', 10) || 1);
 
     const now = Date.now();
@@ -88,13 +91,12 @@ export default async function handler(
     let source = 'cache';
 
     if (!forceRefresh && !isLocalMode && cachedCatalog && now - cachedCatalog.cachedAt < CACHE_TTL_MS) {
+      recordCacheHit('tv_channels');
       combined = cachedCatalog.data;
       source = cachedCatalog.source;
     } else {
-      const [dbList, catalog] = await Promise.all([
-        isLocalMode ? Promise.resolve([]) : fetchSupabaseChannels(),
-        loadBundledCatalog()
-      ]);
+      const staticCatalog = await loadStaticCatalog();
+      const dbList = isLocalMode ? [] : await fetchPaginatedSupabaseChannels();
 
       const urlMap = new Map<string, any>();
       for (const ch of dbList) {
@@ -102,7 +104,7 @@ export default async function handler(
           urlMap.set(ch.url, ch);
         }
       }
-      for (const ch of catalog) {
+      for (const ch of staticCatalog) {
         if (ch?.url && !urlMap.has(ch.url)) {
           urlMap.set(ch.url, {
             id: ch.id,
@@ -120,7 +122,7 @@ export default async function handler(
       }
 
       combined = Array.from(urlMap.values());
-      source = dbList.length > 0 ? 'database+m3u_catalog' : 'm3u_catalog';
+      source = dbList.length > 0 ? 'database+bundled_catalog' : 'bundled_catalog';
       if (!isLocalMode && combined.length > 0) {
         cachedCatalog = { data: combined, cachedAt: now, source };
       }

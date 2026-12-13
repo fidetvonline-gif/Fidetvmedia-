@@ -26,8 +26,8 @@
       ],
       "destination": "/api/og?slug=$1"
     },
-    { "source": "/api/(.*)", "destination": "/server.js" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/api/((?!channels$|channels/local$|feed$|og$).*)", "destination": "/server.js" },
+    { "source": "/((?!api/|data/|assets/|sitemap\\.xml|robots\\.txt|icon\\.svg|feed|rss\\.xml).*)", "destination": "/index.html" }
   ],
   "trailingSlash": false,
   "headers": [

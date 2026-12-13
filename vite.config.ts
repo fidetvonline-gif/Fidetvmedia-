@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => {
           maximumFileSizeToCacheInBytes: 15 * 1024 * 1024, // 15MB
           cleanupOutdatedCaches: true,
           navigateFallback: '/index.html',
-          navigateFallbackDenylist: [/^\/feed$/, /^\/rss\.xml$/, /^\/sitemap\.xml$/, /^\/robots\.txt$/, /^\/api\//],
+          navigateFallbackDenylist: [/^\/feed$/, /^\/rss\.xml$/, /^\/sitemap\.xml$/, /^\/robots\.txt$/, /^\/api\//, /^\/data\//, /\.json$/],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
