@@ -33,8 +33,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const [isAdmin, setIsAdmin] = useState(false);
   const [hasProfileSet, setHasProfileSet] = useState<boolean | null>(null);
   const [isStandalone, setIsStandalone] = useState(false);
-  const [totalVisits, setTotalVisits] = useState<number>(18542);
-  const [showEventBanner, setShowEventBanner] = useState(true);
+    const [showEventBanner, setShowEventBanner] = useState(true);
   const [showComingSoon, setShowComingSoon] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -54,34 +53,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const fetchVisitorCount = async () => {
-      const baseVisits = 18542;
-      try {
-        const { count, error } = await supabase
-          .from('site_visits')
-          .select('*', { count: 'exact', head: true });
-
-        const localVisits = parseInt(safeLocalStorage.getItem('fidetv_local_visits') || '0', 10);
-        if (!error && count !== null) {
-          setTotalVisits(baseVisits + count + localVisits);
-        } else {
-          setTotalVisits(baseVisits + localVisits);
-        }
-      } catch (err) {
-        const localVisits = parseInt(safeLocalStorage.getItem('fidetv_local_visits') || '1', 10);
-        setTotalVisits(baseVisits + localVisits);
-      }
-    };
-
-    fetchVisitorCount();
-
-    const visitChannel = supabase
-      .channel('public-site-visits')
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'site_visits' }, () => {
-        fetchVisitorCount();
-      })
-      .subscribe();
-
     const fetchEventBannerStatus = async () => {
       try {
         const { data, error } = await supabase
@@ -98,10 +69,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       }
     };
     fetchEventBannerStatus();
-
-    return () => {
-      supabase.removeChannel(visitChannel);
-    };
   }, []);
 
   useEffect(() => {
@@ -585,9 +552,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   <p className="text-xs text-[#9AA3AF]">
                     &copy; {new Date().getFullYear()} FideTV Media.
                   </p>
-                  <div className="px-2.5 py-1 bg-[#171D27] border border-[#1E242E] rounded-[6px] text-xs font-mono text-[#9AA3AF] tabular-nums">
-                    Visits: <span className="text-[#F5F7FA] font-medium">{totalVisits.toLocaleString()}</span>
-                  </div>
+                  <div className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-gray-400 flex items-center gap-1.5"><span>Audience measured with</span><Link to="/policies" className="text-[#F5F7FA] font-medium hover:text-[#FF8C00] transition-colors">Google Analytics</Link></div><a href="https://fidelissibe.fidetv.online/" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-400 hover:text-[#FF8C00] transition-colors">FideTV Media Studio</a>
                 </div>
                 <div className="flex items-center gap-5 text-xs text-[#9AA3AF]">
                   <Link to="/profile" className="hover:text-[#3B82F6] transition-colors duration-150 inline-flex items-center gap-1.5">
