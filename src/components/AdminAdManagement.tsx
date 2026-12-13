@@ -171,19 +171,19 @@ export default function AdminAdManagement() {
       {/* Header Actions */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1">
-          <h2 className="text-2xl font-display font-black text-foreground">Advertisement Management</h2>
-          <p className="text-foreground/40 text-sm">Control site-wide banners and sponsored content.</p>
+          <h2 className="text-[24px] font-display font-bold text-[#F5F7FA]">Advertisement Management</h2>
+          <p className="text-[#9AA3AF] text-[14px]">Control site-wide banners and sponsored content.</p>
         </div>
         
         <div className="flex items-center gap-3">
           <div className="relative flex-grow md:w-64">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground/30" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9AA3AF]" />
             <input 
               type="text" 
               placeholder="Search ads..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-background border border-border-custom rounded-xl pl-11 pr-4 py-3 text-sm focus:border-primary/50 transition-colors"
+              className="w-full min-h-[44px] bg-[#0B0E13] border border-[#1E242E] rounded-[6px] pl-10 pr-4 text-[14px] text-[#F5F7FA] placeholder:text-[#9AA3AF]/60 focus:outline-none focus:border-[#3B82F6] transition-colors"
             />
           </div>
           <button 
@@ -191,7 +191,7 @@ export default function AdminAdManagement() {
               setEditingAd({ is_active: true, platform: 'web', ad_type: 'native' });
               setIsEditorOpen(true);
             }}
-            className="px-6 py-3 bg-primary text-white rounded-xl font-black uppercase tracking-widest text-[10px] flex items-center gap-2 hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20"
+            className="min-h-[44px] px-5 bg-[#F5F7FA] text-[#0B0E13] rounded-[6px] font-semibold text-[14px] flex items-center gap-2 hover:bg-white transition-colors"
           >
             <Plus className="w-4 h-4" />
             New Ad
@@ -200,16 +200,16 @@ export default function AdminAdManagement() {
       </div>
 
       {loading ? (
-        <div className="h-64 flex flex-col items-center justify-center gap-4 border border-border-custom bg-background/50 rounded-3xl border-dashed">
-          <Loader2 className="w-8 h-8 text-primary animate-spin" />
-          <p className="text-xs font-black uppercase tracking-widest text-foreground/40">Loading Campaigns</p>
+        <div className="h-64 flex flex-col items-center justify-center gap-4 border border-[#1E242E] bg-[#12161D] rounded-[8px]">
+          <Loader2 className="w-7 h-7 text-[#3B82F6] animate-spin" />
+          <p className="text-[13px] font-medium text-[#9AA3AF]">Loading campaigns...</p>
         </div>
       ) : ads.length === 0 ? (
-        <div className="h-64 flex flex-col items-center justify-center gap-4 border border-border-custom bg-background/50 rounded-3xl border-dashed text-center p-8">
-          <Megaphone className="w-12 h-12 text-foreground/10" />
+        <div className="h-64 flex flex-col items-center justify-center gap-4 border border-[#1E242E] bg-[#12161D] rounded-[8px] text-center p-8">
+          <Megaphone className="w-10 h-10 text-[#9AA3AF]/40" />
           <div className="space-y-1">
-            <p className="text-sm font-bold text-foreground">No advertisements found</p>
-            <p className="text-xs text-foreground/40">Start by creating your first sponsored campaign.</p>
+            <p className="text-[15px] font-semibold text-[#F5F7FA]">No advertisements found</p>
+            <p className="text-[13px] text-[#9AA3AF]">Start by creating your first sponsored campaign.</p>
           </div>
         </div>
       ) : (
@@ -219,44 +219,45 @@ export default function AdminAdManagement() {
               <motion.div
                 key={ad.id}
                 layout
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                className="bg-surface border border-border-custom rounded-3xl overflow-hidden group hover:border-primary/20 transition-all flex flex-col"
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.16 }}
+                className="bg-[#12161D] border border-[#1E242E] rounded-[8px] overflow-hidden group hover:border-[#3B82F6] transition-colors flex flex-col"
               >
                 {/* Preview */}
-                <div className="aspect-[16/6] relative bg-background overflow-hidden border-b border-border-custom">
+                <div className="aspect-[16/6] relative bg-[#0B0E13] overflow-hidden border-b border-[#1E242E]">
                   {ad.image_url ? (
                     <img src={ad.image_url} alt={ad.name} className="w-full h-full object-cover" />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-foreground/10">
+                    <div className="w-full h-full flex items-center justify-center text-[#9AA3AF]/30">
                       <Megaphone className="w-8 h-8" />
                     </div>
                   )}
-                  <div className="absolute top-4 right-4">
+                  <div className="absolute top-3 right-3">
                     <button 
                       onClick={() => handleToggleStatus(ad)}
                       className={cn(
-                        "px-3 py-1.5 rounded-full text-[8px] font-black uppercase tracking-widest flex items-center gap-2 backdrop-blur-md border transition-all",
+                        "px-2.5 py-1 rounded-[6px] text-[11px] font-semibold flex items-center gap-1.5 border transition-colors",
                         ad.is_active 
-                          ? "bg-green-500/10 border-green-500/30 text-green-500" 
-                          : "bg-red-500/10 border-red-500/30 text-red-500"
+                          ? "bg-[#12161D] border-[#12805C] text-[#12805C]" 
+                          : "bg-[#12161D] border-[#1E242E] text-[#9AA3AF]"
                       )}
                     >
-                      <div className={cn("w-1 h-1 rounded-full", ad.is_active ? "bg-green-500" : "bg-red-500")} />
+                      <div className={cn("w-1.5 h-1.5 rounded-full", ad.is_active ? "bg-[#12805C]" : "bg-[#9AA3AF]")} />
                       {ad.is_active ? 'Active' : 'Inactive'}
                     </button>
                   </div>
                 </div>
 
                 {/* Info */}
-                <div className="p-6 space-y-4 flex-grow">
-                  <div className="flex justify-between items-start">
+                <div className="p-5 space-y-4 flex-grow">
+                  <div className="flex justify-between items-start gap-3">
                     <div className="space-y-1 min-w-0">
-                      <h4 className="text-base font-bold text-foreground truncate">{ad.name}</h4>
-                      <div className="flex items-center gap-2">
-                        {ad.platform === 'web' ? <Globe className="w-3 h-3 text-foreground/30" /> : <Smartphone className="w-3 h-3 text-foreground/30" />}
-                        <span className="text-[10px] uppercase font-black tracking-widest text-foreground/30">
+                      <h4 className="text-[16px] font-semibold text-[#F5F7FA] truncate">{ad.name}</h4>
+                      <div className="flex items-center gap-2 text-[12px] text-[#9AA3AF]">
+                        {ad.platform === 'web' ? <Globe className="w-3.5 h-3.5" /> : <Smartphone className="w-3.5 h-3.5" />}
+                        <span className="capitalize">
                           {ad.platform} · {ad.ad_type}
                         </span>
                       </div>
@@ -267,13 +268,13 @@ export default function AdminAdManagement() {
                           setEditingAd(ad);
                           setIsEditorOpen(true);
                         }}
-                        className="p-2 hover:bg-background rounded-lg text-foreground/40 hover:text-primary transition-colors"
+                        className="p-2 hover:bg-[#171D27] rounded-[6px] text-[#9AA3AF] hover:text-[#3B82F6] transition-colors"
                       >
                         <Edit2 className="w-4 h-4" />
                       </button>
                       <button 
                         onClick={() => handleDelete(ad.id)}
-                        className="p-2 hover:bg-background rounded-lg text-foreground/40 hover:text-red-500 transition-colors"
+                        className="p-2 hover:bg-[#171D27] rounded-[6px] text-[#9AA3AF] hover:text-[#E10600] transition-colors"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -281,9 +282,9 @@ export default function AdminAdManagement() {
                   </div>
 
                   {ad.target_url && (
-                    <div className="flex items-center gap-3 p-3 bg-background rounded-xl border border-border-custom">
-                      <LinkIcon className="w-3 h-3 text-primary" />
-                      <span className="text-[10px] font-mono text-foreground/40 truncate">{ad.target_url}</span>
+                    <div className="flex items-center gap-2.5 p-2.5 bg-[#0B0E13] rounded-[6px] border border-[#1E242E]">
+                      <LinkIcon className="w-3.5 h-3.5 text-[#3B82F6] shrink-0" />
+                      <span className="text-[12px] font-mono text-[#9AA3AF] truncate">{ad.target_url}</span>
                     </div>
                   )}
                 </div>
@@ -301,55 +302,57 @@ export default function AdminAdManagement() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+              transition={{ duration: 0.16 }}
+              className="absolute inset-0 bg-[#0B0E13]/85"
               onClick={() => !saveLoading && setIsEditorOpen(false)}
             />
             <motion.div 
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative w-full max-w-2xl bg-surface border border-border-custom rounded-[2.5rem] shadow-2xl overflow-hidden"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 12 }}
+              transition={{ duration: 0.18 }}
+              className="relative w-full max-w-2xl bg-[#12161D] border border-[#1E242E] rounded-[8px] shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto"
             >
-              <div className="p-8 md:p-10">
-                <div className="flex items-center justify-between mb-8">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary">
-                      <Megaphone className="w-6 h-6" />
+              <div className="p-6 md:p-8">
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 bg-[#171D27] border border-[#1E242E] rounded-[6px] flex items-center justify-center text-[#3B82F6]">
+                      <Megaphone className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-display font-black text-foreground">
+                      <h3 className="text-[20px] font-display font-bold text-[#F5F7FA]">
                         {editingAd?.id ? 'Edit Advertisement' : 'New Campaign'}
                       </h3>
-                      <p className="text-foreground/40 text-xs">Define your sponsored content details.</p>
+                      <p className="text-[#9AA3AF] text-[13px]">Define your sponsored content details.</p>
                     </div>
                   </div>
                   <button 
                     onClick={() => setIsEditorOpen(false)}
-                    className="p-3 hover:bg-background rounded-2xl text-foreground/40 transition-colors"
+                    className="p-2 hover:bg-[#171D27] rounded-[6px] text-[#9AA3AF] hover:text-[#F5F7FA] transition-colors"
                   >
-                    <X className="w-6 h-6" />
+                    <X className="w-5 h-5" />
                   </button>
                 </div>
 
-                <form onSubmit={handleSave} className="space-y-8">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div className="space-y-2">
-                       <label className="text-[10px] uppercase font-black tracking-widest text-foreground/40 px-4">Campaign Name</label>
+                <form onSubmit={handleSave} className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div className="space-y-1.5">
+                       <label className="text-[13px] font-medium text-[#F5F7FA] block">Campaign Name</label>
                        <input 
                          required
                          value={editingAd?.name || ''} 
                          onChange={e => setEditingAd(prev => ({ ...prev, name: e.target.value }))}
-                         placeholder="e.g., Summer Blowout Banner"
-                         className="w-full bg-background border border-border-custom rounded-2xl p-5 text-foreground focus:border-primary/50 transition-colors shadow-inner"
+                         placeholder="e.g., Summer Campaign Banner"
+                         className="w-full min-h-[44px] bg-[#0B0E13] border border-[#1E242E] rounded-[6px] px-3.5 text-[14px] text-[#F5F7FA] focus:outline-none focus:border-[#3B82F6] transition-colors"
                        />
                     </div>
 
-                    <div className="space-y-2">
-                       <label className="text-[10px] uppercase font-black tracking-widest text-foreground/40 px-4">Environment</label>
+                    <div className="space-y-1.5">
+                       <label className="text-[13px] font-medium text-[#F5F7FA] block">Environment</label>
                        <select 
                          value={editingAd?.platform || 'web'} 
                          onChange={e => setEditingAd(prev => ({ ...prev, platform: e.target.value }))}
-                         className="w-full bg-background border border-border-custom rounded-2xl p-5 text-foreground focus:border-primary/50 transition-colors shadow-inner"
+                         className="w-full min-h-[44px] bg-[#0B0E13] border border-[#1E242E] rounded-[6px] px-3.5 text-[14px] text-[#F5F7FA] focus:outline-none focus:border-[#3B82F6] transition-colors"
                        >
                          <option value="web">Web Browser</option>
                          <option value="android">Android App</option>
@@ -357,35 +360,35 @@ export default function AdminAdManagement() {
                        </select>
                     </div>
 
-                    <div className="md:col-span-2 space-y-2">
-                       <label className="text-[10px] uppercase font-black tracking-widest text-foreground/40 px-4">Ad Unit ID / Placement Reference</label>
+                    <div className="md:col-span-2 space-y-1.5">
+                       <label className="text-[13px] font-medium text-[#F5F7FA] block">Ad Unit ID / Placement Reference</label>
                        <input 
                          value={editingAd?.ad_unit_id || ''} 
                          onChange={e => setEditingAd(prev => ({ ...prev, ad_unit_id: e.target.value }))}
                          placeholder="e.g., ca-pub-XXXXXX / banner_home_sidebar"
-                         className="w-full bg-background border border-border-custom rounded-2xl p-5 text-foreground focus:border-primary/50 transition-colors shadow-inner font-mono text-xs"
+                         className="w-full min-h-[44px] bg-[#0B0E13] border border-[#1E242E] rounded-[6px] px-3.5 text-[#F5F7FA] focus:outline-none focus:border-[#3B82F6] transition-colors font-mono text-[13px]"
                        />
                     </div>
 
-                    <div className="md:col-span-2 space-y-4">
-                       <label className="text-[10px] uppercase font-black tracking-widest text-foreground/40 px-4">Creative Asset</label>
+                    <div className="md:col-span-2 space-y-3">
+                       <label className="text-[13px] font-medium text-[#F5F7FA] block">Creative Asset</label>
                        <div 
-                         className="relative aspect-[16/5] rounded-3xl border-2 border-dashed border-border-custom flex flex-col items-center justify-center gap-3 group cursor-pointer hover:border-primary/30 transition-all bg-background/50 overflow-hidden"
+                         className="relative aspect-[16/5] rounded-[8px] border border-dashed border-[#1E242E] flex flex-col items-center justify-center gap-2 group cursor-pointer hover:border-[#3B82F6] transition-colors bg-[#0B0E13] overflow-hidden"
                          onClick={() => document.getElementById('ad-upload-input')?.click()}
                        >
                          {isUploading ? (
-                           <Loader2 className="w-8 h-8 text-primary animate-spin" />
+                           <Loader2 className="w-7 h-7 text-[#3B82F6] animate-spin" />
                          ) : editingAd?.image_url ? (
                            <>
                              <img src={editingAd.image_url} className="w-full h-full object-cover" />
-                             <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                <Camera className="w-8 h-8 text-white" />
+                             <div className="absolute inset-0 bg-[#0B0E13]/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                <Camera className="w-7 h-7 text-[#F5F7FA]" />
                              </div>
                            </>
                          ) : (
                            <>
-                             <Upload className="w-8 h-8 text-foreground/10" />
-                             <span className="text-[10px] font-black uppercase tracking-widest text-foreground/40">Upload Image</span>
+                             <Upload className="w-6 h-6 text-[#9AA3AF]" />
+                             <span className="text-[13px] font-medium text-[#9AA3AF]">Upload Image</span>
                            </>
                          )}
                          <input id="ad-upload-input" type="file" className="hidden" accept="image/*" onChange={handleFileUpload} />
@@ -393,36 +396,36 @@ export default function AdminAdManagement() {
                        <input 
                          value={editingAd?.image_url || ''} 
                          onChange={e => setEditingAd(prev => ({ ...prev, image_url: e.target.value }))}
-                         placeholder="Or paste external Image URL..."
-                         className="w-full bg-background border border-border-custom rounded-xl p-4 text-[10px] text-foreground/50 shadow-inner"
+                         placeholder="Or paste external image URL..."
+                         className="w-full min-h-[44px] bg-[#0B0E13] border border-[#1E242E] rounded-[6px] px-3.5 text-[13px] text-[#F5F7FA] focus:outline-none focus:border-[#3B82F6]"
                        />
                     </div>
 
-                    <div className="md:col-span-2 space-y-2">
-                       <label className="text-[10px] uppercase font-black tracking-widest text-foreground/40 px-4">Redirect Link</label>
+                    <div className="md:col-span-2 space-y-1.5">
+                       <label className="text-[13px] font-medium text-[#F5F7FA] block">Redirect Link</label>
                        <input 
                          value={editingAd?.target_url || ''} 
                          onChange={e => setEditingAd(prev => ({ ...prev, target_url: e.target.value }))}
                          placeholder="https://yourlink.com"
-                         className="w-full bg-background border border-border-custom rounded-2xl p-5 text-foreground focus:border-primary/50 transition-colors shadow-inner"
+                         className="w-full min-h-[44px] bg-[#0B0E13] border border-[#1E242E] rounded-[6px] px-3.5 text-[14px] text-[#F5F7FA] focus:outline-none focus:border-[#3B82F6] transition-colors"
                        />
                     </div>
                   </div>
 
-                  <div className="pt-4 flex gap-4">
+                  <div className="pt-2 flex gap-3">
                     <button 
                       type="button" 
                       onClick={() => setIsEditorOpen(false)}
-                      className="flex-1 py-5 rounded-2xl font-black uppercase tracking-widest text-[10px] text-foreground/40 hover:bg-background transition-colors border border-border-custom"
+                      className="flex-1 min-h-[44px] rounded-[6px] font-semibold text-[14px] text-[#9AA3AF] hover:text-[#F5F7FA] hover:border-[#3B82F6] transition-colors border border-[#1E242E] bg-[#171D27]"
                     >
                       Cancel
                     </button>
                     <button 
                       type="submit"
                       disabled={saveLoading}
-                      className="flex-[2] py-5 bg-primary text-white rounded-2xl font-black uppercase tracking-widest text-[10px] flex items-center justify-center gap-3 shadow-xl shadow-primary/20 hover:bg-primary/90 transition-colors disabled:opacity-50"
+                      className="flex-[2] min-h-[44px] bg-[#F5F7FA] text-[#0B0E13] rounded-[6px] font-semibold text-[14px] flex items-center justify-center gap-2 hover:bg-white transition-colors disabled:opacity-50"
                     >
-                      {saveLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <CheckCircle2 className="w-5 h-5" />}
+                      {saveLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
                       {editingAd?.id ? 'Update Campaign' : 'Launch Campaign'}
                     </button>
                   </div>

@@ -17,11 +17,11 @@ interface Message {
   };
 }
 
-export default function LiveChat({ 
-  eventId, 
-  onPresenceUpdate 
-}: { 
-  eventId: string; 
+export default function LiveChat({
+  eventId,
+  onPresenceUpdate
+}: {
+  eventId: string;
   onPresenceUpdate?: (count: number) => void;
 }) {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -51,7 +51,6 @@ export default function LiveChat({
       setUser(null);
     });
 
-    // Fetch initial messages
     const fetchMessages = async () => {
       try {
         const { data, error } = await supabase
@@ -72,12 +71,10 @@ export default function LiveChat({
 
     fetchMessages();
 
-    // Real-time subscription with Presence and Broadcast
     let channel: any;
 
     const setupChat = async () => {
       const channelName = `live-chat-${eventId}`;
-      
       channel = supabase.channel(channelName);
 
       channel
@@ -90,7 +87,6 @@ export default function LiveChat({
             filter: `post_id=eq.live_${eventId}`,
           },
           async (payload) => {
-            // Fetch the profile for the new message
             const { data: profile } = await supabase
               .from('profiles')
               .select('username, avatar_url')
@@ -103,10 +99,8 @@ export default function LiveChat({
             } as Message;
 
             setMessages((prev) => {
-              // Avoid duplicates
               if (prev.find(m => m.id === newMessage.id)) return prev;
               const next = [...prev, newMessage];
-              // Keep last 150 messages for performance
               return next.length > 150 ? next.slice(-150) : next;
             });
           }
@@ -114,7 +108,6 @@ export default function LiveChat({
         .on('broadcast', { event: 'reaction' }, ({ payload }) => {
           const id = Math.random().toString(36).substring(7);
           setReactions(prev => [...prev.slice(-15), { id, emoji: payload.emoji }]);
-          // Auto remove after animation
           setTimeout(() => {
             setReactions(prev => prev.filter(r => r.id !== id));
           }, 3000);
@@ -124,9 +117,6 @@ export default function LiveChat({
           const count = Object.keys(state).length;
           setPresenceCount(count || 1);
           onPresenceUpdate?.(count || 1);
-        })
-        .on('presence', { event: 'join' }, ({ key, newPresences }) => {
-          // You could show a small "User joined" toast here if desired
         })
         .subscribe(async (status: string) => {
           if (status === 'SUBSCRIBED' && channel) {
@@ -180,8 +170,7 @@ export default function LiveChat({
         event: 'reaction',
         payload: { emoji }
       });
-      
-      // Also show locally
+
       const id = Math.random().toString(36).substring(7);
       setReactions(prev => [...prev.slice(-15), { id, emoji }]);
       setTimeout(() => {
@@ -191,16 +180,16 @@ export default function LiveChat({
   };
 
   return (
-    <div className="flex flex-col h-[500px] lg:h-full glass rounded-3xl overflow-hidden border-border-custom relative">
+    <div className="flex flex-col h-[500px] lg:h-full bg-[#12161D] rounded-[8px] overflow-hidden border border-[#1E242E] relative">
       {/* Floating Reactions Layer */}
       <div className="absolute inset-0 pointer-events-none z-50 overflow-hidden">
         {reactions.map((r) => (
           <motion.div
             key={r.id}
             initial={{ y: 400, x: 200 + Math.random() * 100, opacity: 0, scale: 0.5 }}
-            animate={{ 
-              y: -100, 
-              x: 200 + Math.random() * 100 + (Math.random() - 0.5) * 100, 
+            animate={{
+              y: -100,
+              x: 200 + Math.random() * 100 + (Math.random() - 0.5) * 100,
               opacity: [0, 1, 1, 0],
               scale: [0.5, 1.2, 1, 0.8]
             }}
@@ -212,107 +201,110 @@ export default function LiveChat({
         ))}
       </div>
 
-      <div className="p-4 border-b border-border-custom flex justify-between items-center bg-surface-bright/50 shrink-0">
+      <div className="p-4 border-b border-[#1E242E] flex justify-between items-center bg-[#171D27] shrink-0">
         <div className="flex flex-col">
-          <h3 className="font-display font-bold text-foreground text-sm uppercase tracking-widest leading-none">Live Discussion</h3>
-          <div className="flex items-center space-x-1.5 mt-1">
-             <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-             <span className="text-[9px] text-text-muted font-black uppercase tracking-tighter">{presenceCount} Watching Live</span>
+          <h3 className="font-display font-semibold text-[#F5F7FA] text-[14px] leading-none">Live Chat</h3>
+          <div className="flex items-center gap-1.5 mt-1.5">
+            <span className="w-2 h-2 rounded-full bg-[#E10600]" />
+            <span className="text-[12px] text-[#9AA3AF] tabular-nums">{presenceCount} watching</span>
           </div>
         </div>
-        <div className="flex items-center space-x-2">
-          <span className="text-[10px] text-text-muted font-bold uppercase">{messages.length} Messages</span>
+        <div>
+          <span className="text-[12px] text-[#9AA3AF] tabular-nums">{messages.length} messages</span>
         </div>
       </div>
 
-      <div 
+      <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className="flex-grow overflow-y-auto p-4 space-y-4 scroll-smooth custom-scrollbar"
+        className="flex-grow overflow-y-auto p-4 space-y-4 scroll-smooth custom-scrollbar relative"
       >
         {messages.length === 0 && (
-          <div className="h-full flex flex-col items-center justify-center text-center p-8 space-y-4">
-            <div className="w-12 h-12 bg-foreground/5 rounded-full flex items-center justify-center">
-              <UserIcon className="w-6 h-6 text-foreground/20" />
+          <div className="h-full flex flex-col items-center justify-center text-center p-6 space-y-3">
+            <div className="w-10 h-10 bg-[#171D27] border border-[#1E242E] rounded-full flex items-center justify-center">
+              <UserIcon className="w-5 h-5 text-[#9AA3AF]" />
             </div>
-            <p className="text-text-muted text-sm italic">No messages yet. Be the first to start the conversation!</p>
+            <p className="text-[#9AA3AF] text-[14px]">No messages yet. Start the conversation.</p>
           </div>
         )}
-        
+
         {messages.map((msg) => (
-          <div key={msg.id} className="group animate-in fade-in slide-in-from-bottom-2 duration-300">
-            <div className={cn(
+          <div
+            key={msg.id}
+            className={cn(
               "flex flex-col space-y-1",
               msg.author_id === user?.id ? "items-end" : "items-start"
-            )}>
-              <div className="flex items-center space-x-2 mb-0.5">
-                <Link to={`/profile/${msg.profiles?.username}`} className="text-[10px] font-bold text-text-muted hover:text-primary transition-colors cursor-pointer">
-                  {msg.profiles?.username || 'User'}
-                </Link>
-                <span className="text-[8px] text-foreground/20 tracking-tighter uppercase">{format(new Date(msg.created_at), 'HH:mm')}</span>
-              </div>
-              <div className={cn(
-                "px-4 py-2.5 rounded-2xl text-sm max-w-[90%] break-words",
-                msg.author_id === user?.id 
-                  ? "bg-primary text-white rounded-tr-none shadow-lg shadow-primary/20" 
-                  : "bg-surface-bright text-foreground rounded-tl-none border border-border-custom shadow-sm"
-              )}>
-                {msg.content}
-              </div>
+            )}
+          >
+            <div className="flex items-center gap-2">
+              <Link to={`/profile/${msg.profiles?.username}`} className="text-[12px] font-medium text-[#9AA3AF] hover:text-[#3B82F6] transition-colors">
+                {msg.profiles?.username || 'User'}
+              </Link>
+              <span className="text-[11px] text-[#9AA3AF] tabular-nums">{format(new Date(msg.created_at), 'HH:mm')}</span>
+            </div>
+            <div
+              className={cn(
+                "px-3.5 py-2.5 rounded-[8px] text-[14px] max-w-[90%] break-words",
+                msg.author_id === user?.id
+                  ? "bg-[#3B82F6] text-white"
+                  : "bg-[#171D27] text-[#F5F7FA] border border-[#1E242E]"
+              )}
+            >
+              {msg.content}
             </div>
           </div>
         ))}
 
         {showScrollBottom && (
-          <button 
+          <button
             onClick={scrollToBottom}
-            className="fixed bottom-32 right-8 z-50 p-2 bg-primary text-white rounded-full shadow-lg animate-bounce"
+            aria-label="Scroll to latest messages"
+            className="sticky bottom-2 ml-auto block min-h-[36px] px-3 bg-[#171D27] border border-[#3B82F6] text-[#F5F7FA] rounded-[6px] text-[12px] font-medium"
           >
-            <Send className="w-4 h-4 rotate-90" />
+            Latest messages
           </button>
         )}
       </div>
 
-      {/* Shared Reactions Bar */}
-      <div className="px-4 py-2 bg-black/20 flex items-center justify-around border-t border-border-custom gap-2 shrink-0">
+      {/* Reactions Bar */}
+      <div className="px-3 py-2 bg-[#0B0E13] flex items-center justify-around border-t border-[#1E242E] gap-1 shrink-0">
         {['🔥', '❤️', '👏', '😂', '😮', '🙌'].map(emoji => (
           <button
             key={emoji}
             onClick={() => sendReaction(emoji)}
-            className="text-lg hover:scale-125 transition-transform active:scale-95 p-1"
+            className="text-base hover:bg-[#171D27] rounded-[6px] min-h-[36px] min-w-[36px] flex items-center justify-center transition-colors"
           >
             {emoji}
           </button>
         ))}
       </div>
 
-      <div className="p-4 bg-surface-bright/50 border-t border-border-custom shrink-0">
+      <div className="p-3 bg-[#171D27] border-t border-[#1E242E] shrink-0">
         {user ? (
-          <form onSubmit={sendMessage} className="relative">
+          <form onSubmit={sendMessage} className="flex items-center gap-2">
             <input
               type="text"
               value={newChat}
               onChange={(e) => setNewChat(e.target.value)}
-              placeholder="Type message..."
-              className="w-full bg-background border border-border-custom rounded-full px-5 py-3 text-sm focus:outline-none focus:border-primary/50 text-foreground placeholder-text-muted transition-all"
+              placeholder="Send a message..."
+              className="flex-1 min-h-[44px] bg-[#12161D] border border-[#1E242E] rounded-[6px] px-4 py-2 text-[14px] focus:outline-none focus:border-[#3B82F6] text-[#F5F7FA] placeholder-[#9AA3AF]"
             />
             <button
               type="submit"
               disabled={!newChat.trim()}
-              className="absolute right-1.5 top-1.5 w-9 h-9 bg-primary rounded-full flex items-center justify-center text-white disabled:opacity-50 disabled:grayscale transition-all active:scale-95 shadow-md"
+              aria-label="Send message"
+              className="min-h-[44px] min-w-[44px] bg-[#F5F7FA] hover:bg-white rounded-[6px] flex items-center justify-center text-[#0B0E13] disabled:opacity-50 transition-colors"
             >
               <Send className="w-4 h-4" />
             </button>
           </form>
         ) : (
-          <div className="text-center">
-            <Link 
-              to="/auth" 
-              className="inline-flex w-full items-center justify-center gap-2 px-6 py-3 bg-primary hover:bg-primary/90 text-white font-black uppercase text-[10px] tracking-widest rounded-full transition-all active:scale-95 shadow-lg shadow-primary/20"
-            >
-              <span>Login to join chat</span>
-            </Link>
-          </div>
+          <Link
+            to="/auth"
+            className="inline-flex w-full min-h-[44px] items-center justify-center px-5 bg-[#F5F7FA] hover:bg-white text-[#0B0E13] font-semibold text-[14px] rounded-[6px] transition-colors"
+          >
+            Sign in to join chat
+          </Link>
         )}
       </div>
     </div>

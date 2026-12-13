@@ -1,13 +1,27 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X, PlayCircle, Users, Briefcase, Info, Mail, LayoutDashboard, LogOut, User, Headset, Home as HomeIcon, DownloadCloud, Sun, Moon, Megaphone, Construction, Newspaper } from 'lucide-react';
+import {
+  X,
+  PlayCircle,
+  Briefcase,
+  Info,
+  Mail,
+  LayoutDashboard,
+  LogOut,
+  User,
+  Headset,
+  Home as HomeIcon,
+  DownloadCloud,
+  Megaphone,
+  Construction,
+  Newspaper,
+} from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { safeLocalStorage } from '@/lib/storage';
 import { cn } from '@/lib/utils';
 import FideTvLogo from '@/components/FideTvLogo';
 import NotificationTray from '@/components/NotificationTray';
-import TourGuide from './TourGuide';
 import LiveEventBanner from '@/components/LiveEventBanner';
 import PromotionPopup from '@/components/PromotionPopup';
 import FeaturedChannelPopup from '@/components/FeaturedChannelPopup';
@@ -15,33 +29,28 @@ import MobileBottomNav from '@/components/MobileBottomNav';
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [user, setUser] = useState<any>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [hasProfileSet, setHasProfileSet] = useState<boolean | null>(null);
   const [isStandalone, setIsStandalone] = useState(false);
   const [totalVisits, setTotalVisits] = useState<number>(18542);
   const [showEventBanner, setShowEventBanner] = useState(true);
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = safeLocalStorage.getItem('fidetv-theme');
-      if (saved === 'light' || saved === 'dark') return saved;
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    return 'dark';
-  });
   const [showComingSoon, setShowComingSoon] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
-    const standsAlone = window.matchMedia('(display-mode: standalone)').matches 
-      || (window.navigator as any).standalone 
-      || document.referrer.includes('android-app://');
+    const standsAlone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      (window.navigator as any).standalone ||
+      document.referrer.includes('android-app://');
     setIsStandalone(standsAlone);
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.documentElement.classList.add('dark');
+    safeLocalStorage.setItem('fidetv-theme', 'dark');
   }, []);
 
   useEffect(() => {
@@ -51,7 +60,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         const { count, error } = await supabase
           .from('site_visits')
           .select('*', { count: 'exact', head: true });
-        
+
         const localVisits = parseInt(safeLocalStorage.getItem('fidetv_local_visits') || '0', 10);
         if (!error && count !== null) {
           setTotalVisits(baseVisits + count + localVisits);
@@ -65,8 +74,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     };
 
     fetchVisitorCount();
-    
-    // Subscribe to real-time updates for site visits
+
     const visitChannel = supabase
       .channel('public-site-visits')
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'site_visits' }, () => {
@@ -81,7 +89,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           .select('*')
           .eq('key', 'enable_event_banner')
           .single();
-        
+
         if (!error && data) {
           setShowEventBanner(data.value !== 'false');
         }
@@ -97,21 +105,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    safeLocalStorage.setItem('fidetv-theme', theme);
-  }, [theme]);
+    supabase.auth
+      .getSession()
+      .then(({ data: { session } }) => {
+        setUser(session?.user ?? null);
+        if (session?.user) {
+          checkProfile(session.user.id, session.user.email);
+        }
+      })
+      .catch(() => {
+        setUser(null);
+      });
 
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
-      if (session?.user) {
-        checkProfile(session.user.id, session.user.email);
-      }
-    }).catch(() => {
-      setUser(null);
-    });
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null);
       if (session?.user) {
         checkProfile(session.user.id, session.user.email);
@@ -126,39 +134,53 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // Separate effect for path-based profile checking and mobile menu auto-close
   useEffect(() => {
     setIsMenuOpen(false);
     if (user) {
-      // Small delay to ensure session is fully processed
       checkProfile(user.id, user.email);
     }
   }, [location.pathname, user]);
 
   const checkProfile = async (userId: string, email?: string) => {
-    // Only check if not on public paths
-    const publicPaths = ['/', '/news', '/auth', '/onboarding', '/policies', '/about', '/contact', '/services', '/admin', '/profile', '/download', '/advertise', '/spaces', '/community', '/content'];
-    const isPublicPath = publicPaths.some(path => location.pathname === path || (path !== '/' && (location.pathname.startsWith(path) || location.pathname.startsWith('/news'))));
-    
-    // Update Admin status always if it's the admin email
+    const publicPaths = [
+      '/',
+      '/news',
+      '/auth',
+      '/onboarding',
+      '/policies',
+      '/about',
+      '/contact',
+      '/services',
+      '/admin',
+      '/profile',
+      '/download',
+      '/advertise',
+      '/spaces',
+      '/community',
+      '/content',
+    ];
+    const isPublicPath = publicPaths.some(
+      (path) =>
+        location.pathname === path ||
+        (path !== '/' && (location.pathname.startsWith(path) || location.pathname.startsWith('/news')))
+    );
+
     if (email === 'fidetvonline@gmail.com') setIsAdmin(true);
 
-    // If we already know the profile state and it's a public path, don't re-check everything
     if (hasProfileSet !== null && isPublicPath) {
       return;
     }
 
-    const { data, error } = await supabase
+    const { data } = await supabase
       .from('profiles')
       .select('username, role')
       .eq('id', userId)
       .single();
-      
+
     if (data?.role === 'blogger' || data?.role === 'admin') {
       setIsAdmin(true);
     }
 
-    // If we found a username, remember it
     if (data?.username) {
       setHasProfileSet(true);
     } else {
@@ -171,22 +193,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     navigate('/');
   };
 
-  const toggleTheme = () => {
-    setTheme(prev => prev === 'light' ? 'dark' : 'light');
-  };
-
-  const handleNavClick = (e: React.MouseEvent, link: any) => {
-    setIsMenuOpen(false);
-  };
-
   const navLinks = [
     { name: 'Home', path: '/', icon: HomeIcon },
-    { name: 'Live', path: '/live', icon: PlayCircle, id: 'nav-live' },
-    { name: 'Content', path: '/content', icon: LayoutDashboard, id: 'nav-content' },
+    { name: 'Live TV', path: '/live', icon: PlayCircle, id: 'nav-live' },
     { name: 'News', path: '/news', icon: Newspaper },
     { name: 'Services', path: '/services', icon: Briefcase },
-    { name: 'Fidesave', path: '/fidesave', icon: DownloadCloud },
     { name: 'Advertise', path: '/advertise', icon: Megaphone },
+    { name: 'Content', path: '/content', icon: LayoutDashboard, id: 'nav-content' },
+    { name: 'Fidesave', path: '/fidesave', icon: DownloadCloud },
     { name: 'About', path: '/about', icon: Info },
     { name: 'Contact', path: '/contact', icon: Mail },
   ];
@@ -196,113 +210,131 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground overflow-x-clip selection:bg-primary/30">
+    <div className="min-h-screen flex flex-col bg-[#0B0E13] text-[#F5F7FA] overflow-x-clip selection:bg-[#3B82F6]/30">
       <PromotionPopup />
       <FeaturedChannelPopup />
-      {/* <TourGuide /> */}
-      <nav className={cn(
-        "fixed top-0 left-0 right-0 transition-all duration-500",
-        isMenuOpen ? "z-[99999]" : "z-[1000]",
-        isScrolled 
-          ? "bg-background backdrop-blur-md border-b border-border-custom py-2 shadow-2xl" 
-          : "bg-background backdrop-blur-md border-b border-border-custom py-4"
-      )}>
+
+      <header
+        className={cn(
+          'sticky top-0 left-0 right-0 bg-[#0B0E13] border-b border-[#1E242E]',
+          isMenuOpen ? 'z-[99999]' : 'z-[1000]'
+        )}
+      >
         {location.pathname !== '/live' && showEventBanner && <LiveEventBanner />}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-20 items-center">
-            <Link to="/" className="flex items-center group mr-8 shrink-0 gap-3">
-              <div className="w-10 h-10 text-foreground flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+          <div className="flex justify-between h-16 items-center gap-4">
+            <Link to="/" className="flex items-center shrink-0 gap-2.5 text-[#F5F7FA] focus-visible:outline-2 focus-visible:outline-[#3B82F6] rounded-[6px]">
+              <span className="w-8 h-8 flex items-center justify-center">
                 <FideTvLogo className="w-full h-full" />
-              </div>
-              <span className="font-display font-black text-2xl tracking-tighter text-foreground hidden sm:block">
-                FideTv
+              </span>
+              <span className="font-display font-bold text-xl tracking-tight text-[#F5F7FA]">
+                FideTV
               </span>
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-6">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  id={link.id}
-                  to={link.path}
-                  className={cn(
-                    "text-xs font-bold uppercase tracking-widest transition-colors duration-200 hover:text-primary relative py-2",
-                    location.pathname === link.path ? "text-primary" : "text-foreground/70"
-                  )}
-                >
-                  {link.name}
-                </Link>
-              ))}
+            <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-4 xl:gap-5">
+              {navLinks.map((link) => {
+                const isActive =
+                  location.pathname === link.path ||
+                  (link.path !== '/' && location.pathname.startsWith(link.path));
+                return (
+                  <Link
+                    key={link.path}
+                    id={link.id}
+                    to={link.path}
+                    className={cn(
+                      'text-sm font-medium transition-colors duration-150 ease-out py-2 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#3B82F6] rounded-[4px]',
+                      isActive ? 'text-[#3B82F6]' : 'text-[#9AA3AF] hover:text-[#F5F7FA]'
+                    )}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
+            </nav>
 
+            {/* Desktop Right Actions */}
+            <div className="hidden lg:flex items-center gap-2 shrink-0">
               {!isStandalone && (
                 <Link
                   to="/download"
-                  className="p-2 text-text-muted hover:text-primary transition-colors"
+                  aria-label="Download App"
+                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[#9AA3AF] hover:text-[#3B82F6] rounded-[6px] transition-colors duration-150 ease-out"
                 >
                   <DownloadCloud className="w-5 h-5" />
                 </Link>
               )}
 
-              <button
-                onClick={toggleTheme}
-                className="p-2 hover:bg-surface-bright rounded-full transition-colors text-foreground"
-                title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-              >
-                {theme === 'light' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
-              </button>
-
               {user ? (
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center gap-2">
                   <NotificationTray />
-                  <Link to="/profile" className="p-2 hover:bg-foreground/5 rounded-full transition-colors">
-                    <User className="w-5 h-5 text-foreground/40" />
+                  <Link
+                    to="/profile"
+                    aria-label="Profile"
+                    className="w-10 h-10 rounded-full bg-[#171D27] border border-[#1E242E] flex items-center justify-center overflow-hidden hover:border-[#3B82F6] transition-colors duration-150 ease-out"
+                  >
+                    {user.user_metadata?.avatar_url ? (
+                      <img src={user.user_metadata.avatar_url} alt="Profile" className="w-full h-full object-cover" />
+                    ) : (
+                      <User className="w-4 h-4 text-[#9AA3AF]" />
+                    )}
                   </Link>
                   <button
+                    type="button"
                     onClick={handleSignOut}
-                    className="p-2 hover:bg-foreground/5 rounded-full transition-colors text-foreground/40"
+                    aria-label="Sign Out"
+                    className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[6px] text-[#9AA3AF] hover:text-[#F5F7FA] hover:bg-[#171D27] transition-colors duration-150 ease-out"
                   >
-                    <LogOut className="w-5 h-5" />
+                    <LogOut className="w-4 h-4" />
                   </button>
                 </div>
               ) : (
                 <Link
                   to="/auth"
-                  className="px-5 py-2 bg-primary text-white text-xs font-bold rounded-full hover:bg-primary/90 transition-all shadow-lg"
+                  className="min-h-[44px] px-4 inline-flex items-center justify-center bg-[#F5F7FA] text-[#0B0E13] hover:bg-[#E5E7EB] text-sm font-semibold rounded-[6px] transition-colors duration-150 ease-out"
                 >
                   Sign In
                 </Link>
               )}
             </div>
 
-            {/* Mobile Actions - Simplified top nav for mobile */}
-            <div className="md:hidden flex items-center gap-2">
-              <button
-                onClick={toggleTheme}
-                className="p-2.5 bg-surface rounded-2xl text-foreground border border-border-custom shadow-sm active:scale-95 transition-all"
-                title="Toggle Theme"
-              >
-                {theme === 'light' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
-              </button>
+            {/* Mobile / Tablet Actions */}
+            <div className="lg:hidden flex items-center gap-2">
               {user ? (
-                <Link to="/profile" className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/20 overflow-hidden shadow-sm active:scale-95 transition-all">
+                <Link
+                  to="/profile"
+                  aria-label="Profile"
+                  className="w-10 h-10 rounded-full bg-[#171D27] border border-[#1E242E] flex items-center justify-center overflow-hidden"
+                >
                   {user.user_metadata?.avatar_url ? (
                     <img src={user.user_metadata.avatar_url} alt="Profile" className="w-full h-full object-cover" />
                   ) : (
-                    <User className="w-5 h-5 text-primary" />
+                    <User className="w-4 h-4 text-[#9AA3AF]" />
                   )}
                 </Link>
               ) : (
-                <Link to="/auth" className="px-4 py-2 bg-primary text-white text-xs font-bold rounded-2xl shadow-lg active:scale-95 transition-all">
+                <Link
+                  to="/auth"
+                  className="min-h-[44px] px-4 inline-flex items-center justify-center bg-[#F5F7FA] text-[#0B0E13] text-sm font-semibold rounded-[6px]"
+                >
                   Sign In
                 </Link>
               )}
+              <button
+                type="button"
+                onClick={() => setIsMenuOpen(true)}
+                aria-label="Open navigation menu"
+                className="inline-flex lg:hidden min-h-[44px] px-3.5 items-center justify-center bg-[#12161D] border border-[#1E242E] hover:border-[#3B82F6] text-sm font-medium text-[#F5F7FA] rounded-[6px] transition-colors duration-150"
+              >
+                Menu
+              </button>
             </div>
           </div>
         </div>
-      </nav>
+      </header>
 
-      {/* Mobile Menu Overlay - Refined as a Modern Side Sheet */}
+      {/* Mobile Menu Drawer */}
       <AnimatePresence>
         {isMenuOpen && (
           <>
@@ -310,126 +342,103 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.15, ease: 'easeOut' }}
               onClick={() => setIsMenuOpen(false)}
-              className="fixed inset-0 z-[9990] bg-black/60 backdrop-blur-sm md:hidden"
+              className="fixed inset-0 z-[9990] bg-black/70 lg:hidden"
             />
             <motion.div
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 bottom-0 w-[85%] max-w-[400px] z-[9999] bg-background border-l border-border-custom md:hidden shadow-[-20px_0_40px_rgba(0,0,0,0.5)] flex flex-col"
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              className="fixed top-0 right-0 bottom-0 w-[85%] max-w-[360px] z-[9999] bg-[#12161D] border-l border-[#1E242E] lg:hidden flex flex-col"
             >
-              <div className="p-8 flex items-center justify-between border-b border-border-custom bg-surface/50 backdrop-blur-md">
-                <div className="flex items-center gap-3">
-                  <FideTvLogo className="w-8 h-8" />
-                  <span className="font-display font-black text-xl">FideTV Menu</span>
+              <div className="px-6 h-16 flex items-center justify-between border-b border-[#1E242E]">
+                <div className="flex items-center gap-2.5">
+                  <FideTvLogo className="w-6 h-6 text-[#F5F7FA]" />
+                  <span className="font-display font-semibold text-base text-[#F5F7FA]">FideTV</span>
                 </div>
-                <button 
+                <button
+                  type="button"
                   onClick={() => setIsMenuOpen(false)}
-                  className="p-3 bg-foreground/5 rounded-2xl text-foreground hover:bg-foreground/10 transition-all active:scale-90"
+                  aria-label="Close Menu"
+                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-[6px] bg-[#171D27] border border-[#1E242E] text-[#F5F7FA]"
                 >
-                  <X className="w-6 h-6" />
+                  <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <nav className="flex-grow overflow-y-auto p-6 space-y-2">
-                <div className="pb-4 mb-4 border-b border-border-custom">
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-primary mb-4 px-2">Core Destinations</p>
-                  <div className="grid grid-cols-1 gap-1">
-                    {navLinks.slice(0, 5).map((link) => (
-                      <Link
-                        key={link.path}
-                        to={link.path}
-                        onClick={() => setIsMenuOpen(false)}
-                        className={cn(
-                          "flex items-center gap-4 p-4 rounded-2xl font-bold transition-all active:scale-95",
-                          location.pathname === link.path 
-                            ? "bg-primary text-white shadow-lg shadow-primary/20" 
-                            : "text-foreground/70 hover:bg-surface hover:text-foreground"
-                        )}
-                      >
-                        {link.icon && <link.icon className={cn("w-5 h-5", location.pathname === link.path ? "text-white" : "text-primary")} />}
-                        <span className="text-lg tracking-tight">{link.name}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-
+              <nav aria-label="Drawer navigation" className="flex-grow overflow-y-auto p-5 space-y-6">
                 <div className="space-y-1">
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-text-muted mb-4 px-2">More Options</p>
-                  <div className="grid grid-cols-2 gap-2">
-                    {navLinks.slice(5).map((link) => (
+                  {navLinks.map((link) => {
+                    const isActive = location.pathname === link.path;
+                    return (
                       <Link
                         key={link.path}
                         to={link.path}
                         onClick={() => setIsMenuOpen(false)}
                         className={cn(
-                          "flex flex-col gap-3 p-4 rounded-2xl border border-border-custom transition-all active:scale-95",
-                          location.pathname === link.path 
-                            ? "bg-surface text-primary border-primary/30" 
-                            : "bg-surface/30 text-foreground/70 hover:bg-surface hover:text-foreground"
+                          'flex items-center gap-3 px-4 min-h-[44px] rounded-[6px] text-sm font-semibold transition-colors duration-150 ease-out',
+                          isActive
+                            ? 'bg-[#171D27] text-[#3B82F6] border border-[#1E242E]'
+                            : 'text-[#9AA3AF] hover:bg-[#171D27] hover:text-[#F5F7FA]'
                         )}
                       >
-                        {link.icon && <link.icon className="w-5 h-5 text-primary" />}
-                        <span className="text-sm font-bold truncate">{link.name}</span>
+                        {link.icon && <link.icon className="w-4 h-4 shrink-0" />}
+                        <span>{link.name}</span>
                       </Link>
-                    ))}
-                  </div>
+                    );
+                  })}
                 </div>
 
-                <div className="pt-8 space-y-4">
+                <div className="pt-4 border-t border-[#1E242E] space-y-2">
                   {!isStandalone && (
                     <Link
                       to="/download"
                       onClick={() => setIsMenuOpen(false)}
-                      className="flex items-center gap-4 p-4 rounded-2xl bg-surface-bright border border-border-custom text-foreground/70 font-bold"
+                      className="flex items-center gap-3 px-4 min-h-[44px] rounded-[6px] bg-[#171D27] border border-[#1E242E] text-sm font-medium text-[#F5F7FA]"
                     >
-                      <DownloadCloud className="w-6 h-6 text-primary" />
-                      <span>Professional App</span>
+                      <DownloadCloud className="w-4 h-4 text-[#3B82F6]" />
+                      <span>Download App</span>
                     </Link>
                   )}
-                  
+
                   {user ? (
-                    <div className="grid grid-cols-1 gap-2 pt-4">
+                    <div className="space-y-2">
                       <Link
                         to="/profile"
                         onClick={() => setIsMenuOpen(false)}
-                        className="flex items-center gap-4 p-4 rounded-2xl bg-surface border border-border-custom text-foreground/70 font-bold"
+                        className="flex items-center gap-3 px-4 min-h-[44px] rounded-[6px] bg-[#171D27] border border-[#1E242E] text-sm font-medium text-[#F5F7FA]"
                       >
-                        <User className="w-6 h-6 text-primary" />
-                        My Account
+                        <User className="w-4 h-4 text-[#3B82F6]" />
+                        <span>My Account</span>
                       </Link>
                       <button
+                        type="button"
                         onClick={() => {
                           handleSignOut();
                           setIsMenuOpen(false);
                         }}
-                        className="flex items-center gap-4 p-4 rounded-2xl bg-red-500/10 text-red-500 font-bold border border-red-500/20"
+                        className="w-full flex items-center gap-3 px-4 min-h-[44px] rounded-[6px] bg-[#171D27] border border-[#1E242E] text-sm font-medium text-[#E10600]"
                       >
-                        <LogOut className="w-6 h-6" />
-                        Sign Out
+                        <LogOut className="w-4 h-4" />
+                        <span>Sign Out</span>
                       </button>
                     </div>
                   ) : (
-                    <div className="pt-4">
-                      <Link
-                        to="/auth"
-                        onClick={() => setIsMenuOpen(false)}
-                        className="block w-full py-5 bg-primary text-white font-black uppercase tracking-widest rounded-[2rem] text-center shadow-2xl shadow-primary/30 active:scale-95 transition-all"
-                      >
-                        Join FideTV Studio
-                      </Link>
-                    </div>
+                    <Link
+                      to="/auth"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="w-full min-h-[44px] inline-flex items-center justify-center bg-[#F5F7FA] text-[#0B0E13] font-semibold text-sm rounded-[6px]"
+                    >
+                      Sign In
+                    </Link>
                   )}
                 </div>
               </nav>
 
-              <div className="p-8 border-t border-border-custom bg-surface/30">
-                <div className="flex items-center justify-center gap-2 opacity-50">
-                  <FideTvLogo className="w-4 h-4" />
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em]">&copy; 2026 FideTV Official</p>
-                </div>
+              <div className="px-6 py-4 border-t border-[#1E242E] text-xs text-[#9AA3AF]">
+                &copy; {new Date().getFullYear()} FideTV Media
               </div>
             </motion.div>
           </>
@@ -438,121 +447,191 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       <MobileBottomNav onActionClick={() => setIsMenuOpen(true)} />
 
-      <main className={cn(
-        "flex-grow pt-[88px] lg:pt-[88px] pb-[80px] md:pb-0", 
-        location.pathname === '/live' && "pt-[80px] lg:pt-[80px]"
-      )}>
+      <main className="flex-grow pb-16 md:pb-0">
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15, ease: 'easeOut' }}
           >
             {children}
           </motion.div>
         </AnimatePresence>
       </main>
 
-      {location.pathname !== '/messages' && location.pathname !== '/live-chat' && !location.pathname.startsWith('/community') && (
-        <footer className="bg-surface border-t border-border-custom py-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-              <div className="space-y-4">
-                <div className="flex items-center space-x-2 cursor-default group">
-                  <div className="w-8 h-8 text-foreground flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                    <FideTvLogo className="w-full h-full" />
+      {location.pathname !== '/messages' &&
+        location.pathname !== '/live-chat' &&
+        !location.pathname.startsWith('/community') && (
+          <footer className="bg-[#12161D] border-t border-[#1E242E] py-12 md:py-[72px]">
+            <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-7 h-7 text-[#F5F7FA] flex items-center justify-center">
+                      <FideTvLogo className="w-full h-full" />
+                    </div>
+                    <span className="font-display font-bold text-lg text-[#F5F7FA]">FideTV</span>
                   </div>
-                  <span className="font-display font-bold text-xl text-foreground">FideTv</span>
+                  <p className="text-[#9AA3AF] text-sm leading-relaxed">
+                    Digital broadcasting network and creative production studio headquartered in Uyo, Akwa Ibom, Nigeria.
+                  </p>
+                  <div className="text-xs text-[#9AA3AF] space-y-1">
+                    <div>CAC Registered · BN 3647744</div>
+                    <div>SMEDAN Certified · SUIN28515358</div>
+                  </div>
                 </div>
-                <p className="text-foreground/60 text-sm leading-relaxed italic">
-                  Empowering creativity through digital media. Dynamic live streaming, professional content delivery, and interactive media hub.
-                </p>
-              </div>
-              
-              <div>
-                <h4 className="font-display font-bold text-sm uppercase tracking-widest text-primary mb-6">Explore</h4>
-                <ul className="space-y-3 text-sm text-foreground/60">
-                  <li><Link to="/live" className="hover:text-primary transition-colors">Live Events</Link></li>
-                  <li><Link to="/content" className="hover:text-primary transition-colors">Content Hub</Link></li>
-                  <li><Link to="/news" className="hover:text-primary transition-colors">FideTV News</Link></li>
-                  <li><Link to="/fidesave" className="hover:text-primary transition-colors">Fidesave Downloader</Link></li>
-                  <li><Link to="/advertise" className="hover:text-primary transition-colors">Advertise with Us</Link></li>
-                  <li><Link to="/portfolio" className="hover:text-primary transition-colors">Production Portfolio</Link></li>
-                </ul>
-              </div>
 
-              {!isStandalone && (
                 <div>
-                  <h4 className="font-display font-bold text-sm uppercase tracking-widest text-primary mb-6">Resources</h4>
-                  <ul className="space-y-3 text-sm text-foreground/60">
-                    <li><Link to="/services" className="hover:text-primary transition-colors">Services</Link></li>
-                    <li><Link to="/download" className="hover:text-primary transition-colors">Download App</Link></li>
-                    <li><Link to="/download" className="hover:text-primary transition-colors">FAQ</Link></li>
+                  <h4 className="font-display font-semibold text-sm text-[#F5F7FA] mb-4">Broadcast & Media</h4>
+                  <ul className="space-y-2.5 text-sm text-[#9AA3AF]">
+                    <li>
+                      <Link to="/live" className="hover:text-[#3B82F6] transition-colors duration-150">
+                        Live Channels
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/content" className="hover:text-[#3B82F6] transition-colors duration-150">
+                        Featured Work
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/news" className="hover:text-[#3B82F6] transition-colors duration-150">
+                        Latest News
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/fidesave" className="hover:text-[#3B82F6] transition-colors duration-150">
+                        Fidesave Downloader
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/advertise" className="hover:text-[#3B82F6] transition-colors duration-150">
+                        Advertise
+                      </Link>
+                    </li>
                   </ul>
                 </div>
-              )}
 
-              <div>
-                <h4 className="font-display font-bold text-sm uppercase tracking-widest text-primary mb-6">Connect</h4>
-                <ul className="space-y-3 text-sm text-foreground/60">
-                  <li><a href="https://youtube.com/@fidetvmedia?si=JkdixDjpkGPah9ay" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">YouTube Channel</a></li>
-                  <li><a href="mailto:fidetvonline@gmail.com" className="hover:text-primary transition-colors">fidetvonline@gmail.com</a></li>
-                  <li><a href="https://wa.me/2348124323608" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">WhatsApp: 08124323608</a></li>
-                  <li><a href="tel:08124323608" className="hover:text-primary transition-colors">Call: 08124323608</a></li>
-                  <li><Link to="/contact" className="hover:text-primary transition-colors">Community Links</Link></li>
-                </ul>
-              </div>
-            </div>
-            
-            <div className="mt-12 pt-8 border-t border-border-custom flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-              <div className="flex flex-col md:flex-row md:items-center gap-4">
-                <p className="text-foreground/40 text-[10px] uppercase font-bold tracking-widest text-center md:text-left">
-                  &copy; {new Date().getFullYear()} Fidetvmedia Creative Platform. All rights reserved.
-                </p>
-                <div className="flex items-center justify-center gap-2 bg-background/50 border border-border-custom px-4 py-1.5 rounded-full shadow-inner select-none w-fit mx-auto md:mx-0">
-                  <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse shrink-0" />
-                  <span className="text-foreground/50 text-[10px] font-mono tracking-wider font-bold">VISITS: </span>
-                  <span className="text-primary font-mono text-[10px] font-black">{totalVisits.toLocaleString()}</span>
+                {!isStandalone && (
+                  <div>
+                    <h4 className="font-display font-semibold text-sm text-[#F5F7FA] mb-4">Company</h4>
+                    <ul className="space-y-2.5 text-sm text-[#9AA3AF]">
+                      <li>
+                        <Link to="/services" className="hover:text-[#3B82F6] transition-colors duration-150">
+                          Agency Services
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/about" className="hover:text-[#3B82F6] transition-colors duration-150">
+                          About FideTV
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/booking" className="hover:text-[#3B82F6] transition-colors duration-150">
+                          Book Production
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/download" className="hover:text-[#3B82F6] transition-colors duration-150">
+                          Download App
+                        </Link>
+                      </li>
+                    </ul>
+                  </div>
+                )}
+
+                <div>
+                  <h4 className="font-display font-semibold text-sm text-[#F5F7FA] mb-4">Contact</h4>
+                  <ul className="space-y-2.5 text-sm text-[#9AA3AF]">
+                    <li>Uyo, Akwa Ibom, Nigeria</li>
+                    <li>
+                      <a href="mailto:fidetvonline@gmail.com" className="hover:text-[#3B82F6] transition-colors duration-150">
+                        fidetvonline@gmail.com
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://wa.me/2348124323608"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-[#3B82F6] transition-colors duration-150"
+                      >
+                        WhatsApp: +234 812 432 3608
+                      </a>
+                    </li>
+                    <li>
+                      <a href="tel:+2348124323608" className="hover:text-[#3B82F6] transition-colors duration-150">
+                        Phone: 08124323608
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="https://youtube.com/@fidetvmedia?si=JkdixDjpkGPah9ay"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-[#3B82F6] transition-colors duration-150"
+                      >
+                        YouTube Channel
+                      </a>
+                    </li>
+                  </ul>
                 </div>
               </div>
-              <div className="flex space-x-6 text-[10px] text-foreground/40 uppercase font-bold tracking-widest">
-                <Link to="/profile" className="hover:text-primary transition-colors flex items-center gap-2">
-                  <Headset className="w-3 h-3" />
-                  Support
-                </Link>
-                <Link to="/policies" className="hover:text-primary transition-colors">Privacy</Link>
-                <Link to="/policies" className="hover:text-primary transition-colors">Terms</Link>
-                <button 
-                  onClick={() => {
-                    safeLocalStorage.removeItem('fidetv-tour-seen');
-                    window.location.reload();
-                  }}
-                  className="hover:text-primary transition-colors cursor-pointer"
-                >
-                  Restart Tour
-                </button>
+
+              <div className="mt-10 pt-6 border-t border-[#1E242E] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div className="flex flex-wrap items-center gap-4">
+                  <p className="text-xs text-[#9AA3AF]">
+                    &copy; {new Date().getFullYear()} FideTV Media. Akwa Ibom, Nigeria.
+                  </p>
+                  <div className="px-2.5 py-1 bg-[#171D27] border border-[#1E242E] rounded-[6px] text-xs font-mono text-[#9AA3AF] tabular-nums">
+                    Visits: <span className="text-[#F5F7FA] font-medium">{totalVisits.toLocaleString()}</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-5 text-xs text-[#9AA3AF]">
+                  <Link to="/profile" className="hover:text-[#3B82F6] transition-colors duration-150 inline-flex items-center gap-1.5">
+                    <Headset className="w-3.5 h-3.5" />
+                    Support
+                  </Link>
+                  <Link to="/policies" className="hover:text-[#3B82F6] transition-colors duration-150">
+                    Privacy
+                  </Link>
+                  <Link to="/policies" className="hover:text-[#3B82F6] transition-colors duration-150">
+                    Terms
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
-        </footer>
-      )}
-      {/* Coming Soon Modal */}
+          </footer>
+        )}
+
       <AnimatePresence>
         {showComingSoon && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100000] bg-background/80 backdrop-blur-sm flex items-center justify-center p-4"
+            transition={{ duration: 0.15, ease: 'easeOut' }}
+            className="fixed inset-0 z-[100000] bg-black/75 flex items-center justify-center p-4"
             onClick={() => setShowComingSoon(false)}
           >
-            <div className="bg-surface border border-border-custom p-8 rounded-3xl max-w-sm text-center shadow-2xl" onClick={e => e.stopPropagation()}>
-              <Construction className="w-12 h-12 text-primary mx-auto mb-6" />
-              <h2 className="text-2xl font-display font-black text-foreground mb-2">Coming Soon</h2>
-              <p className="text-foreground/60 mb-6 font-medium">We're working hard on these updates. Check back soon!</p>
-              <button onClick={() => setShowComingSoon(false)} className="w-full py-3 bg-primary text-white font-bold rounded-xl">Got it</button>
+            <div
+              className="bg-[#12161D] border border-[#1E242E] p-6 rounded-[8px] max-w-sm w-full text-left shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Construction className="w-8 h-8 text-[#3B82F6] mb-4" />
+              <h2 className="text-xl font-display font-semibold text-[#F5F7FA] mb-2">Coming Soon</h2>
+              <p className="text-sm text-[#9AA3AF] mb-6">
+                This update is currently in production. Check back shortly.
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowComingSoon(false)}
+                className="w-full min-h-[44px] bg-[#F5F7FA] text-[#0B0E13] font-semibold text-sm rounded-[6px]"
+              >
+                Close
+              </button>
             </div>
           </motion.div>
         )}

@@ -3,16 +3,22 @@
 
 User-agent: Googlebot
 Allow: /
-Allow: /news/
-Allow: /news
 Allow: /live
-Allow: /content
+Allow: /news
+Allow: /news/
 Allow: /services
+Allow: /advertise
 Allow: /about
 Allow: /contact
+Allow: /content
 Allow: /broadcast-hub
 Allow: /fidesave
 Allow: /downloader
+Allow: /booking
+Allow: /partner
+Allow: /download
+Allow: /policies
+Allow: /og-share.jpg
 Disallow: /admin
 Disallow: /api/
 Disallow: /debug
@@ -27,6 +33,7 @@ Disallow: /api/
 User-agent: Googlebot-Image
 Allow: /
 Allow: /icon.svg
+Allow: /og-share.jpg
 
 User-agent: *
 Allow: /

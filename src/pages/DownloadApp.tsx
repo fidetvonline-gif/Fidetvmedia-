@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Download, Smartphone, Apple, Play, CheckCircle2, ChevronRight, HelpCircle, Copy, Check, History, Loader2, Star, AlertTriangle, X, Quote, ChevronLeft, Share2, MessageCircle, Twitter, Facebook, UserCheck } from 'lucide-react';
+import { Download, Smartphone, Apple, Play, CheckCircle2, ChevronRight, HelpCircle, Copy, Check, History, Star, AlertTriangle, X, Quote, ChevronLeft, Share2, MessageCircle, Twitter, Facebook, UserCheck } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/lib/supabase';
 import { safeSessionStorage } from '@/lib/storage';
+import { SEO } from '@/components/SEO';
 
 export default function DownloadApp() {
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
@@ -62,14 +62,13 @@ export default function DownloadApp() {
       changes: [
         'Official PWA rollout for Android and iOS devices worldwide.',
         'Offline mode: Save news and articles for reading without data.',
-        'Visual Overhaul: Implemented the new Cosmic Slate design language.',
+        'Visual Overhaul: Updated dark broadcast layout and typography.',
         'Enhanced security: Biometric login support for profile access.'
       ]
     }
   ]);
 
   useEffect(() => {
-    // Force play for both videos if needed
     const playVideos = async () => {
       try {
         if (videoRef1.current) await videoRef1.current.play();
@@ -86,32 +85,31 @@ export default function DownloadApp() {
   useEffect(() => {
     const fetchReviews = async () => {
       try {
-        const { data, error } = await supabase
+        const { data } = await supabase
           .from('reviews')
           .select('*')
           .order('created_at', { ascending: false });
-        
+
         if (data && data.length > 0) {
           setReviews(data);
         } else {
-          // Fallback static reviews if DB is empty
           setReviews([
             {
               user_name: "Sarah Jensen",
               rating: 5,
-              comment: "FideTV has completely changed how I watch live sports. The stream quality is unmatched!",
+              comment: "FideTV keeps live sports and news accessible wherever I am. Playback starts right away.",
               user_avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop"
             },
             {
               user_name: "Michael Chen",
               rating: 5,
-              comment: "The PWA installation was so simple. No need to clear space for a massive app download.",
+              comment: "Installing the web app took seconds and did not require clearing phone storage.",
               user_avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop"
             },
             {
               user_name: "Amina Okoro",
               rating: 4,
-              comment: "Love the community chat feature. It makes watching live events so much more interactive!",
+              comment: "Live channels, Akwa Ibom coverage, and regional updates all load cleanly in one place.",
               user_avatar: "https://images.unsplash.com/photo-1531123897727-8f129e16fd3c?w=100&h=100&fit=crop"
             }
           ]);
@@ -130,7 +128,6 @@ export default function DownloadApp() {
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
 
-    // Check Service Worker status
     if ('serviceWorker' in navigator) {
       setSwStatus('loading');
       navigator.serviceWorker.ready.then(() => {
@@ -140,35 +137,31 @@ export default function DownloadApp() {
       });
     }
 
-    // Fetch total downloads from site_settings or mock if missing
     const fetchDownloads = async () => {
       try {
         const refId = safeSessionStorage.getItem('fidetv_referral');
         if (refId) {
-          // Check if it's a UUID or a username
           const { data: refProfile } = await supabase
             .from('profiles')
             .select('username, avatar_url, full_name, id')
             .or(`id.eq.${refId},username.eq.${refId}`)
             .single();
-          
+
           if (refProfile) {
             setReferrer(refProfile);
           }
         }
 
-        const { data, error } = await supabase
+        const { data } = await supabase
           .from('site_settings')
           .select('value')
           .eq('key', 'apk_download_count')
           .single();
-        
+
         if (data) {
           setTotalDownloads(parseInt(data.value));
         } else {
-          // If not in DB, set a base number and maybe create it
-          const baseCount = 1245;
-          setTotalDownloads(baseCount);
+          setTotalDownloads(1245);
         }
       } catch (err) {
         setTotalDownloads(1245);
@@ -200,32 +193,23 @@ export default function DownloadApp() {
 
     const interval = setInterval(fetchDownloads, 30000);
 
-    // Subscribe to realtime updates for installation count
     const channel = supabase
       .channel('public:site_settings')
-      .on('postgres_changes', { 
-        event: 'UPDATE', 
-        schema: 'public', 
-        table: 'site_settings', 
-        filter: "key=eq.apk_download_count" 
+      .on('postgres_changes', {
+        event: 'UPDATE',
+        schema: 'public',
+        table: 'site_settings',
+        filter: "key=eq.apk_download_count"
       }, (payload) => {
         if (payload.new && payload.new.value) {
           setTotalDownloads(parseInt(payload.new.value));
-          // Trigger a pulse animation
-          const tickerElement = document.getElementById('live-install-ticker');
-          if (tickerElement) {
-            tickerElement.classList.add('animate-pulse-fast');
-            setTimeout(() => {
-              tickerElement.classList.remove('animate-pulse-fast');
-            }, 600);
-          }
         }
       })
-      .on('postgres_changes', { 
-        event: 'INSERT', 
-        schema: 'public', 
-        table: 'site_settings', 
-        filter: "key=eq.apk_download_count" 
+      .on('postgres_changes', {
+        event: 'INSERT',
+        schema: 'public',
+        table: 'site_settings',
+        filter: "key=eq.apk_download_count"
       }, (payload) => {
         if (payload.new && payload.new.value) {
           setTotalDownloads(parseInt(payload.new.value));
@@ -233,13 +217,11 @@ export default function DownloadApp() {
       })
       .subscribe();
 
-    // Check if already installed
-    const isStandaloneMode = window.matchMedia('(display-mode: standalone)').matches 
-      || (window.navigator as any).standalone 
+    const isStandaloneMode = window.matchMedia('(display-mode: standalone)').matches
+      || (window.navigator as any).standalone
       || document.referrer.includes('android-app://');
     setIsStandalone(isStandaloneMode);
 
-    // Proactive PWA Install Prompt after 5 seconds
     const dismissed = localStorage.getItem('fidetv_pwa_dismissed');
     const pwaTimer = setTimeout(() => {
       if (!isStandaloneMode && dismissed !== 'true') {
@@ -247,14 +229,12 @@ export default function DownloadApp() {
       }
     }, 5000);
 
-    // Detect OS and Browser
     const userAgent = window.navigator.userAgent.toLowerCase();
     const isIOSDevice = /iphone|ipad|ipod/.test(userAgent);
     const isAndroidDevice = /android/.test(userAgent);
     const isChromeBrowser = /chrome|crios|crmo/.test(userAgent) && !/edge|opr|opios|fb_iab|instagram/.test(userAgent);
     const isSafariBrowser = /safari/.test(userAgent) && !/chrome|crios|crmo|edge|opr|opios|fb_iab|instagram/.test(userAgent);
-    
-    // Accurate tablet detection
+
     const isTabletDevice = /(ipad|tablet|(android(?!.*mobile))|(windows(?!.*phone)(.*touch))|kindle|playbook|silk|(puffin(?!.*(IP|AP|WP))))/.test(userAgent);
     const isPhoneDevice = /iphone|ipod|(android.*mobile)|(windows.*phone)|(blackberry.*mobile)|(opera m(ob|in)i)/.test(userAgent);
     const isDesktopDevice = !isTabletDevice && !isPhoneDevice;
@@ -277,6 +257,7 @@ export default function DownloadApp() {
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
 
     return () => {
+      clearTimeout(pwaTimer);
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
@@ -291,11 +272,10 @@ export default function DownloadApp() {
       const { outcome } = await deferredPrompt.userChoice;
       if (outcome === 'accepted') {
         setDeferredPrompt(null);
-        // Increment install count safely
         try {
           const nextCount = totalDownloads + 1;
           setTotalDownloads(nextCount);
-          
+
           const promises: any[] = [
             supabase.from('site_settings').upsert({
               key: 'apk_download_count',
@@ -304,7 +284,6 @@ export default function DownloadApp() {
             })
           ];
 
-          // Attribute referral to inviter if referrer exists
           if (referrer) {
             promises.push(
               supabase.from('referral_logs').insert({
@@ -321,19 +300,17 @@ export default function DownloadApp() {
     } else if (isIOS) {
       setIsTutorialOpen(true);
     } else {
-       setIsTutorialOpen(true);
+      setIsTutorialOpen(true);
     }
   };
 
   const handleRating = (rating: number) => {
     setUserRating(rating);
-    // In a real app, we'd save this to a feedback table
   };
 
   const handleReportSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmittingReport(true);
-    // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1500));
     setSubmittingReport(false);
     setIsReportModalOpen(false);
@@ -351,8 +328,8 @@ export default function DownloadApp() {
 
   const handleShare = async () => {
     const shareData = {
-      title: 'FideTV - High fidelity live events',
-      text: 'Check out FideTV for high fidelity live streaming and community events!',
+      title: 'FideTV - Live TV & News',
+      text: 'Watch 9,528 live channels and breaking news on FideTV.',
       url: window.location.origin,
     };
 
@@ -369,8 +346,8 @@ export default function DownloadApp() {
 
   const shareToPlatform = (platform: 'x' | 'facebook' | 'whatsapp') => {
     const url = encodeURIComponent(window.location.origin);
-    const text = encodeURIComponent('Experience live events and community on FideTV! Download the app now.');
-    
+    const text = encodeURIComponent('Watch live channels and news on FideTV. Install the app now.');
+
     let shareUrl = '';
     switch (platform) {
       case 'x':
@@ -383,7 +360,7 @@ export default function DownloadApp() {
         shareUrl = `https://api.whatsapp.com/send?text=${text}%20${url}`;
         break;
     }
-    
+
     window.open(shareUrl, '_blank', 'noopener,noreferrer');
   };
 
@@ -396,947 +373,664 @@ export default function DownloadApp() {
   };
 
   return (
-    <div className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 mb-32 overflow-hidden">
-       
+    <div className="py-12 md:py-[72px] max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <SEO
+        title="Download FideTV App – Watch Live TV Channels Nigeria & News Offline"
+        description="Install the FideTV web app on Android, iOS, or desktop to watch 9,528 live TV channels and read Nigerian news from Akwa Ibom anytime."
+        url="/download"
+      />
       {/* Hero Section */}
-      <section className="text-center max-w-3xl mx-auto space-y-8">
-        <motion.div
-           initial={{ scale: 0.8, opacity: 0 }}
-           animate={{ scale: 1, opacity: 1 }}
-           className="w-24 h-24 bg-primary/20 rounded-[2rem] mx-auto flex items-center justify-center border border-primary/50 shadow-[0_0_50px_rgba(var(--primary-rgb),0.3)] mb-8"
-        >
-           <Download className="w-10 h-10 text-primary" />
-        </motion.div>
-        
+      <section className="max-w-3xl space-y-6">
+        <span className="text-[11px] uppercase tracking-[0.14em] font-medium text-[#9AA3AF] block">
+          FideTV Web App
+        </span>
+
         {referrer && (
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-3 px-4 py-2 bg-primary/10 border border-primary/20 rounded-full mb-8 backdrop-blur-sm"
-          >
-            <div className="w-8 h-8 rounded-full overflow-hidden border border-primary/20 bg-background">
+          <div className="inline-flex items-center gap-3 px-3 py-1.5 bg-[#12161D] border border-[#1E242E] rounded-[6px]">
+            <div className="w-7 h-7 rounded-full overflow-hidden border border-[#1E242E] bg-[#171D27] shrink-0">
               {referrer.avatar_url ? (
                 <img src={referrer.avatar_url} alt={referrer.username} className="w-full h-full object-cover" />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-[10px] font-black">{referrer.username?.slice(0, 2).toUpperCase()}</div>
+                <div className="w-full h-full flex items-center justify-center text-[11px] font-semibold text-[#F5F7FA]">
+                  {referrer.username?.slice(0, 2).toUpperCase()}
+                </div>
               )}
             </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-black uppercase tracking-widest text-primary">Invited by</span>
-              <span className="text-sm font-bold text-white">@{referrer.username}</span>
-              <UserCheck className="w-3.5 h-3.5 text-primary" />
+            <div className="flex items-center gap-2 text-[13px]">
+              <span className="text-[#9AA3AF]">Invited by</span>
+              <span className="font-semibold text-[#F5F7FA]">@{referrer.username}</span>
+              <UserCheck className="w-3.5 h-3.5 text-[#3B82F6]" />
             </div>
-          </motion.div>
+          </div>
         )}
-        
-          <h1 className="text-5xl md:text-7xl font-display font-black text-white tracking-tighter">
-          Get the <span className="text-primary">FideTV</span> App
+
+        <h1 className="text-[40px] sm:text-[56px] font-display font-bold text-[#F5F7FA] leading-[1.1] tracking-tight">
+          Get the FideTV App
         </h1>
 
-        {/* Offline & PWA Status Indicator */}
-        <div className="flex flex-wrap items-center justify-center gap-4 py-4">
-          <motion.div 
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className={cn(
-              "flex items-center gap-2 px-4 py-2 rounded-full border text-[10px] font-black uppercase tracking-widest transition-all",
-              isOnline 
-                ? "bg-green-500/10 border-green-500/30 text-green-500" 
-                : "bg-red-500/10 border-red-500/30 text-red-500 animate-pulse"
-            )}
-          >
-            <div className={cn("w-1.5 h-1.5 rounded-full", isOnline ? "bg-green-500" : "bg-red-500")} />
-            {isOnline ? "System Online" : "Currently Offline"}
-          </motion.div>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className={cn(
-              "flex items-center gap-2 px-4 py-2 rounded-full border text-[10px] font-black uppercase tracking-widest transition-all",
-              swStatus === 'ready' 
-                ? "bg-primary/10 border-primary/30 text-primary" 
-                : "bg-white/5 border-white/10 text-gray-500"
-            )}
-          >
-            <div className={cn(
-              "w-1.5 h-1.5 rounded-full", 
-              swStatus === 'ready' ? "bg-primary shadow-[0_0_8px_rgba(var(--primary-rgb),0.5)]" : "bg-gray-500"
-            )} />
-            {swStatus === 'ready' ? "Offline Content Ready" : swStatus === 'loading' ? "Syncing Resources..." : "Standard Mode"}
-          </motion.div>
-        </div>
-        
-        <div className="flex items-center justify-center gap-6">
-          <div 
-            id="live-install-ticker"
-            className="flex items-center gap-2 px-4 py-2 bg-white/5 rounded-xl border border-white/10 relative overflow-hidden transition-all duration-300 [&.animate-pulse-fast]:scale-110 [&.animate-pulse-fast]:bg-green-500/20 [&.animate-pulse-fast]:border-green-500"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full animate-[shimmer_2s_infinite]" />
-            <Download className="w-4 h-4 text-primary relative z-10" />
-            <span className="text-white font-bold relative z-10 flex tabular-nums">
-              <AnimatePresence mode="popLayout">
-                <motion.span
-                  key={totalDownloads}
-                  initial={{ y: 20, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: -20, opacity: 0 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  {totalDownloads.toLocaleString()}
-                </motion.span>
-              </AnimatePresence>
-            </span>
-            <span className="text-gray-500 text-xs uppercase font-black tracking-widest relative z-10 ml-1">Live Installs</span>
-          </div>
-          <div className="flex items-center gap-1">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <Star 
-                key={star} 
-                className={cn(
-                  "w-4 h-4 transition-colors",
-                  star <= 4 ? "text-yellow-500 fill-yellow-500" : "text-gray-600"
-                )} 
-              />
-            ))}
-            <span className="ml-2 text-white font-bold text-sm">4.8/5</span>
-          </div>
-        </div>
-
-        <p className="text-gray-400 text-lg md:text-xl font-light leading-relaxed">
-          Experience live events, news, and our community right from your home screen. Fast, secure, and always connected.
+        <p className="text-[16px] text-[#9AA3AF] leading-[1.55] max-w-2xl">
+          Install FideTV directly on your phone, tablet, or desktop for quick access to 9,528 live channels, breaking news dispatches, and offline reading.
         </p>
 
-        {/* Dynamic Form Factor Recommendation */}
-        <AnimatePresence>
-          {(isPhone || isTablet) && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="max-w-xl mx-auto p-6 bg-primary/5 border border-primary/20 rounded-3xl backdrop-blur-sm space-y-4"
-            >
-              <div className="flex items-center justify-center gap-3 text-primary">
-                <Star className="w-5 h-5 fill-primary" />
-                <span className="text-xs font-black uppercase tracking-widest">Personalized Recommendation</span>
-              </div>
-              
-              {isPhone ? (
-                <div className="space-y-2">
-                  <h4 className="text-white font-bold text-lg">Optimized for Your Phone</h4>
-                  <p className="text-gray-400 text-sm">
-                    We recommend the <strong>Portrait Layout</strong> for your device. It provides one-handed navigation and quick access to live chat while watching streams.
-                  </p>
-                </div>
-              ) : (
-                <div className="space-y-2">
-                  <h4 className="text-white font-bold text-lg">Enhanced Tablet Experience</h4>
-                  <p className="text-gray-400 text-sm">
-                    Your tablet is perfect for our <strong>Cinema Dashboard</strong>. Enjoy side-by-side news feeds and multi-channel monitoring in landscape mode.
-                  </p>
-                </div>
-              )}
-              
-              <div className="pt-2 flex items-center justify-center gap-4">
-                 <div className="flex flex-col items-center">
-                    <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-1">
-                       <CheckCircle2 className="w-5 h-5 text-green-500" />
-                    </div>
-                    <span className="text-[9px] font-black uppercase tracking-widest text-gray-500">Touch UI</span>
-                 </div>
-                 <div className="flex flex-col items-center">
-                    <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-1">
-                       <CheckCircle2 className="w-5 h-5 text-green-500" />
-                    </div>
-                    <span className="text-[9px] font-black uppercase tracking-widest text-gray-500">Full Screen</span>
-                 </div>
-                 <div className="flex flex-col items-center">
-                    <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-1">
-                       <CheckCircle2 className="w-5 h-5 text-green-500" />
-                    </div>
-                    <span className="text-[9px] font-black uppercase tracking-widest text-gray-500">Biometrics</span>
-                 </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* Stats row */}
+        <div className="flex flex-wrap items-center gap-4 text-[14px]">
+          <div id="live-install-ticker" className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#12161D] border border-[#1E242E] rounded-[6px]">
+            <Download className="w-4 h-4 text-[#3B82F6]" />
+            <span className="font-semibold text-[#F5F7FA] tabular-nums">{totalDownloads.toLocaleString()}</span>
+            <span className="text-[#9AA3AF]">installs</span>
+          </div>
+
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#12161D] border border-[#1E242E] rounded-[6px]">
+            {[1, 2, 3, 4, 5].map((star) => (
+              <Star
+                key={star}
+                className={cn(
+                  "w-4 h-4",
+                  star <= 4 ? "text-[#F5F7FA] fill-[#F5F7FA]" : "text-[#9AA3AF]"
+                )}
+              />
+            ))}
+            <span className="ml-1.5 font-semibold text-[#F5F7FA] tabular-nums">4.8 / 5</span>
+          </div>
+
+          <span className={cn(
+            "inline-flex items-center gap-2 px-3.5 py-2 rounded-[6px] border text-[13px] font-medium",
+            swStatus === 'ready'
+              ? "bg-[#12161D] border-[#12805C] text-[#12805C]"
+              : "bg-[#12161D] border-[#1E242E] text-[#9AA3AF]"
+          )}>
+            {isOnline ? (swStatus === 'ready' ? 'Offline Cache Ready' : 'Web Ready') : 'Offline Mode'}
+          </span>
+        </div>
+
+        {(isPhone || isTablet) && (
+          <div className="p-5 bg-[#12161D] border border-[#1E242E] rounded-[8px] space-y-2 max-w-xl">
+            <h2 className="text-[16px] font-display font-semibold text-[#F5F7FA]">
+              {isPhone ? 'Optimized for Mobile Screens' : 'Enhanced Tablet Layout'}
+            </h2>
+            <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">
+              {isPhone
+                ? 'Configured for one-handed portrait browsing and instant channel switching.'
+                : 'Configured for wide-screen channel browsing alongside full editorial stories.'}
+            </p>
+          </div>
+        )}
 
         {isStandalone ? (
-          <div className="inline-flex items-center gap-3 px-6 py-4 bg-green-500/10 text-green-500 rounded-2xl border border-green-500/20 font-bold uppercase tracking-widest text-sm">
-             <CheckCircle2 className="w-5 h-5" />
-             App is already installed
+          <div className="inline-flex items-center gap-2.5 px-5 min-h-[44px] bg-[#12161D] text-[#12805C] rounded-[6px] border border-[#12805C] font-semibold text-[14px]">
+            <CheckCircle2 className="w-4 h-4" />
+            App already installed
           </div>
         ) : (
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 pt-8">
-            <button 
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <button
               onClick={handleInstall}
-              className="w-full sm:w-auto flex items-center justify-center gap-4 px-8 py-4 bg-white text-black hover:bg-gray-200 transition-colors rounded-2xl font-bold group relative"
+              className="inline-flex items-center justify-center gap-2.5 min-h-[44px] px-6 py-2.5 bg-[#F5F7FA] text-[#0B0E13] hover:bg-white rounded-[6px] font-semibold text-[14px] transition-colors duration-150"
             >
-              {isIOS && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-white text-[8px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-lg border border-primary-dark/20 z-20 whitespace-nowrap">
-                   Recommended for you
-                </div>
-              )}
-              <Apple className="w-6 h-6" />
-              <div className="text-left leading-none">
-                <span className="block text-[10px] uppercase font-black tracking-widest text-gray-500 mb-1">Download for</span>
-                <span className="block text-lg">iOS Device</span>
-              </div>
+              {isAndroid || isDesktop ? <Smartphone className="w-4 h-4" /> : <Apple className="w-4 h-4" />}
+              <span>{isIOS ? 'Install on iOS' : isAndroid ? 'Install on Android' : 'Install FideTV App'}</span>
             </button>
-            
-            <motion.button 
-              onClick={handleInstall}
-              whileHover={{ 
-                scale: [1, 1.02, 1],
-                transition: {
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }
-              }}
-              whileTap={{ scale: 0.95 }}
-              className={cn(
-                "w-full sm:w-auto flex items-center justify-center gap-4 px-8 py-4 bg-primary text-white hover:bg-primary-dark transition-all rounded-2xl font-bold group shadow-xl shadow-primary/20 relative overflow-hidden"
-              )}
-            >
-              {isAndroid && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white text-primary text-[8px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-lg border border-primary/20 z-20 whitespace-nowrap">
-                   Recommended for you
-                </div>
-              )}
-              <Smartphone className="w-6 h-6 relative z-10" />
-              <div className="text-left leading-none relative z-10">
-                <span className="block text-[10px] uppercase font-black tracking-widest text-white/70 mb-1">
-                  Download for
-                </span>
-                <span className="block text-lg">
-                  Android Device
-                </span>
-              </div>
-            </motion.button>
 
-            <button 
+            <button
+              onClick={() => setIsTutorialOpen(true)}
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#12161D] border border-[#1E242E] hover:border-[#3B82F6] text-[#F5F7FA] rounded-[6px] font-medium text-[14px] transition-colors duration-150"
+            >
+              <Play className="w-4 h-4 text-[#3B82F6]" />
+              <span>View Setup Guide</span>
+            </button>
+
+            <button
               onClick={handleCopyLink}
               className={cn(
-                "w-full sm:w-auto flex items-center justify-center gap-4 px-8 py-4 border border-white/10 hover:bg-white/5 transition-all rounded-2xl font-bold group",
-                copied && "border-green-500/50 text-green-500 bg-green-500/5"
+                "inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 border rounded-[6px] font-medium text-[14px] transition-colors duration-150",
+                copied
+                  ? "bg-[#171D27] border-[#12805C] text-[#12805C]"
+                  : "bg-[#12161D] border-[#1E242E] hover:border-[#3B82F6] text-[#F5F7FA]"
               )}
             >
-              {copied ? <Check className="w-6 h-6" /> : <Play className="w-6 h-6 text-gray-400 group-hover:text-white" />}
-              <div className="text-left leading-none">
-                <span className="block text-[10px] uppercase font-black tracking-widest opacity-70 mb-1">
-                  {copied ? 'Link Copied' : 'Share App'}
-                </span>
-                <span className="block text-lg">{copied ? 'Success' : 'Copy Link'}</span>
-              </div>
+              {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4 text-[#9AA3AF]" />}
+              <span>{copied ? 'Link Copied' : 'Copy Link'}</span>
             </button>
           </div>
         )}
       </section>
 
-      {/* Social Sharing Section */}
-      <section className="glass rounded-[3rem] p-12 border-white/5 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-32 -mt-32" />
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest">
-              <Share2 className="w-4 h-4" />
-              Spread the Word
-            </div>
-            <h2 className="text-3xl md:text-5xl font-display font-black text-white tracking-tighter">
-              Share the <span className="text-primary">Vibe.</span>
+      {/* Share Section */}
+      <section className="bg-[#12161D] border border-[#1E242E] rounded-[8px] p-6 sm:p-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div className="space-y-2">
+            <h2 className="text-[28px] font-display font-bold text-[#F5F7FA] leading-[1.15]">
+              Share FideTV
             </h2>
-            <p className="text-gray-400 text-lg leading-relaxed max-w-md">
-              Love the experience? Invite your community to join the FideTV revolution. One click is all it takes.
+            <p className="text-[16px] text-[#9AA3AF] leading-[1.55] max-w-md">
+              Send the FideTV web app link to colleagues, friends, and viewers across any device.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <button 
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <button
               onClick={() => shareToPlatform('x')}
-              className="flex flex-col items-center justify-center gap-4 p-6 bg-white/5 hover:bg-white/10 rounded-[2rem] border border-white/10 transition-all group"
+              className="flex flex-col items-center justify-center gap-2 p-4 min-h-[88px] bg-[#171D27] hover:border-[#3B82F6] rounded-[8px] border border-[#1E242E] transition-colors duration-150"
             >
-              <div className="w-12 h-12 bg-black rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 transition-transform">
-                <Twitter className="w-6 h-6 text-white" />
-              </div>
-              <span className="text-white text-[10px] font-black uppercase tracking-widest opacity-60">Post to X</span>
+              <Twitter className="w-5 h-5 text-[#F5F7FA]" />
+              <span className="text-[#F5F7FA] text-[12px] font-medium">Share on X</span>
             </button>
 
-            <button 
+            <button
               onClick={() => shareToPlatform('facebook')}
-              className="flex flex-col items-center justify-center gap-4 p-6 bg-white/5 hover:bg-white/10 rounded-[2rem] border border-white/10 transition-all group"
+              className="flex flex-col items-center justify-center gap-2 p-4 min-h-[88px] bg-[#171D27] hover:border-[#3B82F6] rounded-[8px] border border-[#1E242E] transition-colors duration-150"
             >
-              <div className="w-12 h-12 bg-[#1877F2] rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 transition-transform">
-                <Facebook className="w-6 h-6 text-white" />
-              </div>
-              <span className="text-white text-[10px] font-black uppercase tracking-widest opacity-60">Facebook</span>
+              <Facebook className="w-5 h-5 text-[#3B82F6]" />
+              <span className="text-[#F5F7FA] text-[12px] font-medium">Facebook</span>
             </button>
 
-            <button 
+            <button
               onClick={() => shareToPlatform('whatsapp')}
-              className="flex flex-col items-center justify-center gap-4 p-6 bg-white/5 hover:bg-white/10 rounded-[2rem] border border-white/10 transition-all group"
+              className="flex flex-col items-center justify-center gap-2 p-4 min-h-[88px] bg-[#171D27] hover:border-[#3B82F6] rounded-[8px] border border-[#1E242E] transition-colors duration-150"
             >
-              <div className="w-12 h-12 bg-[#25D366] rounded-xl flex items-center justify-center border border-white/10 group-hover:scale-110 transition-transform">
-                <MessageCircle className="w-6 h-6 text-white" />
-              </div>
-              <span className="text-white text-[10px] font-black uppercase tracking-widest opacity-60">WhatsApp</span>
+              <MessageCircle className="w-5 h-5 text-[#12805C]" />
+              <span className="text-[#F5F7FA] text-[12px] font-medium">WhatsApp</span>
             </button>
 
-            <button 
+            <button
               onClick={handleShare}
-              className="flex flex-col items-center justify-center gap-4 p-6 bg-primary/10 hover:bg-primary/20 rounded-[2rem] border border-primary/20 transition-all group"
+              className="flex flex-col items-center justify-center gap-2 p-4 min-h-[88px] bg-[#171D27] hover:border-[#3B82F6] rounded-[8px] border border-[#1E242E] transition-colors duration-150"
             >
-              <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center border border-primary/30 group-hover:scale-110 transition-transform">
-                <Share2 className="w-6 h-6 text-white" />
-              </div>
-              <span className="text-primary text-[10px] font-black uppercase tracking-widest">More Options</span>
+              <Share2 className="w-5 h-5 text-[#3B82F6]" />
+              <span className="text-[#F5F7FA] text-[12px] font-medium">More Options</span>
             </button>
           </div>
         </div>
       </section>
 
-      {/* FAQ & Setup Instructions */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-          <div className="space-y-8">
-            <div className="inline-flex items-center justify-between w-full">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest">
-                <HelpCircle className="w-4 h-4" />
-                Installation Guide
-              </div>
-              <button 
-                onClick={() => setIsReportModalOpen(true)}
-                className="flex items-center gap-2 text-xs font-bold text-white/40 hover:text-red-500 transition-colors uppercase tracking-widest"
-              >
-                <AlertTriangle className="w-4 h-4" />
-                Report an Issue
-              </button>
-            </div>
-            <h2 className="text-3xl md:text-5xl font-display font-black text-white tracking-tighter">
-              Setup Your App
+      {/* Setup Instructions & Common Questions */}
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div className="space-y-6">
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="text-[28px] font-display font-bold text-[#F5F7FA] leading-[1.15]">
+              Setup Guide
             </h2>
-            
-            {/* On-page Video Tutorial */}
-            <div className="rounded-[2.5rem] overflow-hidden border border-white/5 bg-white/5 aspect-video relative group shadow-2xl">
-               <video 
-                 ref={videoRef1}
-                 src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"
-                 autoPlay
-                 loop
-                 muted
-                 playsInline
-                 preload="auto"
-                 crossOrigin="anonymous"
-                 className="w-full h-full object-cover opacity-100 group-hover:scale-105 transition-transform duration-1000"
-               >
-                 Your browser does not support the video tag.
-               </video>
-               <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-               <div className="absolute top-6 left-6">
-                  <div className="px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-[9px] font-black uppercase tracking-widest text-primary border border-primary/20">
-                     Video Tutorial
-                  </div>
-               </div>
-            </div>
-
-            <p className="text-gray-400">
-              Follow these simple steps to get FideTV on your mobile device.
-            </p>
-
-             <div className="space-y-6">
-               <div className={cn(
-                 "glass p-6 rounded-[2rem] border-white/5 space-y-4 transition-all duration-500",
-                 isIOS ? "ring-2 ring-primary bg-primary/5 border-primary/20 scale-[1.02]" : "opacity-60"
-               )}>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4 text-white font-bold text-lg">
-                      <Apple className={cn("w-6 h-6", isIOS ? "text-primary" : "text-gray-400")} />
-                       iOS (iPhone/iPad)
-                    </div>
-                    {isIOS && (
-                      <span className="text-[10px] font-black bg-primary text-white px-2 py-0.5 rounded-full uppercase tracking-tighter">Your Device</span>
-                    )}
-                  </div>
-                  <ol className="list-decimal list-inside space-y-2 text-gray-400 text-sm leading-relaxed ml-2">
-                     <li>Open this website in <strong>Safari</strong>.</li>
-                     <li>Tap the <strong>Share</strong> button at the bottom of the screen.</li>
-                     <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
-                     <li>Tap <strong>Add</strong> in the top right corner.</li>
-                  </ol>
-               </div>
- 
-                <div className={cn(
-                  "glass p-6 rounded-[2rem] border-white/5 space-y-4 transition-all duration-500",
-                  (isAndroid || isDesktop) ? "ring-2 ring-primary bg-primary/5 border-primary/20 scale-[1.02]" : "opacity-60"
-                )}>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4 text-white font-bold text-lg">
-                      <Smartphone className={cn("w-6 h-6", (isAndroid || isDesktop) ? "text-primary" : "text-gray-100")} />
-                       Android & Web (PWA Installation)
-                    </div>
-                    {(isAndroid || isDesktop) && (
-                      <span className="text-[10px] font-black bg-primary text-white px-2 py-0.5 rounded-full uppercase tracking-tighter">Your Device</span>
-                    )}
-                  </div>
-                  <ol className="list-decimal list-inside space-y-2 text-gray-400 text-sm leading-relaxed ml-2">
-                     <li>Tap the <strong>Download for Android</strong> button above.</li>
-                     <li>When prompted by your browser, tap <strong>Install</strong> or <strong>Add to Home Screen</strong>.</li>
-                     <li>The app will be added to your home screen and app drawer.</li>
-                     <li>Open FideTV directly from your home screen icon for the best experience.</li>
-                  </ol>
-
-                  <div className="pt-4 mt-4 border-t border-white/5">
-                    <h5 className="text-xs font-bold text-white/60 uppercase tracking-widest mb-3">System Requirements</h5>
-                    <ul className="grid grid-cols-2 gap-2 text-[11px] text-gray-500">
-                      <li className="flex items-center gap-2"><div className="w-1 h-1 bg-primary rounded-full" /> Modern Browser</li>
-                      <li className="flex items-center gap-2"><div className="w-1 h-1 bg-primary rounded-full" /> No Storage Needed</li>
-                      <li className="flex items-center gap-2"><div className="w-1 h-1 bg-primary rounded-full" /> Internet Connection</li>
-                      <li className="flex items-center gap-2"><div className="w-1 h-1 bg-primary rounded-full" /> PWA Support</li>
-                    </ul>
-                  </div>
-               </div>
-            </div>
-         </div>
-
-         <div className="space-y-8">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 text-gray-400 text-xs font-bold uppercase tracking-widest">
-              FAQ
-            </div>
-            <h2 className="text-3xl md:text-5xl font-display font-black text-white tracking-tighter">
-              Common Questions
-            </h2>
-
-            <div className="space-y-4">
-               {[
-                 {
-                   q: 'Is the app free?',
-                   a: 'Yes! The FideTV app is completely free to install and use.'
-                 },
-                 {
-                   q: 'What is a PWA?',
-                   a: 'A Progressive Web App (PWA) is a modern web technology that allows you to install this website as a native-feeling app on your home screen. It provides fast performance, offline capabilities, and a full-screen experience without needing to visit an app store.'
-                 },
-                 {
-                   q: 'How do I update the app?',
-                   a: 'PWAs update automatically! Every time you open the app, it checks for the latest version and updates in the background, ensuring you always have the newest features and security patches.'
-                 },
-                 {
-                   q: 'Can I install this on Windows or Mac?',
-                   a: 'Yes! If you are using Chrome or Edge on a computer, you can click the install icon in the address bar to add FideTV to your desktop or applications folder.'
-                 }
-               ].map((item, idx) => (
-                 <div key={idx} className="glass p-6 rounded-2xl border-white/5 space-y-2">
-                    <h4 className="text-white font-bold">{item.q}</h4>
-                    <p className="text-gray-400 text-sm leading-relaxed">{item.a}</p>
-                 </div>
-               ))}
-            </div>
-         </div>
-      </section>
-      
-      {/* Star Rating Feedback Section */}
-      <section className="glass rounded-[3rem] p-12 border-white/5 text-center space-y-8 max-w-4xl mx-auto relative overflow-hidden">
-         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-         <div className="space-y-4">
-            <h3 className="text-2xl md:text-3xl font-display font-black text-white tracking-tight">Enjoying the experience?</h3>
-            <p className="text-gray-400 max-w-lg mx-auto">
-               Your feedback helps us refine the FideTV experience for everyone. Rate the latest mobile build.
-            </p>
-         </div>
-         
-         <div className="flex flex-col items-center gap-6">
-            <div className="flex items-center gap-3">
-               {[1, 2, 3, 4, 5].map((star) => (
-                 <button
-                   key={star}
-                   onClick={() => handleRating(star)}
-                   onMouseEnter={() => setUserRating(star)}
-                   onMouseLeave={() => {}}
-                   className="group relative p-2 transition-transform active:scale-95"
-                 >
-                   <Star 
-                     className={cn(
-                       "w-10 h-10 transition-all duration-300",
-                       star <= userRating 
-                         ? "text-yellow-500 fill-yellow-500 scale-110 drop-shadow-[0_0_15px_rgba(234,179,8,0.4)]" 
-                         : "text-white/10"
-                     )} 
-                   />
-                 </button>
-               ))}
-            </div>
-            <AnimatePresence>
-               {userRating > 0 && (
-                 <motion.div
-                   initial={{ opacity: 0, y: 10 }}
-                   animate={{ opacity: 1, y: 0 }}
-                   className="text-primary font-bold uppercase tracking-widest text-xs"
-                 >
-                    {userRating === 5 && "Absolutely Incredible!"}
-                    {userRating === 4 && "Great Experience!"}
-                    {userRating === 3 && "Good, but needs work."}
-                    {userRating === 2 && "Could be better."}
-                    {userRating === 1 && "Poor experience."}
-                 </motion.div>
-               )}
-            </AnimatePresence>
-         </div>
-      </section>
-
-      {/* Testimonial Carousel Section */}
-      <section className="space-y-12 py-12">
-        <div className="text-center space-y-4">
-           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest">
-              <Quote className="w-4 h-4" />
-              Testimonials
-           </div>
-           <h2 className="text-3xl md:text-5xl font-display font-black text-white tracking-tighter">
-             Community <span className="text-primary">Love.</span>
-           </h2>
-           <p className="text-gray-400 max-w-lg mx-auto">
-             Hear from thousands of users enjoying the FideTV experience every day.
-           </p>
-        </div>
-
-        <div className="relative max-w-4xl mx-auto px-4">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentReviewIndex}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.5 }}
-              className="glass p-8 md:p-12 rounded-[3rem] border-white/5 relative overflow-hidden"
+            <button
+              onClick={() => setIsReportModalOpen(true)}
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-3 text-[13px] font-medium text-[#9AA3AF] hover:text-[#F5F7FA] transition-colors duration-150"
             >
-              <div className="flex flex-col md:flex-row items-center gap-8">
-                <div className="w-24 h-24 shrink-0 rounded-full overflow-hidden border-4 border-primary/20 shadow-xl mx-auto md:mx-0">
-                  <img 
-                    src={reviews[currentReviewIndex]?.user_avatar || `https://ui-avatars.com/api/?name=${reviews[currentReviewIndex]?.user_name}&background=random`} 
-                    alt={reviews[currentReviewIndex]?.user_name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="flex-1 space-y-4 text-center md:text-left">
-                  <div className="flex items-center justify-center md:justify-start gap-1">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star 
-                        key={i} 
-                        className={cn(
-                          "w-4 h-4",
-                          i < (reviews[currentReviewIndex]?.rating || 0) ? "text-yellow-500 fill-yellow-500" : "text-gray-600"
-                        )} 
-                      />
-                    ))}
-                  </div>
-                  <p className="text-xl md:text-2xl text-white font-medium italic leading-relaxed">
-                    "{reviews[currentReviewIndex]?.comment}"
-                  </p>
-                  <div className="pt-4 border-t border-white/5">
-                    <h4 className="text-white font-bold text-lg">{reviews[currentReviewIndex]?.user_name}</h4>
-                    <p className="text-primary text-[10px] font-black uppercase tracking-widest mt-1">Verified User</p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-
-          <div className="flex justify-center items-center gap-6 mt-12">
-            <button 
-              onClick={prevReview}
-              className="p-4 bg-white/5 hover:bg-white/10 rounded-full border border-white/10 transition-all text-white"
-            >
-              <ChevronLeft className="w-6 h-6" />
-            </button>
-            <div className="flex gap-2">
-              {reviews.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setCurrentReviewIndex(idx)}
-                  className={cn(
-                    "w-2 h-2 rounded-full transition-all duration-300",
-                    idx === currentReviewIndex ? "w-8 bg-primary" : "bg-white/20"
-                  )}
-                />
-              ))}
-            </div>
-            <button 
-              onClick={nextReview}
-              className="p-4 bg-white/5 hover:bg-white/10 rounded-full border border-white/10 transition-all text-white"
-            >
-              <ChevronRight className="w-6 h-6" />
+              <AlertTriangle className="w-4 h-4" />
+              Report Issue
             </button>
           </div>
+
+          <div className="rounded-[8px] overflow-hidden border border-[#1E242E] bg-[#0B0E13] aspect-video relative">
+            <video
+              ref={videoRef1}
+              src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              crossOrigin="anonymous"
+              className="w-full h-full object-cover"
+            >
+              Your browser does not support the video tag.
+            </video>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute bottom-3 left-4 text-[12px] font-medium text-[#F5F7FA]">
+              Installation Preview
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <div className={cn(
+              "bg-[#12161D] p-6 rounded-[8px] border space-y-3",
+              isIOS ? "border-[#3B82F6]" : "border-[#1E242E]"
+            )}>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3 text-[#F5F7FA] font-display font-semibold text-[18px]">
+                  <Apple className="w-5 h-5 text-[#F5F7FA]" />
+                  iOS (Safari)
+                </div>
+                {isIOS && (
+                  <span className="text-[12px] font-medium bg-[#171D27] border border-[#3B82F6] text-[#3B82F6] px-2.5 py-0.5 rounded-[6px]">
+                    Current Device
+                  </span>
+                )}
+              </div>
+              <ol className="list-decimal list-inside space-y-1.5 text-[#9AA3AF] text-[14px] leading-[1.55]">
+                <li>Open fidetv.online in Safari.</li>
+                <li>Tap the Share button at the bottom bar.</li>
+                <li>Select Add to Home Screen, then tap Add.</li>
+              </ol>
+            </div>
+
+            <div className={cn(
+              "bg-[#12161D] p-6 rounded-[8px] border space-y-3",
+              (isAndroid || isDesktop) ? "border-[#3B82F6]" : "border-[#1E242E]"
+            )}>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3 text-[#F5F7FA] font-display font-semibold text-[18px]">
+                  <Smartphone className="w-5 h-5 text-[#F5F7FA]" />
+                  Android & Desktop (Chrome / Edge)
+                </div>
+                {(isAndroid || isDesktop) && (
+                  <span className="text-[12px] font-medium bg-[#171D27] border border-[#3B82F6] text-[#3B82F6] px-2.5 py-0.5 rounded-[6px]">
+                    Current Device
+                  </span>
+                )}
+              </div>
+              <ol className="list-decimal list-inside space-y-1.5 text-[#9AA3AF] text-[14px] leading-[1.55]">
+                <li>Click Install FideTV App above or open your browser menu.</li>
+                <li>Select Install App or Add to Home Screen.</li>
+                <li>Launch FideTV directly from your home screen or desktop shortcut.</li>
+              </ol>
+            </div>
+          </div>
         </div>
-      </section>
 
-      {/* Version History Section */}
-      <section className="space-y-12">
-         <div className="flex flex-col md:flex-row justify-between items-end gap-6">
-            <div className="space-y-4">
-               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest">
-                 <History className="w-4 h-4" />
-                 Release Notes
-               </div>
-               <h2 className="text-3xl md:text-5xl font-display font-black text-white tracking-tighter">
-                 Version History
-               </h2>
-               <p className="text-gray-400">
-                 Keep track of the latest improvements and features in FideTV.
-               </p>
-            </div>
-            <div className="flex items-center gap-4 px-6 py-3 bg-white/5 rounded-2xl border border-white/10">
-               <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-               <span className="text-white font-bold">Latest Build: v{versionHistory[0]?.version || '1.3.0'}</span>
-               <span className="text-gray-500 text-sm">{versionHistory[0]?.date || 'Today'}</span>
-            </div>
-         </div>
+        <div className="space-y-6">
+          <div className="flex items-center gap-2 text-[#9AA3AF] text-[14px]">
+            <HelpCircle className="w-4 h-4 text-[#3B82F6]" />
+            <span>App Questions</span>
+          </div>
+          <h2 className="text-[28px] font-display font-bold text-[#F5F7FA] leading-[1.15]">
+            Common Questions
+          </h2>
 
-         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {versionHistory.map((entry, idx) => (
-              <div key={idx} className={cn(
-                "glass p-8 rounded-[2.5rem] border-white/5 relative overflow-hidden group",
-                idx === 0 && "ring-1 ring-primary/30"
-              )}>
-                 {idx === 0 && (
-                   <div className="absolute top-0 right-0 px-6 py-2 bg-primary text-white text-[10px] font-black uppercase tracking-widest rounded-bl-2xl">
-                     Latest
-                   </div>
-                 )}
-                 
-                 <div className="space-y-6">
-                    <div className="space-y-1">
-                       <div className="text-primary font-black text-2xl">v{entry.version}</div>
-                       <div className="text-gray-500 text-sm font-medium uppercase tracking-tight">{entry.date} • {entry.type}</div>
-                    </div>
-
-                    <ul className="space-y-4">
-                       {entry.changes.map((change, cIdx) => (
-                         <li key={cIdx} className="flex items-start gap-3 group/item">
-                            <CheckCircle2 className="w-5 h-5 text-green-500/50 mt-0.5 group-hover/item:text-green-500 transition-colors" />
-                            <span className="text-gray-400 text-sm leading-relaxed group-hover/item:text-gray-300 transition-colors">
-                               {change}
-                            </span>
-                         </li>
-                       ))}
-                    </ul>
-                 </div>
+          <div className="space-y-3">
+            {[
+              {
+                q: 'Is the app free?',
+                a: 'Yes. FideTV is free to install and stream with no app-store fee.'
+              },
+              {
+                q: 'What is a Progressive Web App (PWA)?',
+                a: 'A PWA installs directly from your browser onto your home screen or desktop, keeping updates automatic and storage footprint minimal.'
+              },
+              {
+                q: 'How do updates work?',
+                a: 'Updates apply automatically in the background when you open the app with an active connection.'
+              },
+              {
+                q: 'Can I install FideTV on Windows or macOS?',
+                a: 'Yes. In Chrome or Edge on desktop, click the install icon in the address bar or use the Install FideTV App button on this page.'
+              }
+            ].map((item, idx) => (
+              <div key={idx} className="bg-[#12161D] border border-[#1E242E] p-5 rounded-[8px] space-y-1.5">
+                <h3 className="text-[16px] font-display font-semibold text-[#F5F7FA]">{item.q}</h3>
+                <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">{item.a}</p>
               </div>
             ))}
-         </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Rating Feedback Section */}
+      <section className="bg-[#12161D] border border-[#1E242E] rounded-[8px] p-6 sm:p-10 space-y-6 max-w-3xl">
+        <div className="space-y-2">
+          <h2 className="text-[24px] font-display font-bold text-[#F5F7FA]">Rate the App Experience</h2>
+          <p className="text-[14px] text-[#9AA3AF]">
+            Share how FideTV performs on your device.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4">
+          <div className="flex items-center gap-2">
+            {[1, 2, 3, 4, 5].map((star) => (
+              <button
+                key={star}
+                onClick={() => handleRating(star)}
+                onMouseEnter={() => setUserRating(star)}
+                aria-label={`Rate ${star} stars`}
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-[6px] border border-[#1E242E] bg-[#171D27] hover:border-[#3B82F6] transition-colors duration-150"
+              >
+                <Star
+                  className={cn(
+                    "w-5 h-5",
+                    star <= userRating ? "text-[#F5F7FA] fill-[#F5F7FA]" : "text-[#9AA3AF]"
+                  )}
+                />
+              </button>
+            ))}
+          </div>
+          {userRating > 0 && (
+            <span className="text-[14px] font-medium text-[#3B82F6]">
+              {userRating === 5 && 'Rated 5 / 5'}
+              {userRating === 4 && 'Rated 4 / 5'}
+              {userRating === 3 && 'Rated 3 / 5'}
+              {userRating === 2 && 'Rated 2 / 5'}
+              {userRating === 1 && 'Rated 1 / 5'}
+            </span>
+          )}
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      {!loadingReviews && reviews.length > 0 && (
+        <section className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-[14px] text-[#9AA3AF]">
+                <Quote className="w-4 h-4 text-[#3B82F6]" />
+                <span>Viewer Feedback</span>
+              </div>
+              <h2 className="text-[28px] font-display font-bold text-[#F5F7FA]">What Viewers Say</h2>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                onClick={prevReview}
+                aria-label="Previous review"
+                className="min-h-[44px] min-w-[44px] bg-[#12161D] hover:border-[#3B82F6] rounded-[6px] border border-[#1E242E] flex items-center justify-center text-[#F5F7FA] transition-colors duration-150"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                onClick={nextReview}
+                aria-label="Next review"
+                className="min-h-[44px] min-w-[44px] bg-[#12161D] hover:border-[#3B82F6] rounded-[6px] border border-[#1E242E] flex items-center justify-center text-[#F5F7FA] transition-colors duration-150"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+
+          <div className="bg-[#12161D] border border-[#1E242E] p-6 sm:p-8 rounded-[8px]">
+            <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
+              <div className="w-16 h-16 shrink-0 rounded-full overflow-hidden border border-[#1E242E] bg-[#171D27]">
+                <img
+                  src={reviews[currentReviewIndex]?.user_avatar || `https://ui-avatars.com/api/?name=${reviews[currentReviewIndex]?.user_name}&background=171D27&color=F5F7FA`}
+                  alt={reviews[currentReviewIndex]?.user_name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="flex-1 space-y-3">
+                <div className="flex items-center gap-1">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      className={cn(
+                        "w-4 h-4",
+                        i < (reviews[currentReviewIndex]?.rating || 0) ? "text-[#F5F7FA] fill-[#F5F7FA]" : "text-[#9AA3AF]"
+                      )}
+                    />
+                  ))}
+                </div>
+                <p className="text-[18px] text-[#F5F7FA] leading-[1.55]">
+                  "{reviews[currentReviewIndex]?.comment}"
+                </p>
+                <div className="text-[14px] text-[#9AA3AF]">
+                  <span className="font-semibold text-[#F5F7FA]">{reviews[currentReviewIndex]?.user_name}</span>
+                  <span> · Verified Viewer</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Version History Section */}
+      <section className="space-y-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-2">
+            <div className="flex items-center gap-2 text-[14px] text-[#9AA3AF]">
+              <History className="w-4 h-4 text-[#3B82F6]" />
+              <span>Release Notes</span>
+            </div>
+            <h2 className="text-[28px] font-display font-bold text-[#F5F7FA]">
+              Version History
+            </h2>
+          </div>
+          <div className="inline-flex items-center gap-3 px-4 py-2 bg-[#12161D] rounded-[6px] border border-[#1E242E] text-[14px]">
+            <span className="font-semibold text-[#F5F7FA] tabular-nums">Latest: v{versionHistory[0]?.version || '1.3.0'}</span>
+            <span className="text-[#9AA3AF]">{versionHistory[0]?.date || 'Today'}</span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {versionHistory.map((entry, idx) => (
+            <div
+              key={idx}
+              className={cn(
+                "bg-[#12161D] border p-6 rounded-[8px] space-y-4",
+                idx === 0 ? "border-[#3B82F6]" : "border-[#1E242E]"
+              )}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <div className="text-[#F5F7FA] font-display font-bold text-[20px] tabular-nums">v{entry.version}</div>
+                  <div className="text-[#9AA3AF] text-[12px]">{entry.date} · {entry.type}</div>
+                </div>
+                {idx === 0 && (
+                  <span className="px-2.5 py-1 bg-[#171D27] border border-[#3B82F6] text-[#3B82F6] text-[12px] font-medium rounded-[6px]">
+                    Latest
+                  </span>
+                )}
+              </div>
+
+              <ul className="space-y-2.5">
+                {entry.changes.map((change: string, cIdx: number) => (
+                  <li key={cIdx} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#12805C] mt-1 shrink-0" />
+                    <span className="text-[#9AA3AF] text-[14px] leading-[1.55]">
+                      {change}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* Report Issue Modal */}
-      <AnimatePresence>
-        {isReportModalOpen && (
-          <div className="fixed inset-0 z-[10000] flex items-center justify-center px-4">
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsReportModalOpen(false)}
-              className="absolute inset-0 bg-black/90 backdrop-blur-md" 
-            />
-            
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-lg bg-surface border border-white/10 rounded-[2.5rem] p-8 shadow-2xl overflow-hidden"
-            >
-              <div className="absolute top-0 left-0 w-full h-1.5 bg-red-500/50" />
-              
-              <div className="flex justify-between items-start mb-8">
-                 <div className="space-y-1">
-                    <h3 className="text-2xl font-display font-black text-white tracking-tight">Report an Issue</h3>
-                    <p className="text-gray-500 text-sm italic">Something went wrong with your installation?</p>
-                 </div>
-                 <button 
-                   onClick={() => setIsReportModalOpen(false)}
-                   className="p-2 hover:bg-white/5 rounded-full transition-colors"
-                 >
-                    <X className="w-6 h-6 text-gray-400" />
-                 </button>
+      {isReportModalOpen && (
+        <div className="fixed inset-0 z-[10000] flex items-center justify-center px-4">
+          <div
+            onClick={() => setIsReportModalOpen(false)}
+            className="absolute inset-0 bg-[#0B0E13]/85"
+          />
+
+          <div className="relative w-full max-w-lg bg-[#12161D] border border-[#1E242E] rounded-[8px] p-6 sm:p-8 shadow-2xl">
+            <div className="flex justify-between items-start mb-6">
+              <div className="space-y-1">
+                <h3 className="text-[20px] font-display font-bold text-[#F5F7FA]">Report an Issue</h3>
+                <p className="text-[#9AA3AF] text-[14px]">Share details if installation or playback failed.</p>
+              </div>
+              <button
+                onClick={() => setIsReportModalOpen(false)}
+                aria-label="Close issue modal"
+                className="min-h-[44px] min-w-[44px] hover:bg-[#171D27] rounded-[6px] flex items-center justify-center text-[#9AA3AF] hover:text-[#F5F7FA] transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleReportSubmit} className="space-y-4">
+              <div className="space-y-1.5">
+                <label className="text-[14px] font-medium text-[#F5F7FA] block">Issue Category</label>
+                <select
+                  value={reportData.type}
+                  onChange={(e) => setReportData({ ...reportData, type: e.target.value })}
+                  className="w-full min-h-[44px] bg-[#171D27] border border-[#1E242E] rounded-[6px] px-4 py-2.5 text-[14px] text-[#F5F7FA] focus:outline-none focus:border-[#3B82F6]"
+                >
+                  <option value="installation">Installation Error</option>
+                  <option value="crash">App Crashes on Launch</option>
+                  <option value="streaming">Streaming Issues</option>
+                  <option value="ui">UI / Layout Bugs</option>
+                  <option value="other">Other Technical Problem</option>
+                </select>
               </div>
 
-              <form onSubmit={handleReportSubmit} className="space-y-6">
-                 <div className="space-y-2">
-                    <label className="text-[10px] uppercase font-black tracking-widest text-gray-500 ml-1">Issue Category</label>
-                    <select 
-                      value={reportData.type}
-                      onChange={(e) => setReportData({ ...reportData, type: e.target.value })}
-                      className="w-full bg-background border border-white/5 rounded-2xl p-4 text-white font-medium focus:ring-2 focus:ring-primary/20 outline-none transition-all"
-                    >
-                       <option value="installation">Installation Error</option>
-                       <option value="crash">App Crashes on Launch</option>
-                       <option value="streaming">Streaming Issues</option>
-                       <option value="ui">UI / Layout Bugs</option>
-                       <option value="other">Other Technical Problem</option>
-                    </select>
-                 </div>
-
-                 <div className="space-y-2">
-                    <label className="text-[10px] uppercase font-black tracking-widest text-gray-500 ml-1">Contact Email (Optional)</label>
-                    <input 
-                      type="email"
-                      placeholder="your@email.com"
-                      value={reportData.email}
-                      onChange={(e) => setReportData({ ...reportData, email: e.target.value })}
-                      className="w-full bg-background border border-white/5 rounded-2xl p-4 text-white font-medium focus:ring-2 focus:ring-primary/20 outline-none transition-all"
-                    />
-                 </div>
-
-                 <div className="space-y-2">
-                    <label className="text-[10px] uppercase font-black tracking-widest text-gray-500 ml-1">Description of the problem</label>
-                    <textarea 
-                      required
-                      placeholder="Please describe what happened..."
-                      value={reportData.description}
-                      onChange={(e) => setReportData({ ...reportData, description: e.target.value })}
-                      rows={4}
-                      className="w-full bg-background border border-white/5 rounded-2xl p-4 text-white font-medium focus:ring-2 focus:ring-primary/20 outline-none transition-all resize-none"
-                    />
-                 </div>
-
-                 <button
-                   type="submit"
-                   disabled={submittingReport || !reportData.description.trim()}
-                   className="w-full py-4 bg-red-500 hover:bg-red-600 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-2xl shadow-lg shadow-red-500/20 transition-all flex items-center justify-center gap-3"
-                 >
-                    {submittingReport ? (
-                      <>
-                        <Loader2 className="w-5 h-5 animate-spin" />
-                        Submitting...
-                      </>
-                    ) : (
-                      <>
-                        <AlertTriangle className="w-5 h-5" />
-                        Send Report
-                      </>
-                    )}
-                 </button>
-              </form>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
-      {/* Guided Tutorial Modal */}
-      <AnimatePresence>
-        {isTutorialOpen && (
-          <div className="fixed inset-0 z-[10001] flex items-center justify-center px-4">
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsTutorialOpen(false)}
-              className="absolute inset-0 bg-black/90 backdrop-blur-xl" 
-            />
-            
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 30 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 30 }}
-              className="relative w-full max-w-xl bg-surface border border-white/10 rounded-[3rem] p-10 shadow-3xl overflow-hidden"
-            >
-              <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-primary/50 via-primary to-primary/50" />
-              
-              <div className="flex justify-between items-start mb-10">
-                 <div className="space-y-2">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 text-primary rounded-full text-[10px] font-black uppercase tracking-widest">
-                       Guided Setup
-                    </div>
-                    <h3 className="text-3xl font-display font-black text-white tracking-tight">How to Install FideTV</h3>
-                    <p className="text-gray-500 text-sm">Follow these simple steps to add FideTV to your home screen.</p>
-                 </div>
-                 <button 
-                   onClick={() => setIsTutorialOpen(false)}
-                   className="p-3 hover:bg-white/5 rounded-full transition-colors"
-                 >
-                    <X className="w-8 h-8 text-gray-400" />
-                 </button>
+              <div className="space-y-1.5">
+                <label className="text-[14px] font-medium text-[#F5F7FA] block">Contact Email (Optional)</label>
+                <input
+                  type="email"
+                  placeholder="your@email.com"
+                  value={reportData.email}
+                  onChange={(e) => setReportData({ ...reportData, email: e.target.value })}
+                  className="w-full min-h-[44px] bg-[#171D27] border border-[#1E242E] rounded-[6px] px-4 py-2.5 text-[14px] text-[#F5F7FA] placeholder-[#9AA3AF] focus:outline-none focus:border-[#3B82F6]"
+                />
               </div>
 
-              <div className="grid gap-8">
-                 {/* Video Tutorial Area */}
-                 <div className="rounded-[2rem] overflow-hidden border border-white/10 bg-black/40 aspect-video relative group shadow-2xl">
-                    <video 
-                      ref={videoRef2}
-                      src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      preload="auto"
-                      crossOrigin="anonymous"
-                      className="w-full h-full object-cover opacity-100 group-hover:scale-105 transition-transform duration-700"
-                    >
-                      Your browser does not support the video tag.
-                    </video>
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                    <div className="absolute bottom-6 left-8 right-8 flex items-end justify-between">
-                       <div className="space-y-1">
-                          <div className="flex items-center gap-2 text-primary text-[10px] font-black uppercase tracking-widest">
-                             <div className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
-                             Auto-playing Tutorial
-                          </div>
-                          <h4 className="text-white font-bold text-lg">PWA Installation Demo</h4>
-                       </div>
-                       <Play className="w-10 h-10 text-white/20 group-hover:text-primary transition-colors duration-300" />
-                    </div>
-                 </div>
-
-                 {isSafari || isIOS ? (
-                   // Safari/iOS Instructions
-                   <div className="space-y-8">
-                      <div className="flex items-start gap-6 group">
-                         <div className="w-14 h-14 shrink-0 bg-white/5 rounded-2xl flex items-center justify-center text-2xl font-black text-primary border border-white/10 group-hover:bg-primary/20 transition-colors">1</div>
-                         <div className="space-y-2">
-                            <p className="text-white font-bold text-lg">Tap the Share Button</p>
-                            <p className="text-gray-500 text-sm leading-relaxed">Look for the icon at the bottom of your Safari browser.</p>
-                            <div className="mt-4 p-4 bg-black/40 rounded-2xl border border-white/5 flex items-center justify-center">
-                               <div className="w-12 h-12 border-2 border-white/20 rounded-lg flex items-center justify-center relative">
-                                  <div className="w-0.5 h-6 bg-white/60 absolute -top-2" />
-                                  <div className="w-4 h-4 border-t-2 border-r-2 border-white/60 rotate-[-45deg] absolute -top-2" />
-                               </div>
-                            </div>
-                         </div>
-                      </div>
-                      <div className="flex items-start gap-6 group">
-                         <div className="w-14 h-14 shrink-0 bg-white/5 rounded-2xl flex items-center justify-center text-2xl font-black text-primary border border-white/10 group-hover:bg-primary/20 transition-colors">2</div>
-                         <div className="space-y-2">
-                            <p className="text-white font-bold text-lg">Select "Add to Home Screen"</p>
-                            <p className="text-gray-500 text-sm leading-relaxed">Scroll down in the options and tap the plus icon labeled "Add to Home Screen".</p>
-                            <div className="mt-4 p-4 bg-black/40 rounded-2xl border border-white/5 flex items-center justify-center gap-4">
-                               <div className="w-12 h-12 border-2 border-white/20 rounded-lg flex items-center justify-center">
-                                  <div className="w-6 h-0.5 bg-white/60" />
-                                  <div className="h-6 w-0.5 bg-white/60 absolute" />
-                               </div>
-                               <div className="h-4 w-32 bg-white/10 rounded-full" />
-                            </div>
-                         </div>
-                      </div>
-                   </div>
-                 ) : isDesktop ? (
-                   // Desktop Chrome/Edge Instructions
-                   <div className="space-y-8">
-                      <div className="flex items-start gap-6 group">
-                         <div className="w-14 h-14 shrink-0 bg-white/5 rounded-2xl flex items-center justify-center text-2xl font-black text-primary border border-white/10 group-hover:bg-primary/20 transition-colors">1</div>
-                         <div className="space-y-2">
-                            <p className="text-white font-bold text-lg">Locate the Install Icon</p>
-                            <p className="text-gray-500 text-sm leading-relaxed">Look for the install icon <Download className="inline w-4 h-4 mb-1" /> in the right side of your address bar.</p>
-                            <div className="mt-4 p-4 bg-black/40 rounded-2xl border border-white/5 flex items-center justify-center">
-                               <div className="w-full max-w-[200px] h-10 border border-white/20 rounded-lg flex items-center justify-end px-3">
-                                  <Download className="w-5 h-5 text-primary" />
-                               </div>
-                            </div>
-                         </div>
-                      </div>
-                      <div className="flex items-start gap-6 group">
-                         <div className="w-14 h-14 shrink-0 bg-white/5 rounded-2xl flex items-center justify-center text-2xl font-black text-primary border border-white/10 group-hover:bg-primary/20 transition-colors">2</div>
-                         <div className="space-y-2">
-                            <p className="text-white font-bold text-lg">Click "Install"</p>
-                            <p className="text-gray-500 text-sm leading-relaxed">Click the icon and select "Install" from the popup to add FideTV to your computer.</p>
-                         </div>
-                      </div>
-                   </div>
-                 ) : (
-                   // Chrome/Android Instructions
-                   <div className="space-y-8">
-                      <div className="flex items-start gap-6 group">
-                         <div className="w-14 h-14 shrink-0 bg-white/5 rounded-2xl flex items-center justify-center text-2xl font-black text-primary border border-white/10 group-hover:bg-primary/20 transition-colors">1</div>
-                         <div className="space-y-2">
-                            <p className="text-white font-bold text-lg">Open Browser Menu</p>
-                            <p className="text-gray-500 text-sm leading-relaxed">Tap the three dots in the top right corner of your Chrome browser.</p>
-                            <div className="mt-4 p-4 bg-black/40 rounded-2xl border border-white/5 flex flex-col items-end">
-                               <div className="space-y-1 p-2">
-                                  <div className="w-2 h-2 bg-white/60 rounded-full" />
-                                  <div className="w-2 h-2 bg-primary animate-pulse rounded-full shadow-[0_0_10px_rgba(var(--primary),0.5)]" />
-                                  <div className="w-2 h-2 bg-white/60 rounded-full" />
-                               </div>
-                            </div>
-                         </div>
-                      </div>
-                      <div className="flex items-start gap-6 group">
-                         <div className="w-14 h-14 shrink-0 bg-white/5 rounded-2xl flex items-center justify-center text-2xl font-black text-primary border border-white/10 group-hover:bg-primary/20 transition-colors">2</div>
-                         <div className="space-y-2">
-                            <p className="text-white font-bold text-lg">Tap "Install App"</p>
-                            <p className="text-gray-500 text-sm leading-relaxed">Select "Install App" or "Add to Home Screen" from the menu list.</p>
-                            <div className="mt-4 p-4 bg-black/40 rounded-2xl border border-white/5 flex items-center gap-4">
-                               <Download className="w-8 h-8 text-primary" />
-                               <div className="space-y-2">
-                                  <div className="h-3 w-24 bg-primary/40 rounded-full" />
-                                  <div className="h-2 w-16 bg-white/10 rounded-full" />
-                               </div>
-                            </div>
-                         </div>
-                      </div>
-                   </div>
-                 )}
+              <div className="space-y-1.5">
+                <label className="text-[14px] font-medium text-[#F5F7FA] block">Description</label>
+                <textarea
+                  required
+                  placeholder="Describe what happened..."
+                  value={reportData.description}
+                  onChange={(e) => setReportData({ ...reportData, description: e.target.value })}
+                  rows={4}
+                  className="w-full bg-[#171D27] border border-[#1E242E] rounded-[6px] p-3.5 text-[14px] text-[#F5F7FA] placeholder-[#9AA3AF] focus:outline-none focus:border-[#3B82F6] resize-none"
+                />
               </div>
 
               <button
-                onClick={() => setIsTutorialOpen(false)}
-                className="w-full mt-12 py-5 bg-white text-black font-black uppercase tracking-widest rounded-2xl hover:bg-gray-200 transition-all shadow-xl"
+                type="submit"
+                disabled={submittingReport || !reportData.description.trim()}
+                className="w-full min-h-[44px] bg-[#F5F7FA] text-[#0B0E13] hover:bg-white disabled:opacity-50 font-semibold text-[14px] rounded-[6px] transition-colors flex items-center justify-center gap-2"
               >
-                 Got it, Let's go!
+                <AlertTriangle className="w-4 h-4" />
+                {submittingReport ? 'Submitting...' : 'Send Report'}
               </button>
-            </motion.div>
+            </form>
           </div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
 
-      {/* Proactive PWA Install Toast (triggers after 5 seconds) */}
-      <AnimatePresence>
-        {showPwaToast && !isStandalone && (
-          <motion.div
-            initial={{ opacity: 0, y: 50, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed bottom-6 right-6 z-50 max-w-sm bg-zinc-900 border border-primary/40 rounded-2xl p-4 shadow-2xl backdrop-blur-xl text-white flex items-start gap-4"
-          >
-            <div className="w-12 h-12 shrink-0 bg-primary/20 rounded-xl flex items-center justify-center border border-primary/50">
-              <Download className="w-6 h-6 text-primary animate-bounce" />
-            </div>
-            <div className="flex-1 space-y-1">
-              <div className="flex items-center justify-between">
-                <h4 className="font-bold text-sm">Add FideTV to Home Screen</h4>
-                <button 
-                  onClick={() => {
-                    setShowPwaToast(false);
-                    localStorage.setItem('fidetv_pwa_dismissed', 'true');
-                  }}
-                  className="text-gray-400 hover:text-white p-1"
-                >
-                  <X className="w-4 h-4" />
-                </button>
+      {/* Guided Tutorial Modal */}
+      {isTutorialOpen && (
+        <div className="fixed inset-0 z-[10001] flex items-center justify-center px-4 py-6 overflow-y-auto">
+          <div
+            onClick={() => setIsTutorialOpen(false)}
+            className="absolute inset-0 bg-[#0B0E13]/85"
+          />
+
+          <div className="relative w-full max-w-xl bg-[#12161D] border border-[#1E242E] rounded-[8px] p-6 sm:p-8 shadow-2xl space-y-6">
+            <div className="flex justify-between items-start">
+              <div className="space-y-1">
+                <h3 className="text-[24px] font-display font-bold text-[#F5F7FA]">How to Install FideTV</h3>
+                <p className="text-[#9AA3AF] text-[14px]">Follow the steps for your device browser below.</p>
               </div>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Enjoy instant access, offline mode, and immersive live streaming right from your device.
-              </p>
-              <div className="pt-2 flex items-center gap-2">
-                <button
-                  onClick={() => {
-                    setShowPwaToast(false);
-                    localStorage.setItem('fidetv_pwa_dismissed', 'true');
-                    handleInstall();
-                  }}
-                  className="px-4 py-2 bg-primary hover:bg-primary/90 text-black font-black uppercase text-[10px] tracking-wider rounded-xl transition shadow-lg"
-                >
-                  Install Now
-                </button>
-                <button
-                  onClick={() => {
-                    setShowPwaToast(false);
-                    localStorage.setItem('fidetv_pwa_dismissed', 'true');
-                  }}
-                  className="px-3 py-2 bg-white/5 hover:bg-white/10 text-gray-300 font-bold text-[10px] uppercase tracking-wider rounded-xl transition"
-                >
-                  Later
-                </button>
+              <button
+                onClick={() => setIsTutorialOpen(false)}
+                aria-label="Close setup guide"
+                className="min-h-[44px] min-w-[44px] hover:bg-[#171D27] rounded-[6px] flex items-center justify-center text-[#9AA3AF] hover:text-[#F5F7FA] transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="rounded-[8px] overflow-hidden border border-[#1E242E] bg-[#0B0E13] aspect-video relative">
+              <video
+                ref={videoRef2}
+                src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                crossOrigin="anonymous"
+                className="w-full h-full object-cover"
+              >
+                Your browser does not support the video tag.
+              </video>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-3 left-4">
+                <span className="text-[#F5F7FA] font-semibold text-[14px]">PWA Installation Demo</span>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+            {isSafari || isIOS ? (
+              <div className="space-y-3 text-[14px] text-[#9AA3AF]">
+                <div className="p-4 bg-[#171D27] border border-[#1E242E] rounded-[8px]">
+                  <p className="text-[#F5F7FA] font-semibold mb-1">1. Tap the Share Button</p>
+                  <p>Open the Share menu at the bottom of Safari.</p>
+                </div>
+                <div className="p-4 bg-[#171D27] border border-[#1E242E] rounded-[8px]">
+                  <p className="text-[#F5F7FA] font-semibold mb-1">2. Add to Home Screen</p>
+                  <p>Scroll down, select Add to Home Screen, and confirm Add.</p>
+                </div>
+              </div>
+            ) : isDesktop ? (
+              <div className="space-y-3 text-[14px] text-[#9AA3AF]">
+                <div className="p-4 bg-[#171D27] border border-[#1E242E] rounded-[8px]">
+                  <p className="text-[#F5F7FA] font-semibold mb-1">1. Open the Install Icon</p>
+                  <p>Look for the install button in the right side of your browser address bar.</p>
+                </div>
+                <div className="p-4 bg-[#171D27] border border-[#1E242E] rounded-[8px]">
+                  <p className="text-[#F5F7FA] font-semibold mb-1">2. Click Install</p>
+                  <p>Confirm Install to add FideTV to your desktop apps.</p>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-3 text-[14px] text-[#9AA3AF]">
+                <div className="p-4 bg-[#171D27] border border-[#1E242E] rounded-[8px]">
+                  <p className="text-[#F5F7FA] font-semibold mb-1">1. Open Browser Menu</p>
+                  <p>Tap the three-dot menu icon in Chrome.</p>
+                </div>
+                <div className="p-4 bg-[#171D27] border border-[#1E242E] rounded-[8px]">
+                  <p className="text-[#F5F7FA] font-semibold mb-1">2. Tap Install App</p>
+                  <p>Select Install App or Add to Home Screen.</p>
+                </div>
+              </div>
+            )}
+
+            <button
+              onClick={() => setIsTutorialOpen(false)}
+              className="w-full min-h-[44px] bg-[#F5F7FA] text-[#0B0E13] font-semibold text-[14px] rounded-[6px] hover:bg-white transition-colors"
+            >
+              Done
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Proactive PWA Install Toast */}
+      {showPwaToast && !isStandalone && (
+        <div className="fixed bottom-6 right-6 z-50 max-w-sm bg-[#12161D] border border-[#1E242E] rounded-[8px] p-4 shadow-2xl text-[#F5F7FA] flex items-start gap-3">
+          <div className="w-10 h-10 shrink-0 bg-[#171D27] rounded-[6px] flex items-center justify-center border border-[#1E242E]">
+            <Download className="w-5 h-5 text-[#3B82F6]" />
+          </div>
+          <div className="flex-1 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <h4 className="font-semibold text-[14px] text-[#F5F7FA]">Add FideTV to Home Screen</h4>
+              <button
+                onClick={() => {
+                  setShowPwaToast(false);
+                  localStorage.setItem('fidetv_pwa_dismissed', 'true');
+                }}
+                aria-label="Dismiss install prompt"
+                className="text-[#9AA3AF] hover:text-[#F5F7FA] p-1"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <p className="text-[12px] text-[#9AA3AF] leading-[1.5]">
+              Launch live TV and news directly from your home screen.
+            </p>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => {
+                  setShowPwaToast(false);
+                  localStorage.setItem('fidetv_pwa_dismissed', 'true');
+                  handleInstall();
+                }}
+                className="min-h-[36px] px-3.5 bg-[#F5F7FA] hover:bg-white text-[#0B0E13] font-semibold text-[12px] rounded-[6px] transition-colors"
+              >
+                Install Now
+              </button>
+              <button
+                onClick={() => {
+                  setShowPwaToast(false);
+                  localStorage.setItem('fidetv_pwa_dismissed', 'true');
+                }}
+                className="min-h-[36px] px-3 bg-[#171D27] border border-[#1E242E] hover:border-[#3B82F6] text-[#9AA3AF] hover:text-[#F5F7FA] font-medium text-[12px] rounded-[6px] transition-colors"
+              >
+                Later
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

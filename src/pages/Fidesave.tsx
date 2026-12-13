@@ -1,11 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { SEO } from '@/components/SEO';
-import { 
-  DownloadCloud, 
-  Info
-} from 'lucide-react';
-import { motion } from 'motion/react';
-import { useNavigate } from 'react-router-dom';
+import { DownloadCloud, Info } from 'lucide-react';
 import SaveMediaSection from '@/components/media/SaveMediaSection';
 
 export default function Fidesave() {
@@ -20,58 +15,56 @@ export default function Fidesave() {
   }, [initialUrl]);
 
   return (
-    <div className="min-h-screen bg-background py-16 px-4 sm:px-6 lg:px-8">
-      <SEO 
-        title="FideSave – Universal Online Video & Media Downloader"
-        description="FideSave by FideTV Media: Fast, high-resolution online video and audio downloader supporting HD formats from all major web platforms."
+    <div className="min-h-screen bg-[#0B0E13] py-12 md:py-[72px] px-4 sm:px-6 lg:px-8">
+      <SEO
+        title="FideSave – Online Video & Media Downloader"
+        description="FideSave by FideTV Media: Fast online video and audio downloader supporting HD formats across web platforms."
         url="/fidesave"
       />
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <motion.div 
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            className="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-primary/10 text-primary mb-6 mx-auto border border-primary/20 shadow-inner"
-          >
-            <DownloadCloud size={40} />
-          </motion.div>
-          <h1 className="text-5xl md:text-7xl font-display font-black text-foreground mb-4 tracking-tighter">
-            Fide<span className="text-primary">Save</span> Media
-          </h1>
-          <p className="text-lg text-foreground/60 max-w-xl mx-auto font-medium">
-            Analyze, preview, and download publicly accessible videos, audios, and images with secure high-speed streaming.
+      <div className="max-w-[1200px] mx-auto space-y-12">
+        <div className="max-w-2xl space-y-4">
+          <span className="text-[11px] uppercase tracking-[0.14em] font-medium text-[#9AA3AF] block">
+            Media Utility
+          </span>
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-[6px] bg-[#12161D] border border-[#1E242E] flex items-center justify-center text-[#3B82F6] shrink-0">
+              <DownloadCloud className="w-5 h-5" />
+            </div>
+            <h1 className="text-[40px] sm:text-[56px] font-display font-bold text-[#F5F7FA] leading-[1.1] tracking-tight">
+              FideSave Media
+            </h1>
+          </div>
+          <p className="text-[16px] text-[#9AA3AF] leading-[1.55]">
+            Analyze, preview, and download publicly accessible videos, audio tracks, and images at their source quality.
           </p>
         </div>
 
-        <div className="space-y-10">
-          <SaveMediaSection initialUrl={prefilledUrlForSave} />
-        </div>
+        <SaveMediaSection initialUrl={prefilledUrlForSave} />
 
-        {/* Requirements & Info Section */}
-        <div className="mt-24 bg-surface-bright/50 border border-border-custom rounded-[3rem] p-8 md:p-12">
-          <div className="flex items-center gap-4 mb-8">
-            <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
-              <Info size={24} />
+        {/* Access & Features */}
+        <div className="bg-[#12161D] border border-[#1E242E] rounded-[8px] p-6 sm:p-8 space-y-6">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-[6px] bg-[#171D27] border border-[#1E242E] flex items-center justify-center text-[#3B82F6]">
+              <Info className="w-5 h-5" />
             </div>
-            <h3 className="text-2xl font-display font-black text-foreground tracking-tight">Access & Features</h3>
+            <h2 className="text-[20px] font-display font-semibold text-[#F5F7FA]">Access & Features</h2>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="space-y-3">
-              <h4 className="text-sm font-black uppercase tracking-widest text-foreground">1. Universal Save Media</h4>
-              <p className="text-xs text-foreground/50 leading-relaxed font-medium">
-                Save any public media link across YouTube, TikTok, Instagram, Facebook, X, Reddit, Vimeo, and direct media files directly to your device or cloud.
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-2 p-5 bg-[#171D27] border border-[#1E242E] rounded-[8px]">
+              <h3 className="text-[16px] font-display font-semibold text-[#F5F7FA]">Universal Save Media</h3>
+              <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">
+                Save public media links from YouTube, TikTok, Instagram, Facebook, X, Reddit, Vimeo, and direct file URLs straight to your device.
               </p>
             </div>
-            <div className="space-y-3">
-              <h4 className="text-sm font-black uppercase tracking-widest text-foreground">2. High Fidelity Processing</h4>
-              <p className="text-xs text-foreground/50 leading-relaxed font-medium">
-                Every request runs through our high-speed extraction engine to ensure you get original audio/video bitrates without compression.
+            <div className="space-y-2 p-5 bg-[#171D27] border border-[#1E242E] rounded-[8px]">
+              <h3 className="text-[16px] font-display font-semibold text-[#F5F7FA]">Direct Quality Preservation</h3>
+              <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">
+                Requests extract original audio and video bitrates without unnecessary re-compression.
               </p>
             </div>
           </div>
         </div>
-
       </div>
     </div>
   );

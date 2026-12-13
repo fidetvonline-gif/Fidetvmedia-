@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown, HelpCircle, Zap, Award, MessageSquare } from 'lucide-react';
+import { ChevronDown, Zap, Award, MessageSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface FAQItem {
@@ -12,33 +11,33 @@ interface FAQItem {
 const FAQ_ITEMS: FAQItem[] = [
   {
     category: 'services',
-    question: 'What kinds of web and app development (Digital Engineering & Hub Ecosystems) do you specialize in?',
-    answer: 'We engineer high-performance, tailor-made digital architectures, custom API layers, and native/cross-platform mobile applications (iOS & Android). Our solutions focus on sophisticated UI/UX design, real-time database synchronization, and scalable cloud-native hosting for enterprise-grade performance.'
+    question: 'What kinds of web and application development do you deliver?',
+    answer: 'We build custom web platforms, APIs, and cross-platform mobile applications engineered for responsive playback, database reliability, and scalable cloud hosting.'
   },
   {
     category: 'services',
-    question: 'What is the typical project timeline from design to deployment?',
-    answer: 'Timeline varies by complexity. High-performing digital platforms and custom website creations typically span 4–8 weeks, while comprehensive hub ecosystems take 8–12 weeks. Cinematic video productions and broadcasting operations are optimized to deploy within 2–4 weeks from proposal approval.'
+    question: 'What is the typical project timeline from brief to launch?',
+    answer: 'Standard websites and brand platforms typically launch within 4 to 8 weeks, while full broadcast or platform builds run 8 to 12 weeks. Live event and video production workflows deploy within 2 to 4 weeks.'
   },
   {
     category: 'services',
-    question: 'Do you provide continuing post-launch structural and operational support?',
-    answer: 'Yes. All active digital services we deploy include 30 days of direct post-launch technical support to ensure full structural stability. We also provide yearly or quarterly Service Level Agreements (SLAs) for continuous cloud monitoring, security updates, and performance tuning.'
+    question: 'Do you provide ongoing post-launch technical support?',
+    answer: 'Yes. Every digital deployment includes 30 days of direct post-launch support, with optional ongoing retainers for monitoring, security updates, and content operations.'
   },
   {
     category: 'partnerships',
-    question: 'How does the FideTV partnership ecosystem function for creators and broadcasters?',
-    answer: 'Partners gain access to our live syndication channels, verified profiles on the Creator Spotlights, premium banner placements, and interactive notice walls. We provide elite technological routing and direct connectivity tools, empowering you to scale your content with our broadcasting backbone.'
+    question: 'How does the FideTV partnership program work for broadcasters?',
+    answer: 'Approved partners can syndicate live feeds across FideTV channels, feature programming on our network, and collaborate with our Akwa Ibom, Nigeria production crew.'
   },
   {
     category: 'partnerships',
-    question: 'What are the criteria for becoming an Approved FideTV Partner?',
-    answer: 'We seek professional broadcasters, media creators, and agencies who maintain high production standards and have a defined broadcast format. Every application submitted through the Partner page or Community Hub is carefully peer-reviewed by our executive media team to ensure brand synergy.'
+    question: 'What are the criteria for becoming an approved FideTV partner?',
+    answer: 'We partner with broadcasters, creators, and organizations with consistent production schedules and clear editorial focus. Applications are reviewed by our programming team.'
   },
   {
     category: 'partnerships',
-    question: 'How does advertising and monetization operate within partnerships?',
-    answer: 'Monetization options include strategic ad placement units (such as Google AdSense integrated modules), strategic brand co-sponsorships on signature live streams, and direct booking campaigns. We design transparent and mutually beneficial revenue-sharing structures tailored to your content scale.'
+    question: 'How does sponsorship and advertising integration work?',
+    answer: 'Campaign options include display units, sponsored live broadcasts, and cross-channel placements managed transparently through our advertising team.'
   }
 ];
 
@@ -55,34 +54,26 @@ export default function FAQ() {
   };
 
   return (
-    <section className="relative overflow-hidden" id="faq-section">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-      
-      <div className="space-y-16">
-        {/* Section Header */}
-        <div className="space-y-6 text-center">
-          <div className="flex items-center justify-center gap-2">
-            <HelpCircle className="w-4 h-4 text-primary animate-pulse" />
-            <span className="text-primary font-display font-black uppercase tracking-[0.4em] text-[10px] sm:text-xs">
-              Knowledge Base
-            </span>
-          </div>
-          
-          <h2 className="text-4xl sm:text-6xl font-display font-bold text-foreground tracking-tighter italic">
-            Frequently Asked<br />Questions.
+    <section id="faq-section" className="py-12 md:py-[72px] border-t border-[#1E242E]">
+      <div className="space-y-10 max-w-[1200px] mx-auto">
+        <div className="max-w-2xl space-y-3">
+          <span className="text-[11px] uppercase tracking-[0.14em] font-medium text-[#9AA3AF] block">
+            Knowledge Base
+          </span>
+          <h2 className="text-[28px] sm:text-[40px] font-display font-bold text-[#F5F7FA] leading-[1.15] tracking-tight">
+            Frequently Asked Questions
           </h2>
-          
-          <p className="text-text-muted max-w-2xl mx-auto font-serif font-light text-base sm:text-lg italic leading-relaxed opacity-70">
-            Find immediate answers regarding our custom digital engineering solutions, media production workflows, and professional partnership networks.
+          <p className="text-[16px] text-[#9AA3AF] leading-[1.55]">
+            Answers covering our production services, digital engineering workflows, and broadcaster partnerships.
           </p>
         </div>
 
-        {/* Category Selector Tabs */}
-        <div className="flex flex-wrap justify-center gap-3">
+        {/* Category Tabs */}
+        <div className="flex flex-wrap gap-3">
           {[
-            { id: 'all', name: '🌍 All Questions', icon: MessageSquare },
-            { id: 'services', name: '⚡ Services & Solutions', icon: Zap },
-            { id: 'partnerships', name: '🏆 Partnerships', icon: Award }
+            { id: 'all', name: 'All Questions', icon: MessageSquare },
+            { id: 'services', name: 'Services & Engineering', icon: Zap },
+            { id: 'partnerships', name: 'Partnerships', icon: Award }
           ].map((tab) => {
             const Icon = tab.icon;
             const isActive = activeCategory === tab.id;
@@ -91,82 +82,60 @@ export default function FAQ() {
                 key={tab.id}
                 onClick={() => {
                   setActiveCategory(tab.id as any);
-                  setOpenIndex(null); // Reset open accordion items when switching category
+                  setOpenIndex(null);
                 }}
                 className={cn(
-                  "px-6 py-3.5 rounded-2xl text-[10px] font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2 border cursor-pointer",
+                  "min-h-[44px] px-4 rounded-[6px] text-[14px] font-semibold transition-colors duration-150 flex items-center gap-2 border cursor-pointer",
                   isActive
-                    ? "bg-primary border-primary text-white shadow-xl shadow-primary/20 scale-105"
-                    : "bg-surface border-border-custom text-text-muted hover:text-foreground hover:border-white/10"
+                    ? "bg-[#F5F7FA] border-[#F5F7FA] text-[#0B0E13]"
+                    : "bg-[#12161D] border-[#1E242E] text-[#9AA3AF] hover:text-[#F5F7FA] hover:border-[#3B82F6]"
                 )}
               >
-                <Icon className={cn("w-3.5 h-3.5", isActive ? "text-white" : "text-primary")} />
+                <Icon className="w-4 h-4" />
                 <span>{tab.name}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Accordion FAQ Grid */}
-        <div className="max-w-4xl mx-auto space-y-4 px-4 sm:px-6">
-          <AnimatePresence mode="popLayout">
-            {filteredItems.map((item, index) => {
-              const isOpen = openIndex === index;
-              return (
-                <motion.div
-                  key={item.question}
-                  layout="position"
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                  className={cn(
-                    "glass rounded-[1.8rem] transition-all duration-300 overflow-hidden border",
-                    isOpen 
-                      ? "border-primary/20 bg-primary/5 shadow-2xl shadow-primary/5" 
-                      : "border-border-custom hover:border-white/10 bg-surface/40"
-                  )}
+        {/* Accordion Grid */}
+        <div className="space-y-3 max-w-4xl">
+          {filteredItems.map((item, index) => {
+            const isOpen = openIndex === index;
+            return (
+              <div
+                key={item.question}
+                className={cn(
+                  "bg-[#12161D] rounded-[8px] border transition-colors duration-150",
+                  isOpen ? "border-[#3B82F6]" : "border-[#1E242E] hover:border-[#3B82F6]"
+                )}
+              >
+                <button
+                  onClick={() => toggleItem(index)}
+                  aria-expanded={isOpen}
+                  className="w-full text-left px-6 py-4 min-h-[56px] flex justify-between items-center gap-4 cursor-pointer"
                 >
-                  <button
-                    onClick={() => toggleItem(index)}
-                    className="w-full text-left px-8 py-6 sm:py-7 flex justify-between items-center gap-6 group cursor-pointer"
-                  >
-                    <span className="text-base sm:text-lg font-display font-medium text-foreground group-hover:text-primary transition-colors leading-snug">
-                      {item.question}
-                    </span>
-                    <div className={cn(
-                      "w-10 h-10 rounded-xl bg-background border border-border-custom flex items-center justify-center shrink-0 transition-all duration-300",
-                      isOpen ? "border-primary/30 text-primary rotate-180 bg-primary/10" : "text-text-muted hover:text-foreground"
-                    )}>
-                      <ChevronDown className="w-4 h-4" />
-                    </div>
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: 'easeInOut' }}
-                      >
-                        <div className="px-8 pb-7 pt-1 border-t border-border-custom/50">
-                          <p className="text-sm sm:text-base text-text-muted leading-relaxed font-serif font-light italic">
-                            {item.answer}
-                          </p>
-                          <div className="mt-4 flex items-center gap-2">
-                            <span className="text-[8px] font-mono uppercase bg-primary/10 text-primary px-3 py-1 rounded-full font-black tracking-widest">
-                              {item.category}
-                            </span>
-                          </div>
-                        </div>
-                      </motion.div>
+                  <span className="text-[16px] font-display font-semibold text-[#F5F7FA] leading-[1.35]">
+                    {item.question}
+                  </span>
+                  <ChevronDown
+                    className={cn(
+                      "w-4 h-4 text-[#9AA3AF] shrink-0 transition-transform duration-150",
+                      isOpen && "rotate-180 text-[#3B82F6]"
                     )}
-                  </AnimatePresence>
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
+                  />
+                </button>
+
+                {isOpen && (
+                  <div className="px-6 pb-5 pt-2 border-t border-[#1E242E] space-y-2">
+                    <p className="text-[14px] sm:text-[16px] text-[#9AA3AF] leading-[1.55]">
+                      {item.answer}
+                    </p>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

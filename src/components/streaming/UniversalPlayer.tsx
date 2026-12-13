@@ -1,15 +1,12 @@
-
 import React, { useState, useEffect, useRef } from 'react';
 import { UniversalStreamService, NormalizedStream } from '../../lib/streaming';
 import HlsPlayer from './HlsPlayer';
 import ReactPlayer from 'react-player';
-import { Loader2, AlertCircle, RefreshCw, Database, Tv, ExternalLink } from 'lucide-react';
+import { AlertCircle, RefreshCw, Database, Tv, ExternalLink } from 'lucide-react';
 import { cn } from '../../lib/utils';
-
 import { YouTubeVideoPlayer } from './../YouTubeVideoPlayer';
 
 const Player = ReactPlayer as any;
-import { motion, AnimatePresence } from 'motion/react';
 
 interface UniversalPlayerProps {
   channel: any;
@@ -19,9 +16,9 @@ interface UniversalPlayerProps {
   className?: string;
 }
 
-const UniversalPlayer: React.FC<UniversalPlayerProps> = ({ 
-  channel, 
-  autoPlay = true, 
+const UniversalPlayer: React.FC<UniversalPlayerProps> = ({
+  channel,
+  autoPlay = true,
   muted = false,
   onError,
   className
@@ -31,26 +28,25 @@ const UniversalPlayer: React.FC<UniversalPlayerProps> = ({
   const [error, setError] = useState<string | null>(null);
   const [retryKey, setRetryKey] = useState(0);
   const [failCount, setFailCount] = useState(0);
-  
+
   const loadingRef = useRef(loading);
   useEffect(() => { loadingRef.current = loading; }, [loading]);
-  
+
   useEffect(() => {
     if (!channel) {
-        console.log('[Universal Player] No channel channel data passed');
-        return;
+      console.log('[Universal Player] No channel data passed');
+      return;
     }
-    
+
     console.log(`[Universal Player] Loading Channel: ${channel.name} (${channel.url})`);
     const normalized = UniversalStreamService.normalize(channel);
     setStream(normalized);
     setError(null);
-    setFailCount(0); // Reset for new channel
+    setFailCount(0);
 
-    // If format is completely unknown, don't stay in loading state forever
     if (normalized.type === 'unknown') {
       setLoading(false);
-      setError('Unknown signal format. The bridge does not support this broadcast type.');
+      setError('Unknown signal format. This broadcast type is not supported.');
       return;
     }
 
@@ -65,21 +61,18 @@ const UniversalPlayer: React.FC<UniversalPlayerProps> = ({
     }
   }, [channel]);
 
-  // Separate watchdog effect to ensure it resets on retry/fallback
   useEffect(() => {
     if (!loading) return;
 
-    // Watchdog timer: If we are still loading after 45 seconds, something is wrong
-    // (Bypass watchdog for youtube/facebook/vimeo since they use external players which have their own state management)
     if (stream?.type === 'youtube' || stream?.type === 'facebook' || stream?.type === 'vimeo') {
       return;
     }
 
     const watchdog = setTimeout(() => {
       console.warn(`[Universal Player] Signal Watchdog Timeout for: ${stream?.url}`);
-      setError('Signal acquisition is taking too long. This source might be heavily congested or restricted.');
+      setError('Signal acquisition is taking too long. This source might be congested or restricted.');
       setLoading(false);
-    }, 60000); // Increased to 60s for better tolerance on slow proxies
+    }, 60000);
 
     return () => clearTimeout(watchdog);
   }, [loading, retryKey, stream?.type, stream?.url]);
@@ -94,8 +87,6 @@ const UniversalPlayer: React.FC<UniversalPlayerProps> = ({
   }, [stream]);
 
   const handleError = React.useCallback((e: any) => {
-    // Auto-fallback: If direct playback fails (e.g. CORS), try routing through proxy.
-    // If proxy playback fails (e.g. Cloud Run IP blocked), it will hit this again and fail out.
     if (stream && !stream.needsProxy && failCount === 0) {
       console.warn(`[Universal Player] Direct playback failure for ${stream.url}. Switching to Proxy Bridge...`, e);
       setStream({ ...stream, needsProxy: true });
@@ -107,8 +98,7 @@ const UniversalPlayer: React.FC<UniversalPlayerProps> = ({
     }
 
     console.warn(`[Universal Player] Playback error:`, e);
-    
-    // Check for specific common browser errors that are "silent"
+
     const isProbablyCors = stream && !stream.needsProxy && (e?.name === 'NotAllowedError' || e?.name === 'SecurityError');
     if (isProbablyCors && failCount === 0) {
       setStream({ ...stream, needsProxy: true });
@@ -118,14 +108,13 @@ const UniversalPlayer: React.FC<UniversalPlayerProps> = ({
       setRetryKey(k => k + 1);
       return;
     }
-    
-    const msg = typeof e === 'string' ? e : (e?.message || 'Signal acquisition failed. This might be due to geographical restrictions or temporary downtime.');
+
+    const msg = typeof e === 'string' ? e : (e?.message || 'Signal acquisition failed. The stream may be temporarily unavailable.');
     setError(msg);
     setLoading(false);
-    
+
     setFailCount(prev => prev + 1);
-    
-    // Auto-notify parent if it fails
+
     if (onError) {
       onError(msg);
     }
@@ -155,98 +144,78 @@ const UniversalPlayer: React.FC<UniversalPlayerProps> = ({
   if (!stream) return null;
 
   return (
-    <div className={cn("relative w-full aspect-video bg-black rounded-xl overflow-hidden group", className)}>
-      <AnimatePresence>
-        {loading && (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/80 backdrop-blur-sm"
-          >
-            <Loader2 className="w-10 h-10 text-primary animate-spin mb-4" />
-            <p className="text-white/60 text-xs font-black uppercase tracking-widest animate-pulse">
-              Initializing Signal Bridge...
-            </p>
-            
-            {/* Show a forced skip/retry after 10s of loading */}
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 5 }}
-              className="mt-6 flex flex-col items-center gap-2"
-            >
-              <p className="text-white/30 text-[9px] uppercase tracking-tighter mb-2">Signal acquisition is taking longer than usual</p>
-              <div className="flex gap-3">
-                <button 
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setError(null);
-                    setLoading(true);
-                    setRetryKey(k => k + 1);
-                  }}
-                  className="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg text-white/60 text-[9px] font-black uppercase tracking-widest border border-white/5 transition-all"
-                >
-                  Force Refresh
-                </button>
-                {onError && (
-                  <button 
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onError("User initiated signal skip");
-                    }}
-                    className="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg text-white/60 text-[9px] font-black uppercase tracking-widest border border-white/5 transition-all text-[#e24b4a]"
-                  >
-                    Skip Signal
-                  </button>
-                )}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
+    <div className={cn("relative w-full aspect-video bg-black rounded-[8px] overflow-hidden border border-[#1E242E] shadow-2xl", className)}>
+      {loading && (
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#0B0E13]/90 p-6 text-center">
+          <Tv className="w-8 h-8 text-[#3B82F6] mb-3" />
+          <p className="text-[#F5F7FA] text-[14px] font-medium mb-4">
+            Connecting to stream...
+          </p>
 
-        {error && (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/90 p-8 text-center"
-          >
-            <AlertCircle className="w-12 h-12 text-primary mb-4" />
-            <h3 className="text-white text-lg font-black uppercase tracking-wider mb-2">Signal Failure</h3>
-            <p className="text-white/60 text-sm max-w-md mb-6">{error}</p>
-            
-            <div className="flex flex-wrap justify-center gap-4">
-              <button 
-                onClick={() => {
-                  setError(null);
-                  setLoading(true);
-                  setRetryKey(k => k + 1);
+          <div className="flex flex-wrap justify-center gap-3">
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setError(null);
+                setLoading(true);
+                setRetryKey(k => k + 1);
+              }}
+              className="min-h-[36px] px-4 bg-[#171D27] hover:border-[#3B82F6] rounded-[6px] text-[#F5F7FA] text-[12px] font-medium border border-[#1E242E] transition-colors"
+            >
+              Retry Stream
+            </button>
+            {onError && (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onError("User initiated signal skip");
                 }}
-                className="flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-full text-xs font-black uppercase tracking-widest hover:scale-105 active:scale-95 transition-all"
+                className="min-h-[36px] px-4 bg-[#171D27] hover:border-[#3B82F6] rounded-[6px] text-[#9AA3AF] hover:text-[#F5F7FA] text-[12px] font-medium border border-[#1E242E] transition-colors"
               >
-                <RefreshCw className="w-4 h-4" />
-                Reconnect Signal
+                Skip Channel
               </button>
-              
-              <a 
-                href="/health"
-                className="flex items-center gap-2 px-6 py-3 bg-white/5 border border-white/10 text-white rounded-full text-xs font-black uppercase tracking-widest hover:bg-white/10 transition-all underline decoration-primary/50 underline-offset-4"
-              >
-                <Database className="w-4 h-4" />
-                Diagnostics
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            )}
+          </div>
+        </div>
+      )}
+
+      {error && (
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#0B0E13]/95 p-6 text-center">
+          <AlertCircle className="w-10 h-10 text-[#E10600] mb-3" />
+          <h3 className="text-[#F5F7FA] text-[18px] font-display font-semibold mb-1.5">Stream Unavailable</h3>
+          <p className="text-[#9AA3AF] text-[14px] max-w-md mb-5">{error}</p>
+
+          <div className="flex flex-wrap justify-center gap-3">
+            <button
+              onClick={() => {
+                setError(null);
+                setLoading(true);
+                setRetryKey(k => k + 1);
+              }}
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 bg-[#F5F7FA] hover:bg-white text-[#0B0E13] rounded-[6px] text-[14px] font-semibold transition-colors"
+            >
+              <RefreshCw className="w-4 h-4" />
+              Reconnect
+            </button>
+
+            <a
+              href="/health"
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 bg-[#171D27] border border-[#1E242E] hover:border-[#3B82F6] text-[#F5F7FA] rounded-[6px] text-[14px] font-medium transition-colors"
+            >
+              <Database className="w-4 h-4 text-[#3B82F6]" />
+              Diagnostics
+            </a>
+          </div>
+        </div>
+      )}
 
       <div key={retryKey} className="w-full h-full">
         {stream.type === 'youtube' ? (
-          <YouTubeVideoPlayer 
-            videoId={stream.url} 
-            autoPlay={autoPlay} 
+          <YouTubeVideoPlayer
+            videoId={stream.url}
+            autoPlay={autoPlay}
             muted={muted}
-            className="w-full h-full" 
+            className="w-full h-full"
             onReady={handleReady}
             onError={handleError}
           />
@@ -266,7 +235,7 @@ const UniversalPlayer: React.FC<UniversalPlayerProps> = ({
             } as any}
           />
         ) : stream.type === 'hls' || stream.type === 'mpeg-ts' ? (
-          <HlsPlayer 
+          <HlsPlayer
             src={stream.needsProxy ? `/api/proxy-stream?url=${encodeURIComponent(stream.url)}` : stream.url}
             autoPlay={autoPlay}
             muted={muted}
@@ -274,34 +243,31 @@ const UniversalPlayer: React.FC<UniversalPlayerProps> = ({
             onError={handleError}
           />
         ) : stream.type === 'official_embed' ? (
-          <div className="relative w-full h-full bg-gradient-to-br from-zinc-950 via-zinc-900 to-black rounded-xl overflow-hidden shadow-2xl flex flex-col items-center justify-center p-8 text-center group">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(226,75,74,0.1)_0,transparent_70%)] pointer-events-none" />
-            <div className="relative z-10 flex flex-col items-center max-w-md">
-              <div className="w-16 h-16 rounded-2xl bg-primary/20 border border-primary/40 flex items-center justify-center mb-5 text-primary shadow-lg shadow-primary/20 animate-pulse">
-                <Tv className="w-8 h-8" />
-              </div>
-              <span className="px-3 py-1 bg-red-500/10 text-red-400 border border-red-500/20 rounded-full text-[10px] font-black uppercase tracking-widest mb-3">
-                Official Broadcast Portal
-              </span>
-              <h3 className="text-white text-xl font-black uppercase tracking-wider mb-2">
-                {stream.name}
-              </h3>
-              <p className="text-zinc-400 text-xs mb-8 leading-relaxed">
-                NTA's security policy requires direct viewing on their official broadcast network to ensure uninterrupted HD playback. Click below to launch the live stream instantly.
-              </p>
-              <a 
-                href={stream.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 px-8 py-4 bg-primary hover:bg-primary/90 text-white rounded-xl text-xs font-black uppercase tracking-widest transition-all shadow-xl shadow-primary/25 hover:scale-105 active:scale-95"
-              >
-                <ExternalLink className="w-4 h-4" />
-                Launch Live Stream in New Tab
-              </a>
+          <div className="relative w-full h-full bg-[#12161D] flex flex-col items-center justify-center p-6 text-center">
+            <div className="w-12 h-12 rounded-[6px] bg-[#171D27] border border-[#1E242E] flex items-center justify-center mb-4 text-[#3B82F6]">
+              <Tv className="w-6 h-6" />
             </div>
+            <span className="px-3 py-1 bg-[#E10600] text-[#F5F7FA] rounded-full text-[11px] font-semibold mb-3">
+              Official Broadcast Portal
+            </span>
+            <h3 className="text-[#F5F7FA] text-[20px] font-display font-bold mb-2">
+              {stream.name}
+            </h3>
+            <p className="text-[#9AA3AF] text-[14px] max-w-md mb-6 leading-[1.55]">
+              Direct viewing on the broadcaster portal is required for HD playback. Launch the stream below.
+            </p>
+            <a
+              href={stream.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 min-h-[44px] px-6 bg-[#F5F7FA] hover:bg-white text-[#0B0E13] rounded-[6px] text-[14px] font-semibold transition-colors"
+            >
+              <ExternalLink className="w-4 h-4" />
+              Watch Official Stream
+            </a>
           </div>
         ) : stream.type === 'dash' ? (
-          <video 
+          <video
             ref={videoRef}
             src={stream.url}
             className="w-full h-full object-contain"
@@ -314,7 +280,7 @@ const UniversalPlayer: React.FC<UniversalPlayerProps> = ({
             playsInline
           />
         ) : stream.type === 'mp4' ? (
-          <video 
+          <video
             ref={videoRef}
             src={stream.needsProxy ? `/api/proxy-stream?url=${encodeURIComponent(stream.url)}` : stream.url}
             className="w-full h-full object-contain"
@@ -327,7 +293,7 @@ const UniversalPlayer: React.FC<UniversalPlayerProps> = ({
             playsInline
           />
         ) : (
-          <div className="flex items-center justify-center h-full text-white/40 font-mono text-sm">
+          <div className="flex items-center justify-center h-full text-[#9AA3AF] font-mono text-[14px]">
             UNKNOWN STREAM FORMAT
           </div>
         )}

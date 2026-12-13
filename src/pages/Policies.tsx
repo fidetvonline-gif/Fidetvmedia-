@@ -1,4 +1,5 @@
 import React from 'react';
+import { SEO } from '@/components/SEO';
 
 export default function Policies() {
   const sections = [
@@ -8,31 +9,43 @@ export default function Policies() {
     },
     {
       title: "Terms of Service",
-      content: "By using FideTV, you agree to comply with our terms. You are responsible for any content you post in the community. We reserve the right to remove any content or ban users that violate our community guidelines or engage in illegal activities on the platform."
+      content: "By using FideTV, you agree to comply with our terms. You are responsible for any content you post or share through the platform. We reserve the right to remove any content or suspend accounts that violate our guidelines or engage in unlawful activity."
     },
     {
-      title: "Community Guidelines",
-      content: "FideTV is a creative hub for everyone. We expect our members to be respectful, professional, and supportive. Harassment, hate speech, and spam are strictly prohibited. Let's keep our platform a positive space for all creators."
+      title: "Broadcast & Community Standards",
+      content: "FideTV operates as a broadcast network and creative media agency from Uyo, Akwa Ibom, Nigeria. Harassment, hate speech, copyright infringement, and spam are strictly prohibited across all channels and submissions."
     }
   ];
 
   return (
-    <div className="py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 mb-32">
-       <div className="text-center space-y-4">
-          <h1 className="text-5xl font-display font-bold text-foreground tracking-tight">Legal & Policies</h1>
-          <p className="text-text-muted">Last updated: May 2026</p>
-       </div>
+    <div className="py-12 md:py-[72px] max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+      <SEO
+        title="Legal, Privacy Policy & Broadcast Standards"
+        description="Read FideTV Media's privacy policy, terms of service, and broadcast community standards for Nigeria and global viewers."
+        url="/policies"
+      />
+      <div className="max-w-[760px] space-y-10">
+        <div className="space-y-3">
+          <span className="text-[11px] uppercase tracking-[0.14em] font-medium text-[#9AA3AF] block">
+            Legal Documentation
+          </span>
+          <h1 className="text-[40px] sm:text-[48px] font-display font-bold text-[#F5F7FA] leading-[1.1] tracking-tight">
+            Legal & Policies
+          </h1>
+          <p className="text-[14px] text-[#9AA3AF]">Last updated: May 2026</p>
+        </div>
 
-       <div className="space-y-12">
+        <div className="space-y-6">
           {sections.map((section, i) => (
-            <div key={i} className="glass rounded-[2rem] p-10 space-y-6">
-               <h2 className="text-2xl font-display font-bold text-primary">{section.title}</h2>
-               <p className="text-text-muted leading-relaxed font-light">
-                 {section.content}
-               </p>
+            <div key={i} className="bg-[#12161D] border border-[#1E242E] rounded-[8px] p-6 sm:p-8 space-y-3">
+              <h2 className="text-[20px] font-display font-semibold text-[#F5F7FA]">{section.title}</h2>
+              <p className="text-[16px] text-[#9AA3AF] leading-[1.55]">
+                {section.content}
+              </p>
             </div>
           ))}
-       </div>
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,18 +1,16 @@
 import React from 'react';
-import { motion } from 'motion/react';
-import { 
-  Megaphone, 
-  Target, 
-  MessageSquare, 
-  Globe, 
-  Zap, 
-  CheckCircle2, 
+import { SEO } from '@/components/SEO';
+import {
+  Target,
+  MessageSquare,
+  Globe,
+  Zap,
+  CheckCircle2,
   ArrowRight,
   TrendingUp,
   Users,
   ShieldCheck,
   Smartphone,
-  Check
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -32,47 +30,47 @@ function PlanCard({ name, price, duration, features, recommended, type }: PlanPr
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
+    <div
       className={cn(
-        "glass p-8 md:p-10 rounded-[3rem] border-white/5 relative overflow-hidden group flex flex-col h-full transition-all hover:border-primary/30",
-        recommended && "ring-2 ring-primary/40 shadow-2xl shadow-primary/10"
+        'bg-[#12161D] p-6 sm:p-8 rounded-[8px] border flex flex-col justify-between h-full transition-colors duration-150 ease-out',
+        recommended ? 'border-[#3B82F6]' : 'border-[#1E242E] hover:border-[#3B82F6]'
       )}
     >
-      {recommended && (
-        <div className="absolute top-0 right-0 px-6 py-2 bg-primary text-white text-[10px] font-black uppercase tracking-widest rounded-bl-2xl">
-          Most Popular
-        </div>
-      )}
-
-      <div className="space-y-6 flex-grow">
-        <div className="space-y-2">
-          <div className={cn(
-            "w-12 h-12 rounded-2xl flex items-center justify-center mb-6",
-            type === 'daily' ? "bg-blue-500/10 text-blue-500" :
-            type === 'weekly' ? "bg-primary/10 text-primary" :
-            "bg-purple-500/10 text-purple-500"
-          )}>
-            {type === 'daily' ? <Zap className="w-6 h-6" /> :
-             type === 'weekly' ? <Target className="w-6 h-6" /> :
-             <TrendingUp className="w-6 h-6" />}
+      <div className="space-y-6">
+        <div className="flex items-start justify-between gap-3">
+          <div className="w-10 h-10 rounded-[6px] bg-[#171D27] border border-[#1E242E] flex items-center justify-center text-[#3B82F6]">
+            {type === 'daily' ? (
+              <Zap className="w-5 h-5" />
+            ) : type === 'weekly' ? (
+              <Target className="w-5 h-5" />
+            ) : (
+              <TrendingUp className="w-5 h-5" />
+            )}
           </div>
-          <h3 className="text-2xl font-display font-black text-white">{name}</h3>
-          <p className="text-gray-500 text-sm font-medium">{duration} visibility across platforms</p>
+          {recommended && (
+            <span className="px-2.5 py-1 rounded-[6px] bg-[#3B82F6]/15 border border-[#3B82F6]/40 text-xs font-semibold text-[#3B82F6]">
+              Recommended
+            </span>
+          )}
+        </div>
+
+        <div className="space-y-1">
+          <h3 className="text-[20px] font-display font-semibold text-[#F5F7FA]">{name}</h3>
+          <p className="text-sm text-[#9AA3AF]">{duration} campaign visibility</p>
         </div>
 
         <div className="flex items-baseline gap-2">
-          <span className="text-4xl md:text-5xl font-display font-black text-white">₦{price}</span>
-          <span className="text-gray-500 font-bold uppercase tracking-widest text-[10px]">/ base rate</span>
+          <span className="text-[28px] md:text-[40px] font-display font-bold text-[#F5F7FA] tabular-nums">
+            ₦{price}
+          </span>
+          <span className="text-xs text-[#9AA3AF]">/ {duration.toLowerCase()}</span>
         </div>
 
-        <ul className="space-y-4 py-8 border-t border-white/5">
+        <ul className="space-y-3 py-6 border-t border-[#1E242E]">
           {features.map((feature, idx) => (
-            <li key={idx} className="flex items-start gap-3">
-              <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-              <span className="text-gray-400 text-sm leading-relaxed">{feature}</span>
+            <li key={idx} className="flex items-start gap-2.5">
+              <CheckCircle2 className="w-4 h-4 text-[#12805C] shrink-0 mt-0.5" />
+              <span className="text-sm text-[#9AA3AF]">{feature}</span>
             </li>
           ))}
         </ul>
@@ -83,237 +81,225 @@ function PlanCard({ name, price, duration, features, recommended, type }: PlanPr
         target="_blank"
         rel="noopener noreferrer"
         className={cn(
-          "w-full py-5 rounded-2xl font-black uppercase tracking-widest flex items-center justify-center gap-3 transition-all",
-          recommended 
-            ? "bg-primary text-white hover:bg-primary-dark shadow-xl shadow-primary/20" 
-            : "bg-white/5 text-white hover:bg-white/10 border border-white/10"
+          'min-h-[44px] w-full px-5 rounded-[6px] text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors duration-150',
+          recommended
+            ? 'bg-[#F5F7FA] text-[#0B0E13] hover:bg-[#E5E7EB]'
+            : 'bg-[#171D27] text-[#F5F7FA] border border-[#1E242E] hover:border-[#3B82F6]'
         )}
       >
-        Select Plan
-        <ArrowRight className="w-5 h-5" />
+        <span>Select Plan</span>
+        <ArrowRight className="w-4 h-4" />
       </a>
-    </motion.div>
+    </div>
   );
 }
 
 export default function Advertise() {
   return (
-    <div className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-32 mb-32">
-      {/* Hero Section */}
-      <section className="text-center max-w-4xl mx-auto space-y-8">
-        <motion.div
-           initial={{ scale: 0.8, opacity: 0 }}
-           animate={{ scale: 1, opacity: 1 }}
-           className="w-20 h-20 bg-primary/20 rounded-3xl mx-auto flex items-center justify-center border border-primary/50 shadow-[0_0_50px_rgba(var(--primary-rgb),0.3)] mb-8"
-        >
-           <Megaphone className="w-10 h-10 text-primary" />
-        </motion.div>
-        
-        <h1 className="text-5xl md:text-8xl font-display font-black text-white tracking-tighter leading-none">
-          Amplify Your <span className="text-primary">Presence</span>
-        </h1>
-        
-        <p className="text-gray-400 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto">
-          Reach thousands of active viewers across our digital ecosystem. 
-          From WhatsApp status to high-traffic website real estate.
-        </p>
+    <div className="bg-[#0B0E13] text-[#F5F7FA] pb-16">
+      <SEO
+        title="Advertise on FideTV Media"
+        description="Book display banners, sponsored news dispatches, and live broadcast spots across FideTV Media."
+        url="/advertise"
+      />
 
-        <div className="flex flex-wrap justify-center gap-6 pt-4">
-          <div className="flex items-center gap-3 px-6 py-3 glass rounded-2xl border-white/5">
-            <Users className="w-5 h-5 text-primary" />
-            <div className="text-left">
-              <div className="text-white font-black leading-tight">8,000+</div>
-              <div className="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Active Contacts</div>
+      {/* Hero Section */}
+      <section className="py-12 md:py-[72px] border-b border-[#1E242E]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-6">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-[#9AA3AF]">
+            FideTV Commercial Desk · Akwa Ibom, Nigeria
+          </p>
+          <h1 className="text-[40px] md:text-[56px] font-display font-bold text-[#F5F7FA] leading-[1.15] max-w-3xl">
+            Advertise across FideTV Live and News
+          </h1>
+          <p className="text-base text-[#9AA3AF] leading-[1.55] max-w-2xl">
+            Place campaigns across our 9,528-channel broadcast hub, homepage slots, news dispatches, and WhatsApp distribution lists.
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl pt-2">
+            <div className="flex items-center gap-3 p-4 bg-[#12161D] border border-[#1E242E] rounded-[8px]">
+              <Users className="w-5 h-5 text-[#3B82F6]" />
+              <div>
+                <div className="text-[18px] font-display font-semibold text-[#F5F7FA] tabular-nums">8,000+</div>
+                <div className="text-xs text-[#9AA3AF]">WhatsApp Contacts</div>
+              </div>
             </div>
-          </div>
-          <div className="flex items-center gap-3 px-6 py-3 glass rounded-2xl border-white/5">
-            <Globe className="w-5 h-5 text-green-500" />
-            <div className="text-left">
-              <div className="text-white font-black leading-tight">24/7</div>
-              <div className="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Global Reach</div>
+            <div className="flex items-center gap-3 p-4 bg-[#12161D] border border-[#1E242E] rounded-[8px]">
+              <Globe className="w-5 h-5 text-[#008751]" />
+              <div>
+                <div className="text-[18px] font-display font-semibold text-[#F5F7FA] tabular-nums">9,528</div>
+                <div className="text-xs text-[#9AA3AF]">Broadcast Channels</div>
+              </div>
             </div>
-          </div>
-          <div className="flex items-center gap-3 px-6 py-3 glass rounded-2xl border-white/5">
-            <ShieldCheck className="w-5 h-5 text-blue-500" />
-            <div className="text-left">
-              <div className="text-white font-black leading-tight">Verified</div>
-              <div className="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Ad Impressions</div>
+            <div className="flex items-center gap-3 p-4 bg-[#12161D] border border-[#1E242E] rounded-[8px]">
+              <ShieldCheck className="w-5 h-5 text-[#12805C]" />
+              <div>
+                <div className="text-[18px] font-display font-semibold text-[#F5F7FA]">CAC Verified</div>
+                <div className="text-xs text-[#9AA3AF]">BN 3647744</div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Plans Section */}
-      <section className="space-y-16">
-        <div className="flex flex-col md:flex-row justify-between items-end gap-6 border-b border-white/5 pb-10">
-          <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest">
-              Pricing Models
-            </div>
-            <h2 className="text-3xl md:text-5xl font-display font-black text-white tracking-tighter">
-              Choose Your Ad Strategy
+      <section className="py-12 md:py-[72px] border-b border-[#1E242E]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-8">
+          <div className="space-y-2">
+            <h2 className="text-[28px] md:text-[40px] font-display font-semibold text-[#F5F7FA] leading-[1.15]">
+              Campaign Packages
             </h2>
+            <p className="text-sm text-[#9AA3AF]">Transparent daily, weekly, and monthly media rates.</p>
           </div>
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <PlanCard
-            name="Flash Exposure"
-            price="5,000"
-            duration="Daily"
-            type="daily"
-            features={[
-              "1 WhatsApp Status Post",
-              "Rotation on Website Sidebars",
-              "Standard Support",
-              "Detailed Insight Report"
-            ]}
-          />
-          <PlanCard
-            name="Momentum Growth"
-            price="25,000"
-            duration="Weekly"
-            type="weekly"
-            recommended
-            features={[
-              "Daily WhatsApp Status Posts",
-              "Top-tier Website Banner Ad",
-              "1 Promotional Website Post",
-              "Priority Ad Placement",
-              "Graphic Design Support"
-            ]}
-          />
-          <PlanCard
-            name="Dominance Suite"
-            price="75,000"
-            duration="Monthly"
-            type="monthly"
-            features={[
-              "Unrestricted WhatsApp Visibility",
-              "Premium Website Real Estate",
-              "4 Promotional Website Posts",
-              "Dedicated Account Manager",
-              "Video Ad Production Support",
-              "SEO Optimized Brand Posts"
-            ]}
-          />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <PlanCard
+              name="Flash Exposure"
+              price="5,000"
+              duration="Daily"
+              type="daily"
+              features={[
+                '1 WhatsApp Status Post',
+                'Sidebar Banner Rotation',
+                'Standard Support',
+                'Impression Summary',
+              ]}
+            />
+            <PlanCard
+              name="Momentum Growth"
+              price="25,000"
+              duration="Weekly"
+              type="weekly"
+              recommended
+              features={[
+                'Daily WhatsApp Status Posts',
+                'Homepage & News Banner Slot',
+                '1 Promotional Article',
+                'Priority Slot Rotation',
+                'Artwork Adaptation',
+              ]}
+            />
+            <PlanCard
+              name="Network Suite"
+              price="75,000"
+              duration="Monthly"
+              type="monthly"
+              features={[
+                'Continuous WhatsApp Visibility',
+                'Top Banner Real Estate',
+                '4 Promotional News Posts',
+                'Dedicated Account Contact',
+                'Video Ad Placement',
+              ]}
+            />
+          </div>
         </div>
       </section>
 
-      {/* Special Services Section */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-        <div className="space-y-8">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 text-gray-400 text-xs font-bold uppercase tracking-widest">
-             Secondary Channels
-          </div>
-          <h2 className="text-4xl md:text-6xl font-display font-black text-white tracking-tighter leading-none">
-            High Impact <span className="text-primary">Extras</span>
-          </h2>
-          <p className="text-gray-400 text-lg leading-relaxed">
-            Beyond standard banners, we offer deep integration with our platform to ensure your brand message sticks.
-          </p>
-
-          <div className="space-y-4">
-            <div className="glass p-6 rounded-3xl border-white/5 flex items-start gap-6 group hover:border-primary/20 transition-all">
-               <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                  <Smartphone className="w-6 h-6 text-primary" />
-               </div>
-               <div className="space-y-2">
-                  <h4 className="text-white font-bold text-xl">WhatsApp Broadcast</h4>
-                  <p className="text-gray-400 text-sm">Direct access to 8,000+ active contacts. 90% open rates guaranteed through personal status engagement.</p>
-               </div>
-            </div>
-
-            <div className="glass p-6 rounded-3xl border-white/5 flex items-start gap-6 group hover:border-primary/20 transition-all">
-               <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                  <Globe className="w-6 h-6 text-primary" />
-               </div>
-               <div className="space-y-2">
-                  <h4 className="text-white font-bold text-xl">Website Brand Posts</h4>
-                  <p className="text-gray-400 text-sm">We'll write and feature a promotional article about you on our homepage for a small one-time fee. Permanent visibility.</p>
-               </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="relative">
-           <div className="absolute inset-0 bg-primary/20 blur-[120px] rounded-full animate-pulse" />
-           <div className="relative glass p-10 rounded-[3rem] border-white/10 space-y-8">
-              <div className="space-y-2">
-                 <h3 className="text-2xl font-display font-black text-white">How it Works</h3>
-                 <p className="text-gray-500 text-sm">Simple 3-step process to get your ad live.</p>
-              </div>
-
-              <div className="space-y-6">
-                 {[
-                   { step: 1, title: 'Choose Your Plan', desc: 'Select the duration and reach that fits your budget.' },
-                   { step: 2, title: 'Submit Creative', desc: 'Securely send your ad assets via WhatsApp or Email.' },
-                   { step: 3, title: 'Go Live', desc: 'Your ad starts appearing across nominated channels within 2 hours.' }
-                 ].map((item, idx) => (
-                   <div key={idx} className="flex gap-4">
-                      <div className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-black shrink-0">{item.step}</div>
-                      <div className="space-y-1">
-                         <div className="text-white font-bold">{item.title}</div>
-                         <div className="text-gray-400 text-sm leading-relaxed">{item.desc}</div>
-                      </div>
-                   </div>
-                 ))}
-              </div>
-
-              <div className="pt-8 border-t border-white/5">
-                 <div className="flex items-center justify-between p-6 bg-background rounded-[2rem] border border-white/5">
-                    <div className="space-y-1">
-                       <div className="text-white font-bold">Ready to Start?</div>
-                       <div className="text-xs text-gray-500 uppercase tracking-widest font-black">Average Launch: 2 Hours</div>
-                    </div>
-                    <a 
-                      href="https://wa.me/2348124323608" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="p-4 bg-green-500 text-white rounded-2xl hover:bg-green-600 transition-colors shadow-lg shadow-green-500/20"
-                    >
-                       <MessageSquare className="w-6 h-6" />
-                    </a>
-                 </div>
-              </div>
-           </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="glass rounded-[3rem] p-12 border-white/5 text-center space-y-8 relative overflow-hidden">
-         <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-primary/20 rounded-full animate-[spin_60s_linear_infinite]" />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-primary/10 rounded-full animate-[spin_40s_linear_infinite_reverse]" />
-         </div>
-
-         <div className="relative space-y-6 max-w-2xl mx-auto">
-            <h2 className="text-3xl md:text-5xl font-display font-black text-white tracking-tighter">
-               Don't See What You Need?
+      {/* Secondary Channels & Process */}
+      <section className="py-12 md:py-[72px] border-b border-[#1E242E]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+          <div className="space-y-5">
+            <h2 className="text-[28px] md:text-[40px] font-display font-semibold text-[#F5F7FA] leading-[1.15]">
+              Additional Placements
             </h2>
-            <p className="text-gray-400 leading-relaxed">
-               We offer custom enterprise solutions for long-term partners. Reach out to discuss multi-channel campaigns and exclusive sponsorship opportunities.
+            <p className="text-base text-[#9AA3AF] leading-[1.55]">
+              Pair display inventory with sponsored dispatches and mobile status campaigns.
             </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4">
-               <a 
-                 href="https://wa.me/2348124323608" 
-                 target="_blank" 
-                 rel="noopener noreferrer"
-                 className="px-8 py-4 bg-white text-black font-black uppercase tracking-widest rounded-2xl hover:bg-gray-200 transition-colors flex items-center justify-center gap-3"
-               >
-                  Contact Support
-                  <MessageSquare className="w-5 h-5" />
-               </a>
-               <a 
-                 href="https://wa.me/2348124323608?text=Hello%20FideTV!%20I%20would%20like%20to%20request%20the%20Media%20Kit%20to%20review%20your%20detailed%20advertising%20statistics%20and%20demographics." 
-                 target="_blank" 
-                 rel="noopener noreferrer"
-                 className="px-8 py-4 border border-white/10 text-white font-black uppercase tracking-widest rounded-2xl hover:bg-white/5 transition-colors flex items-center justify-center"
-               >
-                  View Media Kit
-               </a>
+
+            <div className="space-y-4">
+              <div className="bg-[#12161D] p-5 rounded-[8px] border border-[#1E242E] flex items-start gap-4">
+                <div className="w-10 h-10 bg-[#171D27] border border-[#1E242E] rounded-[6px] flex items-center justify-center shrink-0">
+                  <Smartphone className="w-5 h-5 text-[#3B82F6]" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-base font-semibold text-[#F5F7FA]">WhatsApp Broadcast</h3>
+                  <p className="text-sm text-[#9AA3AF]">
+                    Direct distribution to over 8,000 contacts across our regional community channels.
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-[#12161D] p-5 rounded-[8px] border border-[#1E242E] flex items-start gap-4">
+                <div className="w-10 h-10 bg-[#171D27] border border-[#1E242E] rounded-[6px] flex items-center justify-center shrink-0">
+                  <Globe className="w-5 h-5 text-[#3B82F6]" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-base font-semibold text-[#F5F7FA]">Sponsored Brand Articles</h3>
+                  <p className="text-sm text-[#9AA3AF]">
+                    Dedicated editorial feature published in the FideTV News feed with permanent archive links.
+                  </p>
+                </div>
+              </div>
             </div>
-         </div>
+          </div>
+
+          <div className="bg-[#12161D] p-6 sm:p-8 rounded-[8px] border border-[#1E242E] space-y-6">
+            <div className="space-y-1">
+              <h3 className="text-[20px] font-display font-semibold text-[#F5F7FA]">Launch Workflow</h3>
+              <p className="text-sm text-[#9AA3AF]">Three steps from booking to active placement.</p>
+            </div>
+
+            <div className="space-y-5">
+              {[
+                { step: 1, title: 'Select Package', desc: 'Choose the daily, weekly, or monthly schedule for your budget.' },
+                { step: 2, title: 'Send Creative Assets', desc: 'Share flyers, video clips, or article copy over WhatsApp or email.' },
+                { step: 3, title: 'Publish Live', desc: 'Placements go live across approved slots within 2 hours of confirmation.' },
+              ].map((item) => (
+                <div key={item.step} className="flex gap-3.5">
+                  <div className="w-7 h-7 rounded-[6px] bg-[#171D27] border border-[#1E242E] text-[#F5F7FA] flex items-center justify-center text-xs font-semibold shrink-0 tabular-nums">
+                    {item.step}
+                  </div>
+                  <div className="space-y-0.5">
+                    <div className="text-sm font-semibold text-[#F5F7FA]">{item.title}</div>
+                    <div className="text-sm text-[#9AA3AF]">{item.desc}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-5 border-t border-[#1E242E] flex items-center justify-between gap-4">
+              <div>
+                <div className="text-sm font-semibold text-[#F5F7FA]">Book Directly via WhatsApp</div>
+                <div className="text-xs text-[#9AA3AF]">Typical turnaround: 2 hours</div>
+              </div>
+              <a
+                href="https://wa.me/2348124323608"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] px-4 bg-[#F5F7FA] text-[#0B0E13] hover:bg-[#E5E7EB] text-sm font-semibold rounded-[6px] inline-flex items-center gap-2 transition-colors duration-150"
+              >
+                <MessageSquare className="w-4 h-4" />
+                <span>Message Desk</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Enterprise CTA */}
+      <section className="py-12 md:py-[72px]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+          <div className="bg-[#12161D] rounded-[8px] p-6 sm:p-10 border border-[#1E242E] flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-xl">
+              <h2 className="text-[28px] font-display font-semibold text-[#F5F7FA]">
+                Custom enterprise sponsorships
+              </h2>
+              <p className="text-sm text-[#9AA3AF]">
+                Request our current rate card or discuss multi-month live broadcast sponsorships.
+              </p>
+            </div>
+            <a
+              href="https://wa.me/2348124323608?text=Hello%20FideTV!%20I%20would%20like%20to%20request%20your%20advertising%20rate%20card%20and%20media%20kit."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[44px] px-6 bg-[#F5F7FA] text-[#0B0E13] hover:bg-[#E5E7EB] font-semibold text-sm rounded-[6px] inline-flex items-center justify-center gap-2 shrink-0 transition-colors duration-150"
+            >
+              <span>Request Media Kit</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
       </section>
     </div>
   );

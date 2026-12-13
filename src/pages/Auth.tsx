@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
-import { useNavigate, useLocation, Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
-import { Mail, Lock, User, ArrowRight, AlertCircle, CheckCircle2 } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { useNavigate, Link } from 'react-router-dom';
+import { Mail, Lock, ArrowRight, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 export default function Auth() {
   const [isLogin, setIsLogin] = useState(true);
@@ -12,9 +10,8 @@ export default function Auth() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
-  
+
   const navigate = useNavigate();
-  const location = useLocation();
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -31,7 +28,7 @@ export default function Auth() {
         .select('username')
         .eq('id', userId)
         .maybeSingle();
-      
+
       const params = new URLSearchParams(window.location.search);
       const redirectUrl = params.get('redirect');
 
@@ -66,7 +63,7 @@ export default function Auth() {
           password,
         });
         if (error) throw error;
-        
+
         setSuccess(true);
       }
     } catch (err: any) {
@@ -77,121 +74,109 @@ export default function Auth() {
   };
 
   return (
-    <div className="min-h-[90vh] flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Background Accents */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] -z-10" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] -z-10" />
-
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="w-full max-w-lg"
-      >
-        <div className="glass rounded-[3rem] p-8 sm:p-12 border-white/5 shadow-2xl space-y-10">
-          <div className="text-center space-y-4">
-            <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto shadow-lg shadow-primary/20 mb-8">
-              <span className="text-white font-display font-bold text-2xl">F</span>
-            </div>
-            <h1 className="text-4xl font-display font-bold text-foreground tracking-tight">
-              {isLogin ? 'Welcome Back' : 'Create Account'}
+    <div className="min-h-[82vh] flex items-center justify-center px-4 py-12">
+      <div className="w-full max-w-[460px]">
+        <div className="bg-[#12161D] border border-[#1E242E] rounded-[8px] p-6 sm:p-10 space-y-8">
+          <div className="space-y-2">
+            <span className="text-[11px] uppercase tracking-[0.14em] font-medium text-[#9AA3AF] block">
+              Account Access
+            </span>
+            <h1 className="text-[28px] sm:text-[32px] font-display font-bold text-[#F5F7FA] leading-[1.15] tracking-tight">
+              {isLogin ? 'Sign in to FideTV' : 'Create your account'}
             </h1>
-            <p className="text-text-muted font-medium">
-              {isLogin ? 'Enter your details to access FideTV' : 'Join our creative media community today'}
+            <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">
+              {isLogin ? 'Enter your credentials to manage your profile and saved activity.' : 'Register an account to access FideTV creator and viewer features.'}
             </p>
           </div>
 
-          <AnimatePresence mode="wait">
-            {success ? (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="bg-green-500/10 border border-green-500/20 rounded-2xl p-8 text-center space-y-4"
+          {success ? (
+            <div className="bg-[#171D27] border border-[#12805C] rounded-[8px] p-6 space-y-4">
+              <div className="flex items-center gap-3 text-[#12805C]">
+                <CheckCircle2 className="w-6 h-6 shrink-0" />
+                <h2 className="text-[18px] font-display font-semibold text-[#F5F7FA]">Check your email</h2>
+              </div>
+              <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">
+                We sent a verification link to <span className="text-[#F5F7FA] font-medium">{email}</span>. Verify your address to continue.
+              </p>
+              <button
+                onClick={() => {
+                  setSuccess(false);
+                  setIsLogin(true);
+                }}
+                className="inline-flex items-center justify-center min-h-[44px] px-4 bg-[#F5F7FA] text-[#0B0E13] hover:bg-white font-semibold text-[14px] rounded-[6px] transition-colors duration-150"
               >
-                <CheckCircle2 className="w-12 h-12 text-green-500 mx-auto" />
-                <h3 className="text-xl font-bold text-foreground">Check Your Email</h3>
-                <p className="text-sm text-muted">
-                  We've sent a verification link to <span className="text-foreground font-medium">{email}</span>. Please verify your account to continue.
-                </p>
-                <button
-                  onClick={() => {
-                    setSuccess(false);
-                    setIsLogin(true);
-                  }}
-                  className="text-primary font-bold uppercase tracking-widest text-xs hover:underline"
-                >
-                  Back to Login
-                </button>
-              </motion.div>
-            ) : (
-              <motion.div
-                key={isLogin ? 'login' : 'signup'}
-                initial={{ opacity: 0, x: isLogin ? -20 : 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: isLogin ? 20 : -20 }}
-                transition={{ duration: 0.2 }}
-                className="space-y-6"
-              >
-                {error && (
-                  <div className="bg-red-500/10 border border-red-500/20 rounded-xl p-4 flex items-center space-x-3 text-red-500 text-sm">
-                    <AlertCircle className="w-5 h-5 flex-shrink-0" />
-                    <span>{error}</span>
-                  </div>
-                )}
+                Back to Sign In
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-5">
+              {error && (
+                <div className="bg-[#171D27] border border-[#E10600] rounded-[8px] p-4 flex items-center gap-3 text-[#F5F7FA] text-[14px]">
+                  <AlertCircle className="w-5 h-5 text-[#E10600] flex-shrink-0" />
+                  <span>{error}</span>
+                </div>
+              )}
 
-                <form onSubmit={handleAuth} className="space-y-4">
+              <form onSubmit={handleAuth} className="space-y-4">
+                <div className="space-y-1.5">
+                  <label className="text-[14px] font-medium text-[#F5F7FA] block">Email Address</label>
                   <div className="relative">
-                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-text-muted" />
+                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9AA3AF]" />
                     <input
                       type="email"
                       required
-                      placeholder="Email Address"
+                      placeholder="you@example.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-surface border border-border-custom rounded-2xl pl-12 pr-4 py-4 focus:outline-none focus:border-primary/30 transition-all text-foreground placeholder-text-muted"
+                      className="w-full min-h-[44px] bg-[#171D27] border border-[#1E242E] rounded-[6px] pl-10 pr-4 py-2.5 text-[14px] text-[#F5F7FA] placeholder-[#9AA3AF] focus:outline-none focus:border-[#3B82F6] transition-colors duration-150"
                     />
                   </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-[14px] font-medium text-[#F5F7FA] block">Password</label>
                   <div className="relative">
-                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-text-muted" />
+                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9AA3AF]" />
                     <input
                       type="password"
                       required
-                      placeholder="Password"
+                      placeholder="Enter your password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="w-full bg-surface border border-border-custom rounded-2xl pl-12 pr-4 py-4 focus:outline-none focus:border-primary/30 transition-all text-foreground placeholder-text-muted"
+                      className="w-full min-h-[44px] bg-[#171D27] border border-[#1E242E] rounded-[6px] pl-10 pr-4 py-2.5 text-[14px] text-[#F5F7FA] placeholder-[#9AA3AF] focus:outline-none focus:border-[#3B82F6] transition-colors duration-150"
                     />
                   </div>
+                </div>
 
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full bg-primary text-white font-black uppercase tracking-[0.2em] py-5 rounded-2xl hover:bg-primary/90 transition-all disabled:opacity-50 flex items-center justify-center space-x-3 shadow-xl shadow-primary/20"
-                  >
-                    <span>{loading ? 'Processing...' : isLogin ? 'Sign In' : 'Create Account'}</span>
-                    {!loading && <ArrowRight className="w-5 h-5" />}
-                  </button>
-                </form>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full min-h-[44px] bg-[#F5F7FA] text-[#0B0E13] hover:bg-white font-semibold text-[14px] px-6 py-3 rounded-[6px] transition-colors duration-150 disabled:opacity-50 flex items-center justify-center gap-2"
+                >
+                  <span>{loading ? 'Processing...' : isLogin ? 'Sign In' : 'Create Account'}</span>
+                  {!loading && <ArrowRight className="w-4 h-4" />}
+                </button>
+              </form>
+            </div>
+          )}
 
-          <div className="text-center">
+          <div className="pt-4 border-t border-[#1E242E] flex items-center justify-between text-[14px]">
+            <span className="text-[#9AA3AF]">
+              {isLogin ? "Don't have an account?" : "Already registered?"}
+            </span>
             <button
               onClick={() => setIsLogin(!isLogin)}
-              className="text-text-muted text-sm font-medium hover:text-foreground transition-colors"
+              className="min-h-[44px] px-2 text-[#3B82F6] font-semibold hover:underline"
             >
-              {isLogin ? "Don't have an account? " : "Already have an account? "}
-              <span className="text-primary font-bold uppercase tracking-widest ml-1 hover:underline">
-                {isLogin ? 'Sign Up' : 'Log In'}
-              </span>
+              {isLogin ? 'Sign Up' : 'Sign In'}
             </button>
           </div>
         </div>
-        
-        <p className="text-center mt-8 text-xs text-text-muted font-medium">
-          By continuing, you agree to FideTV's <Link to="/policies" className="hover:text-primary underline">Terms of Service</Link>
+
+        <p className="text-center mt-6 text-[12px] text-[#9AA3AF]">
+          By continuing, you agree to FideTV's <Link to="/policies" className="text-[#3B82F6] hover:underline">Terms of Service</Link>.
         </p>
-      </motion.div>
+      </div>
     </div>
   );
 }

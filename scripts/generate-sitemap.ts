@@ -8,19 +8,20 @@ dotenv.config();
 const BASE_URL = 'https://fidetv.online';
 
 const staticPages = [
-  { url: '', priority: '1.0', changefreq: 'daily' },
-  { url: '/news', priority: '1.0', changefreq: 'always' },
+  { url: '/', priority: '1.0', changefreq: 'daily' },
   { url: '/live', priority: '0.9', changefreq: 'always' },
-  { url: '/content', priority: '0.9', changefreq: 'daily' },
+  { url: '/news', priority: '0.9', changefreq: 'always' },
   { url: '/services', priority: '0.9', changefreq: 'weekly' },
+  { url: '/advertise', priority: '0.8', changefreq: 'monthly' },
+  { url: '/content', priority: '0.8', changefreq: 'daily' },
   { url: '/broadcast-hub', priority: '0.8', changefreq: 'weekly' },
-  { url: '/fidesave', priority: '0.8', changefreq: 'daily' },
-  { url: '/downloader', priority: '0.8', changefreq: 'daily' },
-  { url: '/about', priority: '0.6', changefreq: 'monthly' },
-  { url: '/contact', priority: '0.6', changefreq: 'monthly' },
+  { url: '/fidesave', priority: '0.7', changefreq: 'daily' },
+  { url: '/downloader', priority: '0.7', changefreq: 'daily' },
+  { url: '/download', priority: '0.7', changefreq: 'monthly' },
+  { url: '/about', priority: '0.7', changefreq: 'monthly' },
+  { url: '/contact', priority: '0.7', changefreq: 'monthly' },
+  { url: '/booking', priority: '0.7', changefreq: 'monthly' },
   { url: '/partner', priority: '0.6', changefreq: 'monthly' },
-  { url: '/advertise', priority: '0.6', changefreq: 'monthly' },
-  { url: '/booking', priority: '0.6', changefreq: 'monthly' },
   { url: '/policies', priority: '0.4', changefreq: 'yearly' },
 ];
 
@@ -92,10 +93,13 @@ async function generateSitemap() {
   xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n`;
   xml += `        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`;
 
+  const today = new Date().toISOString().split('T')[0];
+
   // Static site pages
   for (const page of staticPages) {
     xml += `  <url>\n`;
     xml += `    <loc>${BASE_URL}${page.url}</loc>\n`;
+    xml += `    <lastmod>${today}</lastmod>\n`;
     xml += `    <changefreq>${page.changefreq}</changefreq>\n`;
     xml += `    <priority>${page.priority}</priority>\n`;
     xml += `  </url>\n`;

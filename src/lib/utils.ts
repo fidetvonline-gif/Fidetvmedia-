@@ -1,6 +1,7 @@
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { getClientContentImage } from './imageValidator';
+import { getFriendlyErrorMessage } from './friendlyError';
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -68,18 +69,5 @@ export function getHighQualityImage(url?: string, category?: string, title?: str
 }
 
 export function sanitizePublicError(err: any): string {
-  const msg = typeof err === 'string' ? err : (err?.message || '');
-  const lower = msg.toLowerCase();
-  if (
-    lower.includes('exceed_egress_quota') ||
-    lower.includes('quota') ||
-    lower.includes('restricted') ||
-    lower.includes('violation') ||
-    lower.includes('database error') ||
-    lower.includes('supabase') ||
-    lower.includes('egress')
-  ) {
-    return 'Service is temporarily operating in cached mode. Please try again shortly.';
-  }
-  return msg;
+  return getFriendlyErrorMessage(err, 'general', 'utils');
 }

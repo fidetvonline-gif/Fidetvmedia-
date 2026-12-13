@@ -11,6 +11,7 @@
     { "source": "/sitemap.xml", "destination": "/sitemap.xml" },
     { "source": "/robots.txt", "destination": "/robots.txt" },
     { "source": "/icon.svg", "destination": "/icon.svg" },
+    { "source": "/og-share.jpg", "destination": "/og-share.jpg" },
     { "source": "/feed", "destination": "/api/feed" },
     { "source": "/rss.xml", "destination": "/api/feed?format=rss" },
     { "source": "/api/channels", "destination": "/api/channels" },
@@ -27,7 +28,7 @@
       "destination": "/api/og?slug=$1"
     },
     { "source": "/api/((?!channels$|channels/local$|feed$|og$).*)", "destination": "/server.js" },
-    { "source": "/((?!api/|data/|assets/|sitemap\\.xml|robots\\.txt|icon\\.svg|sw\\.js|sw-cleanup\\.js|workbox-|manifest\\.webmanifest|feed|rss\\.xml).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|data/|assets/|sitemap\\.xml|robots\\.txt|icon\\.svg|og-share\\.jpg|sw\\.js|sw-cleanup\\.js|workbox-|manifest\\.webmanifest|feed|rss\\.xml).*)", "destination": "/index.html" }
   ],
   "trailingSlash": false,
   "headers": [

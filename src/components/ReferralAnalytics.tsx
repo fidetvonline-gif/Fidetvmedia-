@@ -132,25 +132,25 @@ export const ReferralAnalytics: React.FC = () => {
       {/* Stats Overview */}
       <div id="referral-stats-grid" className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {[
-          { label: 'Total Growth (30d)', value: stats.totalSignups, icon: Users, color: 'text-blue-500', bg: 'bg-blue-500/10' },
-          { label: 'Referral Signups', value: stats.referralSignups, icon: UserPlus, color: 'text-primary', bg: 'bg-primary/10' },
-          { label: 'Referral Share', value: `${stats.referralShare}%`, icon: Percent, color: 'text-purple-500', bg: 'bg-purple-500/10' },
-          { label: 'Visit Conversion', value: `${stats.conversionRate}%`, icon: MousePointerClick, color: 'text-amber-500', bg: 'bg-amber-500/10' }
+          { label: 'Total Growth (30d)', value: stats.totalSignups, icon: Users, color: 'text-[#3B82F6]', bg: 'bg-[#171D27]' },
+          { label: 'Referral Signups', value: stats.referralSignups, icon: UserPlus, color: 'text-[#F5F7FA]', bg: 'bg-[#171D27]' },
+          { label: 'Referral Share', value: `${stats.referralShare}%`, icon: Percent, color: 'text-[#12805C]', bg: 'bg-[#171D27]' },
+          { label: 'Visit Conversion', value: `${stats.conversionRate}%`, icon: MousePointerClick, color: 'text-[#3B82F6]', bg: 'bg-[#171D27]' }
         ].map((stat, i) => (
           <motion.div
             key={i}
             id={`referral-stat-card-${i}`}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.1 }}
-            className="glass rounded-3xl p-6 border border-white/5 flex items-center justify-between"
+            transition={{ delay: i * 0.05, duration: 0.16 }}
+            className="bg-[#12161D] rounded-[8px] p-5 border border-[#1E242E] flex items-center justify-between"
           >
             <div className="space-y-1">
-              <p className="text-[10px] font-black uppercase tracking-widest text-foreground/40">{stat.label}</p>
-              <p className={`text-2xl font-display font-bold ${stat.color}`}>{stat.value}</p>
+              <p className="text-[12px] font-medium text-[#9AA3AF]">{stat.label}</p>
+              <p className={`text-[24px] font-display font-bold tabular-nums ${stat.color}`}>{stat.value}</p>
             </div>
-            <div className={`w-12 h-12 ${stat.bg} rounded-2xl flex items-center justify-center`}>
-              <stat.icon className={`w-6 h-6 ${stat.color}`} />
+            <div className={`w-11 h-11 ${stat.bg} border border-[#1E242E] rounded-[6px] flex items-center justify-center`}>
+              <stat.icon className={`w-5 h-5 ${stat.color}`} />
             </div>
           </motion.div>
         ))}

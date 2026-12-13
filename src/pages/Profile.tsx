@@ -396,32 +396,28 @@ export default function Profile() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="w-10 h-10 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen flex items-center justify-center bg-[#0B0E13] text-[#9AA3AF] text-[14px]">
+        Loading profile...
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen pb-32 bg-background text-foreground">
-      {/* Verification Banner */}
-
-      {/* Header / Cover */}
-      <div className="h-64 sm:h-80 bg-surface relative border-b border-border-custom">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 translate-y-1/2">
-          <div className="flex flex-col sm:flex-row items-center sm:items-end gap-6 sm:gap-10">
+    <div className="min-h-screen pb-24 bg-[#0B0E13] text-[#F5F7FA]">
+      <div className="h-48 sm:h-60 bg-[#12161D] relative border-b border-[#1E242E]">
+        <div className="absolute bottom-0 left-0 right-0 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 translate-y-1/2">
+          <div className="flex flex-col sm:flex-row items-center sm:items-end gap-6 sm:gap-8">
             <div className="relative group">
-              <div className="w-32 h-32 sm:w-44 sm:h-44 bg-surface rounded-[2rem] sm:rounded-[2.5rem] border-4 border-background overflow-hidden shadow-2xl relative z-10">
+              <div className="w-28 h-28 sm:w-36 sm:h-36 bg-[#171D27] rounded-full border-4 border-[#0B0E13] overflow-hidden relative z-10">
                 {profile?.avatar_url ? (
                   <img src={profile.avatar_url} alt="Avatar" className="w-full h-full object-cover" />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-foreground/40">
-                    <User className="w-16 h-16 sm:w-20 sm:h-20" />
+                  <div className="w-full h-full flex items-center justify-center text-[#9AA3AF]">
+                    <User className="w-14 h-14" />
                   </div>
                 )}
                 <label className={cn(
-                  "absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer",
+                  "absolute inset-0 bg-[#0B0E13]/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer",
                   uploading && "opacity-100 cursor-wait"
                 )}>
                   <input
@@ -431,53 +427,50 @@ export default function Profile() {
                     onChange={uploadAvatar}
                     disabled={uploading}
                   />
-                  {uploading ? (
-                    <div className="w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  ) : (
-                    <Camera className="w-8 h-8 text-white" />
-                  )}
+                  <Camera className="w-6 h-6 text-[#F5F7FA]" />
                 </label>
               </div>
             </div>
-            
-            <div className="flex-grow pb-2 sm:pb-8 space-y-2 text-center sm:text-left">
-              <h1 className="text-2xl sm:text-4xl font-display font-bold text-foreground tracking-tight flex items-center justify-center sm:justify-start gap-3">
+
+            <div className="flex-grow pb-2 sm:pb-6 space-y-1 text-center sm:text-left">
+              <h1 className="text-[24px] sm:text-[32px] font-display font-bold text-[#F5F7FA] tracking-tight flex items-center justify-center sm:justify-start gap-2.5">
                 @{profile?.username || 'user'}
-                {profile?.is_verified && <Award className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />}
+                {profile?.is_verified && <Award className="w-5 h-5 text-[#008751]" />}
               </h1>
-              <div className="flex items-center justify-center sm:justify-start space-x-6 text-foreground/40 font-medium text-sm sm:text-base">
-                 <div className="flex items-center space-x-1">
-                    <span className="text-foreground font-bold">{followerCount}</span>
-                    <span className="text-[10px] uppercase tracking-widest text-foreground/40">Followers</span>
-                 </div>
-                 <div className="flex items-center space-x-1">
-                    <span className="text-foreground font-bold">{followingCount}</span>
-                    <span className="text-[10px] uppercase tracking-widest text-foreground/40">Following</span>
-                 </div>
+              <div className="flex items-center justify-center sm:justify-start gap-6 text-[14px]">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[#F5F7FA] font-semibold tabular-nums">{followerCount}</span>
+                  <span className="text-[#9AA3AF]">Followers</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[#F5F7FA] font-semibold tabular-nums">{followingCount}</span>
+                  <span className="text-[#9AA3AF]">Following</span>
+                </div>
               </div>
             </div>
 
-            <div className="flex space-x-3 pb-2 sm:pb-8">
+            <div className="flex gap-2.5 pb-2 sm:pb-6">
               {isOwnProfile ? (
                 <>
-                  <button 
-                    onClick={toggleEdit} 
-                    className="px-5 sm:px-6 py-2.5 sm:py-3 bg-foreground/5 border border-border-custom rounded-xl sm:rounded-2xl text-foreground text-[10px] font-black uppercase tracking-widest flex items-center space-x-2 hover:bg-foreground/10 transition-all shadow-sm"
+                  <button
+                    onClick={toggleEdit}
+                    className="min-h-[44px] px-4 bg-[#171D27] border border-[#1E242E] hover:border-[#3B82F6] rounded-[6px] text-[#F5F7FA] text-[14px] font-medium flex items-center gap-2 transition-colors"
                   >
-                    {isEditing ? <X className="w-4 h-4 text-foreground/40" /> : <Edit3 className="w-4 h-4 text-primary" />}
+                    {isEditing ? <X className="w-4 h-4 text-[#9AA3AF]" /> : <Edit3 className="w-4 h-4 text-[#3B82F6]" />}
                     <span>{isEditing ? 'Cancel' : 'Edit'}</span>
                   </button>
-                  <button 
+                  <button
                     onClick={handleSignOut}
-                    className="p-2.5 sm:p-3 bg-foreground/5 border border-border-custom rounded-xl sm:rounded-2xl text-foreground/40 hover:text-red-500 transition-all shadow-sm"
+                    aria-label="Sign out"
+                    className="min-h-[44px] min-w-[44px] bg-[#171D27] border border-[#1E242E] hover:border-[#E10600] rounded-[6px] text-[#9AA3AF] hover:text-[#E10600] flex items-center justify-center transition-colors"
                   >
-                    <LogOut className="w-5 h-5" />
+                    <LogOut className="w-4 h-4" />
                   </button>
                 </>
               ) : (
-                <FollowButton 
-                  targetUserId={profile?.id || ''} 
-                  className="sm:px-8 sm:py-4 rounded-2xl" 
+                <FollowButton
+                  targetUserId={profile?.id || ''}
+                  className="min-h-[44px] px-6 rounded-[6px]"
                   onFollowChange={(active) => setFollowerCount(prev => active ? prev + 1 : prev - 1)}
                 />
               )}
@@ -486,12 +479,11 @@ export default function Profile() {
         </div>
       </div>
 
-      <div className="mt-32 sm:mt-40 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row gap-12">
-          {/* Sidebar Info */}
-          <div className="lg:w-80 space-y-8">
-             <div className="glass rounded-[2.5rem] p-8 space-y-6">
-                <h3 className="font-display font-bold text-foreground text-lg">About Me</h3>
+      <div className="mt-28 sm:mt-32 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row gap-8">
+          <div className="lg:w-80 space-y-6">
+            <div className="bg-[#12161D] border border-[#1E242E] rounded-[8px] p-6 space-y-5">
+              <h3 className="font-display font-semibold text-[#F5F7FA] text-[18px]">About</h3>
                 {isEditing ? (
                   <div className="space-y-4">
                     <textarea 
@@ -588,84 +580,81 @@ export default function Profile() {
                 )}
              </div>
 
-             <div className="glass rounded-[2.5rem] p-8 space-y-6">
-                <h3 className="font-display font-bold text-foreground text-lg flex items-center gap-3">
-                   <Users className="w-5 h-5 text-primary" />
-                   Referral System
-                </h3>
-                <div className="space-y-4">
-                  <div className="p-4 bg-primary/5 border border-primary/20 rounded-2xl space-y-2">
-                    <p className="text-[10px] text-foreground/40 font-black uppercase tracking-widest">Invited Friends</p>
-                    <p className="text-3xl font-display font-bold text-primary">{referralCount}</p>
-                  </div>
-                  
-                  {isOwnProfile && (
-                    <div className="space-y-3">
-                      <p className="text-[10px] text-foreground/40 font-black uppercase tracking-widest ml-1">Send an invitation</p>
-                      <p className="text-[11px] text-foreground/60 font-light italic leading-relaxed">
-                        Invite your friends to FideTV! Share your unique link below to start earning rewards for every signup.
-                      </p>
-                      <div className="relative group">
-                        <input 
-                          type="text" 
-                          readOnly 
-                          value={`${window.location.origin}/download?ref=${profile?.username || user?.id}`}
-                          className="w-full bg-surface border border-border-custom rounded-xl py-3 pl-4 pr-12 text-[10px] text-foreground/60 font-mono focus:outline-none"
-                        />
-                        <button 
-                          onClick={() => {
-                            navigator.clipboard.writeText(`${window.location.origin}/download?ref=${profile?.username || user?.id}`);
-                            setCopied(true);
-                            setTimeout(() => setCopied(false), 2000);
-                          }}
-                          className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors"
-                          title="Copy Link"
-                        >
-                          {copied ? <CheckCircle2 className="w-5 h-5 text-green-500" /> : <Copy className="w-4 h-4" />}
-                        </button>
-                      </div>
-                    </div>
-                  )}
+            <div className="bg-[#12161D] border border-[#1E242E] rounded-[8px] p-6 space-y-5">
+              <h3 className="font-display font-semibold text-[#F5F7FA] text-[18px] flex items-center gap-2.5">
+                <Users className="w-5 h-5 text-[#3B82F6]" />
+                Referrals
+              </h3>
+              <div className="space-y-4">
+                <div className="p-4 bg-[#171D27] border border-[#1E242E] rounded-[8px] space-y-1">
+                  <p className="text-[12px] text-[#9AA3AF]">Invited Friends</p>
+                  <p className="text-[28px] font-display font-bold text-[#F5F7FA] tabular-nums">{referralCount}</p>
                 </div>
-             </div>
 
-             <div className="glass rounded-[2.5rem] p-8 space-y-6">
-                <h3 className="font-display font-bold text-foreground text-lg flex items-center gap-3">
-                   <ShieldCheck className="w-5 h-5 text-primary" />
-                   Verification
-                </h3>
-                {profile?.is_verified ? (
-                  <div className="p-6 bg-primary/5 border border-primary/20 rounded-[2rem] space-y-3 shadow-inner">
-                     <div className="flex items-center gap-3 text-primary">
-                        <Award className="w-8 h-8" />
-                        <span className="text-xs font-black uppercase tracking-widest">Official Badge</span>
-                     </div>
-                     <p className="text-[10px] text-foreground/40 font-medium leading-relaxed italic">Your account is officially verified on FideTV. You have access to exclusive community features.</p>
-                  </div>
-                ) : profile?.verification_requested ? (
-                  <div className="p-6 bg-yellow-500/5 border border-yellow-500/20 rounded-[2rem] space-y-3 shadow-inner">
-                     <div className="flex items-center gap-3 text-yellow-500">
-                        <ShieldAlert className="w-8 h-8" />
-                        <span className="text-xs font-black uppercase tracking-widest">Pending Review</span>
-                     </div>
-                     <p className="text-[10px] text-foreground/40 font-medium leading-relaxed italic">Your request is being processed by our team. We'll notify you once it's approved.</p>
-                  </div>
-                ) : isOwnProfile ? (
-                  <div className="space-y-4">
-                     <p className="text-xs text-foreground/40 leading-relaxed font-medium italic">Get a verification badge to build trust and unlock advanced platform features.</p>
-                     <button 
-                       onClick={() => setIsVerifying(true)}
-                       className="w-full py-4 bg-foreground/5 border border-border-custom rounded-2xl text-[10px] font-black uppercase tracking-widest text-foreground hover:bg-primary hover:text-white hover:border-primary transition-all shadow-xl shadow-black/5"
-                     >
-                       Request Badge
-                     </button>
-                  </div>
-                ) : (
-                  <div className="p-6 bg-foreground/5 border border-dashed border-border-custom rounded-[2rem] text-center">
-                    <p className="text-[10px] text-foreground/40 font-bold uppercase tracking-widest italic">Standard Profile</p>
+                {isOwnProfile && (
+                  <div className="space-y-2.5">
+                    <p className="text-[12px] text-[#9AA3AF]">Share your invite link</p>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        readOnly
+                        value={`${window.location.origin}/download?ref=${profile?.username || user?.id}`}
+                        className="w-full min-h-[44px] bg-[#171D27] border border-[#1E242E] rounded-[6px] py-2 pl-3 pr-11 text-[12px] text-[#9AA3AF] font-mono focus:outline-none"
+                      />
+                      <button
+                        onClick={() => {
+                          navigator.clipboard.writeText(`${window.location.origin}/download?ref=${profile?.username || user?.id}`);
+                          setCopied(true);
+                          setTimeout(() => setCopied(false), 2000);
+                        }}
+                        aria-label="Copy referral link"
+                        className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 text-[#3B82F6] hover:bg-[#12161D] rounded-[6px] transition-colors"
+                      >
+                        {copied ? <CheckCircle2 className="w-4 h-4 text-[#12805C]" /> : <Copy className="w-4 h-4" />}
+                      </button>
+                    </div>
                   </div>
                 )}
-             </div>
+              </div>
+            </div>
+
+            <div className="bg-[#12161D] border border-[#1E242E] rounded-[8px] p-6 space-y-5">
+              <h3 className="font-display font-semibold text-[#F5F7FA] text-[18px] flex items-center gap-2.5">
+                <ShieldCheck className="w-5 h-5 text-[#008751]" />
+                Verification
+              </h3>
+              {profile?.is_verified ? (
+                <div className="p-4 bg-[#171D27] border border-[#008751] rounded-[8px] space-y-2">
+                  <div className="flex items-center gap-2 text-[#008751]">
+                    <Award className="w-5 h-5" />
+                    <span className="text-[13px] font-semibold">Verified Account</span>
+                  </div>
+                  <p className="text-[12px] text-[#9AA3AF] leading-[1.5]">Your account carries a verified FideTV badge.</p>
+                </div>
+              ) : profile?.verification_requested ? (
+                <div className="p-4 bg-[#171D27] border border-[#1E242E] rounded-[8px] space-y-2">
+                  <div className="flex items-center gap-2 text-[#3B82F6]">
+                    <ShieldAlert className="w-5 h-5" />
+                    <span className="text-[13px] font-semibold">Pending Review</span>
+                  </div>
+                  <p className="text-[12px] text-[#9AA3AF] leading-[1.5]">Your verification request is under review.</p>
+                </div>
+              ) : isOwnProfile ? (
+                <div className="space-y-3">
+                  <p className="text-[14px] text-[#9AA3AF] leading-[1.5]">Request account verification for creator and partner profiles.</p>
+                  <button
+                    onClick={() => setIsVerifying(true)}
+                    className="w-full min-h-[44px] bg-[#171D27] border border-[#1E242E] hover:border-[#3B82F6] rounded-[6px] text-[14px] font-semibold text-[#F5F7FA] transition-colors"
+                  >
+                    Request Verification
+                  </button>
+                </div>
+              ) : (
+                <div className="p-4 bg-[#171D27] border border-[#1E242E] rounded-[8px] text-center">
+                  <p className="text-[12px] text-[#9AA3AF]">Standard Profile</p>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* User Feed */}
@@ -685,8 +674,8 @@ export default function Profile() {
                   <button 
                     onClick={() => setActiveTab('bookings')}
                     className={cn(
-                      "flex items-center space-x-2 pb-4 font-bold text-sm uppercase tracking-widest leading-none transition-all",
-                      activeTab === 'bookings' ? "text-primary border-b-2 border-primary" : "text-foreground/40 hover:text-foreground"
+                      "flex items-center space-x-2 pb-4 font-semibold text-[14px] leading-none transition-colors",
+                      activeTab === 'bookings' ? "text-[#F5F7FA] border-b-2 border-[#3B82F6]" : "text-[#9AA3AF] hover:text-[#F5F7FA]"
                     )}
                   >
                     <Calendar className="w-4 h-4" />
@@ -696,8 +685,8 @@ export default function Profile() {
                 <button 
                   onClick={() => setActiveTab('liked')}
                   className={cn(
-                    "flex items-center space-x-2 pb-4 font-bold text-sm uppercase tracking-widest leading-none transition-all",
-                    activeTab === 'liked' ? "text-primary border-b-2 border-primary" : "text-foreground/40 hover:text-foreground"
+                    "flex items-center space-x-2 pb-4 font-semibold text-[14px] leading-none transition-colors",
+                    activeTab === 'liked' ? "text-[#F5F7FA] border-b-2 border-[#3B82F6]" : "text-[#9AA3AF] hover:text-[#F5F7FA]"
                   )}
                 >
                   <Heart className="w-4 h-4" />
@@ -705,19 +694,19 @@ export default function Profile() {
                 </button>
              </div>
 
-             <div className="grid grid-cols-1 gap-8">
+             <div className="grid grid-cols-1 gap-6">
                 {activeTab === 'posts' ? (
                   <>
                     {isOwnProfile && (
-                      <div className="glass rounded-[2rem] p-6 mb-8 border border-border-custom hover:border-primary/20 transition-all shadow-xl shadow-black/5">
+                      <div className="bg-[#12161D] rounded-[8px] p-6 mb-4 border border-[#1E242E] hover:border-[#3B82F6] transition-colors">
                         {!isCreatingPost ? (
                           <div>
                             <div className="flex items-center space-x-4">
-                              <div className="w-12 h-12 rounded-2xl bg-surface/50 border border-border-custom overflow-hidden flex-shrink-0 flex items-center justify-center">
+                              <div className="w-12 h-12 rounded-full bg-[#171D27] border border-[#1E242E] overflow-hidden flex-shrink-0 flex items-center justify-center">
                                 {profile?.avatar_url ? (
                                   <img src={profile.avatar_url} alt="Profile" className="w-full h-full object-cover" />
                                 ) : (
-                                  <div className="w-full h-full bg-primary/10 flex items-center justify-center text-primary font-bold uppercase tracking-widest text-[11px]">
+                                  <div className="w-full h-full bg-[#171D27] flex items-center justify-center text-[#F5F7FA] font-semibold text-[13px]">
                                     {profile?.username?.slice(0, 2).toUpperCase() || 'ME'}
                                   </div>
                                 )}
@@ -725,22 +714,22 @@ export default function Profile() {
                               <button
                                 type="button"
                                 onClick={() => setIsCreatingPost(true)}
-                                className="flex-grow bg-foreground/5 hover:bg-foreground/10 transition-colors rounded-2xl py-3.5 px-5 text-left text-sm text-foreground/40 border border-border-custom font-medium cursor-pointer"
+                                className="flex-grow min-h-[44px] bg-[#0B0E13] hover:border-[#3B82F6] transition-colors rounded-[6px] py-2.5 px-4 text-left text-[14px] text-[#9AA3AF] border border-[#1E242E] font-normal cursor-pointer"
                               >
                                 What's on your mind, {profile?.username || 'friend'}? Share with your followers...
                               </button>
                             </div>
-                            <div className="flex justify-between items-center pt-4 mt-4 border-t border-border-custom font-bold text-[10px] uppercase tracking-widest text-foreground/40">
-                              <button onClick={() => setIsCreatingPost(true)} className="flex items-center space-x-2 hover:text-primary transition-colors py-2 px-3 hover:bg-foreground/5 rounded-xl">
-                                <ImageIcon className="w-4 h-4 text-green-500" />
+                            <div className="flex justify-between items-center pt-4 mt-4 border-t border-[#1E242E] font-medium text-[13px] text-[#9AA3AF]">
+                              <button onClick={() => setIsCreatingPost(true)} className="flex items-center space-x-2 hover:text-[#F5F7FA] transition-colors py-2 px-3 hover:bg-[#171D27] rounded-[6px]">
+                                <ImageIcon className="w-4 h-4 text-[#12805C]" />
                                 <span>Photo</span>
                               </button>
-                              <button onClick={() => setIsCreatingPost(true)} className="flex items-center space-x-2 hover:text-primary transition-colors py-2 px-3 hover:bg-foreground/5 rounded-xl">
-                                <Video className="w-4 h-4 text-rose-500" />
+                              <button onClick={() => setIsCreatingPost(true)} className="flex items-center space-x-2 hover:text-[#F5F7FA] transition-colors py-2 px-3 hover:bg-[#171D27] rounded-[6px]">
+                                <Video className="w-4 h-4 text-[#E10600]" />
                                 <span>Video</span>
                               </button>
-                              <button onClick={() => setIsCreatingPost(true)} className="flex items-center space-x-2 hover:text-primary transition-colors py-2 px-3 hover:bg-foreground/5 rounded-xl">
-                                <Send className="w-4 h-4 text-sky-500" />
+                              <button onClick={() => setIsCreatingPost(true)} className="flex items-center space-x-2 hover:text-[#F5F7FA] transition-colors py-2 px-3 hover:bg-[#171D27] rounded-[6px]">
+                                <Send className="w-4 h-4 text-[#3B82F6]" />
                                 <span>Share</span>
                               </button>
                             </div>
@@ -749,15 +738,16 @@ export default function Profile() {
                           <motion.form
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
+                            transition={{ duration: 0.16 }}
                             onSubmit={handleCreatePost}
-                            className="space-y-6 overflow-hidden"
+                            className="space-y-5 overflow-hidden"
                           >
-                            <div className="flex justify-between items-center pb-3 border-b border-border-custom">
-                              <h4 className="text-xs font-black uppercase tracking-widest text-foreground/60">Create New Post</h4>
+                            <div className="flex justify-between items-center pb-3 border-b border-[#1E242E]">
+                              <h4 className="text-[14px] font-semibold text-[#F5F7FA]">Create New Post</h4>
                               <button 
                                 type="button" 
                                 onClick={() => setIsCreatingPost(false)}
-                                className="text-[10px] font-black uppercase tracking-wider text-foreground/30 hover:text-red-500 transition-colors"
+                                className="text-[13px] font-medium text-[#9AA3AF] hover:text-[#E10600] transition-colors"
                               >
                                 Close
                               </button>
@@ -767,34 +757,34 @@ export default function Profile() {
                               value={newPostContent}
                               onChange={(e) => setNewPostContent(e.target.value)}
                               placeholder="What are you thinking about today?"
-                              className="w-full bg-transparent border-none focus:ring-0 text-lg text-foreground placeholder:text-text-muted resize-none min-h-[120px]"
+                              className="w-full bg-[#0B0E13] border border-[#1E242E] rounded-[6px] p-3.5 focus:outline-none focus:border-[#3B82F6] text-[15px] text-[#F5F7FA] placeholder:text-[#9AA3AF]/60 resize-none min-h-[120px]"
                               autoFocus
                             />
                             
                             {postMediaPreview && (
-                              <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-background border border-border-custom">
+                              <div className="relative w-full aspect-video rounded-[8px] overflow-hidden bg-[#0B0E13] border border-[#1E242E]">
                                 {postMediaFile?.type.startsWith('image') ? (
                                   <img src={postMediaPreview} className="w-full h-full object-cover" />
                                 ) : (
                                   <video src={postMediaPreview} controls playsInline className="w-full h-full object-cover" />
                                 )}
                                 <button 
-                                  type="button"
+                                  type="button" 
                                   onClick={() => { setPostMediaFile(null); setPostMediaPreview(null); }}
-                                  className="absolute top-4 right-4 p-2 bg-black/60 rounded-xl text-white hover:bg-red-500 transition-colors z-10"
+                                  className="absolute top-3 right-3 p-2 bg-[#0B0E13]/85 rounded-[6px] text-[#F5F7FA] hover:text-[#E10600] transition-colors z-10 border border-[#1E242E]"
                                 >
-                                  <Plus className="w-3.5 h-3.5 rotate-45" />
+                                  <Plus className="w-4 h-4 rotate-45" />
                                 </button>
                               </div>
                             )}
 
-                            <div className="flex justify-between items-center pt-4 border-t border-border-custom">
-                              <div className="flex space-x-4">
-                                <label className="p-2 text-text-muted hover:text-primary transition-colors cursor-pointer">
+                            <div className="flex justify-between items-center pt-4 border-t border-[#1E242E]">
+                              <div className="flex space-x-3">
+                                <label className="p-2 text-[#9AA3AF] hover:text-[#3B82F6] transition-colors cursor-pointer">
                                   <input type="file" className="hidden" accept="image/*" onChange={handlePostFileChange} />
                                   <ImageIcon className="w-5 h-5" />
                                 </label>
-                                <label className="p-2 text-text-muted hover:text-primary transition-colors cursor-pointer">
+                                <label className="p-2 text-[#9AA3AF] hover:text-[#3B82F6] transition-colors cursor-pointer">
                                   <input type="file" className="hidden" accept="video/*" onChange={handlePostFileChange} />
                                   <Video className="w-5 h-5" />
                                 </label>
@@ -802,9 +792,9 @@ export default function Profile() {
                               <button
                                 type="submit"
                                 disabled={!newPostContent.trim() || postUploading}
-                                className="px-8 py-3 bg-primary text-white font-bold rounded-xl disabled:opacity-50 hover:bg-primary/90 transition-all font-display uppercase tracking-widest text-xs flex items-center space-x-2"
+                                className="min-h-[44px] px-6 bg-[#F5F7FA] text-[#0B0E13] font-semibold rounded-[6px] disabled:opacity-50 hover:bg-white transition-colors text-[14px] flex items-center space-x-2"
                               >
-                                {postUploading && <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />}
+                                {postUploading && <div className="w-4 h-4 border-2 border-[#0B0E13] border-t-transparent rounded-full animate-spin" />}
                                 <span>{postUploading ? 'Uploading...' : 'Publish'}</span>
                               </button>
                             </div>
@@ -815,9 +805,9 @@ export default function Profile() {
                     {posts.length > 0 ? (
                       posts.map((post) => <PostCard key={post.id} post={post} />)
                     ) : (
-                      <div className="text-center py-20 bg-surface/30 rounded-[3rem] border border-dashed border-border-custom">
-                        <MessageSquare className="w-12 h-12 text-foreground/20 mx-auto mb-6" />
-                        <h3 className="text-xl font-display font-medium text-foreground/40 italic">You haven't posted anything yet.</h3>
+                      <div className="text-center py-16 bg-[#12161D] rounded-[8px] border border-dashed border-[#1E242E]">
+                        <MessageSquare className="w-10 h-10 text-[#9AA3AF]/40 mx-auto mb-4" />
+                        <h3 className="text-[18px] font-display font-semibold text-[#9AA3AF]">You haven't posted anything yet.</h3>
                       </div>
                     )}
                   </>
@@ -825,67 +815,67 @@ export default function Profile() {
                   bookings.length > 0 ? (
                     <div className="space-y-6">
                       {bookings.map((booking: Booking) => (
-                        <div key={booking.id} className="glass rounded-[2.5rem] p-8 border-border-custom space-y-6">
-                          <div className="flex justify-between items-start">
+                        <div key={booking.id} className="bg-[#12161D] rounded-[8px] p-6 border border-[#1E242E] space-y-5">
+                          <div className="flex flex-wrap justify-between items-start gap-4">
                             <div className="space-y-1">
                               <div className="flex items-center gap-3">
                                 <span className={cn(
-                                  "px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest",
-                                  booking.status === 'confirmed' ? "bg-green-500/10 text-green-500" : 
-                                  booking.status === 'cancelled' ? "bg-red-500/10 text-red-500" :
-                                  "bg-yellow-500/10 text-yellow-500"
+                                  "px-2.5 py-0.5 rounded-[4px] text-[11px] font-semibold capitalize",
+                                  booking.status === 'confirmed' ? "bg-[#12805C]/15 text-[#12805C] border border-[#12805C]/30" : 
+                                  booking.status === 'cancelled' ? "bg-[#E10600]/15 text-[#E10600] border border-[#E10600]/30" :
+                                  "bg-amber-500/15 text-amber-400 border border-amber-500/30"
                                 )}>
                                   {booking.status}
                                 </span>
-                                <h4 className="text-xs font-bold text-foreground/40 uppercase tracking-widest">#{booking.id.slice(0, 8)}</h4>
+                                <h4 className="text-[12px] font-mono text-[#9AA3AF]">#{booking.id.slice(0, 8)}</h4>
                               </div>
-                              <h3 className="text-xl font-bold text-foreground tracking-tight">{booking.event_type}</h3>
+                              <h3 className="text-[18px] font-display font-semibold text-[#F5F7FA]">{booking.event_type}</h3>
                             </div>
-                            <div className="text-right">
-                              <p className="text-sm font-mono text-foreground tracking-tighter">{format(new Date(booking.date), 'PPPP')}</p>
-                              <p className="text-[10px] text-foreground/40 font-bold uppercase tracking-widest mt-1">Event Date</p>
+                            <div className="text-left sm:text-right">
+                              <p className="text-[14px] font-mono text-[#F5F7FA] tabular-nums">{format(new Date(booking.date), 'MMM d, yyyy')}</p>
+                              <p className="text-[12px] text-[#9AA3AF] mt-0.5">Event Date</p>
                             </div>
                           </div>
 
-                          <div className="flex gap-8 py-6 border-y border-border-custom">
+                          <div className="flex flex-col sm:flex-row gap-6 py-5 border-y border-[#1E242E]">
                             <div className="flex-1 space-y-1">
-                              <p className="text-[10px] text-foreground/40 font-black uppercase tracking-widest">Requirements</p>
-                              <p className="text-sm text-foreground/60 font-light italic leading-relaxed line-clamp-3">"{booking.message}"</p>
+                              <p className="text-[12px] text-[#9AA3AF] font-medium">Requirements</p>
+                              <p className="text-[14px] text-[#F5F7FA]/90 leading-relaxed line-clamp-3">"{booking.message}"</p>
                             </div>
                             {booking.budget && (
                               <div className="space-y-1">
-                                <p className="text-[10px] text-foreground/40 font-black uppercase tracking-widest">Budget</p>
-                                <p className="text-sm text-primary font-bold">{booking.budget}</p>
+                                <p className="text-[12px] text-[#9AA3AF] font-medium">Budget</p>
+                                <p className="text-[14px] text-[#3B82F6] font-semibold tabular-nums">{booking.budget}</p>
                               </div>
                             )}
                           </div>
 
                           {booking.status === 'confirmed' && (
-                            <div className="pt-2 space-y-4">
+                            <div className="pt-1 space-y-4">
                               {booking.feedback ? (
-                                <div className="p-6 bg-primary/5 border border-primary/20 rounded-[2rem] space-y-3">
+                                <div className="p-5 bg-[#171D27] border border-[#1E242E] rounded-[8px] space-y-2.5">
                                   <div className="flex justify-between items-center">
-                                    <div className="flex items-center gap-2 text-primary">
+                                    <div className="flex items-center gap-2 text-[#3B82F6]">
                                       <Star className="w-4 h-4 fill-current" />
-                                      <span className="text-[10px] font-black uppercase tracking-widest">Your Experience</span>
+                                      <span className="text-[12px] font-semibold">Your Experience</span>
                                     </div>
                                     <div className="flex gap-1">
                                       {[1, 2, 3, 4, 5].map((star) => (
                                         <Star key={star} className={cn(
-                                          "w-3 h-3",
-                                          star <= (booking.rating || 0) ? "fill-primary text-primary" : "text-foreground/10"
+                                          "w-3.5 h-3.5",
+                                          star <= (booking.rating || 0) ? "fill-[#3B82F6] text-[#3B82F6]" : "text-[#9AA3AF]/30"
                                         )} />
                                       ))}
                                     </div>
                                   </div>
-                                  <p className="text-sm text-foreground/60 font-light italic leading-relaxed">"{booking.feedback}"</p>
+                                  <p className="text-[14px] text-[#9AA3AF] leading-relaxed">"{booking.feedback}"</p>
                                 </div>
                               ) : new Date(booking.date) < new Date() ? (
-                                <div className="space-y-6">
-                                  <div className="flex items-center justify-between px-4">
-                                    <div className="flex items-center gap-2 text-foreground/40">
+                                <div className="space-y-4">
+                                  <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-2 text-[#9AA3AF]">
                                       <CheckCircle2 className="w-4 h-4" />
-                                      <span className="text-[10px] font-black uppercase tracking-widest">How was it?</span>
+                                      <span className="text-[13px] font-medium">How was your session?</span>
                                     </div>
                                     <div className="flex gap-2">
                                       {[1, 2, 3, 4, 5].map((star) => (
@@ -895,8 +885,8 @@ export default function Profile() {
                                           className="transition-transform active:scale-90"
                                         >
                                           <Star className={cn(
-                                            "w-6 h-6 transition-colors",
-                                            star <= rating ? "fill-primary text-primary" : "text-foreground/10 hover:text-foreground/30"
+                                            "w-5 h-5 transition-colors",
+                                            star <= rating ? "fill-[#3B82F6] text-[#3B82F6]" : "text-[#9AA3AF]/30 hover:text-[#9AA3AF]"
                                           )} />
                                         </button>
                                       ))}
@@ -907,15 +897,15 @@ export default function Profile() {
                                       value={feedbackText}
                                       onChange={(e) => setFeedbackText(e.target.value)}
                                       placeholder="Tell us about your experience..."
-                                      className="w-full bg-background border border-border-custom rounded-2xl p-5 text-sm text-foreground focus:border-primary/50 transition-colors min-h-[100px] resize-none shadow-inner"
+                                      className="w-full bg-[#0B0E13] border border-[#1E242E] rounded-[6px] p-4 text-[14px] text-[#F5F7FA] focus:outline-none focus:border-[#3B82F6] transition-colors min-h-[100px] resize-none"
                                     />
                                     <button
                                       onClick={() => submitFeedback(booking.id)}
                                       disabled={submittingFeedback === booking.id || !feedbackText.trim() || rating === 0}
-                                      className="absolute bottom-4 right-4 p-3 bg-primary text-white rounded-xl hover:scale-105 active:scale-95 transition-all disabled:opacity-50 shadow-lg shadow-primary/20"
+                                      className="absolute bottom-3 right-3 p-2.5 bg-[#F5F7FA] text-[#0B0E13] rounded-[6px] hover:bg-white transition-colors disabled:opacity-50"
                                     >
                                       {submittingFeedback === booking.id ? (
-                                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                                        <div className="w-4 h-4 border-2 border-[#0B0E13] border-t-transparent rounded-full animate-spin" />
                                       ) : (
                                         <Send className="w-4 h-4" />
                                       )}
@@ -923,30 +913,30 @@ export default function Profile() {
                                   </div>
                                 </div>
                               ) : (
-                                <div className="p-6 bg-foreground/5 border border-dashed border-border-custom rounded-[2rem] text-center">
-                                  <p className="text-[10px] text-foreground/40 font-bold uppercase tracking-widest italic">Feedback will be available after your session</p>
+                                <div className="p-4 bg-[#0B0E13] border border-dashed border-[#1E242E] rounded-[8px] text-center">
+                                  <p className="text-[12px] text-[#9AA3AF]">Feedback will be available after your session.</p>
                                 </div>
                               )}
                             </div>
                           )}
 
                           {booking.status === 'pending' && (
-                            <p className="text-[10px] text-foreground/40 italic text-center">Your booking is currently under review. Check your email for more information.</p>
+                            <p className="text-[12px] text-[#9AA3AF] text-center">Your booking is currently under review. Check your email for updates.</p>
                           )}
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <div className="text-center py-20 bg-surface/30 rounded-[3rem] border border-dashed border-border-custom">
-                      <Calendar className="w-12 h-12 text-foreground/20 mx-auto mb-6" />
-                      <h3 className="text-xl font-display font-medium text-foreground/40 italic">No bookings found.</h3>
-                      <button onClick={() => navigate('/booking')} className="mt-6 text-primary text-xs font-bold uppercase tracking-widest hover:scale-105 transition-all font-black">Book a session now</button>
+                    <div className="text-center py-16 bg-[#12161D] rounded-[8px] border border-dashed border-[#1E242E]">
+                      <Calendar className="w-10 h-10 text-[#9AA3AF]/40 mx-auto mb-4" />
+                      <h3 className="text-[18px] font-display font-semibold text-[#9AA3AF]">No bookings found.</h3>
+                      <button onClick={() => navigate('/booking')} className="mt-5 min-h-[44px] px-5 bg-[#F5F7FA] text-[#0B0E13] rounded-[6px] text-[14px] font-semibold hover:bg-white transition-colors">Book a session</button>
                     </div>
                   )
                 ) : (
-                  <div className="text-center py-20 bg-surface/30 rounded-[3rem] border border-dashed border-border-custom">
-                    <Heart className="w-12 h-12 text-foreground/20 mx-auto mb-6" />
-                    <h3 className="text-xl font-display font-medium text-foreground/40 italic">You haven't liked any posts yet.</h3>
+                  <div className="text-center py-16 bg-[#12161D] rounded-[8px] border border-dashed border-[#1E242E]">
+                    <Heart className="w-10 h-10 text-[#9AA3AF]/40 mx-auto mb-4" />
+                    <h3 className="text-[18px] font-display font-semibold text-[#9AA3AF]">You haven't liked any posts yet.</h3>
                   </div>
                 )}
              </div>
@@ -954,47 +944,43 @@ export default function Profile() {
         </div>
       </div>
 
-      {/* Verification Modal */}
-      <AnimatePresence>
-        {isVerifying && (
-          <>
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/60 backdrop-blur-md z-[100]" onClick={() => setIsVerifying(false)} />
-            <motion.div initial={{ opacity: 0, scale: 0.95, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95, y: 20 }} className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg bg-surface rounded-[3rem] border border-border-custom z-[101] p-10 shadow-2xl">
-               <div className="w-20 h-20 bg-primary/10 rounded-3xl flex items-center justify-center mb-8 border border-primary/20 mx-auto">
-                  <Award className="w-10 h-10 text-primary" />
-               </div>
-               <h2 className="text-3xl font-display font-bold text-foreground mb-2 text-center tracking-tighter">Get <span className="text-primary">Verified.</span></h2>
-               <p className="text-foreground/40 text-sm mb-8 text-center px-4 italic">Tell us why you should be verified. (e.g. Creator, Business Owner, Public Figure)</p>
-               
-               <div className="space-y-6">
-                  <div className="space-y-2">
-                     <label className="text-[10px] uppercase font-black tracking-widest text-foreground/40 ml-4">Why should we verify you?</label>
-                     <div className="relative">
-                        <FileText className="absolute left-4 top-4 w-4 h-4 text-foreground/20" />
-                        <textarea 
-                          value={verificationDetails} 
-                          onChange={e => setVerificationDetails(e.target.value)} 
-                          placeholder="Provide details or external links to verify your identity..." 
-                          className="w-full bg-background border border-border-custom rounded-2xl py-4 pl-12 pr-4 text-foreground text-sm min-h-[120px] focus:border-primary/50 transition-colors shadow-inner"
-                        />
-                     </div>
-                  </div>
+      {isVerifying && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div className="fixed inset-0 bg-[#0B0E13]/85" onClick={() => setIsVerifying(false)} />
+          <div className="relative w-full max-w-lg bg-[#12161D] rounded-[8px] border border-[#1E242E] p-6 sm:p-8 shadow-2xl space-y-5">
+            <div className="space-y-1.5">
+              <h2 className="text-[24px] font-display font-bold text-[#F5F7FA]">Request Verification</h2>
+              <p className="text-[#9AA3AF] text-[14px]">Share supporting details or external links for review.</p>
+            </div>
 
-                  <div className="flex gap-4">
-                     <button onClick={() => setIsVerifying(false)} className="flex-1 py-4 text-xs font-bold uppercase tracking-widest text-foreground/40 hover:text-foreground transition-colors">Cancel</button>
-                     <button 
-                       onClick={requestVerification}
-                       disabled={sendingRequest || !verificationDetails}
-                       className="flex-1 py-4 bg-primary text-white text-xs font-bold uppercase tracking-widest rounded-2xl hover:scale-105 active:scale-95 transition-all disabled:opacity-50 shadow-lg shadow-primary/20"
-                     >
-                       {sendingRequest ? 'Sending...' : 'Submit Request'}
-                     </button>
-                  </div>
-               </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+            <div className="space-y-2">
+              <label className="text-[14px] font-medium text-[#F5F7FA] block">Supporting Details</label>
+              <textarea
+                value={verificationDetails}
+                onChange={e => setVerificationDetails(e.target.value)}
+                placeholder="Provide links or details to verify your profile..."
+                className="w-full bg-[#171D27] border border-[#1E242E] rounded-[6px] p-4 text-[#F5F7FA] placeholder-[#9AA3AF] text-[14px] min-h-[120px] focus:outline-none focus:border-[#3B82F6]"
+              />
+            </div>
+
+            <div className="flex gap-3">
+              <button
+                onClick={() => setIsVerifying(false)}
+                className="flex-1 min-h-[44px] bg-[#171D27] border border-[#1E242E] hover:border-[#3B82F6] text-[14px] font-medium text-[#F5F7FA] rounded-[6px] transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={requestVerification}
+                disabled={sendingRequest || !verificationDetails}
+                className="flex-1 min-h-[44px] bg-[#F5F7FA] hover:bg-white text-[#0B0E13] text-[14px] font-semibold rounded-[6px] transition-colors disabled:opacity-50"
+              >
+                {sendingRequest ? 'Sending...' : 'Submit Request'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

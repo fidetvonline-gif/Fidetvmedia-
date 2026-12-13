@@ -249,7 +249,7 @@ export default function PostCard({ post, onDelete, onUpdate }: { post: Post, onD
         )}
         
         {(post.media_url || playableUrl) && (
-          <div className="relative rounded-2xl overflow-hidden aspect-video bg-background border border-border-custom group/media">
+          <div className="relative rounded-[8px] overflow-hidden aspect-video bg-[#0B0E13] border border-[#1E242E] group/media">
             {post.type === 'image' && post.media_url ? (
               <div 
                 className="w-full h-full cursor-pointer relative overflow-hidden"
@@ -258,25 +258,25 @@ export default function PostCard({ post, onDelete, onUpdate }: { post: Post, onD
                 <img 
                   src={post.media_url} 
                   alt="Post content" 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover/media:scale-110" 
+                  className="w-full h-full object-cover transition-transform duration-200 group-hover/media:scale-[1.02]" 
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover/media:opacity-100 transition-opacity flex items-center justify-center">
-                  <Maximize2 className="w-8 h-8 text-white drop-shadow-lg" />
+                <div className="absolute inset-0 bg-[#0B0E13]/40 opacity-0 group-hover/media:opacity-100 transition-opacity flex items-center justify-center">
+                  <Maximize2 className="w-7 h-7 text-[#F5F7FA]" />
                 </div>
               </div>
             ) : null}
             {post.type === 'video' && post.media_url ? (
-              <div className="relative w-full h-full bg-black">
+              <div className="relative w-full h-full bg-[#0B0E13]">
                 {!isPlaying ? (
                   <div 
-                    className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer bg-surface-bright/10 backdrop-blur-[2px] group-hover/media:bg-surface-bright/20 transition-all duration-500"
+                    className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer bg-[#12161D] hover:bg-[#171D27] transition-colors"
                     onClick={() => setIsPlaying(true)}
                   >
-                    <div className="w-16 h-16 bg-primary/20 backdrop-blur-md rounded-full flex items-center justify-center border border-primary/30 group-hover/media:scale-110 group-hover/media:bg-primary/40 transition-all duration-500 shadow-2xl shadow-primary/20">
-                      <Play className="w-8 h-8 text-primary fill-primary/20" />
+                    <div className="w-14 h-14 bg-[#171D27] rounded-full flex items-center justify-center border border-[#1E242E] group-hover/media:border-[#3B82F6] transition-colors">
+                      <Play className="w-6 h-6 text-[#F5F7FA] fill-[#F5F7FA]/20 ml-0.5" />
                     </div>
-                    <p className="mt-4 text-[10px] font-black uppercase tracking-[0.3em] text-foreground/40 group-hover/media:text-primary transition-colors">Play Video</p>
+                    <p className="mt-3 text-[12px] font-medium text-[#9AA3AF] group-hover/media:text-[#F5F7FA] transition-colors">Play Video</p>
                   </div>
                 ) : (
                   <video 
@@ -292,23 +292,23 @@ export default function PostCard({ post, onDelete, onUpdate }: { post: Post, onD
                     e.stopPropagation();
                     setLightbox({ open: true, url: post.media_url!, type: 'video', isNative: true });
                   }}
-                  className="absolute top-4 right-4 p-2 bg-black/50 hover:bg-primary rounded-full text-white opacity-0 group-hover/media:opacity-100 transition-all z-10 shadow-lg"
+                  className="absolute top-3 right-3 p-2 bg-[#0B0E13]/85 hover:bg-[#3B82F6] rounded-[6px] text-[#F5F7FA] opacity-0 group-hover/media:opacity-100 transition-opacity z-10 border border-[#1E242E]"
                 >
                   <Maximize2 className="w-4 h-4" />
                 </button>
               </div>
             ) : null}
             {!post.media_url && playableUrl ? (
-              <div className="relative w-full h-full">
+              <div className="relative w-full h-full bg-[#0B0E13]">
                 {!isPlaying ? (
                   <div 
-                    className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer bg-surface-bright/10 backdrop-blur-[2px] group-hover/media:bg-surface-bright/20 transition-all duration-500"
+                    className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer bg-[#12161D] hover:bg-[#171D27] transition-colors"
                     onClick={() => setIsPlaying(true)}
                   >
-                    <div className="w-16 h-16 bg-primary/20 backdrop-blur-md rounded-full flex items-center justify-center border border-primary/30 group-hover/media:scale-110 group-hover/media:bg-primary/40 transition-all duration-500 shadow-2xl shadow-primary/20">
-                      <Play className="w-8 h-8 text-primary fill-primary/20" />
+                    <div className="w-14 h-14 bg-[#171D27] rounded-full flex items-center justify-center border border-[#1E242E] group-hover/media:border-[#3B82F6] transition-colors">
+                      <Play className="w-6 h-6 text-[#F5F7FA] fill-[#F5F7FA]/20 ml-0.5" />
                     </div>
-                    <p className="mt-4 text-[10px] font-black uppercase tracking-[0.3em] text-foreground/40 group-hover/media:text-primary transition-colors">Stream Content</p>
+                    <p className="mt-3 text-[12px] font-medium text-[#9AA3AF] group-hover/media:text-[#F5F7FA] transition-colors">Stream Content</p>
                   </div>
                 ) : (
                   <Player 
@@ -325,7 +325,7 @@ export default function PostCard({ post, onDelete, onUpdate }: { post: Post, onD
                     e.stopPropagation();
                     setLightbox({ open: true, url: playableUrl, type: 'video' });
                   }}
-                  className="absolute top-4 right-4 p-2 bg-black/50 hover:bg-primary rounded-full text-white opacity-0 group-hover/media:opacity-100 transition-all z-10 shadow-lg"
+                  className="absolute top-3 right-3 p-2 bg-[#0B0E13]/85 hover:bg-[#3B82F6] rounded-[6px] text-[#F5F7FA] opacity-0 group-hover/media:opacity-100 transition-opacity z-10 border border-[#1E242E]"
                 >
                   <Maximize2 className="w-4 h-4" />
                 </button>

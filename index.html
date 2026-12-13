@@ -1,41 +1,61 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="origin-when-cross-origin" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="description" content="FideTV Media is a certified digital broadcasting network and creative agency. Watch 24/7 live streaming channels, explore breaking news, and access media production services." />
-    
+    <meta name="theme-color" content="#0B0E13" />
+    <meta
+      name="description"
+      content="Watch 9,528 live TV channels in Nigeria, breaking news, video production, live streaming services in Akwa Ibom, and web design by FideTV Media."
+    />
+
     <!-- Google Search Console & Robots Indexing -->
     <meta name="google-site-verification" content="FNy00SQY1Ss0fEgt4zQ6WPAgqhICmlcDPmCNW23w5OI" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="googlebot-news" content="index, follow" />
-    
-    <link rel="canonical" href="https://fidetv.online" />
+
+    <link rel="canonical" href="https://fidetv.online/" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="https://fidetv.online/sitemap.xml" />
     <link rel="alternate" type="application/rss+xml" title="FideTV Global Wire" href="https://fidetv.online/feed" />
-    
+    <link
+      rel="preload"
+      as="image"
+      href="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?q=80&w=1200"
+      fetchpriority="high"
+    />
+
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="FideTV" />
     <link rel="apple-touch-icon" href="/icon.svg" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    
+
     <!-- OpenGraph Social Metadata -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="FideTV Media – Live Streaming & Digital Broadcasting Hub" />
-    <meta property="og:description" content="Watch 24/7 live TV channels, breaking news, video downloads, and digital media production on FideTV." />
-    <meta property="og:url" content="https://fidetv.online" />
+    <meta property="og:locale" content="en_NG" />
+    <meta property="og:title" content="FideTV Media – Live TV Channels Nigeria, News & Production" />
+    <meta
+      property="og:description"
+      content="Watch 9,528 live TV channels online, read breaking Nigerian news, and book video production, live streaming, and web design in Akwa Ibom, Nigeria."
+    />
+    <meta property="og:url" content="https://fidetv.online/" />
     <meta property="og:site_name" content="FideTV Media" />
-    <meta property="og:image" content="https://fidetv.online/icon.svg" />
+    <meta property="og:image" content="https://fidetv.online/og-share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta property="og:image:alt" content="FideTV Media – 9,528 Live TV Channels, News & Studio Production in Akwa Ibom, Nigeria" />
 
     <!-- Twitter Social Metadata -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="FideTV Media – Live Streaming & Digital Broadcasting Hub" />
-    <meta name="twitter:description" content="Watch 24/7 live TV channels, breaking news, video downloads, and digital media production on FideTV." />
-    <meta name="twitter:image" content="https://fidetv.online/icon.svg" />
+    <meta name="twitter:site" content="@fidetv" />
+    <meta name="twitter:title" content="FideTV Media – Live TV Channels Nigeria, News & Production" />
+    <meta
+      name="twitter:description"
+      content="Watch 9,528 live TV channels online, read breaking Nigerian news, and book video production, live streaming, and web design in Akwa Ibom, Nigeria."
+    />
+    <meta name="twitter:image" content="https://fidetv.online/og-share.jpg" />
 
     <!-- Google Structured Data (Schema.org JSON-LD) -->
     <script type="application/ld+json">
@@ -43,23 +63,33 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "NewsMediaOrganization",
+          "@type": ["NewsMediaOrganization", "LocalBusiness"],
           "@id": "https://fidetv.online/#organization",
           "name": "FideTV Media",
-          "url": "https://fidetv.online",
+          "url": "https://fidetv.online/",
+          "image": "https://fidetv.online/og-share.jpg",
           "logo": {
             "@type": "ImageObject",
             "url": "https://fidetv.online/icon.svg"
           },
+          "email": "fidetvonline@gmail.com",
+          "telephone": "+2348124323608",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Uyo",
+            "addressRegion": "Akwa Ibom",
+            "addressCountry": "NG"
+          },
+          "areaServed": ["Akwa Ibom", "Nigeria", "Worldwide"],
           "sameAs": [
             "https://twitter.com/fidetv",
-            "https://youtube.com/@fidetv"
+            "https://youtube.com/@fidetvmedia"
           ]
         },
         {
           "@type": "WebSite",
           "@id": "https://fidetv.online/#website",
-          "url": "https://fidetv.online",
+          "url": "https://fidetv.online/",
           "name": "FideTV Media",
           "publisher": {
             "@id": "https://fidetv.online/#organization"
@@ -77,7 +107,7 @@
     }
     </script>
 
-    <title>FideTV Media – Live Streaming & Digital Broadcasting Hub</title>
+    <title>FideTV Media – Live TV Channels Nigeria, News & Studio Services</title>
   </head>
   <body>
     <div id="root"></div>

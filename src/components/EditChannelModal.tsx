@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { parseResponseJson } from '@/lib/api';
-import { X, Upload, Check, AlertCircle, Trash2 } from 'lucide-react';
+import { X, Upload, Check, AlertCircle } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
-import { motion, AnimatePresence } from 'motion/react';
 
 interface EditChannelModalProps {
   channel: any;
@@ -12,11 +11,11 @@ interface EditChannelModalProps {
   onSave: (updatedChannel: any) => void;
 }
 
-export const EditChannelModal: React.FC<EditChannelModalProps> = ({ 
-  channel, 
-  isOpen, 
-  onClose, 
-  onSave 
+export const EditChannelModal: React.FC<EditChannelModalProps> = ({
+  channel,
+  isOpen,
+  onClose,
+  onSave
 }) => {
   const [formData, setFormData] = useState<any>(null);
   const [loading, setLoading] = useState(false);
@@ -64,7 +63,6 @@ export const EditChannelModal: React.FC<EditChannelModalProps> = ({
 
     try {
       let result;
-      // If it's a default channel (no UUID), we insert it as a new record
       const isNew = !channel || !channel.id || channel.is_default;
 
       if (!isNew) {
@@ -83,7 +81,7 @@ export const EditChannelModal: React.FC<EditChannelModalProps> = ({
       }
 
       if (result.error) throw result.error;
-      
+
       onSave(result.data);
       onClose();
     } catch (err: any) {
@@ -113,7 +111,7 @@ export const EditChannelModal: React.FC<EditChannelModalProps> = ({
 
       const data = await parseResponseJson(response);
       if (!response.ok) throw new Error(data.error || 'Upload failed');
-      
+
       const publicUrl = data.publicUrl;
       setFormData({ ...formData, thumbnail: publicUrl });
     } catch (err: any) {
@@ -125,98 +123,96 @@ export const EditChannelModal: React.FC<EditChannelModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <motion.div 
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.95 }}
-        className="bg-zinc-950 border border-zinc-800 rounded-3xl w-full max-w-xl overflow-hidden shadow-2xl"
-      >
-        <div className="p-6 border-b border-zinc-800 flex justify-between items-center bg-zinc-900/50">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#0B0E13]/85">
+      <div className="bg-[#12161D] border border-[#1E242E] rounded-[8px] w-full max-w-xl overflow-hidden shadow-2xl">
+        <div className="p-5 sm:p-6 border-b border-[#1E242E] flex justify-between items-center bg-[#171D27]">
           <div>
-            <h2 className="text-xl font-black text-white uppercase tracking-tight">{channel ? 'Edit Configuration' : 'New Channel Node'}</h2>
-            <p className="text-[10px] text-primary font-mono uppercase tracking-widest mt-0.5">{channel ? `Signal Node: ${channel.name}` : 'Initialize Broadcast Signal'}</p>
+            <h2 className="text-[18px] font-display font-bold text-[#F5F7FA]">
+              {channel ? 'Edit Channel Configuration' : 'Add Channel'}
+            </h2>
+            <p className="text-[12px] text-[#9AA3AF] mt-0.5">
+              {channel ? `Channel: ${channel.name}` : 'Configure live stream parameters'}
+            </p>
           </div>
-          <button 
+          <button
             onClick={onClose}
-            className="p-2 hover:bg-zinc-800 rounded-full transition-colors text-zinc-400 hover:text-white"
+            aria-label="Close modal"
+            className="min-h-[44px] min-w-[44px] hover:bg-[#12161D] rounded-[6px] flex items-center justify-center transition-colors text-[#9AA3AF] hover:text-[#F5F7FA]"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-6 max-h-[70vh] overflow-y-auto custom-scrollbar">
+        <form onSubmit={handleSubmit} className="p-6 space-y-5 max-h-[70vh] overflow-y-auto custom-scrollbar">
           {error && (
-            <div className="p-4 bg-red-500/10 border border-red-500/50 rounded-2xl flex gap-3 items-center text-red-500 text-sm">
-              <AlertCircle className="w-5 h-5 shrink-0" />
+            <div className="p-4 bg-[#171D27] border border-[#E10600] rounded-[6px] flex gap-3 items-center text-[#F5F7FA] text-[14px]">
+              <AlertCircle className="w-5 h-5 text-[#E10600] shrink-0" />
               <p>{error}</p>
             </div>
           )}
 
-          <div className="grid gap-6">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-zinc-500 ml-1">Channel Label</label>
-                <input 
+          <div className="grid gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <label className="text-[14px] font-medium text-[#F5F7FA] block">Channel Name</label>
+                <input
                   type="text"
                   value={formData.name}
                   onChange={e => setFormData({ ...formData, name: e.target.value })}
                   placeholder="e.g. FideTv Pro"
-                  className="w-full px-5 py-4 bg-zinc-900 border border-zinc-800 rounded-2xl text-white placeholder:text-zinc-700 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-inner"
+                  className="w-full min-h-[44px] px-4 py-2.5 bg-[#171D27] border border-[#1E242E] rounded-[6px] text-[14px] text-[#F5F7FA] placeholder:text-[#9AA3AF] focus:outline-none focus:border-[#3B82F6]"
                   required
                 />
               </div>
-              <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-zinc-500 ml-1">Broadcast Category</label>
-                <input 
+              <div className="space-y-1.5">
+                <label className="text-[14px] font-medium text-[#F5F7FA] block">Category</label>
+                <input
                   type="text"
                   value={formData.category}
                   onChange={e => setFormData({ ...formData, category: e.target.value })}
                   placeholder="e.g. Entertainment"
-                  className="w-full px-5 py-4 bg-zinc-900 border border-zinc-800 rounded-2xl text-white placeholder:text-zinc-700 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-inner"
+                  className="w-full min-h-[44px] px-4 py-2.5 bg-[#171D27] border border-[#1E242E] rounded-[6px] text-[14px] text-[#F5F7FA] placeholder:text-[#9AA3AF] focus:outline-none focus:border-[#3B82F6]"
                   required
                 />
               </div>
             </div>
 
-            <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-widest text-zinc-500 ml-1">Ingest Signal (URL)</label>
-              <input 
+            <div className="space-y-1.5">
+              <label className="text-[14px] font-medium text-[#F5F7FA] block">Stream URL</label>
+              <input
                 type="text"
                 value={formData.url}
                 onChange={e => setFormData({ ...formData, url: e.target.value })}
-                placeholder="HLS Link or YouTube URL"
-                className="w-full px-5 py-4 bg-zinc-900 border border-zinc-800 rounded-2xl text-white placeholder:text-zinc-700 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all font-mono text-xs shadow-inner"
+                placeholder="HLS (.m3u8) or YouTube URL"
+                className="w-full min-h-[44px] px-4 py-2.5 bg-[#171D27] border border-[#1E242E] rounded-[6px] text-[14px] text-[#F5F7FA] placeholder:text-[#9AA3AF] focus:outline-none focus:border-[#3B82F6] font-mono"
                 required
               />
             </div>
 
-            <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-zinc-500 ml-1">Visual Branding (Thumbnail)</label>
-                <div className="relative group">
-                   <div className="absolute inset-y-0 right-3 flex items-center pr-2">
-                      <label className="cursor-pointer hover:scale-105 transition-transform p-2 bg-zinc-800 rounded-lg">
-                        <input type="file" className="hidden" accept="image/*" onChange={handleFileUpload} />
-                        <Upload className={cn("w-4 h-4 text-zinc-400 group-hover:text-primary transition-colors", uploading && "animate-bounce")} />
-                      </label>
-                   </div>
-                   <input 
-                    type="text"
-                    value={formData.thumbnail}
-                    onChange={e => setFormData({ ...formData, thumbnail: e.target.value })}
-                    placeholder="https://..."
-                    className="w-full px-5 py-4 bg-zinc-900 border border-zinc-800 rounded-2xl text-white placeholder:text-zinc-700 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all pr-16 text-sm shadow-inner"
-                  />
-                </div>
+            <div className="space-y-1.5">
+              <label className="text-[14px] font-medium text-[#F5F7FA] block">Thumbnail Image URL</label>
+              <div className="relative">
+                <input
+                  type="text"
+                  value={formData.thumbnail}
+                  onChange={e => setFormData({ ...formData, thumbnail: e.target.value })}
+                  placeholder="https://..."
+                  className="w-full min-h-[44px] pl-4 pr-14 py-2.5 bg-[#171D27] border border-[#1E242E] rounded-[6px] text-[14px] text-[#F5F7FA] placeholder:text-[#9AA3AF] focus:outline-none focus:border-[#3B82F6]"
+                />
+                <label className="absolute right-1.5 top-1/2 -translate-y-1/2 cursor-pointer p-2 bg-[#12161D] border border-[#1E242E] hover:border-[#3B82F6] rounded-[6px]">
+                  <input type="file" className="hidden" accept="image/*" onChange={handleFileUpload} />
+                  <Upload className={cn("w-4 h-4 text-[#9AA3AF]", uploading && "text-[#3B82F6]")} />
+                </label>
+              </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-zinc-500 ml-1">Stream Format</label>
-                <select 
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <label className="text-[14px] font-medium text-[#F5F7FA] block">Stream Format</label>
+                <select
                   value={formData.stream_type}
                   onChange={e => setFormData({ ...formData, stream_type: e.target.value })}
-                  className="w-full px-5 py-4 bg-zinc-900 border border-zinc-800 rounded-2xl text-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm appearance-none shadow-inner"
+                  className="w-full min-h-[44px] px-4 py-2.5 bg-[#171D27] border border-[#1E242E] rounded-[6px] text-[14px] text-[#F5F7FA] focus:outline-none focus:border-[#3B82F6]"
                 >
                   <option value="HLS">HLS (.m3u8)</option>
                   <option value="MP4">MP4 (.mp4)</option>
@@ -226,82 +222,82 @@ export const EditChannelModal: React.FC<EditChannelModalProps> = ({
                   <option value="MPEG-TS">MPEG-TS</option>
                 </select>
               </div>
-              <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-zinc-500 ml-1">Metadata ID (EPG)</label>
-                <input 
+              <div className="space-y-1.5">
+                <label className="text-[14px] font-medium text-[#F5F7FA] block">EPG ID</label>
+                <input
                   type="text"
                   value={formData.epg_id}
                   onChange={e => setFormData({ ...formData, epg_id: e.target.value })}
                   placeholder="e.g. fide_main"
-                  className="w-full px-5 py-4 bg-zinc-900 border border-zinc-800 rounded-2xl text-white placeholder:text-zinc-700 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm shadow-inner"
+                  className="w-full min-h-[44px] px-4 py-2.5 bg-[#171D27] border border-[#1E242E] rounded-[6px] text-[14px] text-[#F5F7FA] placeholder:text-[#9AA3AF] focus:outline-none focus:border-[#3B82F6]"
                 />
               </div>
             </div>
 
-            <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-widest text-zinc-500 ml-1">Technical Summary / Description</label>
-              <textarea 
+            <div className="space-y-1.5">
+              <label className="text-[14px] font-medium text-[#F5F7FA] block">Description</label>
+              <textarea
                 value={formData.description}
                 onChange={e => setFormData({ ...formData, description: e.target.value })}
-                placeholder="Channel technical details or user-facing description..."
+                placeholder="Channel description..."
                 rows={3}
-                className="w-full px-5 py-4 bg-zinc-900 border border-zinc-800 rounded-2xl text-white placeholder:text-zinc-700 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none text-sm shadow-inner"
+                className="w-full p-3.5 bg-[#171D27] border border-[#1E242E] rounded-[6px] text-[14px] text-[#F5F7FA] placeholder:text-[#9AA3AF] focus:outline-none focus:border-[#3B82F6] resize-none"
               />
             </div>
 
-            <div className="flex gap-4 p-4 bg-zinc-900/30 rounded-2xl border border-zinc-800/50">
-              <label className="flex-1 flex items-center gap-3 cursor-pointer group bg-background/40 p-3 rounded-xl border border-zinc-800 hover:border-primary/30 transition-all">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label className="flex items-center gap-3 cursor-pointer bg-[#171D27] p-3.5 rounded-[6px] border border-[#1E242E] hover:border-[#3B82F6] min-h-[44px]">
                 <div className={cn(
-                  "w-5 h-5 rounded border-2 flex items-center justify-center transition-all",
-                  formData.is_active ? "bg-primary border-primary" : "border-zinc-700"
+                  "w-5 h-5 rounded-[4px] border flex items-center justify-center",
+                  formData.is_active ? "bg-[#3B82F6] border-[#3B82F6]" : "border-[#9AA3AF]"
                 )}>
                   {formData.is_active && <Check className="w-3.5 h-3.5 text-white" />}
                 </div>
-                <input 
-                  type="checkbox" 
-                  className="hidden" 
-                  checked={formData.is_active} 
-                  onChange={e => setFormData({ ...formData, is_active: e.target.checked })} 
+                <input
+                  type="checkbox"
+                  className="hidden"
+                  checked={formData.is_active}
+                  onChange={e => setFormData({ ...formData, is_active: e.target.checked })}
                 />
-                <span className="text-[10px] font-black uppercase tracking-tighter text-zinc-400 group-hover:text-white transition-colors">Broadcast Signal Live</span>
+                <span className="text-[14px] font-medium text-[#F5F7FA]">Channel Active</span>
               </label>
 
-              <label className="flex-1 flex items-center gap-3 cursor-pointer group bg-background/40 p-3 rounded-xl border border-zinc-800 hover:border-amber-500/30 transition-all">
+              <label className="flex items-center gap-3 cursor-pointer bg-[#171D27] p-3.5 rounded-[6px] border border-[#1E242E] hover:border-[#3B82F6] min-h-[44px]">
                 <div className={cn(
-                  "w-5 h-5 rounded border-2 flex items-center justify-center transition-all text-[10px]",
-                  formData.is_featured ? "bg-amber-500 border-amber-500 text-white" : "border-zinc-700 text-transparent"
+                  "w-5 h-5 rounded-[4px] border flex items-center justify-center text-[11px]",
+                  formData.is_featured ? "bg-[#3B82F6] border-[#3B82F6] text-white" : "border-[#9AA3AF] text-transparent"
                 )}>
-                  ★
+                  ✓
                 </div>
-                <input 
-                  type="checkbox" 
-                  className="hidden" 
-                  checked={formData.is_featured} 
-                  onChange={e => setFormData({ ...formData, is_featured: e.target.checked })} 
+                <input
+                  type="checkbox"
+                  className="hidden"
+                  checked={formData.is_featured}
+                  onChange={e => setFormData({ ...formData, is_featured: e.target.checked })}
                 />
-                <span className="text-[10px] font-black uppercase tracking-tighter text-zinc-400 group-hover:text-white transition-colors">Feature In Carousel</span>
+                <span className="text-[14px] font-medium text-[#F5F7FA]">Featured Channel</span>
               </label>
             </div>
           </div>
         </form>
 
-        <div className="p-6 bg-zinc-900/50 border-t border-zinc-800 flex justify-end gap-3">
-          <button 
+        <div className="p-5 sm:p-6 bg-[#171D27] border-t border-[#1E242E] flex justify-end gap-3">
+          <button
             type="button"
             onClick={onClose}
-            className="px-6 py-4 bg-background border border-zinc-800 text-zinc-400 hover:text-white rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all"
+            className="min-h-[44px] px-5 bg-[#12161D] border border-[#1E242E] text-[#9AA3AF] hover:text-[#F5F7FA] rounded-[6px] text-[14px] font-medium transition-colors"
           >
-            Abort
+            Cancel
           </button>
-          <button 
+          <button
             onClick={handleSubmit}
             disabled={loading}
-            className="flex-1 max-w-[200px] py-4 bg-primary text-white rounded-2xl text-[10px] font-black uppercase tracking-widest hover:scale-[1.02] active:scale-95 transition-all shadow-lg shadow-primary/20 disabled:opacity-50"
+            className="min-h-[44px] px-6 bg-[#F5F7FA] text-[#0B0E13] hover:bg-white rounded-[6px] text-[14px] font-semibold transition-colors disabled:opacity-50"
           >
-            {loading ? 'Committing Signal...' : 'Save Configuration'}
+            {loading ? 'Saving...' : 'Save Channel'}
           </button>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 };

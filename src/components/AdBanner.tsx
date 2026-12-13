@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
-import { ExternalLink, Sparkles, Tv, Smartphone, Calendar, Megaphone, ShieldCheck } from 'lucide-react';
+import { ExternalLink, Tv, Smartphone, Calendar, Megaphone, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 interface AdBannerProps {
@@ -9,38 +9,37 @@ interface AdBannerProps {
   className?: string;
 }
 
-// Map each placement type to expected sizing and structure to reserve space and eliminate CLS
 const placementSizing: Record<string, { minHeight: string; borderRadius: string; wrapperClass: string }> = {
   'Community Sidebar': {
-    minHeight: 'min-h-[290px]',
-    borderRadius: 'rounded-[2rem]',
+    minHeight: 'min-h-[240px]',
+    borderRadius: 'rounded-[8px]',
     wrapperClass: 'w-full max-w-sm mx-auto'
   },
   'Home Portfolio Bottom': {
-    minHeight: 'min-h-[240px] md:min-h-[140px]',
-    borderRadius: 'rounded-[2.5rem]',
-    wrapperClass: 'w-full max-w-7xl mx-auto'
+    minHeight: 'min-h-[160px] md:min-h-[120px]',
+    borderRadius: 'rounded-[8px]',
+    wrapperClass: 'w-full max-w-[1200px] mx-auto'
   },
   'Home News Bottom': {
-    minHeight: 'min-h-[240px] md:min-h-[140px]',
-    borderRadius: 'rounded-[2.5rem]',
-    wrapperClass: 'w-full max-w-7xl mx-auto'
+    minHeight: 'min-h-[160px] md:min-h-[120px]',
+    borderRadius: 'rounded-[8px]',
+    wrapperClass: 'w-full max-w-[1200px] mx-auto'
   },
   'News Page Top': {
-    minHeight: 'min-h-[180px] md:min-h-[120px]',
-    borderRadius: 'rounded-[2.5rem]',
-    wrapperClass: 'w-full max-w-7xl mx-auto'
+    minHeight: 'min-h-[140px] md:min-h-[108px]',
+    borderRadius: 'rounded-[8px]',
+    wrapperClass: 'w-full max-w-[1200px] mx-auto'
   },
   'Admin Dashboard Top': {
-    minHeight: 'min-h-[110px] md:min-h-[88px]',
-    borderRadius: 'rounded-3xl',
-    wrapperClass: 'w-full max-w-7xl'
+    minHeight: 'min-h-[96px] md:min-h-[84px]',
+    borderRadius: 'rounded-[8px]',
+    wrapperClass: 'w-full max-w-[1200px]'
   }
 };
 
 const defaultSizing = {
   minHeight: 'min-h-[96px]',
-  borderRadius: 'rounded-2xl',
+  borderRadius: 'rounded-[8px]',
   wrapperClass: 'w-full'
 };
 
@@ -70,7 +69,6 @@ export default function AdBanner({ placement, className }: AdBannerProps) {
       console.error('Error fetching ad:', err);
       setAd(null);
     } finally {
-      // Small artificial delay to smooth transition rendering
       setTimeout(() => {
         setLoading(false);
       }, 100);
@@ -82,40 +80,37 @@ export default function AdBanner({ placement, className }: AdBannerProps) {
   return (
     <div
       className={cn(
-        "relative transition-all duration-300 w-full flex flex-col justify-center",
+        "relative w-full flex flex-col justify-center",
         sizing.minHeight,
         sizing.wrapperClass,
         className
       )}
     >
       {loading ? (
-        <div 
+        <div
           id="ad-banner-loading-skeleton"
           className={cn(
-            "bg-surface/50 border border-dashed border-border-custom/40 animate-pulse flex flex-col items-center justify-center p-6 text-center space-y-2 select-none w-full h-full",
+            "bg-[#12161D] border border-[#1E242E] flex items-center justify-center gap-2 p-6 text-center select-none w-full h-full",
             sizing.borderRadius
           )}
         >
-          <Tv className="w-5 h-5 text-foreground/10 animate-pulse" />
-          <span className="text-[9px] font-mono tracking-widest text-foreground/20 uppercase">
-            Loading Ad Unit...
-          </span>
+          <Tv className="w-4 h-4 text-[#9AA3AF]" />
+          <span className="text-[12px] text-[#9AA3AF]">Loading placement...</span>
         </div>
       ) : ad ? (
-        // 1. Database registered active Ads
         (ad.platform === 'android' || ad.platform === 'ios') && ad.ad_type !== 'native' ? (
-          <div 
+          <div
             id={`ad-banner-db-mobile-${ad.id}`}
             className={cn(
-              "bg-surface border border-border-custom p-6 text-center space-y-3 shadow-inner flex flex-col justify-center items-center w-full h-full", 
+              "bg-[#12161D] border border-[#1E242E] p-6 text-center space-y-2 flex flex-col justify-center items-center w-full h-full",
               sizing.borderRadius
             )}
           >
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-primary/10 text-primary text-[8px] uppercase tracking-widest font-black">
-               <Smartphone className="w-2.5 h-2.5" /> Mobile Ad Placement
+            <span className="inline-flex items-center gap-1.5 text-[12px] text-[#3B82F6] font-medium">
+              <Smartphone className="w-3.5 h-3.5" /> Mobile Placement
             </span>
-            <h4 className="text-sm font-semibold text-foreground/85 font-display">{ad.name}</h4>
-            <p className="text-[10px] text-foreground/45 italic leading-relaxed">This {ad.ad_type} unit is active on live {ad.platform} channels.</p>
+            <h4 className="text-[16px] font-semibold text-[#F5F7FA] font-display">{ad.name}</h4>
+            <p className="text-[12px] text-[#9AA3AF]">Active on {ad.platform} ({ad.ad_type}).</p>
           </div>
         ) : ad.image_url ? (
           <a
@@ -123,41 +118,40 @@ export default function AdBanner({ placement, className }: AdBannerProps) {
             target={ad.target_url ? "_blank" : "_self"}
             rel="noopener noreferrer"
             className={cn(
-              "w-full h-full overflow-hidden relative group block", 
+              "w-full h-full overflow-hidden relative group block border border-[#1E242E] hover:border-[#3B82F6] transition-colors duration-150 bg-[#12161D]",
               sizing.borderRadius
             )}
           >
-            <img 
-              src={ad.image_url} 
-              alt={ad.name} 
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            <img
+              src={ad.image_url}
+              alt={ad.name}
+              className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
-               <div className="flex items-center gap-3 text-white">
-                  <span className="text-[10px] font-black uppercase tracking-widest bg-primary px-3 py-1 rounded-full shadow-lg">Visit Link</span>
-                  <ExternalLink className="w-4 h-4" />
-               </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-end p-5">
+              <div className="flex items-center gap-2 text-[#F5F7FA]">
+                <span className="text-[12px] font-semibold bg-[#F5F7FA] text-[#0B0E13] px-3 py-1.5 rounded-[6px]">Visit Link</span>
+                <ExternalLink className="w-4 h-4" />
+              </div>
             </div>
-            <div className="absolute top-4 right-4 bg-black/40 backdrop-blur-md px-2 py-1 rounded text-[7px] font-black text-white/60 uppercase tracking-[0.2em] border border-white/10">
-               Sponsored
+            <div className="absolute top-3 right-3 bg-[#0B0E13]/85 px-2.5 py-1 rounded-[6px] text-[11px] font-medium text-[#9AA3AF] border border-[#1E242E]">
+              Sponsored
             </div>
           </a>
         ) : (
-          <div 
+          <div
             id={`ad-banner-db-fallback-${ad.id}`}
             className={cn(
-              "w-full overflow-hidden bg-surface border border-border-custom hover:border-primary/20 transition-all shadow-sm flex flex-col sm:flex-row items-center justify-between p-6 sm:p-8 gap-4 h-full", 
+              "w-full bg-[#12161D] border border-[#1E242E] hover:border-[#3B82F6] transition-colors duration-150 flex flex-col sm:flex-row items-center justify-between p-5 sm:p-6 gap-4 h-full",
               sizing.borderRadius
             )}
           >
-            <div className="flex items-center gap-4 sm:gap-6 text-left w-full sm:w-auto">
-              <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center border border-primary/20 text-primary shrink-0">
-                <Megaphone className="w-6 h-6" />
+            <div className="flex items-center gap-4 text-left w-full sm:w-auto">
+              <div className="w-11 h-11 bg-[#171D27] rounded-[6px] flex items-center justify-center border border-[#1E242E] text-[#3B82F6] shrink-0">
+                <Megaphone className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <span className="text-[8px] font-black uppercase tracking-[0.2em] text-primary/80 block">Active Sponsored Campaign</span>
-                <p className="text-sm sm:text-base font-bold text-foreground font-display mt-0.5 truncate">{ad.name}</p>
-                <p className="text-[9px] text-foreground/30 font-mono italic mt-0.5 truncate">Digital Direct Ad</p>
+                <span className="text-[12px] text-[#3B82F6] font-medium block">Sponsored Campaign</span>
+                <p className="text-[16px] font-semibold text-[#F5F7FA] font-display truncate">{ad.name}</p>
               </div>
             </div>
             {ad.target_url && (
@@ -165,7 +159,7 @@ export default function AdBanner({ placement, className }: AdBannerProps) {
                 href={ad.target_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2.5 sm:px-6 sm:py-3 bg-background border border-border-custom rounded-xl text-[9px] font-black uppercase text-foreground/55 tracking-widest hover:text-foreground hover:bg-surface-bright transition-all w-full sm:w-auto text-center"
+                className="inline-flex items-center justify-center min-h-[44px] px-5 bg-[#F5F7FA] text-[#0B0E13] hover:bg-white rounded-[6px] text-[14px] font-semibold transition-colors duration-150 w-full sm:w-auto text-center shrink-0"
               >
                 Learn More
               </a>
@@ -173,149 +167,148 @@ export default function AdBanner({ placement, className }: AdBannerProps) {
           </div>
         )
       ) : (
-        // 2. High-fidelity Fallback Promos
         (() => {
           if (placement === 'Community Sidebar') {
             return (
-              <div 
+              <div
                 id="ad-banner-fallback-community"
                 className={cn(
-                  "relative overflow-hidden bg-gradient-to-br from-primary/10 via-surface to-background border border-border-custom p-6 text-center space-y-4 shadow-sm flex flex-col justify-center items-center w-full h-full", 
+                  "bg-[#12161D] border border-[#1E242E] p-6 text-left space-y-4 flex flex-col justify-between w-full h-full",
                   sizing.borderRadius
                 )}
               >
-                 <div className="absolute -top-10 -right-10 w-24 h-24 bg-primary/20 rounded-full blur-2xl" />
-                 <div className="w-10 h-10 bg-primary/25 rounded-2xl flex items-center justify-center text-primary border border-primary/30 shadow-inner">
-                    <Sparkles className="w-4 h-4 animate-pulse" />
-                 </div>
-                 <div className="space-y-1">
-                    <h4 className="text-sm font-bold text-foreground font-display uppercase tracking-tight">FideTV Premium Streams</h4>
-                    <p className="text-[10px] text-foreground/40 leading-relaxed italic">Unlock high bit-rate stream playback and exclusive spaces.</p>
-                 </div>
-                 <Link to="/live" className="block w-full py-2.5 bg-primary hover:bg-primary/90 text-white rounded-xl text-[9px] font-black uppercase tracking-wider text-center active:scale-95 transition-all shadow-md shadow-primary/10">
-                    Join the Network
-                 </Link>
+                <div className="space-y-1.5">
+                  <span className="text-[12px] font-medium text-[#3B82F6]">Live Network</span>
+                  <h4 className="text-[18px] font-semibold text-[#F5F7FA] font-display">FideTV Live Streams</h4>
+                  <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">Watch 9,528 channels and regional programming anytime.</p>
+                </div>
+                <Link to="/live" className="inline-flex items-center justify-center w-full min-h-[44px] bg-[#F5F7FA] hover:bg-white text-[#0B0E13] rounded-[6px] text-[14px] font-semibold transition-colors duration-150">
+                  Watch Live
+                </Link>
               </div>
             );
           }
 
           if (placement === 'Home Portfolio Bottom') {
             return (
-              <div 
+              <div
                 id="ad-banner-fallback-portfolio"
                 className={cn(
-                  "w-full overflow-hidden bg-gradient-to-r from-primary/10 via-surface/60 to-background border border-border-custom p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm h-full", 
+                  "w-full bg-[#12161D] border border-[#1E242E] p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 h-full",
                   sizing.borderRadius
                 )}
               >
-                 <div className="flex flex-col md:flex-row items-center gap-5 text-center md:text-left">
-                    <div className="w-12 h-12 bg-primary/25 rounded-2xl flex items-center justify-center text-primary border border-primary/30 shadow-inner shrink-0">
-                       <Calendar className="w-5 h-5" />
-                    </div>
-                    <div className="space-y-1 max-w-xl">
-                       <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-primary/10 text-primary text-[8px] uppercase tracking-widest font-black mb-1">FIDETV MEDIA BROADCASTING SERVICE</span>
-                       <h4 className="text-base sm:text-lg font-display font-bold text-foreground tracking-tight">Corporate and Event Multi-Cam Live Streaming</h4>
-                       <p className="text-[11px] text-foreground/40 italic leading-relaxed">Broadcast weddings, sporting tournaments, and media conferences globally with pristine multi-camera video feed.</p>
-                    </div>
-                 </div>
-                 <Link to="/booking" className="px-6 py-3.5 bg-primary text-white font-black uppercase tracking-widest text-[9px] rounded-xl hover:scale-105 active:scale-95 transition-all shrink-0 shadow-lg shadow-primary/25 w-full md:w-auto text-center">
-                    Book Coverage
-                 </Link>
+                <div className="flex items-start md:items-center gap-4 text-left">
+                  <div className="w-11 h-11 bg-[#171D27] rounded-[6px] flex items-center justify-center text-[#3B82F6] border border-[#1E242E] shrink-0">
+                    <Calendar className="w-5 h-5" />
+                  </div>
+                  <div className="space-y-1 max-w-xl">
+                    <span className="text-[12px] font-medium text-[#3B82F6] block">FideTV Production</span>
+                    <h4 className="text-[18px] font-display font-semibold text-[#F5F7FA]">Multi-Camera Live Event Coverage</h4>
+                    <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">Book broadcast-grade crew and live streaming for conferences, civic events, and brand launches.</p>
+                  </div>
+                </div>
+                <Link to="/booking" className="inline-flex items-center justify-center min-h-[44px] px-5 bg-[#F5F7FA] text-[#0B0E13] hover:bg-white font-semibold text-[14px] rounded-[6px] transition-colors duration-150 shrink-0 w-full md:w-auto">
+                  Book Coverage
+                </Link>
               </div>
             );
           }
 
           if (placement === 'Home News Bottom') {
             return (
-              <div 
+              <div
                 id="ad-banner-fallback-homenews"
                 className={cn(
-                  "w-full overflow-hidden bg-gradient-to-r from-teal-500/10 via-surface/60 to-background border border-border-custom p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm h-full", 
+                  "w-full bg-[#12161D] border border-[#1E242E] p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 h-full",
                   sizing.borderRadius
                 )}
               >
-                 <div className="flex flex-col md:flex-row items-center gap-5 text-center md:text-left">
-                    <div className="w-12 h-12 bg-teal-500/20 rounded-2xl flex items-center justify-center text-teal-500 border border-teal-500/30 shadow-inner shrink-0">
-                       <Smartphone className="w-5 h-5" />
-                    </div>
-                    <div className="space-y-1 max-w-xl">
-                       <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-teal-500/10 text-teal-400 text-[8px] uppercase tracking-widest font-black mb-1">MOBILE APP NOW LIVE</span>
-                       <h4 className="text-base sm:text-lg font-display font-bold text-foreground tracking-tight">Download the FideTV Mobile App</h4>
-                       <p className="text-[11px] text-foreground/40 italic leading-relaxed">Enjoy smooth video streams, breaking community posts, and instant alerts directly on your smartphone.</p>
-                    </div>
-                 </div>
-                 <Link to="/download" className="px-6 py-3.5 bg-teal-500 hover:bg-teal-600 text-white font-black uppercase tracking-widest text-[9px] rounded-xl hover:scale-105 active:scale-95 transition-all shrink-0 shadow-lg shadow-teal-500/20 w-full md:w-auto text-center">
-                    Install App
-                 </Link>
+                <div className="flex items-start md:items-center gap-4 text-left">
+                  <div className="w-11 h-11 bg-[#171D27] rounded-[6px] flex items-center justify-center text-[#3B82F6] border border-[#1E242E] shrink-0">
+                    <Smartphone className="w-5 h-5" />
+                  </div>
+                  <div className="space-y-1 max-w-xl">
+                    <span className="text-[12px] font-medium text-[#3B82F6] block">Web App</span>
+                    <h4 className="text-[18px] font-display font-semibold text-[#F5F7FA]">Install the FideTV App</h4>
+                    <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">Access live TV streams and breaking news directly from your home screen.</p>
+                  </div>
+                </div>
+                <Link to="/download" className="inline-flex items-center justify-center min-h-[44px] px-5 bg-[#F5F7FA] hover:bg-white text-[#0B0E13] font-semibold text-[14px] rounded-[6px] transition-colors duration-150 shrink-0 w-full md:w-auto">
+                  Install App
+                </Link>
               </div>
             );
           }
 
           if (placement === 'News Page Top') {
             return (
-              <div 
+              <div
                 id="ad-banner-fallback-newstop"
                 className={cn(
-                  "w-full overflow-hidden bg-gradient-to-r from-amber-500/10 via-surface/60 to-background border border-border-custom p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-5 shadow-sm h-full", 
+                  "w-full bg-[#12161D] border border-[#1E242E] p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 h-full",
                   sizing.borderRadius
                 )}
               >
-                 <div className="flex flex-col md:flex-row items-center gap-4 text-center md:text-left">
-                    <div className="w-10 h-10 bg-amber-500/20 rounded-xl flex items-center justify-center text-amber-500 border border-amber-500/30 shadow-inner shrink-0">
-                       <Megaphone className="w-4 h-4" />
-                    </div>
-                    <div className="space-y-1">
-                       <h4 className="text-sm sm:text-base font-display font-bold text-foreground tracking-tight">Advertise with FideTV Global</h4>
-                       <p className="text-[11px] text-foreground/40 italic max-w-lg leading-snug">Maximize outreach! Showcase your brand to over 18,000+ daily stream viewers across Nigeria and Africa.</p>
-                    </div>
-                 </div>
-                 <Link to="/contact" className="px-5 py-3 bg-amber-500 hover:bg-amber-600 text-white font-black uppercase tracking-widest text-[8px] rounded-xl hover:scale-105 active:scale-95 transition-all shrink-0 shadow-lg shadow-amber-500/20 w-full md:w-auto text-center">
-                    Partner With Us
-                 </Link>
+                <div className="flex items-start md:items-center gap-4 text-left">
+                  <div className="w-10 h-10 bg-[#171D27] rounded-[6px] flex items-center justify-center text-[#3B82F6] border border-[#1E242E] shrink-0">
+                    <Megaphone className="w-5 h-5" />
+                  </div>
+                  <div className="space-y-1">
+                    <h4 className="text-[16px] sm:text-[18px] font-display font-semibold text-[#F5F7FA]">Advertise with FideTV Media</h4>
+                    <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">Reach viewers across Akwa Ibom, Nigeria and our 9,528-channel broadcast platform.</p>
+                  </div>
+                </div>
+                <Link to="/advertise" className="inline-flex items-center justify-center min-h-[44px] px-5 bg-[#F5F7FA] hover:bg-white text-[#0B0E13] font-semibold text-[14px] rounded-[6px] transition-colors duration-150 shrink-0 w-full md:w-auto">
+                  Explore Campaigns
+                </Link>
               </div>
             );
           }
 
           if (placement === 'Admin Dashboard Top') {
             return (
-              <div 
+              <div
                 id="ad-banner-fallback-admintop"
                 className={cn(
-                  "w-full bg-surface-bright/70 border border-border-custom p-5 flex items-center justify-between gap-4 shadow-inner h-full", 
+                  "w-full bg-[#12161D] border border-[#1E242E] p-5 flex items-center justify-between gap-4 h-full",
                   sizing.borderRadius
                 )}
               >
                 <div className="flex items-center gap-3 text-left">
-                  <div className="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center border border-primary/20 text-primary shrink-0">
+                  <div className="w-9 h-9 bg-[#171D27] rounded-[6px] flex items-center justify-center border border-[#1E242E] text-[#3B82F6] shrink-0">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <h5 className="text-[10px] font-black uppercase tracking-widest text-foreground font-display">Administrative Terminal</h5>
-                    <p className="text-[9px] text-foreground/45 italic leading-none mt-1">Stream feeds optimized at 1080p 60fps RTMP outputs.</p>
+                    <h5 className="text-[14px] font-semibold text-[#F5F7FA] font-display">Administrative Console</h5>
+                    <p className="text-[12px] text-[#9AA3AF]">Manage channels, news articles, and broadcast placements.</p>
                   </div>
                 </div>
-                <span className="px-2 py-0.5 rounded bg-green-500/10 text-green-500 text-[8px] font-black uppercase tracking-widest">SYSTEM ONLINE</span>
+                <span className="px-2.5 py-1 rounded-[6px] bg-[#171D27] border border-[#008751] text-[#12805C] text-[12px] font-medium shrink-0">
+                  Active
+                </span>
               </div>
             );
           }
 
-          // General elegant fallback
           return (
-            <div 
+            <div
               id="ad-banner-generic-fallback"
               className={cn(
-                "w-full bg-surface-bright/50 border border-dashed border-border-custom flex items-center justify-between px-6 py-4 text-left h-full", 
+                "w-full bg-[#12161D] border border-[#1E242E] flex items-center justify-between px-6 py-4 text-left h-full",
                 sizing.borderRadius
               )}
             >
-               <div className="flex items-center gap-3 min-w-0">
-                  <Tv className="w-5 h-5 text-foreground/20 shrink-0" />
-                  <div className="text-left min-w-0">
-                    <span className="text-[8px] font-black uppercase tracking-[0.2em] text-foreground/20 block font-sans">FideTV Media Network</span>
-                    <p className="text-[11px] font-bold text-foreground/45 tracking-tight font-display truncate">{placement}</p>
-                  </div>
-               </div>
-               <span className="text-[8px] border border-border-custom px-2 py-1 rounded bg-background uppercase font-black tracking-widest text-foreground/25 shrink-0 font-mono">Sponsored Promo</span>
+              <div className="flex items-center gap-3 min-w-0">
+                <Tv className="w-5 h-5 text-[#9AA3AF] shrink-0" />
+                <div className="text-left min-w-0">
+                  <span className="text-[12px] text-[#9AA3AF] block">FideTV Media Network</span>
+                  <p className="text-[14px] font-semibold text-[#F5F7FA] font-display truncate">{placement}</p>
+                </div>
+              </div>
+              <span className="text-[12px] border border-[#1E242E] px-2.5 py-1 rounded-[6px] bg-[#171D27] font-medium text-[#9AA3AF] shrink-0">
+                Sponsored
+              </span>
             </div>
           );
         })()

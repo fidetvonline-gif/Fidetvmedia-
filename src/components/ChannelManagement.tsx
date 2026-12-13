@@ -380,22 +380,22 @@ export const ChannelManagement = () => {
 
         {/* Custom Confirmation Modal for TV Channel Deletes */}
         {deleteConfirmId && (
-            <div className="fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
-                <div className="bg-zinc-950 border border-zinc-800 p-6 rounded-xl w-full max-w-md shadow-2xl">
-                    <h3 className="text-lg font-bold text-white mb-2">Delete TV Channel</h3>
-                    <p className="text-sm text-zinc-400 mb-6">Are you sure you want to delete <span className="font-semibold text-zinc-200">"{deleteConfirmName}"</span>? This will permanently remove it from the live channel directory.</p>
+            <div className="fixed inset-0 bg-[#0B0E13]/85 z-50 flex items-center justify-center p-4">
+                <div className="bg-[#12161D] border border-[#1E242E] p-6 rounded-[8px] w-full max-w-md shadow-2xl">
+                    <h3 className="text-[18px] font-display font-bold text-[#F5F7FA] mb-2">Delete TV Channel</h3>
+                    <p className="text-[14px] text-[#9AA3AF] mb-6">Are you sure you want to delete <span className="font-semibold text-[#F5F7FA]">"{deleteConfirmName}"</span>? This will permanently remove it from the live channel directory.</p>
                     <div className="flex justify-end gap-3">
                         <button 
                           type="button"
                           onClick={() => { setDeleteConfirmId(null); setDeleteConfirmName(''); }}
-                          className="px-4 py-2 border border-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-900 rounded-lg transition-colors text-sm font-medium"
+                          className="min-h-[44px] px-4 border border-[#1E242E] bg-[#171D27] text-[#9AA3AF] hover:text-[#F5F7FA] hover:border-[#3B82F6] rounded-[6px] transition-colors text-[14px] font-medium"
                         >
                           Cancel
                         </button>
                         <button 
                           type="button"
                           onClick={executeDelete}
-                          className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors text-sm font-semibold active:scale-95 shadow-md shadow-red-950/20"
+                          className="min-h-[44px] px-4 bg-[#E10600] hover:bg-[#E10600]/90 text-[#F5F7FA] rounded-[6px] transition-colors text-[14px] font-semibold"
                         >
                           Delete Channel
                         </button>

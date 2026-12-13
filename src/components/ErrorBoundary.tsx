@@ -42,15 +42,22 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 text-center text-foreground">
-          <h2 className="text-xl font-bold mb-2">FideTV Media Hub</h2>
-          <p className="text-sm text-zinc-400 max-w-md mb-6">Service is temporarily operating in cached offline mode. Please refresh your browser to continue.</p>
-          <button 
-            onClick={() => window.location.reload()} 
-            className="px-6 py-2.5 bg-primary text-white rounded-xl text-xs font-bold uppercase tracking-wider hover:opacity-95 transition-all shadow-lg"
-          >
-            Refresh Page
-          </button>
+        <div className="min-h-screen bg-[#0B0E13] flex flex-col items-center justify-center p-6 text-center text-[#F5F7FA]">
+          <div className="max-w-md bg-[#12161D] border border-[#1E242E] rounded-[8px] p-8 space-y-4">
+            <h2 className="text-[20px] font-display font-semibold text-[#F5F7FA]">
+              This page is taking a break
+            </h2>
+            <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">
+              Please refresh the page to continue watching live channels or reading news.
+            </p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="min-h-[44px] px-6 bg-[#F5F7FA] hover:bg-white text-[#0B0E13] rounded-[6px] text-[14px] font-semibold transition-colors duration-150"
+            >
+              Refresh Page
+            </button>
+          </div>
         </div>
       );
     }

@@ -318,22 +318,24 @@ export async function initApp(startServer = true) {
   const generateSitemapXml = (hostUrl: string) => {
     const baseUrl = hostUrl.startsWith('http') ? hostUrl : `https://${hostUrl}`;
     const staticPages = [
-      { url: '', changefreq: 'daily', priority: '1.0' },
-      { url: '/news', changefreq: 'always', priority: '1.0' },
-      { url: '/live', changefreq: 'always', priority: '0.9' },
-      { url: '/content', changefreq: 'daily', priority: '0.9' },
+      { url: '/', changefreq: 'daily', priority: '1.0' },
+      { url: '/live', changefreq: 'always', priority: '0.95' },
+      { url: '/news', changefreq: 'always', priority: '0.95' },
       { url: '/services', changefreq: 'weekly', priority: '0.9' },
-      { url: '/broadcast-hub', changefreq: 'weekly', priority: '0.8' },
-      { url: '/fidesave', changefreq: 'daily', priority: '0.8' },
-      { url: '/downloader', changefreq: 'daily', priority: '0.8' },
-      { url: '/about', changefreq: 'monthly', priority: '0.6' },
-      { url: '/contact', changefreq: 'monthly', priority: '0.6' },
+      { url: '/advertise', changefreq: 'weekly', priority: '0.85' },
+      { url: '/content', changefreq: 'daily', priority: '0.85' },
+      { url: '/about', changefreq: 'monthly', priority: '0.8' },
+      { url: '/contact', changefreq: 'monthly', priority: '0.8' },
+      { url: '/broadcast-hub', changefreq: 'weekly', priority: '0.75' },
+      { url: '/fidesave', changefreq: 'weekly', priority: '0.75' },
+      { url: '/downloader', changefreq: 'weekly', priority: '0.7' },
+      { url: '/booking', changefreq: 'monthly', priority: '0.7' },
+      { url: '/download', changefreq: 'monthly', priority: '0.65' },
       { url: '/partner', changefreq: 'monthly', priority: '0.6' },
-      { url: '/advertise', changefreq: 'monthly', priority: '0.6' },
-      { url: '/booking', changefreq: 'monthly', priority: '0.6' },
       { url: '/policies', changefreq: 'yearly', priority: '0.4' }
     ];
 
+    const today = new Date().toISOString().split('T')[0];
     const posts = autoBlogService.getSitemapEntries(60);
 
     let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
@@ -343,6 +345,7 @@ export async function initApp(startServer = true) {
     for (const page of staticPages) {
       xml += `  <url>\n`;
       xml += `    <loc>${baseUrl}${page.url}</loc>\n`;
+      xml += `    <lastmod>${today}</lastmod>\n`;
       xml += `    <changefreq>${page.changefreq}</changefreq>\n`;
       xml += `    <priority>${page.priority}</priority>\n`;
       xml += `  </url>\n`;

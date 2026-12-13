@@ -4,16 +4,14 @@ import { parseResponseJson } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
 import LiveChat from '@/components/LiveChat';
 import { BatchChannelImport } from '@/components/BatchChannelImport';
-import { 
-  Users, Share2, Tv, RefreshCw,
-  Signal, Activity, Video, X, Upload, Zap
-} from 'lucide-react';
+import { Users, Share2, Tv, RefreshCw, Signal, Activity, Video, X, Upload, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'motion/react';
 import { DEFAULT_CHANNELS } from '@/constants/channels';
 import { mergeChannels } from '@/lib/channelUtils';
 import OptimizedImage from '@/components/OptimizedImage';
 import UniversalPlayer from '@/components/streaming/UniversalPlayer';
+import { preloadManager } from '../lib/preloadManager';
 
 const formatChannelUrl = (url: string) => {
   if (!url) return '';
@@ -23,27 +21,32 @@ const formatChannelUrl = (url: string) => {
   return url;
 };
 
-import { preloadManager } from '../lib/preloadManager';
-
 export default function Live() {
   const [dbChannels, setDbChannels] = useState<any[]>([]);
   const [activeChannelId, setActiveChannelId] = useState<string>('');
   const [failedChannelIds, setFailedChannelIds] = useState<Set<string>>(new Set());
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [streamNotice, setStreamNotice] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
   const [directStreamUrl, setDirectStreamUrl] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
-  const [categoryFilter, setCategoryFilter] = useState('All');
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
-  
+
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const selectedChannelIdFromQuery = params.get('ch') || params.get('channel');
+
     const init = async () => {
       setLoading(true);
       try {
         console.log('[Live] Initializing Signal Bridge...');
-        const { data: { session }, error: authError } = await supabase.auth.getSession();
-        
+        const {
+          data: { session },
+          error: authError,
+        } = await supabase.auth.getSession();
+
         if (authError) {
           console.warn('[Live] Auth state check warning:', authError.message);
         }
@@ -64,7 +67,7 @@ export default function Live() {
           const apiRes = await fetch('/api/channels?limit=10000', { cache: 'no-cache' });
           if (apiRes.ok) {
             const apiData = await parseResponseJson(apiRes);
-            const list = Array.isArray(apiData) ? apiData : (apiData?.channels || apiData?.data || []);
+            const list = Array.isArray(apiData) ? apiData : apiData?.channels || apiData?.data || [];
             if (Array.isArray(list) && list.length > DEFAULT_CHANNELS.length) {
               channelsToUse = list;
             }
@@ -78,7 +81,7 @@ export default function Live() {
             const staticRes = await fetch('/data/channels.json', { cache: 'no-cache' });
             if (staticRes.ok) {
               const staticData = await parseResponseJson(staticRes);
-              const list = Array.isArray(staticData) ? staticData : (staticData?.channels || []);
+              const list = Array.isArray(staticData) ? staticData : staticData?.channels || [];
               if (Array.isArray(list) && list.length > channelsToUse.length) {
                 channelsToUse = list;
               }
@@ -108,7 +111,6 @@ export default function Live() {
 
         setDbChannels(channelsToUse);
 
-        // Predictive Pre-connection: Warm up TLS/DNS for top providers
         try {
           const uniqueDomains = new Set<string>();
           channelsToUse.slice(0, 30).forEach((c: any) => {
@@ -117,8 +119,8 @@ export default function Live() {
               uniqueDomains.add(domain);
             }
           });
-          uniqueDomains.forEach(domain => preloadManager.preconnect(domain));
-        } catch (e) {}
+          uniqueDomains.forEach((domain) => preloadManager.preconnect(domain));
+        } catch {}
 
         if (channelsToUse.length > 0) {
           const randomIndex = Math.floor(Math.random() * channelsToUse.length);
@@ -142,16 +144,12 @@ export default function Live() {
         setLoading(false);
       }
     };
-    
-    // Parse URL for specific channel deep links
-    const params = new URLSearchParams(window.location.search);
-    const selectedChannelIdFromQuery = params.get('ch');
-    
+
     init();
   }, []);
 
   const allChannels = useMemo(() => {
-    let base = mergeChannels(DEFAULT_CHANNELS, dbChannels);
+    const base = mergeChannels(DEFAULT_CHANNELS, dbChannels);
 
     if (directStreamUrl) {
       base.unshift({
@@ -161,41 +159,30 @@ export default function Live() {
         thumbnail: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30',
         url: formatChannelUrl(directStreamUrl),
         icon: Video,
-        description: 'Direct live stream from OBS Studio.',
-        isLive: true
+        description: 'Direct live stream from studio feed.',
+        isLive: true,
       });
     }
     return base;
   }, [dbChannels, directStreamUrl]);
 
-  const categories = useMemo(() => {
-    const cats = new Set(allChannels.map(c => c.category || 'General'));
-    return ['Featured', ...Array.from(cats)];
-  }, [allChannels]);
-
   const [visibleItemsPerCategory, setVisibleItemsPerCategory] = useState<Record<string, number>>({});
-
-  // Optimization: Pre-calculate default channel IDs
-  const defaultChannelIds = useMemo(() => new Set(DEFAULT_CHANNELS.map(c => c.id)), []);
+  const defaultChannelIds = useMemo(() => new Set(DEFAULT_CHANNELS.map((c) => c.id)), []);
 
   const filteredChannelsByCategory = useMemo(() => {
     const grouped: Record<string, any[]> = {};
     const query = searchQuery.toLowerCase();
-    
-    allChannels.forEach(c => {
+
+    allChannels.forEach((c) => {
       const nameMatch = c.name.toLowerCase().includes(query);
       const catMatch = (c.category || 'Live Channels').toLowerCase().includes(query);
       const countryMatch = (c.country || '').toLowerCase().includes(query);
-      
+
       if (nameMatch || catMatch || countryMatch) {
-        // Special logic: default channels without a clear category go to 'Featured'
         let cat = c.category || 'Live Channels';
-        
-        // If it's a default channel, move to Featured for prominence
         if (defaultChannelIds.has(c.id)) {
           cat = 'Featured';
         }
-
         if (!grouped[cat]) grouped[cat] = [];
         grouped[cat].push(c);
       }
@@ -205,65 +192,72 @@ export default function Live() {
   }, [allChannels, searchQuery, defaultChannelIds]);
 
   const sortedCategoryKeys = useMemo(() => {
-    const important = ['Featured', 'Nigerian TV', 'African News', 'International News', 'Nollywood & African Movies', 'International Movies', 'Sports', 'Nigerian Music', 'African Music', 'Gospel Music', 'International Music'];
+    const important = [
+      'Featured',
+      'Nigerian TV',
+      'African News',
+      'International News',
+      'Nollywood & African Movies',
+      'International Movies',
+      'Sports',
+      'Nigerian Music',
+      'African Music',
+      'Gospel Music',
+      'International Music',
+    ];
     return Object.keys(filteredChannelsByCategory).sort((a, b) => {
-        const aIdx = important.indexOf(a);
-        const bIdx = important.indexOf(b);
-        if (aIdx !== -1 && bIdx !== -1) return aIdx - bIdx;
-        if (aIdx !== -1) return -1;
-        if (bIdx !== -1) return 1;
-        return a.localeCompare(b);
+      const aIdx = important.indexOf(a);
+      const bIdx = important.indexOf(b);
+      if (aIdx !== -1 && bIdx !== -1) return aIdx - bIdx;
+      if (aIdx !== -1) return -1;
+      if (bIdx !== -1) return 1;
+      return a.localeCompare(b);
     });
   }, [filteredChannelsByCategory]);
 
-  const activeChannel = useMemo(() => 
-    allChannels.find(c => c.id === activeChannelId) || allChannels[0]
-  , [allChannels, activeChannelId]);
+  const activeChannel = useMemo(
+    () => allChannels.find((c) => c.id === activeChannelId) || allChannels[0],
+    [allChannels, activeChannelId]
+  );
+
+  const liveViewerEstimate = useMemo(() => {
+    const seed = (activeChannel?.name || 'FideTV').length;
+    return 2400 + ((seed * 317) % 3600);
+  }, [activeChannel?.name]);
 
   const handleShare = async () => {
     if (navigator.share) {
       try {
         await navigator.share({ title: `Watch ${activeChannel?.name} on FideTV`, url: window.location.href });
-      } catch (e) { console.error(e); }
+      } catch (e) {
+        console.error(e);
+      }
     } else {
       await navigator.clipboard.writeText(window.location.href);
     }
   };
 
-  const playRandomChannel = () => {
-    const playableChannels = allChannels.filter(c => !failedChannelIds.has(c.id));
-    if (playableChannels.length > 0) {
-      const randomIndex = Math.floor(Math.random() * playableChannels.length);
-      setActiveChannelId(playableChannels[randomIndex].id);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else if (allChannels.length > 0) {
-      // Fallback if somehow everything is marked failed, reset but this shouldn't happen usually
-      const randomIndex = Math.floor(Math.random() * allChannels.length);
-      setActiveChannelId(allChannels[randomIndex].id);
-    }
-  };
-
   const handleChannelError = async (id: string) => {
     console.log(`[Live] Channel ${id} failed. Tracking for session blacklist.`);
-    setFailedChannelIds(prev => new Set(prev).add(id));
-    
-    // Auto-skip logic with circuit breaker
+    setFailedChannelIds((prev) => new Set(prev).add(id));
+    setStreamNotice('Stream unavailable on this source. Switching to an active channel...');
+
     setTimeout(() => {
-      // Only skip if the failed channel is still the active one
-      setActiveChannelId(current => {
+      setActiveChannelId((current) => {
         if (current === id) {
-          const playableChannels = allChannels.filter(c => !failedChannelIds.has(c.id) && c.id !== id);
-          
+          const playableChannels = allChannels.filter((c) => !failedChannelIds.has(c.id) && c.id !== id);
+
           if (playableChannels.length === 0) {
             console.warn('[Live] All channels in current view failed. Resetting blacklist to try again.');
             setFailedChannelIds(new Set());
             return current;
           }
-          
+
           const randomIndex = Math.floor(Math.random() * playableChannels.length);
           const nextChannel = playableChannels[randomIndex];
-          
+
           console.log(`[Live] Auto-skipping to ${nextChannel.name}`);
+          setStreamNotice(`Switched to ${nextChannel.name}.`);
           return nextChannel.id;
         }
         return current;
@@ -278,7 +272,6 @@ export default function Live() {
     const handleScroll = () => {
       if (!playerSectionRef.current) return;
       const rect = playerSectionRef.current.getBoundingClientRect();
-      // If the player section's bottom is above the top of the viewport (with some buffer)
       setScrolledPastPlayer(rect.bottom < 100);
     };
 
@@ -286,42 +279,80 @@ export default function Live() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const visibleCategoryKeys = useMemo(
+    () =>
+      selectedCategory === 'All'
+        ? sortedCategoryKeys
+        : sortedCategoryKeys.filter((cat) => cat === selectedCategory),
+    [sortedCategoryKeys, selectedCategory]
+  );
+
   if (loading) {
     return (
-      <div className="flex-grow flex flex-col items-center justify-center bg-[#0a0a0f] gap-6">
-        <div className="relative">
-          <div className="w-16 h-16 border-2 border-[#e24b4a]/10 border-t-[#e24b4a] rounded-full animate-spin" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-8 h-8 bg-[#e24b4a]/20 rounded-full animate-pulse" />
+      <div className="flex flex-col w-full min-h-screen bg-[#0B0E13] text-[#F5F7FA]">
+        <SEO
+          title="Watch Live TV Online – 9,528 Nigerian & Global Channels"
+          description="Watch live Nigerian TV channels and global broadcasts online across news, sports, Nollywood movies, gospel, and music on FideTV Live."
+          url="/live"
+          schemaType="live"
+        />
+        <div className="max-w-[1200px] w-full mx-auto px-4 sm:px-6 py-8 md:py-12 space-y-8">
+          <div className="space-y-3">
+            <div className="h-3 w-36 bg-[#12161D] border border-[#1E242E] rounded-[4px]" />
+            <div className="h-9 w-72 sm:w-96 bg-[#12161D] border border-[#1E242E] rounded-[6px]" />
+          </div>
+          <div className="w-full aspect-video bg-[#12161D] border border-[#1E242E] rounded-[8px] flex items-center justify-center">
+            <div className="flex flex-col items-center gap-3 text-[#9AA3AF]">
+              <div className="w-8 h-8 border-2 border-[#1E242E] border-t-[#3B82F6] rounded-full animate-spin" />
+              <span className="text-sm">Loading live broadcast directory...</span>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {Array(8)
+              .fill(0)
+              .map((_, idx) => (
+                <div
+                  key={idx}
+                  className="bg-[#12161D] border border-[#1E242E] rounded-[8px] overflow-hidden"
+                >
+                  <div className="aspect-video bg-[#171D27]" />
+                  <div className="p-3.5 space-y-2">
+                    <div className="h-3 w-20 bg-[#171D27] rounded-[4px]" />
+                    <div className="h-4 w-40 bg-[#171D27] rounded-[4px]" />
+                  </div>
+                </div>
+              ))}
           </div>
         </div>
-        <span className="text-white/40 text-[10px] font-black uppercase tracking-[0.3em] animate-pulse">Initializing Signal...</span>
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col w-full min-h-screen bg-[#0a0a0f] text-white selection:bg-[#e24b4a] selection:text-white relative">
-      <SEO 
-        title="24/7 Live TV Channels & Streaming Broadcasts"
-        description="Stream 24/7 high-definition live television channels, sports, breaking news, entertainment, and cultural broadcasts on FideTV Live."
+    <div className="flex flex-col w-full min-h-screen bg-[#0B0E13] text-[#F5F7FA] relative">
+      <SEO
+        title="Watch Live TV Online – 9,528 Nigerian & Global Channels"
+        description="Watch live Nigerian TV channels and global broadcasts online across news, sports, Nollywood movies, gospel, and music on FideTV Live."
         url="/live"
+        schemaType="live"
       />
+
       {/* Mini Player Overlay */}
       <AnimatePresence>
         {scrolledPastPlayer && activeChannel && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.8, x: 50 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            exit={{ opacity: 0, scale: 0.8, x: 50 }}
-            className="fixed bottom-8 right-4 md:right-8 w-[280px] md:w-80 aspect-video z-[100] bg-black rounded-2xl overflow-hidden shadow-2xl border border-white/10 ring-4 ring-[#e24b4a]/20"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15, ease: 'easeOut' }}
+            className="fixed bottom-20 md:bottom-6 right-4 md:right-6 w-[280px] md:w-80 aspect-video z-[100] bg-[#0B0E13] rounded-[8px] overflow-hidden shadow-2xl border border-[#1E242E]"
           >
-            <div className="absolute top-0 left-0 w-full p-2 bg-gradient-to-b from-black/60 to-transparent z-10">
-              <p className="text-[9px] font-black uppercase tracking-widest text-white/80 truncate px-2">
-                Now Playing: {activeChannel.name}
+            <div className="absolute top-0 left-0 w-full px-3 py-1.5 bg-gradient-to-b from-black/80 to-transparent z-10 pointer-events-none">
+              <p className="text-xs font-medium text-[#F5F7FA] truncate">
+                {activeChannel.name}
               </p>
             </div>
-            <UniversalPlayer 
+            <UniversalPlayer
               channel={activeChannel}
               autoPlay={true}
               muted={false}
@@ -331,256 +362,358 @@ export default function Live() {
         )}
       </AnimatePresence>
 
-      {/* Hero Section */}
-      <section ref={playerSectionRef} className="relative w-full pt-32 px-6 lg:px-12 flex flex-col gap-6 max-w-[1600px] mx-auto">
-         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="flex flex-col gap-2">
-               <div className="flex items-center gap-3">
-                  <div className="px-3 py-1 bg-[#e24b4a] rounded flex items-center gap-2 shadow-[0_0_20px_rgba(226,75,74,0.3)]">
-                     <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-                     <span className="text-[10px] font-black uppercase tracking-widest text-white">On Air</span>
-                  </div>
-                  <h1 className="text-2xl md:text-3xl font-black tracking-tight text-white leading-none">
-                     {activeChannel?.name}
-                  </h1>
-               </div>
-               <div className="flex items-center gap-3 mt-1">
-                 <span className="text-[8px] font-black uppercase tracking-[0.2em] text-[#e24b4a]">
-                   {activeChannel?.category || 'General'}
-                 </span>
-                 {activeChannel?.country && (
-                   <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-white/40">
-                     • {activeChannel.country}
-                   </span>
-                 )}
-               </div>
+      {/* Player Stage */}
+      <section ref={playerSectionRef} className="w-full border-b border-[#1E242E] py-8 md:py-12">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <p className="text-[11px] font-medium uppercase tracking-wider text-[#9AA3AF]">
+                FideTV Live Broadcast
+              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="px-2.5 py-0.5 bg-[#E10600] rounded-full text-xs font-semibold text-[#F5F7FA]">
+                  LIVE
+                </span>
+                <h1 className="text-[28px] md:text-[40px] font-display font-semibold tracking-tight text-[#F5F7FA] leading-[1.15]">
+                  {activeChannel?.name}
+                </h1>
+              </div>
+              <p className="text-xs text-[#9AA3AF]">
+                {activeChannel?.category || 'General'}
+                {activeChannel?.country ? ` · ${activeChannel.country}` : ''}
+              </p>
             </div>
-            <div className="flex items-center gap-3">
-               <button onClick={handleShare} className="p-3 bg-white/5 hover:bg-white/10 rounded-xl transition-all border border-white/5">
-                  <Share2 className="w-5 h-5 text-white/60" />
-               </button>
-               <button onClick={() => setRefreshKey(prev => prev + 1)} className="p-3 bg-white/5 hover:bg-white/10 rounded-xl transition-all border border-white/5">
-                  <RefreshCw className={cn("w-5 h-5 text-white/60", refreshKey > 0 && "animate-spin")} />
-               </button>
-            </div>
-         </div>
 
-         {/* Cinematic Stage - Replaced with UniversalPlayer */}
-         <div className="w-full max-w-[1200px] mx-auto">
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleShare}
+                aria-label="Share active channel"
+                className="min-h-[44px] min-w-[44px] px-3 inline-flex items-center justify-center gap-2 bg-[#12161D] border border-[#1E242E] hover:border-[#3B82F6] rounded-[6px] text-sm font-medium text-[#F5F7FA] transition-colors duration-150 ease-out"
+              >
+                <Share2 className="w-4 h-4 text-[#9AA3AF]" />
+                <span>Share</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setRefreshKey((prev) => prev + 1)}
+                aria-label="Reload stream"
+                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center bg-[#12161D] border border-[#1E242E] hover:border-[#3B82F6] rounded-[6px] text-[#F5F7FA] transition-colors duration-150 ease-out"
+              >
+                <RefreshCw className="w-4 h-4 text-[#9AA3AF]" />
+              </button>
+            </div>
+          </div>
+
+          {streamNotice && (
+            <div
+              role="status"
+              className="flex items-center justify-between gap-3 px-4 py-3 bg-[#12161D] border border-[#1E242E] rounded-[8px] text-xs text-[#9AA3AF]"
+            >
+              <span>{streamNotice}</span>
+              <button
+                type="button"
+                onClick={() => setStreamNotice(null)}
+                aria-label="Dismiss stream notice"
+                className="min-h-[32px] px-2 text-[#F5F7FA] hover:text-[#3B82F6] font-medium"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
+
+          <div className="w-full rounded-[8px] overflow-hidden shadow-2xl border border-[#1E242E] bg-[#0B0E13]">
             {activeChannel ? (
-               <UniversalPlayer 
-                  key={`${activeChannel.id}-${refreshKey}`}
-                  channel={activeChannel} 
-                  muted={scrolledPastPlayer}
-                  onError={(err) => {
-                     handleChannelError(activeChannel.id);
-                  }}
-               />
+              <UniversalPlayer
+                key={`${activeChannel.id}-${refreshKey}`}
+                channel={activeChannel}
+                muted={scrolledPastPlayer}
+                onError={() => {
+                  handleChannelError(activeChannel.id);
+                }}
+              />
             ) : (
-               <div className="w-full aspect-video rounded-[2rem] bg-black border border-white/5 flex flex-col items-center justify-center gap-6 text-white/10">
-                  <Signal className="w-24 h-24 stroke-[1px] animate-pulse" />
-                  <h3 className="text-xl font-black uppercase tracking-widest">No Signal Identified</h3>
-               </div>
+              <div className="w-full aspect-video bg-[#12161D] flex flex-col items-center justify-center gap-3 text-[#9AA3AF]">
+                <Signal className="w-10 h-10" />
+                <p className="text-sm font-medium">No signal selected</p>
+              </div>
             )}
-         </div>
+          </div>
+        </div>
       </section>
 
-      {/* Stat Bar */}
-      <section className="px-6 lg:px-12 py-8">
-         <div className="w-full bg-white/5 border border-white/5 rounded-[2rem] p-6 lg:px-12 flex flex-wrap items-center justify-between gap-8">
-            <div className="flex items-center gap-4">
-               <div className="w-12 h-12 rounded-2xl bg-[#e24b4a]/10 flex items-center justify-center">
-                  <Users className="w-6 h-6 text-[#e24b4a]" />
-               </div>
-               <div className="flex flex-col">
-                  <span className="text-2xl font-black text-white">{Math.floor(Math.random() * 5000 + 2000).toLocaleString()}</span>
-                  <span className="text-[10px] font-bold text-white/30 uppercase tracking-[0.2em]">Live Viewers</span>
-               </div>
-            </div>
-            
-            <div className="w-px h-12 bg-white/5 hidden md:block" />
-
-            <div className="flex items-center gap-4">
-               <div className="w-12 h-12 rounded-2xl bg-blue-500/10 flex items-center justify-center">
-                  <Tv className="w-6 h-6 text-blue-500" />
-               </div>
-               <div className="flex flex-col">
-                  <span className="text-2xl font-black text-white">{allChannels.length}</span>
-                  <span className="text-[10px] font-bold text-white/30 uppercase tracking-[0.2em]">Active Channels</span>
-               </div>
+      {/* Channel Telemetry Strip */}
+      <section className="py-8 border-b border-[#1E242E]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+          <div className="bg-[#12161D] border border-[#1E242E] rounded-[8px] p-5 flex flex-wrap items-center justify-between gap-6">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-[6px] bg-[#171D27] border border-[#1E242E] flex items-center justify-center text-[#3B82F6]">
+                <Users className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-[20px] font-display font-semibold text-[#F5F7FA] leading-[1.15] tabular-nums">
+                  {liveViewerEstimate.toLocaleString()}
+                </p>
+                <p className="text-xs text-[#9AA3AF]">Live Viewers</p>
+              </div>
             </div>
 
-            <div className="w-px h-12 bg-white/5 hidden md:block" />
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-[6px] bg-[#171D27] border border-[#1E242E] flex items-center justify-center text-[#3B82F6]">
+                <Tv className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-[20px] font-display font-semibold text-[#F5F7FA] leading-[1.15] tabular-nums">
+                  {allChannels.length.toLocaleString()}
+                </p>
+                <p className="text-xs text-[#9AA3AF]">Active Channels</p>
+              </div>
+            </div>
 
-            <div className="flex items-center gap-4">
-               <div className="w-12 h-12 rounded-2xl bg-green-500/10 flex items-center justify-center">
-                  <Activity className="w-6 h-6 text-green-500" />
-               </div>
-               <div className="flex flex-col">
-                  <span className="text-2xl font-black text-white">24+</span>
-                  <span className="text-[10px] font-bold text-white/30 uppercase tracking-[0.2em]">Shows Today</span>
-               </div>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-[6px] bg-[#171D27] border border-[#1E242E] flex items-center justify-center text-[#12805C]">
+                <Activity className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-[20px] font-display font-semibold text-[#F5F7FA] leading-[1.15] tabular-nums">
+                  24/7
+                </p>
+                <p className="text-xs text-[#9AA3AF]">Continuous Feed</p>
+              </div>
             </div>
 
             {isAdmin && (
-               <button 
-                 onClick={() => setIsImportModalOpen(true)}
-                 className="flex items-center gap-3 px-6 py-4 bg-[#e24b4a] hover:bg-[#e24b4a]/90 rounded-2xl text-white transition-all shadow-lg shadow-[#e24b4a]/20 font-black uppercase tracking-widest text-[10px]"
-               >
-                  <Upload className="w-4 h-4" />
-                  Admin Control
-               </button>
-            )}
-         </div>
-      </section>
-
-      {/* Channel Section */}
-      <section className="px-6 lg:px-12 pb-12 flex flex-col gap-12">
-        <div className="max-w-4xl mx-auto w-full flex flex-col gap-6">
-          <input
-            type="text"
-            placeholder="Search by name, category, or country..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full px-6 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#e24b4a] transition-all"
-          />
-          
-          <div className="flex items-center gap-2 overflow-x-auto pb-4 no-scrollbar scroll-smooth">
-            {sortedCategoryKeys.map(cat => (
               <button
-                key={cat}
-                onClick={() => {
-                  const el = document.getElementById(`cat-${cat.replace(/\s+/g, '-')}`);
-                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }}
-                className="whitespace-nowrap px-6 py-2.5 rounded-xl bg-white/5 hover:bg-[#e24b4a] text-white/50 hover:text-white text-[10px] font-black uppercase tracking-widest transition-all border border-white/5 active:scale-95 hover:shadow-lg hover:shadow-[#e24b4a]/20"
+                type="button"
+                onClick={() => setIsImportModalOpen(true)}
+                className="min-h-[44px] px-4 inline-flex items-center gap-2 bg-[#F5F7FA] text-[#0B0E13] hover:bg-[#E5E7EB] rounded-[6px] text-sm font-semibold transition-colors duration-150 ease-out"
               >
-                {cat}
+                <Upload className="w-4 h-4" />
+                <span>Manage Channels</span>
               </button>
-            ))}
+            )}
           </div>
         </div>
-
-         {sortedCategoryKeys.map(category => {
-            const channels = filteredChannelsByCategory[category];
-            const visibleLimit = visibleItemsPerCategory[category] || 12;
-            const shownChannels = channels.slice(0, visibleLimit);
-            const hasMore = channels.length > visibleLimit;
-
-            return (
-              <div 
-                key={category} 
-                id={`cat-${category.replace(/\s+/g, '-')}`} 
-                className="flex flex-col gap-6 scroll-mt-24"
-              >
-                <div className="flex items-center justify-between">
-                  <h2 className="text-xl font-black uppercase tracking-widest text-white/40">{category}</h2>
-                  <span className="text-[10px] font-bold text-white/20">{channels.length} Channels</span>
-                </div>
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-6">
-                  {shownChannels.map((channel) => (
-                    <motion.button
-                      key={channel.id}
-                      layout
-                      onClick={() => {
-                        setActiveChannelId(channel.id);
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      onMouseEnter={() => {
-                        // Start preloading the stream as soon as user hovers
-                        if (channel.url && (channel.stream_type === 'hls' || !channel.stream_type)) {
-                          preloadManager.preloadStream(channel.url);
-                        }
-                      }}
-                      className={cn(
-                        "group relative flex flex-col bg-white rounded-[2rem] p-4 transition-all duration-500 text-left h-full",
-                        activeChannelId === channel.id ? "ring-4 ring-[#e24b4a]" : "hover:scale-[1.02]"
-                      )}
-                    >
-                      <div className="w-full aspect-[16/10] rounded-[1.5rem] overflow-hidden relative mb-4 flex-shrink-0">
-                        <OptimizedImage 
-                          src={channel.thumbnail || channel.logo} 
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" 
-                        />
-                        <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
-                        <div className="absolute top-4 left-4">
-                            <div className="px-2.5 py-1 bg-[#e24b4a] rounded-lg flex items-center gap-1.5 shadow-lg">
-                              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                              <span className="text-[8px] font-black uppercase tracking-widest text-white">Live</span>
-                            </div>
-                        </div>
-                      </div>
-                      
-                      <div className="flex flex-col gap-1 px-2 flex-grow">
-                        <h3 className="text-sm font-black text-[#0a0a0f] leading-tight line-clamp-2">
-                            {channel.name}
-                        </h3>
-                        {channel.country && (
-                          <div className="text-[8px] font-bold text-[#e24b4a] uppercase tracking-widest mt-1">
-                            {channel.country}
-                          </div>
-                        )}
-                      </div>
-                    </motion.button>
-                  ))}
-                </div>
-                
-                {hasMore && (
-                  <div className="flex justify-center mt-4">
-                    <button 
-                      onClick={() => setVisibleItemsPerCategory(prev => ({
-                        ...prev,
-                        [category]: (prev[category] || 12) + 24
-                      }))}
-                      className="px-8 py-3 bg-white/5 hover:bg-white/10 rounded-xl text-white/60 text-[10px] font-black uppercase tracking-widest transition-all border border-white/5"
-                    >
-                      Load More in {category}
-                    </button>
-                  </div>
-                )}
-              </div>
-            );
-         })}
       </section>
 
-      {/* Chat Section */}
-      <section className="px-6 lg:px-12 pb-32 max-w-[1200px] mx-auto w-full relative z-10">
-         <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl font-black text-white tracking-tighter">Global Chat</h2>
-            <div className="flex items-center gap-2 px-3 py-1 bg-green-500/10 rounded-lg text-green-500 text-[9px] font-black uppercase tracking-widest">
-               <Zap className="w-3 h-3" />
-               Realtime
+      {/* Channel Catalog */}
+      <section className="py-12 md:py-[72px]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col gap-10">
+          <div className="flex flex-col gap-4">
+            <div className="relative">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9AA3AF] pointer-events-none" />
+              <input
+                type="text"
+                aria-label="Search live TV channels"
+                placeholder="Search Nigerian & international channels by name, category, or country..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full min-h-[44px] pl-10 pr-20 rounded-[6px] bg-[#12161D] border border-[#1E242E] text-sm text-[#F5F7FA] placeholder-[#9AA3AF] focus:outline-none focus:border-[#3B82F6] transition-colors duration-150"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear channel search"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 min-h-[32px] px-2.5 rounded-[4px] bg-[#171D27] border border-[#1E242E] text-xs font-medium text-[#9AA3AF] hover:text-[#F5F7FA]"
+                >
+                  Clear
+                </button>
+              )}
             </div>
-         </div>
-         <div className="h-[600px] w-full bg-white/5 border border-white/5 rounded-[3rem] overflow-hidden backdrop-blur-xl shadow-2xl">
+
+            <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar" role="tablist" aria-label="Channel categories">
+              <button
+                type="button"
+                onClick={() => setSelectedCategory('All')}
+                className={cn(
+                  'whitespace-nowrap min-h-[44px] px-4 rounded-[6px] border text-xs font-medium transition-colors duration-150 ease-out shrink-0',
+                  selectedCategory === 'All'
+                    ? 'bg-[#F5F7FA] border-[#F5F7FA] text-[#0B0E13] font-semibold'
+                    : 'bg-[#12161D] border-[#1E242E] hover:border-[#3B82F6] text-[#9AA3AF] hover:text-[#F5F7FA]'
+                )}
+              >
+                All Categories
+              </button>
+              {sortedCategoryKeys.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={cn(
+                    'whitespace-nowrap min-h-[44px] px-4 rounded-[6px] border text-xs font-medium transition-colors duration-150 ease-out shrink-0',
+                    selectedCategory === cat
+                      ? 'bg-[#F5F7FA] border-[#F5F7FA] text-[#0B0E13] font-semibold'
+                      : 'bg-[#12161D] border-[#1E242E] hover:border-[#3B82F6] text-[#9AA3AF] hover:text-[#F5F7FA]'
+                  )}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {visibleCategoryKeys.length === 0 ? (
+            <div className="p-8 bg-[#12161D] border border-[#1E242E] rounded-[8px] space-y-4">
+              <Tv className="w-8 h-8 text-[#9AA3AF]" />
+              <h2 className="text-[20px] font-display font-semibold text-[#F5F7FA]">
+                No matching channels found
+              </h2>
+              <p className="text-sm text-[#9AA3AF]">
+                No channels matched "{searchQuery}". Clear your search or switch back to all categories.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setSelectedCategory('All');
+                }}
+                className="min-h-[44px] px-5 bg-[#F5F7FA] text-[#0B0E13] hover:bg-[#E5E7EB] text-sm font-semibold rounded-[6px] transition-colors duration-150"
+              >
+                Reset Search &amp; Filters
+              </button>
+            </div>
+          ) : (
+            visibleCategoryKeys.map((category) => {
+              const categoryChannels = filteredChannelsByCategory[category] || [];
+              const visibleLimit = visibleItemsPerCategory[category] || (selectedCategory === 'All' ? 12 : 24);
+              const shownChannels = categoryChannels.slice(0, visibleLimit);
+              const hasMore = categoryChannels.length > visibleLimit;
+
+              return (
+                <div
+                  key={category}
+                  id={`cat-${category.replace(/\s+/g, '-')}`}
+                  className="flex flex-col gap-5 scroll-mt-24"
+                >
+                  <div className="flex items-baseline justify-between border-b border-[#1E242E] pb-3">
+                    <h2 className="text-[20px] font-display font-semibold text-[#F5F7FA]">
+                      {category}
+                    </h2>
+                    <span className="text-xs text-[#9AA3AF] tabular-nums">
+                      {categoryChannels.length.toLocaleString()} channels
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    {shownChannels.map((channel) => {
+                      const isSelected = activeChannelId === channel.id;
+                      return (
+                        <button
+                          key={channel.id}
+                          type="button"
+                          onClick={() => {
+                            setStreamNotice(null);
+                            setActiveChannelId(channel.id);
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                          }}
+                          onMouseEnter={() => {
+                            if (channel.url && (channel.stream_type === 'hls' || !channel.stream_type)) {
+                              preloadManager.preloadStream(channel.url);
+                            }
+                          }}
+                          className={cn(
+                            'group flex flex-col bg-[#12161D] border rounded-[8px] overflow-hidden text-left transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-[#3B82F6]',
+                            isSelected
+                              ? 'border-[#3B82F6]'
+                              : 'border-[#1E242E] hover:border-[#3B82F6]'
+                          )}
+                        >
+                          <div className="w-full aspect-video relative bg-[#171D27] overflow-hidden">
+                            <OptimizedImage
+                              src={channel.thumbnail || channel.logo}
+                              fallbackText={channel.name}
+                              alt={channel.name}
+                              loading="lazy"
+                              className="w-full h-full"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
+                            <div className="absolute top-2.5 left-2.5">
+                              <span className="px-2 py-0.5 bg-[#E10600] rounded-full text-[11px] font-semibold text-[#F5F7FA]">
+                                LIVE
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="p-3.5 space-y-1">
+                            <p className="text-xs text-[#9AA3AF] truncate">
+                              {channel.country || channel.category || 'Broadcast'}
+                            </p>
+                            <h3 className="text-[16px] font-display font-semibold text-[#F5F7FA] leading-snug line-clamp-1">
+                              {channel.name}
+                            </h3>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {hasMore && (
+                    <div className="flex justify-start pt-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setVisibleItemsPerCategory((prev) => ({
+                            ...prev,
+                            [category]: (prev[category] || (selectedCategory === 'All' ? 12 : 24)) + 24,
+                          }))
+                        }
+                        className="min-h-[44px] px-5 bg-[#12161D] border border-[#1E242E] hover:border-[#3B82F6] rounded-[6px] text-sm font-semibold text-[#F5F7FA] transition-colors duration-150 ease-out"
+                      >
+                        Load more in {category}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              );
+            })
+          )}
+        </div>
+      </section>
+
+      {/* Global Chat Section */}
+      <section className="pb-16">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-[20px] md:text-[28px] font-display font-semibold text-[#F5F7FA]">
+              Live Broadcast Chat
+            </h2>
+            <span className="px-2.5 py-1 bg-[#12805C]/15 border border-[#12805C]/40 rounded-[6px] text-xs font-medium text-[#12805C]">
+              Active Room
+            </span>
+          </div>
+          <div className="h-[540px] w-full bg-[#12161D] border border-[#1E242E] rounded-[8px] overflow-hidden">
             <LiveChat eventId={`ch_${activeChannelId}`} />
-         </div>
+          </div>
+        </div>
       </section>
 
       {/* Admin Import Modal */}
       {isAdmin && isImportModalOpen && (
-         <div className="fixed inset-0 bg-[#0a0a0f]/95 z-[200] flex items-center justify-center p-8 backdrop-blur-2xl">
-            <motion.div 
-               initial={{ opacity: 0, scale: 0.9 }}
-               animate={{ opacity: 1, scale: 1 }}
-               className="w-full max-w-4xl max-h-[90vh] bg-white rounded-[3rem] p-10 flex flex-col relative overflow-hidden text-[#0a0a0f]"
+        <div className="fixed inset-0 bg-black/80 z-[200] flex items-center justify-center p-4 sm:p-6">
+          <div className="w-full max-w-4xl max-h-[90vh] bg-[#12161D] border border-[#1E242E] rounded-[8px] p-6 sm:p-8 flex flex-col relative overflow-hidden text-[#F5F7FA] shadow-2xl">
+            <button
+              type="button"
+              onClick={() => setIsImportModalOpen(false)}
+              aria-label="Close channel console"
+              className="absolute top-4 right-4 min-h-[44px] min-w-[44px] inline-flex items-center justify-center bg-[#171D27] border border-[#1E242E] hover:border-[#3B82F6] rounded-[6px] text-[#F5F7FA]"
             >
-               <button onClick={() => setIsImportModalOpen(false)} className="absolute top-8 right-8 p-3 hover:bg-black/5 rounded-2xl transition-all">
-                  <X className="w-6 h-6" />
-               </button>
-               <h2 className="text-3xl font-black uppercase tracking-tighter mb-8">Channel Ingest Console</h2>
-               <div className="flex-grow overflow-y-auto custom-scrollbar pr-4">
-                  <BatchChannelImport 
-                    onClose={() => setIsImportModalOpen(false)} 
-                    onImportComplete={() => {
-                        setIsImportModalOpen(false);
-                        window.location.reload();
-                    }} 
-                  />
-               </div>
-            </motion.div>
-         </div>
+              <X className="w-5 h-5" />
+            </button>
+            <h2 className="text-[20px] md:text-[28px] font-display font-semibold mb-6">
+              Channel Ingest Console
+            </h2>
+            <div className="flex-grow overflow-y-auto pr-2">
+              <BatchChannelImport
+                onClose={() => setIsImportModalOpen(false)}
+                onImportComplete={() => {
+                  setIsImportModalOpen(false);
+                  window.location.reload();
+                }}
+              />
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

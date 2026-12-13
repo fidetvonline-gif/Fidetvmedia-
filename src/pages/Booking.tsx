@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { supabase } from '@/lib/supabase';
-import { Calendar, Clock, Banknote, MessageSquare, CheckCircle2, AlertCircle, ArrowRight } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { Calendar, Banknote, CheckCircle2, AlertCircle, ArrowRight } from 'lucide-react';
+import { SEO } from '@/components/SEO';
 
 const bookingSchema = z.object({
   client_name: z.string().min(2, 'Name is required'),
@@ -57,156 +56,159 @@ export default function Booking() {
   ];
 
   return (
-    <div className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="flex flex-col lg:flex-row gap-20">
-        
+    <div className="py-12 md:py-[72px] max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+      <SEO
+        title="Book Video Production & Live Streaming in Akwa Ibom, Nigeria"
+        description="Schedule multi-camera video production, commercial shoots, or live event streaming coverage in Uyo, Akwa Ibom and across Nigeria with FideTV Media."
+        url="/booking"
+        schemaType="services"
+      />
+      <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
         {/* Info Column */}
-        <div className="lg:w-1/3 space-y-12">
-          <div className="space-y-6">
-            <h4 className="text-primary font-display font-bold uppercase tracking-[0.5em] text-xs">Request a Session</h4>
-            <h1 className="text-5xl sm:text-6xl font-display font-bold text-white tracking-tighter leading-tight italic">
-              Book Your<br /><span className="text-primary">Vision</span>.
+        <div className="lg:w-[38%] space-y-8">
+          <div className="space-y-4">
+            <span className="text-[11px] uppercase tracking-[0.14em] font-medium text-[#9AA3AF] block">
+              Production Booking
+            </span>
+            <h1 className="text-[40px] sm:text-[48px] font-display font-bold text-[#F5F7FA] leading-[1.1] tracking-tight">
+              Book your coverage
             </h1>
-            <p className="text-gray-400 font-light leading-relaxed">
-              Tell us about your upcoming project or event. Our team will review your requirements and get back to you within 24 hours with a custom proposal.
+            <p className="text-[16px] text-[#9AA3AF] leading-[1.55]">
+              Tell us about your upcoming project or event. Our production team in Uyo, Akwa Ibom, Nigeria will review your brief and respond within 24 hours with a proposal.
             </p>
           </div>
 
-          <div className="space-y-8">
-            <div className="flex space-x-6">
-              <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center flex-shrink-0 border border-white/10">
-                <Calendar className="w-6 h-6 text-primary" />
+          <div className="space-y-4">
+            <div className="flex gap-4 p-5 bg-[#12161D] border border-[#1E242E] rounded-[8px]">
+              <div className="w-10 h-10 bg-[#171D27] border border-[#1E242E] rounded-[6px] flex items-center justify-center flex-shrink-0">
+                <Calendar className="w-5 h-5 text-[#3B82F6]" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-white uppercase tracking-widest mb-1">Flexibility</h4>
-                <p className="text-xs text-gray-500 leading-relaxed">Available for local and international travel assignments.</p>
+                <h2 className="text-[16px] font-display font-semibold text-[#F5F7FA] mb-1">Flexible Scheduling</h2>
+                <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">Available for Akwa Ibom, regional, and travel assignments.</p>
               </div>
             </div>
-            <div className="flex space-x-6">
-              <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center flex-shrink-0 border border-white/10">
-                <Banknote className="w-6 h-6 text-primary" />
+            <div className="flex gap-4 p-5 bg-[#12161D] border border-[#1E242E] rounded-[8px]">
+              <div className="w-10 h-10 bg-[#171D27] border border-[#1E242E] rounded-[6px] flex items-center justify-center flex-shrink-0">
+                <Banknote className="w-5 h-5 text-[#3B82F6]" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-white uppercase tracking-widest mb-1">Transparent Pricing</h4>
-                <p className="text-xs text-gray-500 leading-relaxed">Packages tailored to your specific budget and production needs.</p>
+                <h2 className="text-[16px] font-display font-semibold text-[#F5F7FA] mb-1">Transparent Pricing</h2>
+                <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">Packages scoped to your timeline, crew size, and deliverables.</p>
               </div>
             </div>
-            <div className="flex space-x-6">
-              <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center flex-shrink-0 border border-white/10">
-                <CheckCircle2 className="w-6 h-6 text-primary" />
+            <div className="flex gap-4 p-5 bg-[#12161D] border border-[#1E242E] rounded-[8px]">
+              <div className="w-10 h-10 bg-[#171D27] border border-[#1E242E] rounded-[6px] flex items-center justify-center flex-shrink-0">
+                <CheckCircle2 className="w-5 h-5 text-[#008751]" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-white uppercase tracking-widest mb-1">Pro Standards</h4>
-                <p className="text-xs text-gray-500 leading-relaxed">Broadcasting-grade equipment and cinematic quality as standard.</p>
+                <h2 className="text-[16px] font-display font-semibold text-[#F5F7FA] mb-1">Broadcast Standards</h2>
+                <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">Multi-camera capture, clean audio routing, and reliable encoding.</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Form Column */}
-        <div className="flex-grow">
-          <div className="glass rounded-[3rem] p-8 sm:p-16 border-white/5 shadow-2xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[100px] -mr-32 -mt-32" />
-
+        <div className="flex-1">
+          <div className="bg-[#12161D] border border-[#1E242E] rounded-[8px] p-6 sm:p-10">
             {success ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="text-center space-y-8 py-12"
-              >
-                <div className="w-24 h-24 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-8 border border-green-500/30">
-                  <CheckCircle2 className="w-12 h-12 text-green-500" />
+              <div className="text-center space-y-6 py-10">
+                <div className="w-16 h-16 bg-[#171D27] border border-[#12805C] rounded-[8px] flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-8 h-8 text-[#12805C]" />
                 </div>
-                <h2 className="text-3xl font-display font-bold text-white">Booking Received!</h2>
-                <p className="text-gray-400 max-w-sm mx-auto leading-relaxed">
-                  Thank you for reaching out to FideTV. We've received your request and will contact you shortly to discuss the next steps. Please check your email for a confirmation and further instructions.
-                </p>
+                <div className="space-y-2">
+                  <h2 className="text-[28px] font-display font-bold text-[#F5F7FA] leading-[1.15]">Booking Received</h2>
+                  <p className="text-[16px] text-[#9AA3AF] max-w-md mx-auto leading-[1.55]">
+                    Thank you for reaching out to FideTV. We have logged your request and will reply shortly with next steps.
+                  </p>
+                </div>
                 <button
                   onClick={() => setSuccess(false)}
-                  className="px-10 py-4 bg-primary text-white font-black uppercase tracking-widest text-xs rounded-full hover:scale-105 transition-transform"
+                  className="inline-flex items-center justify-center min-h-[44px] px-6 bg-[#F5F7FA] text-[#0B0E13] hover:bg-white font-semibold text-[14px] rounded-[6px] transition-colors duration-150"
                 >
                   Send Another Request
                 </button>
-              </motion.div>
+              </div>
             ) : (
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-8 relative z-10">
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                 {error && (
-                  <div className="bg-red-500/10 border border-red-500/20 rounded-2xl p-4 flex items-center space-x-3 text-red-500 text-sm">
-                    <AlertCircle className="w-5 h-5 flex-shrink-0" />
+                  <div className="bg-[#171D27] border border-[#E10600] rounded-[8px] p-4 flex items-center gap-3 text-[#F5F7FA] text-[14px]">
+                    <AlertCircle className="w-5 h-5 text-[#E10600] flex-shrink-0" />
                     <span>{error}</span>
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-[10px] uppercase font-black tracking-widest text-gray-500 ml-4">Full Name</label>
+                    <label className="text-[14px] font-medium text-[#F5F7FA] block">Full Name</label>
                     <input
                       {...register('client_name')}
-                      placeholder="John Doe"
-                      className="w-full bg-surface border border-white/10 rounded-2xl p-5 text-white focus:outline-none focus:border-primary/50 transition-all"
+                      placeholder="Jane Doe"
+                      className="w-full min-h-[44px] bg-[#171D27] border border-[#1E242E] rounded-[6px] px-4 py-2.5 text-[14px] text-[#F5F7FA] placeholder-[#9AA3AF] focus:outline-none focus:border-[#3B82F6] transition-colors duration-150"
                     />
-                    {errors.client_name && <p className="text-red-500 text-xs ml-4">{errors.client_name.message}</p>}
+                    {errors.client_name && <p className="text-[#E10600] text-[12px]">{errors.client_name.message}</p>}
                   </div>
                   <div className="space-y-2">
-                    <label className="text-[10px] uppercase font-black tracking-widest text-gray-500 ml-4">Email Address</label>
+                    <label className="text-[14px] font-medium text-[#F5F7FA] block">Email Address</label>
                     <input
                       {...register('client_email')}
-                      placeholder="john@example.com"
-                      className="w-full bg-surface border border-white/10 rounded-2xl p-5 text-white focus:outline-none focus:border-primary/50 transition-all"
+                      placeholder="jane@example.com"
+                      className="w-full min-h-[44px] bg-[#171D27] border border-[#1E242E] rounded-[6px] px-4 py-2.5 text-[14px] text-[#F5F7FA] placeholder-[#9AA3AF] focus:outline-none focus:border-[#3B82F6] transition-colors duration-150"
                     />
-                    {errors.client_email && <p className="text-red-500 text-xs ml-4">{errors.client_email.message}</p>}
+                    {errors.client_email && <p className="text-[#E10600] text-[12px]">{errors.client_email.message}</p>}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-[10px] uppercase font-black tracking-widest text-gray-500 ml-4">Event Type</label>
+                    <label className="text-[14px] font-medium text-[#F5F7FA] block">Event Type</label>
                     <select
                       {...register('event_type')}
-                      className="w-full bg-surface border border-white/10 rounded-2xl p-5 text-white focus:outline-none focus:border-primary/50 transition-all appearance-none"
+                      className="w-full min-h-[44px] bg-[#171D27] border border-[#1E242E] rounded-[6px] px-4 py-2.5 text-[14px] text-[#F5F7FA] focus:outline-none focus:border-[#3B82F6] transition-colors duration-150"
                     >
                       <option value="">Select an option</option>
-                      {eventTypes.map(t => <option key={t} value={t} className="bg-surface">{t}</option>)}
+                      {eventTypes.map(t => <option key={t} value={t} className="bg-[#12161D]">{t}</option>)}
                     </select>
-                    {errors.event_type && <p className="text-red-500 text-xs ml-4">{errors.event_type.message}</p>}
+                    {errors.event_type && <p className="text-[#E10600] text-[12px]">{errors.event_type.message}</p>}
                   </div>
                   <div className="space-y-2">
-                    <label className="text-[10px] uppercase font-black tracking-widest text-gray-500 ml-4">Event Date</label>
+                    <label className="text-[14px] font-medium text-[#F5F7FA] block">Event Date</label>
                     <input
                       type="date"
                       {...register('date')}
-                      className="w-full bg-surface border border-white/10 rounded-2xl p-5 text-white focus:outline-none focus:border-primary/50 transition-all"
+                      className="w-full min-h-[44px] bg-[#171D27] border border-[#1E242E] rounded-[6px] px-4 py-2.5 text-[14px] text-[#F5F7FA] focus:outline-none focus:border-[#3B82F6] transition-colors duration-150"
                     />
-                    {errors.date && <p className="text-red-500 text-xs ml-4">{errors.date.message}</p>}
+                    {errors.date && <p className="text-[#E10600] text-[12px]">{errors.date.message}</p>}
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-[10px] uppercase font-black tracking-widest text-gray-500 ml-4">Estimated Budget (Optional)</label>
+                  <label className="text-[14px] font-medium text-[#F5F7FA] block">Estimated Budget (Optional)</label>
                   <input
                     {...register('budget')}
-                    placeholder="e.g. ₦2,000,000 - ₦5,000,000"
-                    className="w-full bg-surface border border-white/10 rounded-2xl p-5 text-white focus:outline-none focus:border-primary/50 transition-all"
+                    placeholder="e.g. NGN 500,000 - NGN 2,000,000"
+                    className="w-full min-h-[44px] bg-[#171D27] border border-[#1E242E] rounded-[6px] px-4 py-2.5 text-[14px] text-[#F5F7FA] placeholder-[#9AA3AF] focus:outline-none focus:border-[#3B82F6] transition-colors duration-150"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-[10px] uppercase font-black tracking-widest text-gray-500 ml-4">Project Details</label>
+                  <label className="text-[14px] font-medium text-[#F5F7FA] block">Project Details</label>
                   <textarea
                     {...register('message')}
-                    placeholder="Describe your event, location, and specific media needs..."
-                    className="w-full bg-surface border border-white/10 rounded-2xl p-5 text-white focus:outline-none focus:border-primary/50 transition-all min-h-[150px] resize-none"
+                    placeholder="Describe your event, venue, schedule, and specific production needs..."
+                    className="w-full bg-[#171D27] border border-[#1E242E] rounded-[6px] p-4 text-[14px] text-[#F5F7FA] placeholder-[#9AA3AF] focus:outline-none focus:border-[#3B82F6] transition-colors duration-150 min-h-[140px] resize-none"
                   />
-                  {errors.message && <p className="text-red-500 text-xs ml-4">{errors.message.message}</p>}
+                  {errors.message && <p className="text-[#E10600] text-[12px]">{errors.message.message}</p>}
                 </div>
 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-primary text-white font-black uppercase tracking-[0.2em] py-6 rounded-2xl hover:bg-primary/90 transition-all disabled:opacity-50 flex items-center justify-center space-x-4 shadow-2xl shadow-primary/20 group"
+                  className="w-full min-h-[44px] bg-[#F5F7FA] text-[#0B0E13] hover:bg-white font-semibold text-[14px] px-6 py-3 rounded-[6px] transition-colors duration-150 disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   <span>{loading ? 'Submitting...' : 'Confirm Request'}</span>
-                  {!loading && <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />}
+                  {!loading && <ArrowRight className="w-4 h-4" />}
                 </button>
               </form>
             )}

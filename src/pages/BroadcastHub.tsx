@@ -1,67 +1,62 @@
 import React from 'react';
 import { ChannelExplorer } from '@/components/ChannelExplorer';
 import { Radio, Zap, Shield, Globe } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const BroadcastHub: React.FC = () => {
   return (
-    <div className="min-h-screen bg-black text-white selection:bg-primary/30">
-      {/* Cinematic Header Block */}
-      <header className="relative py-24 overflow-hidden border-b border-zinc-900">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,#ee111120_0%,transparent_50%)]" />
-        
-        <div className="max-w-7xl mx-auto px-6 relative z-10 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-zinc-900 border border-zinc-800 rounded-full">
-            <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">System Status: Active</span>
+    <div className="min-h-screen bg-[#0B0E13] text-[#F5F7FA]">
+      <header className="py-12 md:py-[72px] border-b border-[#1E242E]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#E10600] text-[#F5F7FA] rounded-full text-[12px] font-semibold">
+            LIVE FEED ACTIVE
           </div>
-          
-          <h1 className="text-6xl md:text-8xl font-black italic uppercase tracking-tighter leading-none">
-            Universal <span className="text-primary">Signal</span> Feed
+
+          <h1 className="text-[40px] sm:text-[56px] font-display font-bold leading-[1.1] tracking-tight">
+            Universal Channel Feed
           </h1>
-          
-          <p className="max-w-2xl mx-auto text-zinc-500 text-sm md:text-base font-medium leading-relaxed">
-            Direct ingestion of global M3U8 broadcast nodes. Zero-latency processing with automated metadata synchronization. Search, filter, and stream instantly.
+
+          <p className="max-w-2xl text-[#9AA3AF] text-[16px] leading-[1.55]">
+            Direct ingestion of global HLS and broadcast feeds. Search, filter, and watch 9,528 channels from one hub.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-8 pt-6">
-             <div className="flex items-center gap-3">
-                <Radio className="w-5 h-5 text-zinc-700" />
-                <span className="text-[10px] font-black uppercase tracking-widest text-zinc-500">10k+ Channels</span>
-             </div>
-             <div className="flex items-center gap-3">
-                <Zap className="w-5 h-5 text-zinc-700" />
-                <span className="text-[10px] font-black uppercase tracking-widest text-zinc-500">Low Latency</span>
-             </div>
-             <div className="flex items-center gap-3">
-                <Shield className="w-5 h-5 text-zinc-700" />
-                <span className="text-[10px] font-black uppercase tracking-widest text-zinc-500">Cloud Secured</span>
-             </div>
+          <div className="flex flex-wrap items-center gap-6 pt-2 text-[14px] text-[#9AA3AF]">
+            <div className="flex items-center gap-2">
+              <Radio className="w-4 h-4 text-[#3B82F6]" />
+              <span className="tabular-nums font-medium text-[#F5F7FA]">9,528 Channels</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Zap className="w-4 h-4 text-[#3B82F6]" />
+              <span>Low Latency</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Shield className="w-4 h-4 text-[#008751]" />
+              <span>Direct Stream Relay</span>
+            </div>
           </div>
         </div>
       </header>
 
-      {/* Main Signal Environment */}
-      <main className="py-12 pb-32">
+      <main className="py-12 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <ChannelExplorer />
       </main>
 
-      {/* Footer Branding */}
-      <footer className="py-12 border-t border-zinc-900 bg-zinc-950/50">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+      <footer className="py-10 border-t border-[#1E242E] bg-[#12161D]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-primary flex items-center justify-center rounded-xl rotate-12">
-               <Globe className="w-6 h-6 text-white" />
+            <div className="w-9 h-9 bg-[#171D27] border border-[#1E242E] flex items-center justify-center rounded-[6px]">
+              <Globe className="w-5 h-5 text-[#3B82F6]" />
             </div>
             <div>
-               <h3 className="text-sm font-black uppercase tracking-tighter italic">FideTv Pro</h3>
-               <p className="text-[10px] text-zinc-600 font-bold uppercase tracking-widest">Global Node Network</p>
+              <h3 className="text-[14px] font-display font-semibold text-[#F5F7FA]">FideTV Broadcast Network</h3>
+              <p className="text-[12px] text-[#9AA3AF]">Akwa Ibom, Nigeria</p>
             </div>
           </div>
-          
-          <div className="flex gap-8">
-             <a href="#" className="text-[10px] font-black uppercase tracking-widest text-zinc-500 hover:text-white transition-colors">Documentation</a>
-             <a href="#" className="text-[10px] font-black uppercase tracking-widest text-zinc-500 hover:text-white transition-colors">API Status</a>
-             <a href="#" className="text-[10px] font-black uppercase tracking-widest text-zinc-500 hover:text-white transition-colors">Privacy Policy</a>
+
+          <div className="flex gap-6 text-[13px]">
+            <Link to="/live" className="text-[#9AA3AF] hover:text-[#3B82F6] transition-colors">Watch Live</Link>
+            <Link to="/health" className="text-[#9AA3AF] hover:text-[#3B82F6] transition-colors">System Health</Link>
+            <Link to="/policies" className="text-[#9AA3AF] hover:text-[#3B82F6] transition-colors">Policies</Link>
           </div>
         </div>
       </footer>
