@@ -475,7 +475,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     <span className="font-display font-bold text-lg text-[#F5F7FA]">FideTV</span>
                   </div>
                   <p className="text-[#9AA3AF] text-sm leading-relaxed">
-                    Digital broadcasting network and creative production studio headquartered in Uyo, Akwa Ibom, Nigeria.
+                    Digital broadcasting network and creative production studio.
                   </p>
                   <div className="text-xs text-[#9AA3AF] space-y-1">
                     <div>CAC Registered · BN 3647744</div>
@@ -583,7 +583,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <div className="mt-10 pt-6 border-t border-[#1E242E] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div className="flex flex-wrap items-center gap-4">
                   <p className="text-xs text-[#9AA3AF]">
-                    &copy; {new Date().getFullYear()} FideTV Media. Akwa Ibom, Nigeria.
+                    &copy; {new Date().getFullYear()} FideTV Media.
                   </p>
                   <div className="px-2.5 py-1 bg-[#171D27] border border-[#1E242E] rounded-[6px] text-xs font-mono text-[#9AA3AF] tabular-nums">
                     Visits: <span className="text-[#F5F7FA] font-medium">{totalVisits.toLocaleString()}</span>

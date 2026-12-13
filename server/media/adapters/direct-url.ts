@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { MediaMetadata } from '../types.js';
-import { validateUrlSecurity, MAX_FILE_SIZE, sanitizeFilename } from '../validator.js';
+import { validateUrlSecurity, sanitizeFilename } from '../validator.js';
 import { detectMediaType, extractFilename, extractImageDimensions } from '../detector.js';
 
 export async function analyzeDirectUrl(url: string): Promise<MediaMetadata | null> {
@@ -14,7 +14,7 @@ export async function analyzeDirectUrl(url: string): Promise<MediaMetadata | nul
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
     'Referer': parsedUrl.origin + '/',
     'Accept': '*/*',
-    'Accept-Encoding': 'identity' // Avoid gzip for range chunks
+    'Range': 'bytes=0-1023'
   };
 
   let contentType = '';
@@ -22,88 +22,83 @@ export async function analyzeDirectUrl(url: string): Promise<MediaMetadata | nul
   let contentDisposition = '';
   let headerBuffer: Buffer | null = null;
 
-  // 1. Try HEAD request first with fast 1500ms timeout
   try {
-    const headRes = await axios.head(url, {
+    const res = await axios.get(url, {
       headers: commonHeaders,
-      timeout: 1500,
-      maxRedirects: 3,
+      responseType: 'arraybuffer',
+      timeout: 5000,
+      maxRedirects: 5,
       validateStatus: (status) => status < 400
     });
 
-    contentType = String(headRes.headers['content-type'] || '');
-    contentLength = parseInt(String(headRes.headers['content-length'] || '0'), 10);
-    contentDisposition = String(headRes.headers['content-disposition'] || '');
-  } catch (headErr) {
-    // Some servers reject HEAD with 405/403, proceed to ranged GET
-  }
+    contentType = String(res.headers['content-type'] || '');
+    contentDisposition = String(res.headers['content-disposition'] || '');
 
-  // 2. If HEAD didn't yield enough or failed, do a small ranged GET (64KB) with 2000ms timeout
-  if (!contentType || !contentLength || contentType.includes('text/html') || contentType.startsWith('image/')) {
+    const contentRange = String(res.headers['content-range'] || '');
+    if (contentRange) {
+      const match = contentRange.match(/\/(\d+)$/);
+      if (match && match[1]) {
+        contentLength = parseInt(match[1], 10);
+      }
+    }
+
+    if (!contentLength && res.headers['content-length']) {
+      contentLength = parseInt(String(res.headers['content-length']), 10);
+    }
+
+    headerBuffer = Buffer.from(res.data);
+  } catch (err: any) {
+    // If range request fails, try normal GET without range
     try {
-      const getRes = await axios.get(url, {
+      const fallbackRes = await axios.get(url, {
         headers: {
-          ...commonHeaders,
-          'Range': 'bytes=0-65535'
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+          'Referer': parsedUrl.origin + '/',
+          'Accept': '*/*'
         },
         responseType: 'arraybuffer',
-        timeout: 2000,
-        maxRedirects: 3,
+        timeout: 5000,
+        maxRedirects: 5,
         validateStatus: (status) => status < 400
       });
 
-      if (!contentType) {
-        contentType = String(getRes.headers['content-type'] || '');
-      }
-      if (!contentDisposition) {
-        contentDisposition = String(getRes.headers['content-disposition'] || '');
-      }
-
-      // Check Content-Range for total length if available
-      const contentRange = String(getRes.headers['content-range'] || '');
-      if (contentRange) {
-        const match = contentRange.match(/\/(\d+)$/);
-        if (match && match[1]) {
-          contentLength = parseInt(match[1], 10);
-        }
-      }
-
-      if (!contentLength && getRes.headers['content-length']) {
-        contentLength = parseInt(String(getRes.headers['content-length']), 10);
-      }
-
-      headerBuffer = Buffer.from(getRes.data);
-    } catch (getErr: any) {
-      if (!contentType && !contentLength) {
-        throw new Error('The source took too long to respond or could not be reached.');
-      }
+      contentType = String(fallbackRes.headers['content-type'] || '');
+      contentDisposition = String(fallbackRes.headers['content-disposition'] || '');
+      contentLength = parseInt(String(fallbackRes.headers['content-length'] || '0'), 10);
+      headerBuffer = Buffer.from(fallbackRes.data);
+    } catch (fallbackErr) {
+      return null;
     }
   }
 
-  // If HTML, JSON, or HLS playlist is returned, this is not a direct media file
+  // Reject text/html, application/json, and m3u8 playlists
+  const lowerUrl = url.toLowerCase();
   if (
     contentType.includes('text/html') ||
     contentType.includes('application/json') ||
     contentType.includes('mpegurl') ||
-    url.toLowerCase().includes('.m3u8')
+    lowerUrl.includes('.m3u8')
   ) {
     return null;
   }
 
-  // Determine filename
+  const hasMediaExtension = /\.(mp4|mp3|webm|wav|ogg|m4a|flac|mov|avi|mkv|jpg|jpeg|png|webp|gif)(?:\?|$)/i.test(url);
+  const isMediaContentType = contentType.startsWith('video/') || contentType.startsWith('audio/') || contentType.startsWith('image/') || contentType.includes('application/octet-stream');
+
+  if (!hasMediaExtension && !isMediaContentType) {
+    return null;
+  }
+
   let filename = extractFilename(url, contentDisposition);
   filename = sanitizeFilename(filename);
 
-  // Detect media type and format
   const { type, format } = detectMediaType(contentType, filename);
 
-  // Dimensions for images
   let dimensions: { width?: number; height?: number } = {};
   if (type === 'image' && headerBuffer) {
     dimensions = extractImageDimensions(headerBuffer);
   }
 
-  // Thumbnail for images is the image itself
   const thumbnail = type === 'image' ? url : undefined;
 
   return {

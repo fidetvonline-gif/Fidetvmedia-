@@ -8,7 +8,9 @@
     }
   },
   "rewrites": [
-    { "source": "/sitemap.xml", "destination": "/sitemap.xml" },
+    { "source": "/sitemap.xml", "destination": "/server.js" },
+    { "source": "/sitemap-pages.xml", "destination": "/server.js" },
+    { "source": "/sitemap-news.xml", "destination": "/server.js" },
     { "source": "/robots.txt", "destination": "/robots.txt" },
     { "source": "/icon.svg", "destination": "/icon.svg" },
     { "source": "/og-share.jpg", "destination": "/og-share.jpg" },
@@ -28,7 +30,7 @@
       "destination": "/api/og?slug=$1"
     },
     { "source": "/api/((?!channels$|channels/local$|feed$|og$).*)", "destination": "/server.js" },
-    { "source": "/((?!api/|data/|assets/|sitemap\\.xml|robots\\.txt|icon\\.svg|og-share\\.jpg|sw\\.js|sw-cleanup\\.js|workbox-|manifest\\.webmanifest|feed|rss\\.xml).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|data/|assets/|sitemap\\.xml|sitemap-pages\\.xml|sitemap-news\\.xml|robots\\.txt|icon\\.svg|og-share\\.jpg|sw\\.js|sw-cleanup\\.js|workbox-|manifest\\.webmanifest|feed|rss\\.xml).*)", "destination": "/index.html" }
   ],
   "trailingSlash": false,
   "headers": [

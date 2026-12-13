@@ -408,9 +408,6 @@ export async function initApp(startServer = true) {
       res.setHeader('X-Content-Type-Options', 'nosniff');
       res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=600');
       res.send(xml);
-
-      fs.writeFile(path.join(process.cwd(), 'public', 'sitemap.xml'), xml, 'utf8').catch(() => {});
-      fs.writeFile(path.join(process.cwd(), 'dist', 'sitemap.xml'), xml, 'utf8').catch(() => {});
     } catch (err: any) {
       console.error('[Sitemap Index Error]', err);
       res.status(500).type('text/plain').send('Error generating sitemap index');
