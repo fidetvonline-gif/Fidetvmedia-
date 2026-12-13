@@ -3518,8 +3518,7 @@ INSERT INTO public.site_settings (key, value) VALUES ('showreel_url', 'https://w
                 <div className="space-y-10 animate-fade-in">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                      <div className="bg-surface border border-border-custom rounded-3xl p-8 space-y-4">
-                        <p className="text-[10px] font-black uppercase tracking-widest text-foreground/40">Total Reach</p>
-                        <p className="text-4xl font-display font-black text-foreground">{visitCount.toLocaleString()}</p>
+                        <p className="text-[10px] font-black uppercase tracking-widest text-foreground/40">Audience measured with</p><p className="text-3xl font-display font-black text-foreground">Google Analytics</p>
                      </div>
                      <div className="bg-surface border border-border-custom rounded-3xl p-8 space-y-4">
                         <p className="text-[10px] font-black uppercase tracking-widest text-foreground/40">Active Campaigns</p>
