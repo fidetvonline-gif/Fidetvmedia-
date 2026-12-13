@@ -89,7 +89,7 @@ function validateInput(urlStr: string): { valid: boolean; error?: string } {
   }
   try {
     const parsed = new URL(trimmed);
-    const host = parsed.hostname.toLowerCase();
+    const host = parsed.hostname.toLowerCase();     const platformHosts = ['youtube.com', 'youtu.be', 'tiktok.com', 'instagram.com', 'facebook.com', 'x.com', 'twitter.com'];     if (platformHosts.some((platformHost) => host === platformHost || host.endsWith(`.${platformHost}`))) {       return { valid: false, error: "YouTube and other platform page links can't be saved here. Paste a direct media file link for your own, public-domain, or licensed content, or use the platform's own download options." };     }
     if (host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host === '::1' || host.endsWith('.local') || host.endsWith('.internal')) {
       return { valid: false, error: 'This resource is not publicly accessible.' };
     }
