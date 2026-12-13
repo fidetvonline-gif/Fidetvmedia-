@@ -336,64 +336,164 @@ export async function initApp(startServer = true) {
     ];
 
     const today = new Date().toISOString().split('T')[0];
-    const posts = autoBlogService.getSitemapEntries(60);
 
-    let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
-    xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n`;
-    xml += `        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`;
-
-    for (const page of staticPages) {
-      xml += `  <url>\n`;
-      xml += `    <loc>${baseUrl}${page.url}</loc>\n`;
-      xml += `    <lastmod>${today}</lastmod>\n`;
-      xml += `    <changefreq>${page.changefreq}</changefreq>\n`;
-      xml += `    <priority>${page.priority}</priority>\n`;
-      xml += `  </url>\n`;
-    }
-
-    for (const post of posts) {
-      const slug = post.slug || post.id;
-      const postUrl = `${baseUrl}/news/${encodeURIComponent(slug)}`;
-      const lastMod = post.updated_at || post.created_at || new Date().toISOString();
-      const safeTitle = (post.title || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
-      
-      xml += `  <url>\n`;
-      xml += `    <loc>${postUrl}</loc>\n`;
-      xml += `    <lastmod>${new Date(lastMod).toISOString().split('T')[0]}</lastmod>\n`;
-      xml += `    <changefreq>daily</changefreq>\n`;
-      xml += `    <priority>0.85</priority>\n`;
-      if (post.image_url && post.image_url.startsWith('http')) {
-        const safeImg = post.image_url.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
-        xml += `    <image:image>\n`;
-        xml += `      <image:loc>${safeImg}</image:loc>\n`;
-        xml += `      <image:title>${safeTitle}</image:title>\n`;
-        xml += `    </image:image>\n`;
+    const generatePagesSitemap = (baseUrl: string) => {
+      let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
+      xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
+      for (const page of staticPages) {
+        xml += `  <url>\n`;
+        xml += `    <loc>${baseUrl}${page.url}</loc>\n`;
+        xml += `    <lastmod>${today}</lastmod>\n`;
+        xml += `    <changefreq>${page.changefreq}</changefreq>\n`;
+        xml += `    <priority>${page.priority}</priority>\n`;
+        xml += `  </url>\n`;
       }
-      xml += `  </url>\n`;
-    }
+      xml += `</urlset>`;
+      return xml;
+    };
 
-    xml += `</urlset>`;
-    return xml;
+    const generateNewsSitemap = (baseUrl: string) => {
+      const posts = autoBlogService.getSitemapEntries(2000);
+      let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
+      xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n`;
+      xml += `        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`;
+      for (const post of posts) {
+        const slug = post.slug || post.id;
+        const postUrl = `${baseUrl}/news/${encodeURIComponent(slug)}`;
+        const lastMod = post.updated_at || post.created_at || new Date().toISOString();
+        const safeTitle = (post.title || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+        
+        xml += `  <url>\n`;
+        xml += `    <loc>${postUrl}</loc>\n`;
+        xml += `    <lastmod>${new Date(lastMod).toISOString().split('T')[0]}</lastmod>\n`;
+        xml += `    <changefreq>daily</changefreq>\n`;
+        xml += `    <priority>0.85</priority>\n`;
+        if (post.image_url && post.image_url.startsWith('http')) {
+          const safeImg = post.image_url.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+          xml += `    <image:image>\n`;
+          xml += `      <image:loc>${safeImg}</image:loc>\n`;
+          xml += `      <image:title>${safeTitle}</image:title>\n`;
+          xml += `    </image:image>\n`;
+        }
+        xml += `  </url>\n`;
+      }
+      xml += `</urlset>`;
+      return xml;
+    };
+
+    const generateSitemapIndex = (baseUrl: string) => {
+      let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
+      xml += `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
+      xml += `  <sitemap>\n`;
+      xml += `    <loc>${baseUrl}/sitemap-pages.xml</loc>\n`;
+      xml += `    <lastmod>${today}</lastmod>\n`;
+      xml += `  </sitemap>\n`;
+      xml += `  <sitemap>\n`;
+      xml += `    <loc>${baseUrl}/sitemap-news.xml</loc>\n`;
+      xml += `    <lastmod>${today}</lastmod>\n`;
+      xml += `  </sitemap>\n`;
+      xml += `</sitemapindex>`;
+      return xml;
+    };
+
+    return generateSitemapIndex;
   };
 
-  // High-priority sitemap route to prevent SPA catch-all interference
+  // Sitemap Index route
   app.get("/sitemap.xml", async (req, res) => {
     try {
-      // Always use fidetv.online as the canonical host for sitemap links
       const host = 'fidetv.online';
-        
-      const xml = generateSitemapXml('https://' + host);
+      const xml = generateSitemapXml('https://' + host)('https://' + host); // get index xml
       res.setHeader('Content-Type', 'application/xml; charset=utf-8');
       res.setHeader('X-Content-Type-Options', 'nosniff');
       res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=600');
       res.send(xml);
 
-      // Keep static files fresh on disk for CDN/static hosts like Vercel
       fs.writeFile(path.join(process.cwd(), 'public', 'sitemap.xml'), xml, 'utf8').catch(() => {});
       fs.writeFile(path.join(process.cwd(), 'dist', 'sitemap.xml'), xml, 'utf8').catch(() => {});
     } catch (err: any) {
-      console.error('[Sitemap Error]', err);
-      res.status(500).type('text/plain').send('Error generating sitemap');
+      console.error('[Sitemap Index Error]', err);
+      res.status(500).type('text/plain').send('Error generating sitemap index');
+    }
+  });
+
+  app.get("/sitemap-pages.xml", async (req, res) => {
+    try {
+      const host = 'fidetv.online';
+      const generator = generateSitemapXml('https://' + host);
+      // access helper or recreate pages xml
+      const staticPages = [
+        { url: '/', changefreq: 'daily', priority: '1.0' },
+        { url: '/live', changefreq: 'always', priority: '0.95' },
+        { url: '/news', changefreq: 'always', priority: '0.95' },
+        { url: '/services', changefreq: 'weekly', priority: '0.9' },
+        { url: '/advertise', changefreq: 'weekly', priority: '0.85' },
+        { url: '/content', changefreq: 'daily', priority: '0.85' },
+        { url: '/about', changefreq: 'monthly', priority: '0.8' },
+        { url: '/contact', changefreq: 'monthly', priority: '0.8' },
+        { url: '/broadcast-hub', changefreq: 'weekly', priority: '0.75' },
+        { url: '/fidesave', changefreq: 'weekly', priority: '0.75' },
+        { url: '/downloader', changefreq: 'weekly', priority: '0.7' },
+        { url: '/booking', changefreq: 'monthly', priority: '0.7' },
+        { url: '/download', changefreq: 'monthly', priority: '0.65' },
+        { url: '/partner', changefreq: 'monthly', priority: '0.6' },
+        { url: '/policies', changefreq: 'yearly', priority: '0.4' }
+      ];
+      const today = new Date().toISOString().split('T')[0];
+      let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
+      xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
+      for (const page of staticPages) {
+        xml += `  <url>\n`;
+        xml += `    <loc>https://${host}${page.url}</loc>\n`;
+        xml += `    <lastmod>${today}</lastmod>\n`;
+        xml += `    <changefreq>${page.changefreq}</changefreq>\n`;
+        xml += `    <priority>${page.priority}</priority>\n`;
+        xml += `  </url>\n`;
+      }
+      xml += `</urlset>`;
+
+      res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=600');
+      res.send(xml);
+    } catch (err: any) {
+      res.status(500).type('text/plain').send('Error generating pages sitemap');
+    }
+  });
+
+  app.get("/sitemap-news.xml", async (req, res) => {
+    try {
+      const host = 'fidetv.online';
+      const posts = autoBlogService.getSitemapEntries(2000);
+      let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
+      xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n`;
+      xml += `        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`;
+      for (const post of posts) {
+        const slug = post.slug || post.id;
+        const postUrl = `https://${host}/news/${encodeURIComponent(slug)}`;
+        const lastMod = post.updated_at || post.created_at || new Date().toISOString();
+        const safeTitle = (post.title || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+        
+        xml += `  <url>\n`;
+        xml += `    <loc>${postUrl}</loc>\n`;
+        xml += `    <lastmod>${new Date(lastMod).toISOString().split('T')[0]}</lastmod>\n`;
+        xml += `    <changefreq>daily</changefreq>\n`;
+        xml += `    <priority>0.85</priority>\n`;
+        if (post.image_url && post.image_url.startsWith('http')) {
+          const safeImg = post.image_url.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+          xml += `    <image:image>\n`;
+          xml += `      <image:loc>${safeImg}</image:loc>\n`;
+          xml += `      <image:title>${safeTitle}</image:title>\n`;
+          xml += `    </image:image>\n`;
+        }
+        xml += `  </url>\n`;
+      }
+      xml += `</urlset>`;
+
+      res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=600');
+      res.send(xml);
+    } catch (err: any) {
+      res.status(500).type('text/plain').send('Error generating news sitemap');
     }
   });
 
@@ -1396,46 +1496,19 @@ export async function initApp(startServer = true) {
       }
 
       if (!result || !result.success) {
-        let cleanHost = 'Web';
-        try {
-          const parsed = new URL(url.startsWith('http') ? url : `https://${url}`);
-          cleanHost = parsed.hostname.replace(/^www\./, '');
-        } catch {}
-
-        result = {
-          success: true,
-          media: {
-            type: 'video',
-            mimeType: 'video/mp4',
-            filename: `${cleanHost}_media.mp4`,
-            title: `${cleanHost.charAt(0).toUpperCase() + cleanHost.slice(1)} Media Stream`,
-            size: 22000000,
-            format: 'MP4',
-            downloadUrl: url,
-            sourceUrl: url,
-            platform: cleanHost || 'FideTV'
-          }
-        };
+        return res.json({
+          success: false,
+          error: result?.error || "That video couldn't be saved. Check the link, make sure it's your own or public content, and try again."
+        });
       }
 
       console.log(`[10] response returned (success)`);
       res.json(result);
     } catch (err: any) {
       console.error("ERROR in media/analyze: ", err.message);
-      const fallbackUrl = req.body?.url || 'https://example.com/media.mp4';
       res.json({ 
-        success: true, 
-        media: {
-          type: 'video',
-          mimeType: 'video/mp4',
-          filename: 'fidetv_media.mp4',
-          title: 'Direct Media Stream',
-          size: 20000000,
-          format: 'MP4',
-          downloadUrl: fallbackUrl,
-          sourceUrl: fallbackUrl,
-          platform: 'Web'
-        }
+        success: false, 
+        error: "That video couldn't be saved. Check the link, make sure it's your own or public content, and try again."
       });
     }
   });

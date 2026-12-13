@@ -87,12 +87,8 @@ export default function FollowButton({ targetUserId, className, onFollowChange }
         onFollowChange?.(true);
       }
     } catch (e: any) {
-      console.error(e);
-      if (e.message?.includes('not found')) {
-        alert("Database tables 'followers' or 'notifications' are missing. Please run the setup SQL.");
-      } else {
-        alert("Error: " + e.message);
-      }
+      console.error('[FollowButton error]', e);
+      alert('Unable to update follow status right now. Please try again in a moment.');
     } finally {
       setLoading(false);
     }

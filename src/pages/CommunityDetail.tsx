@@ -497,7 +497,8 @@ export default function CommunityDetail() {
     if (!error) {
       setPosts(prev => prev.filter(p => (p as any).id !== postId));
     } else {
-      alert('Error deleting post');
+      console.error('Error deleting post:', error);
+      alert('Unable to delete post right now. Please try again in a moment.');
     }
   };
 

@@ -1344,8 +1344,8 @@ At **FideTV Media**, our commitment is to provide transparent, continuous insigh
     };
   }
 
-  public getSitemapEntries(limit = 60): Array<Pick<AutoBlogPost, 'id' | 'slug' | 'title' | 'image_url' | 'created_at' | 'updated_at'>> {
-    return this.posts.slice(0, Math.min(Math.max(1, limit), 60)).map(p => ({
+  public getSitemapEntries(limit = 2000): Array<Pick<AutoBlogPost, 'id' | 'slug' | 'title' | 'image_url' | 'created_at' | 'updated_at'>> {
+    return this.posts.slice(0, Math.min(Math.max(1, limit), 2000)).map(p => ({
       id: p.id,
       slug: p.slug,
       title: p.title,

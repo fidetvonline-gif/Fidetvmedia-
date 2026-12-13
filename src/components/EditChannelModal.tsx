@@ -3,6 +3,7 @@ import { parseResponseJson } from '@/lib/api';
 import { X, Upload, Check, AlertCircle } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
+import { getFriendlyErrorMessage } from '@/lib/friendlyError';
 
 interface EditChannelModalProps {
   channel: any;
@@ -85,8 +86,7 @@ export const EditChannelModal: React.FC<EditChannelModalProps> = ({
       onSave(result.data);
       onClose();
     } catch (err: any) {
-      console.error('Error saving channel:', err);
-      setError(err.message || 'Failed to save channel');
+      setError(getFriendlyErrorMessage(err, 'channels', 'EditChannelModal'));
     } finally {
       setLoading(false);
     }

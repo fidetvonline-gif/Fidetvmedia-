@@ -229,7 +229,7 @@ export default function HighPerformancePlayer({
       video.addEventListener('error', (e) => {
         const err = (e.target as HTMLVideoElement).error;
         if (err && err.code !== 1) {
-          setError(`Native Signal Error: ${err.message || 'unknown'}`);
+          setError('This stream format is temporarily unavailable on your browser. Tap reconnect or choose another station.');
           onError?.(e);
         }
       });
@@ -244,7 +244,7 @@ export default function HighPerformancePlayer({
       video.addEventListener('error', (e) => {
         const err = (e.target as HTMLVideoElement).error;
         if (err && err.code !== 1) {
-          setError('Failed to play direct source');
+          setError('This stream is temporarily unavailable. Tap reconnect or choose another station.');
           onError?.(e);
         }
       });

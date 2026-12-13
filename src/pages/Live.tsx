@@ -12,6 +12,7 @@ import { mergeChannels } from '@/lib/channelUtils';
 import OptimizedImage from '@/components/OptimizedImage';
 import UniversalPlayer from '@/components/streaming/UniversalPlayer';
 import { preloadManager } from '../lib/preloadManager';
+import { SectionErrorBoundary } from '@/components/SectionErrorBoundary';
 
 const formatChannelUrl = (url: string) => {
   if (!url) return '';
@@ -499,7 +500,8 @@ export default function Live() {
       {/* Channel Catalog */}
       <section className="py-12 md:py-[72px]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col gap-10">
-          <div className="flex flex-col gap-4">
+          <SectionErrorBoundary sectionName="Live Channel Directory">
+            <div className="flex flex-col gap-4">
             <div className="relative">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9AA3AF] pointer-events-none" />
               <input
@@ -668,6 +670,7 @@ export default function Live() {
               );
             })
           )}
+          </SectionErrorBoundary>
         </div>
       </section>
 
@@ -682,9 +685,11 @@ export default function Live() {
               Active Room
             </span>
           </div>
-          <div className="h-[540px] w-full bg-[#12161D] border border-[#1E242E] rounded-[8px] overflow-hidden">
-            <LiveChat eventId={`ch_${activeChannelId}`} />
-          </div>
+          <SectionErrorBoundary sectionName="Live Discussion">
+            <div className="h-[540px] w-full bg-[#12161D] border border-[#1E242E] rounded-[8px] overflow-hidden">
+              <LiveChat eventId={`ch_${activeChannelId}`} />
+            </div>
+          </SectionErrorBoundary>
         </div>
       </section>
 

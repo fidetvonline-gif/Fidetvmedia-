@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useNavigate, Link } from 'react-router-dom';
 import { Mail, Lock, ArrowRight, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { getFriendlyErrorMessage } from '@/lib/friendlyError';
 
 export default function Auth() {
   const [isLogin, setIsLogin] = useState(true);
@@ -67,7 +68,7 @@ export default function Auth() {
         setSuccess(true);
       }
     } catch (err: any) {
-      setError(err.message);
+      setError(getFriendlyErrorMessage(err, 'auth', 'Auth'));
     } finally {
       setLoading(false);
     }

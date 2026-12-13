@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { parseResponseJson } from '@/lib/api';
+import { getFriendlyErrorMessage } from '@/lib/friendlyError';
 
 export interface SearchResult {
   id: string;
@@ -35,7 +36,7 @@ export function useDownloaderSearch() {
       const data = await parseResponseJson(response);
       setResults(data.results || []);
     } catch (err: any) {
-      setError(err.message);
+      setError(getFriendlyErrorMessage(err, 'downloader', 'useDownloaderSearch'));
     } finally {
       setLoading(false);
     }

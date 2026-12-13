@@ -4,6 +4,7 @@ import { Search, Play, Filter, Globe, Tv, AlertTriangle, Monitor, X, ChevronRigh
 import { motion, AnimatePresence } from 'motion/react';
 import HlsPlayer from './streaming/HlsPlayer';
 import { cn } from '@/lib/utils';
+import { getFriendlyErrorMessage } from '@/lib/friendlyError';
 
 interface Channel {
   id: string;
@@ -31,7 +32,7 @@ export const ChannelExplorer: React.FC = () => {
         if (!response.ok) throw new Error(data.error || 'Failed to load channel feed');
         setChannels(data.channels || []);
       } catch (err: any) {
-        setError(err.message);
+        setError(getFriendlyErrorMessage(err, 'channels', 'ChannelExplorer'));
       } finally {
         setLoading(false);
       }
@@ -65,14 +66,14 @@ export const ChannelExplorer: React.FC = () => {
   if (error) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] p-8 text-center bg-red-500/5 border border-red-500/20 rounded-3xl">
-        <AlertTriangle className="w-12 h-12 text-red-500 mb-4" />
-        <h3 className="text-xl font-bold text-white mb-2 uppercase italic">Stream Disruption</h3>
-        <p className="text-zinc-400 max-w-md mx-auto mb-6">{error}</p>
+        <AlertTriangle className="w-10 h-10 text-[#E10600] mb-3" />
+        <h3 className="text-[18px] font-display font-semibold text-[#F5F7FA] mb-1.5">Channels Unavailable</h3>
+        <p className="text-[#9AA3AF] text-[14px] max-w-md mx-auto mb-5">{error}</p>
         <button 
           onClick={() => window.location.reload()}
-          className="px-8 py-3 bg-red-500 text-white rounded-full font-bold hover:scale-105 transition-transform"
+          className="min-h-[44px] px-6 bg-[#F5F7FA] hover:bg-white text-[#0B0E13] rounded-[6px] text-[14px] font-semibold transition-colors"
         >
-          Attempt Re-Sync
+          Retry
         </button>
       </div>
     );

@@ -107,7 +107,7 @@ export default function Advertise() {
       <section className="py-12 md:py-[72px] border-b border-[#1E242E]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-6">
           <p className="text-[11px] font-medium uppercase tracking-wider text-[#9AA3AF]">
-            FideTV Commercial Desk · Akwa Ibom, Nigeria
+            FideTV Commercial Desk · Enterprise &amp; Broadcast Advertising
           </p>
           <h1 className="text-[40px] md:text-[56px] font-display font-bold text-[#F5F7FA] leading-[1.15] max-w-3xl">
             Advertise across FideTV Live and News

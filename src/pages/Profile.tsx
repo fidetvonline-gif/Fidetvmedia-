@@ -14,6 +14,7 @@ import PostCard from '@/components/PostCard';
 import FollowButton from '@/components/FollowButton';
 import { Post, Profile as ProfileType, Booking } from '@/types';
 import { format } from 'date-fns';
+import { getFriendlyErrorMessage } from '@/lib/friendlyError';
 
 export default function Profile() {
   const { username: urlUsername } = useParams();
@@ -217,7 +218,7 @@ export default function Profile() {
       setProfile(prev => prev ? { ...prev, avatar_url: publicUrl } : null);
       alert('Avatar updated successfully!');
     } catch (error: any) {
-      alert(error.message);
+      alert(getFriendlyErrorMessage(error, 'profile', 'UploadAvatar'));
     } finally {
       setUploading(false);
     }
@@ -342,7 +343,7 @@ export default function Profile() {
       // Refresh posts
       await fetchUserPosts(profile?.id || user.id);
     } else {
-      alert(error.message || 'Error creating post');
+      alert(getFriendlyErrorMessage(error, 'profile', 'CreatePost'));
     }
     setPostUploading(false);
   };
@@ -388,7 +389,7 @@ export default function Profile() {
       if (data) setProfile(data);
       setIsEditing(false);
     } catch (err: any) {
-      alert(err.message || 'Error saving profile');
+      alert(getFriendlyErrorMessage(err, 'profile', 'SaveProfile'));
     } finally {
       setSaving(false);
     }

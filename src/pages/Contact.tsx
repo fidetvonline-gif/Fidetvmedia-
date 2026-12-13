@@ -57,7 +57,7 @@ export default function Contact() {
           <div className="lg:col-span-6 space-y-8">
             <div className="space-y-4">
               <p className="text-[11px] font-medium uppercase tracking-wider text-[#9AA3AF]">
-                Uyo, Akwa Ibom, Nigeria
+                Production &amp; Broadcast Inquiries
               </p>
               <h1 className="text-[40px] md:text-[56px] font-display font-bold text-[#F5F7FA] leading-[1.15]">
                 Contact the Studio

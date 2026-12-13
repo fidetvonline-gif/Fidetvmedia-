@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useNavigate } from 'react-router-dom';
 import { User, Camera, Info, ArrowRight, Check } from 'lucide-react';
+import { getFriendlyErrorMessage } from '@/lib/friendlyError';
 
 export default function Onboarding() {
   const [loading, setLoading] = useState(false);
@@ -86,7 +87,7 @@ export default function Onboarding() {
 
       navigate('/profile');
     } catch (err: any) {
-      setError(err.message);
+      setError(getFriendlyErrorMessage(err, 'onboarding', 'Onboarding'));
     } finally {
       setLoading(false);
     }
@@ -114,7 +115,7 @@ export default function Onboarding() {
 
       setAvatarUrl(publicUrl);
     } catch (err: any) {
-      setError(err.message);
+      setError(getFriendlyErrorMessage(err, 'onboarding', 'OnboardingAvatar'));
     } finally {
       setLoading(false);
     }

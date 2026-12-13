@@ -12,7 +12,7 @@ const FAQ_ITEMS: FAQItem[] = [
   {
     category: 'services',
     question: 'What kinds of web and application development do you deliver?',
-    answer: 'We build custom web platforms, APIs, and cross-platform mobile applications engineered for responsive playback, database reliability, and scalable cloud hosting.'
+    answer: 'We build custom web platforms, APIs, and cross-platform mobile applications engineered for responsive playback, high reliability, and scalable cloud hosting.'
   },
   {
     category: 'services',

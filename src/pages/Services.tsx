@@ -24,6 +24,8 @@ import { supabase } from '@/lib/supabase';
 import { Service } from '@/types';
 import FAQ from '@/components/FAQ';
 import { YouTubeVideoPlayer } from '@/components/YouTubeVideoPlayer';
+import { SectionErrorBoundary } from '@/components/SectionErrorBoundary';
+import { getFriendlyErrorMessage } from '@/lib/friendlyError';
 
 const Player = ReactPlayer as any;
 
@@ -76,7 +78,7 @@ export default function Services() {
   };
 
   const seedServices = async () => {
-    if (!confirm('Import current default services to database?')) return;
+    if (!confirm('Import current default services?')) return;
 
     const defaultServices = [
       {
@@ -155,7 +157,8 @@ export default function Services() {
 
     const { error } = await supabase.from('services').insert(defaultServices);
     if (error) {
-      alert('Error seeding services: ' + error.message);
+      console.error('[Services seed error]', error);
+      alert(getFriendlyErrorMessage(error, 'services', 'SeedServices'));
     } else {
       alert('Services seeded successfully!');
       fetchServices();
@@ -291,7 +294,7 @@ export default function Services() {
       <section className="py-12 md:py-[72px] border-b border-[#1E242E]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-5">
           <p className="text-[11px] font-medium uppercase tracking-wider text-[#9AA3AF]">
-            FideTV Creative Agency · Akwa Ibom, Nigeria
+            FideTV Creative Agency · Production &amp; Digital Studio
           </p>
           <h1 className="text-[40px] md:text-[56px] font-display font-bold text-[#F5F7FA] leading-[1.15] max-w-3xl">
             Production, live broadcasting, and web engineering.
@@ -305,7 +308,8 @@ export default function Services() {
       {/* Service Packages */}
       <section className="py-12 md:py-[72px] border-b border-[#1E242E]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <SectionErrorBoundary sectionName="Production & Engineering Packages">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {loading ? (
               Array(4)
                 .fill(0)
@@ -382,6 +386,7 @@ export default function Services() {
               </div>
             )}
           </div>
+        </SectionErrorBoundary>
         </div>
       </section>
 

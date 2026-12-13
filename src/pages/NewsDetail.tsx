@@ -11,6 +11,7 @@ import { getClientContentImage } from '@/lib/imageValidator';
 import AUTO_BLOGS from '@/data/auto_blogs.json';
 import { safeLocalStorage } from '@/lib/storage';
 import { newsSyncService } from '@/services/newsSyncService';
+import { SectionErrorBoundary } from '@/components/SectionErrorBoundary';
 
 const STATIC_RELEASE_POST: News = {
   id: 'fidetv-release-v2',
@@ -546,104 +547,108 @@ export default function NewsDetail() {
           </article>
 
           {/* Comments */}
-          <section className="space-y-6 pt-8 border-t border-[#1E242E]">
-            <h2 className="text-[20px] font-display font-semibold text-[#F5F7FA] flex items-center gap-2.5">
-              <MessageCircle className="w-5 h-5 text-[#3B82F6]" />
-              <span>Comments ({comments.length})</span>
-            </h2>
+          <SectionErrorBoundary sectionName="Article Comments">
+            <section className="space-y-6 pt-8 border-t border-[#1E242E]">
+              <h2 className="text-[20px] font-display font-semibold text-[#F5F7FA] flex items-center gap-2.5">
+                <MessageCircle className="w-5 h-5 text-[#3B82F6]" />
+                <span>Comments ({comments.length})</span>
+              </h2>
 
-            {user ? (
-              <form onSubmit={handleComment} className="space-y-3">
-                <textarea
-                  value={newComment}
-                  onChange={(e) => setNewComment(e.target.value)}
-                  placeholder="Write a comment..."
-                  rows={3}
-                  className="w-full p-3.5 rounded-[6px] bg-[#12161D] border border-[#1E242E] text-[#F5F7FA] text-sm placeholder-[#9AA3AF] focus:outline-none focus:border-[#3B82F6] resize-none"
-                />
-                <div className="flex justify-end">
-                  <button
-                    type="submit"
-                    disabled={submittingComment || !newComment.trim()}
-                    className="min-h-[44px] px-5 bg-[#F5F7FA] text-[#0B0E13] hover:bg-[#E5E7EB] text-sm font-semibold rounded-[6px] inline-flex items-center gap-2 disabled:opacity-40"
+              {user ? (
+                <form onSubmit={handleComment} className="space-y-3">
+                  <textarea
+                    value={newComment}
+                    onChange={(e) => setNewComment(e.target.value)}
+                    placeholder="Write a comment..."
+                    rows={3}
+                    className="w-full p-3.5 rounded-[6px] bg-[#12161D] border border-[#1E242E] text-[#F5F7FA] text-sm placeholder-[#9AA3AF] focus:outline-none focus:border-[#3B82F6] resize-none"
+                  />
+                  <div className="flex justify-end">
+                    <button
+                      type="submit"
+                      disabled={submittingComment || !newComment.trim()}
+                      className="min-h-[44px] px-5 bg-[#F5F7FA] text-[#0B0E13] hover:bg-[#E5E7EB] text-sm font-semibold rounded-[6px] inline-flex items-center gap-2 disabled:opacity-40"
+                    >
+                      <Send className="w-4 h-4" />
+                      <span>Post Comment</span>
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <div className="p-5 rounded-[8px] bg-[#12161D] border border-[#1E242E] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <p className="text-sm text-[#9AA3AF]">Sign in to join the discussion.</p>
+                  <Link
+                    to="/auth"
+                    className="min-h-[44px] px-5 inline-flex items-center justify-center bg-[#F5F7FA] text-[#0B0E13] text-sm font-semibold rounded-[6px]"
                   >
-                    <Send className="w-4 h-4" />
-                    <span>Post Comment</span>
-                  </button>
+                    Sign In
+                  </Link>
                 </div>
-              </form>
-            ) : (
-              <div className="p-5 rounded-[8px] bg-[#12161D] border border-[#1E242E] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <p className="text-sm text-[#9AA3AF]">Sign in to join the discussion.</p>
-                <Link
-                  to="/auth"
-                  className="min-h-[44px] px-5 inline-flex items-center justify-center bg-[#F5F7FA] text-[#0B0E13] text-sm font-semibold rounded-[6px]"
-                >
-                  Sign In
-                </Link>
-              </div>
-            )}
+              )}
 
-            <div className="space-y-3">
-              {comments.map((comment) => (
-                <div key={comment.id} className="p-4 rounded-[8px] bg-[#12161D] border border-[#1E242E] space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5">
-                      <img
-                        src={comment.profiles?.avatar_url || 'https://api.dicebear.com/7.x/bottts/svg?seed=user'}
-                        className="w-7 h-7 rounded-full border border-[#1E242E]"
-                        alt="User"
-                      />
-                      <span className="text-xs font-semibold text-[#F5F7FA]">
-                        {comment.profiles?.username || 'Reader'}
+              <div className="space-y-3">
+                {comments.map((comment) => (
+                  <div key={comment.id} className="p-4 rounded-[8px] bg-[#12161D] border border-[#1E242E] space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <img
+                          src={comment.profiles?.avatar_url || 'https://api.dicebear.com/7.x/bottts/svg?seed=user'}
+                          className="w-7 h-7 rounded-full border border-[#1E242E]"
+                          alt="User"
+                        />
+                        <span className="text-xs font-semibold text-[#F5F7FA]">
+                          {comment.profiles?.username || 'Reader'}
+                        </span>
+                      </div>
+                      <span className="text-xs text-[#9AA3AF]">
+                        {formatDistanceToNow(new Date(comment.created_at), { addSuffix: true })}
                       </span>
                     </div>
-                    <span className="text-xs text-[#9AA3AF]">
-                      {formatDistanceToNow(new Date(comment.created_at), { addSuffix: true })}
-                    </span>
+                    <p className="text-sm text-[#F5F7FA]/90">{comment.content}</p>
                   </div>
-                  <p className="text-sm text-[#F5F7FA]/90">{comment.content}</p>
-                </div>
-              ))}
-            </div>
-          </section>
+                ))}
+              </div>
+            </section>
+          </SectionErrorBoundary>
         </div>
 
         {/* Related Reports */}
         {relatedNews.length > 0 && (
-          <section className="space-y-6 pt-12 mt-12 border-t border-[#1E242E]">
-            <h2 className="text-[20px] md:text-[28px] font-display font-semibold text-[#F5F7FA]">
-              Related Articles
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {relatedNews.map((rel) => (
-                <Link
-                  key={rel.id}
-                  to={`/news/${rel.slug || rel.id}`}
-                  className="group flex flex-col rounded-[8px] bg-[#12161D] border border-[#1E242E] hover:border-[#3B82F6] overflow-hidden transition-colors duration-150"
-                >
-                  <div className="aspect-video w-full bg-[#171D27] overflow-hidden">
-                    <img
-                      src={getHighQualityImage(rel.image_url, rel.category, rel.title)}
-                      className="w-full h-full object-cover"
-                      alt={rel.title}
-                      onError={(e) => {
-                        e.currentTarget.src = getClientContentImage(rel.title, rel.category);
-                      }}
-                    />
-                  </div>
-                  <div className="p-4 space-y-1.5">
-                    <p className="text-xs text-[#9AA3AF]">
-                      {rel.category || 'Editorial'} · {formatDateTime(rel.created_at)}
-                    </p>
-                    <h3 className="text-[16px] font-display font-semibold text-[#F5F7FA] leading-[1.25] line-clamp-2">
-                      {rel.title}
-                    </h3>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
+          <SectionErrorBoundary sectionName="Related Articles">
+            <section className="space-y-6 pt-12 mt-12 border-t border-[#1E242E]">
+              <h2 className="text-[20px] md:text-[28px] font-display font-semibold text-[#F5F7FA]">
+                Related Articles
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {relatedNews.map((rel) => (
+                  <Link
+                    key={rel.id}
+                    to={`/news/${rel.slug || rel.id}`}
+                    className="group flex flex-col rounded-[8px] bg-[#12161D] border border-[#1E242E] hover:border-[#3B82F6] overflow-hidden transition-colors duration-150"
+                  >
+                    <div className="aspect-video w-full bg-[#171D27] overflow-hidden">
+                      <img
+                        src={getHighQualityImage(rel.image_url, rel.category, rel.title)}
+                        className="w-full h-full object-cover"
+                        alt={rel.title}
+                        onError={(e) => {
+                          e.currentTarget.src = getClientContentImage(rel.title, rel.category);
+                        }}
+                      />
+                    </div>
+                    <div className="p-4 space-y-1.5">
+                      <p className="text-xs text-[#9AA3AF]">
+                        {rel.category || 'Editorial'} · {formatDateTime(rel.created_at)}
+                      </p>
+                      <h3 className="text-[16px] font-display font-semibold text-[#F5F7FA] leading-[1.25] line-clamp-2">
+                        {rel.title}
+                      </h3>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          </SectionErrorBoundary>
         )}
       </div>
     </div>

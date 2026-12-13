@@ -2,9 +2,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import { UniversalStreamService, NormalizedStream } from '../../lib/streaming';
 import HlsPlayer from './HlsPlayer';
 import ReactPlayer from 'react-player';
-import { AlertCircle, RefreshCw, Database, Tv, ExternalLink } from 'lucide-react';
+import { AlertCircle, RefreshCw, Tv } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { YouTubeVideoPlayer } from './../YouTubeVideoPlayer';
+import { getFriendlyErrorMessage } from '@/lib/friendlyError';
 
 const Player = ReactPlayer as any;
 
@@ -109,7 +110,7 @@ const UniversalPlayer: React.FC<UniversalPlayerProps> = ({
       return;
     }
 
-    const msg = typeof e === 'string' ? e : (e?.message || 'Signal acquisition failed. The stream may be temporarily unavailable.');
+    const msg = getFriendlyErrorMessage(e, 'player', 'UniversalPlayer');
     setError(msg);
     setLoading(false);
 
@@ -198,13 +199,19 @@ const UniversalPlayer: React.FC<UniversalPlayerProps> = ({
               Reconnect
             </button>
 
-            <a
-              href="/health"
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 bg-[#171D27] border border-[#1E242E] hover:border-[#3B82F6] text-[#F5F7FA] rounded-[6px] text-[14px] font-medium transition-colors"
-            >
-              <Database className="w-4 h-4 text-[#3B82F6]" />
-              Diagnostics
-            </a>
+            {onError && (
+              <button
+                type="button"
+                onClick={() => {
+                  setError(null);
+                  onError('Switching to another station');
+                }}
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 bg-[#171D27] border border-[#1E242E] hover:border-[#3B82F6] text-[#F5F7FA] rounded-[6px] text-[14px] font-medium transition-colors"
+              >
+                <Tv className="w-4 h-4 text-[#3B82F6]" />
+                Next Channel
+              </button>
+            )}
           </div>
         </div>
       )}

@@ -392,7 +392,7 @@ export default function Home() {
     <div className="bg-[#0B0E13] text-[#F5F7FA]">
       <SEO
         title="FideTV Media – Live TV Channels Nigeria, News & Studio Services"
-        description="Watch 9,528 live TV channels online, breaking Nigerian news, live streaming services in Akwa Ibom, video production, and web design by FideTV Media."
+        description="Watch 9,528 live TV channels online, breaking Nigerian news, live streaming services, video production, and web design by FideTV Media."
         url="/"
         schemaType="home"
       />
@@ -777,7 +777,7 @@ export default function Home() {
                 Verified Credentials & Client Feedback
               </h2>
               <p className="text-sm text-[#9AA3AF]">
-                Licensed operations in Akwa Ibom, Nigeria with documented commercial registration.
+                Licensed operations with documented commercial registration and regulatory certification.
               </p>
             </div>
             <Link

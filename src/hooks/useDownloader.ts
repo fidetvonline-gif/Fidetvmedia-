@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { parseResponseJson } from '@/lib/api';
+import { getFriendlyErrorMessage } from '@/lib/friendlyError';
 
 export interface DownloadLinkResponse {
   status: string;
@@ -29,7 +30,7 @@ export function useDownloader() {
       const data = await parseResponseJson(response);
       return data as DownloadLinkResponse;
     } catch (err: any) {
-      setError(err.message);
+      setError(getFriendlyErrorMessage(err, 'downloader', 'useDownloader'));
       return null;
     } finally {
       setLoading(false);

@@ -9,6 +9,8 @@ import OptimizedImage from '@/components/OptimizedImage';
 import UniversalPlayer from '@/components/streaming/UniversalPlayer';
 import { YouTubeVideoPlayer } from '@/components/YouTubeVideoPlayer';
 import { parseResponseJson } from '@/lib/api';
+import { getFriendlyErrorMessage } from '@/lib/friendlyError';
+import { SectionErrorBoundary } from '@/components/SectionErrorBoundary';
 
 export default function Content() {
   const [filter, setFilter] = useState('all');
@@ -282,7 +284,7 @@ export default function Content() {
                     autoPlay={true}
                     className="w-full h-full"
                     onError={(msg) => {
-                      setLastError(msg);
+                      setLastError(getFriendlyErrorMessage(msg, 'player', 'ContentPlayer'));
                     }}
                   />
                 ) : (
@@ -312,7 +314,7 @@ export default function Content() {
       {/* Playback Fallback Notice */}
       {lastError && (
         <div className="fixed bottom-20 md:bottom-6 right-4 z-[3000] max-w-sm bg-[#12161D] border border-[#1E242E] rounded-[8px] p-4 shadow-2xl space-y-3">
-          <p className="text-xs font-medium text-[#F5F7FA]">Stream fallback triggered</p>
+          <p className="text-xs font-medium text-[#F5F7FA]">Playback Notice</p>
           <p className="text-xs text-[#9AA3AF] break-words">{lastError}</p>
           <div className="flex gap-2">
             {playingVideo?.youtube_id && (

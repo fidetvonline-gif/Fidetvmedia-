@@ -16,6 +16,7 @@ import { cn, getHighQualityImage } from '@/lib/utils';
 import { getClientContentImage } from '@/lib/imageValidator';
 import { useNewsSync } from '@/hooks/useNewsSync';
 import { newsSyncService } from '@/services/newsSyncService';
+import { SectionErrorBoundary } from '@/components/SectionErrorBoundary';
 
 const CORE_CATEGORIES = [
   'All',
@@ -340,7 +341,8 @@ export default function News() {
             </button>
           </div>
         ) : (
-          <div className="space-y-12">
+          <SectionErrorBoundary sectionName="News Dispatches">
+            <div className="space-y-12">
             {/* MAGAZINE LAYOUT MODE */}
             {layoutMode === 'magazine' && (
               <div className="space-y-10">
@@ -535,7 +537,8 @@ export default function News() {
                 </button>
               </div>
             )}
-          </div>
+            </div>
+          </SectionErrorBoundary>
         )}
       </div>
     </div>

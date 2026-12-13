@@ -80,9 +80,14 @@ export async function analyzeDirectUrl(url: string): Promise<MediaMetadata | nul
     }
   }
 
-  // If HTML is returned, this is a webpage, not a direct media stream
-  if (contentType.includes('text/html')) {
-    return null; // Let other adapters try
+  // If HTML, JSON, or HLS playlist is returned, this is not a direct media file
+  if (
+    contentType.includes('text/html') ||
+    contentType.includes('application/json') ||
+    contentType.includes('mpegurl') ||
+    url.toLowerCase().includes('.m3u8')
+  ) {
+    return null;
   }
 
   // Determine filename

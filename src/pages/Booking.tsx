@@ -5,6 +5,7 @@ import * as z from 'zod';
 import { supabase } from '@/lib/supabase';
 import { Calendar, Banknote, CheckCircle2, AlertCircle, ArrowRight } from 'lucide-react';
 import { SEO } from '@/components/SEO';
+import { getFriendlyErrorMessage } from '@/lib/friendlyError';
 
 const bookingSchema = z.object({
   client_name: z.string().min(2, 'Name is required'),
@@ -40,7 +41,7 @@ export default function Booking() {
       setSuccess(true);
       reset();
     } catch (err: any) {
-      setError(err.message);
+      setError(getFriendlyErrorMessage(err, 'form', 'Booking'));
     } finally {
       setLoading(false);
     }

@@ -40,8 +40,9 @@ export const BatchChannelImport = ({ onClose, onImportComplete }) => {
       setImportStatus('completed');
       
       onImportComplete();
-    } catch (err) {
-      alert("Import failed: " + err.message);
+    } catch (err: any) {
+      console.error('Channel import error:', err);
+      alert('Import could not be completed. Please verify the channel list format and try again.');
     } finally {
       setLoading(false);
     }

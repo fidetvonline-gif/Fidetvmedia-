@@ -7,6 +7,7 @@ import {
 import { Link } from 'react-router-dom';
 import { safeLocalStorage } from '@/lib/storage';
 import { SEO } from '@/components/SEO';
+import { getFriendlyErrorMessage } from '@/lib/friendlyError';
 
 export default function Partner() {
   const [user, setUser] = useState<any>(null);
@@ -90,7 +91,7 @@ ${formData.pitch}
         safeLocalStorage.setItem('fidetv_local_proposals', JSON.stringify(localProposals));
         setIsSubmitted(true);
       } catch (lsErr) {
-        setErrorMsg(err.message || 'Something went wrong. Please check your network and try again.');
+        setErrorMsg(getFriendlyErrorMessage(err, 'form', 'PartnerApplication'));
       }
     } finally {
       setIsSubmitting(false);

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { SEO } from '@/components/SEO';
 import { DownloadCloud, Info } from 'lucide-react';
 import SaveMediaSection from '@/components/media/SaveMediaSection';
+import { SectionErrorBoundary } from '@/components/SectionErrorBoundary';
 
 export default function Fidesave() {
   const [prefilledUrlForSave, setPrefilledUrlForSave] = useState('');
@@ -39,7 +40,9 @@ export default function Fidesave() {
           </p>
         </div>
 
-        <SaveMediaSection initialUrl={prefilledUrlForSave} />
+        <SectionErrorBoundary sectionName="FideSave Media">
+          <SaveMediaSection initialUrl={prefilledUrlForSave} />
+        </SectionErrorBoundary>
 
         {/* Access & Features */}
         <div className="bg-[#12161D] border border-[#1E242E] rounded-[8px] p-6 sm:p-8 space-y-6">

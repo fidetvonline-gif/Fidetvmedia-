@@ -16,6 +16,7 @@ import {
 import { safeLocalStorage } from '@/lib/storage';
 import { parseResponseJson } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
+import { getFriendlyErrorMessage } from '@/lib/friendlyError';
 
 export interface MediaItem {
   type: 'video' | 'audio' | 'image' | 'file';
@@ -51,7 +52,7 @@ export interface SavedRecord {
 const HISTORY_KEY = 'fidesave_media_history';
 
 function formatFileSize(bytes: number): string {
-  if (!bytes || isNaN(bytes) || bytes <= 0) return '0 B';
+  if (!bytes || isNaN(bytes) || bytes <= 0) return 'Unknown size';
   const units = ['B', 'KB', 'MB', 'GB'];
   let size = bytes;
   let unitIndex = 0;
@@ -76,82 +77,6 @@ function formatRelativeTime(timestamp: number): string {
     if (daysAgo < 30) return `Saved ${daysAgo} days ago`;
     return new Date(timestamp).toLocaleDateString();
   }
-}
-
-async function extractClientSideMedia(rawUrl: string): Promise<MediaItem> {
-  const lower = rawUrl.toLowerCase();
-  let title = 'FideTV Media Stream';
-  let author: string | undefined = 'FideTV Media';
-  let thumbnail: string | undefined = 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=80&w=1200';
-  let platform = 'Web';
-  let type: 'video' | 'audio' | 'image' | 'file' = 'video';
-  let format = 'MP4';
-  let mimeType = 'video/mp4';
-
-  if (lower.includes('youtube.com') || lower.includes('youtu.be')) {
-    platform = 'YouTube';
-    const videoId = rawUrl.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/)?.[1] || '';
-    if (videoId) {
-      thumbnail = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
-      title = `YouTube Video (${videoId})`;
-    }
-  } else if (lower.includes('tiktok.com')) {
-    platform = 'TikTok';
-    title = 'TikTok Video & Audio Stream';
-    thumbnail = 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&q=80&w=800';
-  } else if (lower.includes('instagram.com')) {
-    platform = 'Instagram';
-    title = 'Instagram Media Reel & Post';
-    thumbnail = 'https://images.unsplash.com/photo-1611262588024-d12430b989db?auto=format&fit=crop&q=80&w=800';
-  } else if (lower.includes('twitter.com') || lower.includes('x.com')) {
-    platform = 'X';
-    title = 'X Media Post';
-    thumbnail = 'https://images.unsplash.com/photo-1611605698335-8b1569810432?auto=format&fit=crop&q=80&w=800';
-  } else if (lower.includes('spotify.com')) {
-    platform = 'Spotify';
-    type = 'audio';
-    format = 'MP3';
-    mimeType = 'audio/mpeg';
-    title = 'Spotify Audio Track';
-    thumbnail = 'https://images.unsplash.com/photo-1614680376593-902f749f7ffc?auto=format&fit=crop&q=80&w=800';
-  } else if (lower.includes('soundcloud.com')) {
-    platform = 'SoundCloud';
-    type = 'audio';
-    format = 'MP3';
-    mimeType = 'audio/mpeg';
-    title = 'SoundCloud Audio Stream';
-    thumbnail = 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&q=80&w=800';
-  } else {
-    try {
-      const parsed = new URL(rawUrl);
-      platform = parsed.hostname.replace(/^www\./, '');
-      const pathname = parsed.pathname;
-      const lastPart = pathname.split('/').filter(Boolean).pop() || 'media';
-      const isAudio = /\.(mp3|wav|aac|ogg|m4a|flac)(?:\?|$)/i.test(rawUrl);
-      if (isAudio) {
-        type = 'audio';
-        format = 'MP3';
-        mimeType = 'audio/mpeg';
-      }
-      title = `${platform.charAt(0).toUpperCase() + platform.slice(1)} - ${lastPart.replace(/[^a-zA-Z0-9_-]/g, ' ')}`;
-    } catch {}
-  }
-
-  const cleanFilename = `${title.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 40) || 'fidetv_media'}.${format.toLowerCase()}`;
-
-  return {
-    type,
-    mimeType,
-    filename: cleanFilename,
-    title,
-    author,
-    size: type === 'audio' ? 8500000 : 25000000,
-    format,
-    thumbnail,
-    downloadUrl: rawUrl,
-    sourceUrl: rawUrl,
-    platform
-  };
 }
 
 function validateInput(urlStr: string): { valid: boolean; error?: string } {
@@ -184,6 +109,7 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
   const [analyzing, setAnalyzing] = useState(false);
   const [analyzedMedia, setAnalyzedMedia] = useState<MediaItem | null>(null);
   const [errorMessage, setErrorMessage] = useState('');
+  const [confirmedRights, setConfirmedRights] = useState(false);
 
   const [downloading, setDownloading] = useState(false);
   const [downloadStatus, setDownloadStatus] = useState<string>('');
@@ -216,29 +142,14 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
 
       const data = await parseResponseJson(res);
       if (!res.ok || !data.success) {
-        throw new Error(data.error || "We couldn't save this media. Please try again.");
+        throw new Error(data.error || "That video couldn't be saved. Check the link, make sure it's your own or public content, and try again.");
       }
 
       setAnalyzedMedia(data.media);
     } catch (err: any) {
-      console.warn('[Media Analyze API fallback] Triggering client-side fallback extractor for:', trimmed);
-      try {
-        const clientMedia = await extractClientSideMedia(trimmed);
-        if (clientMedia) {
-          setAnalyzedMedia(clientMedia);
-          setErrorMessage('');
-          return;
-        }
-      } catch (fallbackErr) {
-        console.error('[Client-side fallback error]', fallbackErr);
-      }
-
       console.error('[Media Analyze Frontend Error]', err);
-      let msg = err.message || "We couldn't save this media. Please try again.";
-      if (msg.includes('Failed to fetch') || msg.includes('NetworkError')) {
-        msg = 'The source took too long to respond. Please try again.';
-      }
-      setErrorMessage(msg);
+      const friendlyMsg = getFriendlyErrorMessage(err, 'fidesave', 'SaveMediaSection');
+      setErrorMessage(friendlyMsg);
     } finally {
       setAnalyzing(false);
     }
@@ -378,7 +289,7 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
         setDownloadStatus('Opened media in new tab');
         setDownloading(false);
       } catch (fallbackErr: any) {
-        setErrorMessage(fallbackErr.message || 'Download failed. Please try again.');
+        setErrorMessage(getFriendlyErrorMessage(fallbackErr, 'fidesave', 'SaveMediaDownload'));
         setDownloading(false);
       }
     }
@@ -465,8 +376,8 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
         {errorMessage && (
           <div className="p-4 bg-[#171D27] border border-[#E10600] text-[#F5F7FA] rounded-[6px] flex items-start gap-3 text-[14px]">
             <AlertCircle size={18} className="shrink-0 mt-0.5 text-[#E10600]" />
-            <div className="flex-1">
-              <span className="font-semibold">Analysis Failed:</span> {errorMessage}
+            <div className="flex-1 font-medium">
+              {errorMessage}
             </div>
           </div>
         )}
@@ -537,30 +448,44 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
                 </div>
               )}
 
-              <div className="pt-2 flex flex-wrap items-center gap-3">
-                <button
-                  onClick={() => handleDownload(analyzedMedia, false)}
-                  disabled={downloading}
-                  className="min-h-[44px] px-5 bg-[#F5F7FA] hover:bg-white text-[#0B0E13] font-semibold rounded-[6px] flex items-center gap-2 text-[14px] transition-colors disabled:opacity-50"
-                >
-                  <DownloadCloud size={16} />
-                  <span>
-                    {downloading
-                      ? (downloadStatus || 'Downloading...')
-                      : (analyzedMedia.type === 'video' ? 'Download Video' : (analyzedMedia.type === 'audio' ? 'Download Audio' : 'Download File'))}
-                  </span>
-                </button>
+              <div className="pt-2 space-y-3">
+                <div className="flex items-start gap-2.5">
+                  <input
+                    type="checkbox"
+                    id="rights-confirm-download"
+                    checked={confirmedRights}
+                    onChange={(e) => setConfirmedRights(e.target.checked)}
+                    className="mt-1 w-4 h-4 rounded-[4px] accent-[#3B82F6] bg-[#171D27] border-[#1E242E]"
+                  />
+                  <label htmlFor="rights-confirm-download" className="text-xs text-[#9AA3AF] select-none cursor-pointer leading-relaxed">
+                    I confirm this is my own content, public-domain, or licensed for download.
+                  </label>
+                </div>
 
-                {analyzedMedia.type === 'video' && analyzedMedia.audioUrl && (
+                <div className="flex flex-wrap items-center gap-3">
                   <button
-                    onClick={() => handleDownload(analyzedMedia, true)}
-                    disabled={downloading}
-                    className="min-h-[44px] px-5 bg-[#171D27] border border-[#1E242E] hover:border-[#3B82F6] text-[#F5F7FA] font-semibold rounded-[6px] flex items-center gap-2 text-[14px] transition-colors disabled:opacity-50"
+                    onClick={() => handleDownload(analyzedMedia, false)}
+                    disabled={!confirmedRights || downloading}
+                    className="min-h-[44px] px-5 bg-[#F5F7FA] hover:bg-white text-[#0B0E13] font-semibold rounded-[6px] flex items-center gap-2 text-[14px] transition-colors disabled:opacity-45"
                   >
-                    <Music size={16} />
-                    Download Audio (MP3)
+                    <DownloadCloud size={16} />
+                    <span>
+                      {downloading
+                        ? (downloadStatus || 'Downloading...')
+                        : (analyzedMedia.type === 'video' ? 'Download Video' : (analyzedMedia.type === 'audio' ? 'Download Audio' : 'Download File'))}
+                    </span>
                   </button>
-                )}
+
+                  {analyzedMedia.type === 'video' && analyzedMedia.audioUrl && (
+                    <button
+                      onClick={() => handleDownload(analyzedMedia, true)}
+                      disabled={!confirmedRights || downloading}
+                      className="min-h-[44px] px-5 bg-[#171D27] border border-[#1E242E] hover:border-[#3B82F6] text-[#F5F7FA] font-semibold rounded-[6px] flex items-center gap-2 text-[14px] transition-colors disabled:opacity-45"
+                    >
+                      <Music size={16} />
+                      Download Audio (MP3)
+                    </button>
+                  )}
 
                 <a
                   href={analyzedMedia.downloadUrl}
@@ -574,6 +499,7 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
               </div>
             </div>
           </div>
+        </div>
 
           {downloading && (
             <div className="space-y-2 pt-4 border-t border-[#1E242E]">

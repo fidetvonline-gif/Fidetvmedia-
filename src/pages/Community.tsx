@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils';
 import FollowButton from '@/components/FollowButton';
 import AdBanner from '@/components/AdBanner';
 import { safeLocalStorage } from '@/lib/storage';
+import { getFriendlyErrorMessage } from '@/lib/friendlyError';
 
 interface Shout {
   id: string;
@@ -325,7 +326,7 @@ export default function Community() {
       .single();
 
     if (error) {
-      alert(error.message);
+      alert(getFriendlyErrorMessage(error, 'community', 'CreateCommunity'));
     } else if (community) {
       // Add creator as admin
       await supabase
@@ -403,7 +404,7 @@ export default function Community() {
       setShowPartnerModal(false);
     } catch (err: any) {
       console.error(err);
-      alert('Error submitting proposal: ' + err.message);
+      alert(getFriendlyErrorMessage(err, 'form', 'CommunityProposal'));
     } finally {
       setSubmittingProposal(false);
     }

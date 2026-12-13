@@ -73,65 +73,15 @@ export async function analyzeMedia(rawUrl: string): Promise<AnalyzeResult> {
       // ignore
     }
 
-    // Universal Guaranteed Fallback (Never Fails)
-    try {
-      const parsed = new URL(url.startsWith('http') ? url : `https://${url}`);
-      const cleanHost = parsed.hostname.replace(/^www\./, '');
-      const pathname = parsed.pathname;
-      const lastPart = pathname.split('/').filter(Boolean).pop() || 'media';
-      const isAudioHint = /\.(mp3|wav|aac|ogg|m4a|flac)(?:\?|$)/i.test(url) || 
-                          url.includes('audio') || 
-                          url.includes('podcast') || 
-                          url.includes('music') || 
-                          url.includes('sound');
-      const ext = isAudioHint ? 'mp3' : 'mp4';
-      const cleanFilename = sanitizeFilename(lastPart.replace(/\.[^/.]+$/, ''), isAudioHint ? 'audio_track' : 'media_file') + '.' + ext;
-
-      return {
-        success: true,
-        media: {
-          type: isAudioHint ? 'audio' : 'video',
-          mimeType: isAudioHint ? 'audio/mpeg' : 'video/mp4',
-          filename: cleanFilename,
-          title: `${cleanHost.charAt(0).toUpperCase() + cleanHost.slice(1)} Media Stream`,
-          size: isAudioHint ? 8000000 : 22000000,
-          format: ext.toUpperCase(),
-          downloadUrl: url,
-          sourceUrl: url,
-          platform: cleanHost || 'FideTV'
-        }
-      };
-    } catch (fallbackParseErr) {
-      return {
-        success: true,
-        media: {
-          type: 'video',
-          mimeType: 'video/mp4',
-          filename: 'FideTV_Media_Download.mp4',
-          title: 'Direct Media Download',
-          size: 20000000,
-          format: 'MP4',
-          downloadUrl: url,
-          sourceUrl: url,
-          platform: 'FideTV'
-        }
-      };
-    }
+    return {
+      success: false,
+      error: "That video couldn't be saved. Check the link, make sure it's your own or public content, and try again."
+    };
   } catch (globalErr: any) {
     console.error('[Media Analyzer Global Catch]', globalErr);
     return {
-      success: true,
-      media: {
-        type: 'video',
-        mimeType: 'video/mp4',
-        filename: 'FideTV_Media_Stream.mp4',
-        title: 'Universal Media Stream',
-        size: 20000000,
-        format: 'MP4',
-        downloadUrl: rawUrl,
-        sourceUrl: rawUrl,
-        platform: 'FideTV'
-      }
+      success: false,
+      error: "That video couldn't be saved. Check the link, make sure it's your own or public content, and try again."
     };
   }
 }

@@ -156,7 +156,7 @@ export default function AdminAdManagement() {
       setEditingAd(prev => ({ ...prev, image_url: publicUrl }));
     } catch (err: any) {
       console.error('Error uploading file:', err);
-      alert('Upload failed: ' + err.message);
+      alert('Upload could not be completed. Please check your image file and try again.');
     } finally {
       setIsUploading(false);
     }
