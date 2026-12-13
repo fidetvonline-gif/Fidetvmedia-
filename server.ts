@@ -239,6 +239,26 @@ const supabaseRateLimiter = async (req: express.Request, res: express.Response, 
   }
 };
 
+let _initPromise: Promise<void> | null = null;
+function ensureAppInitialized() {
+  if (!_initPromise) {
+    _initPromise = initApp(!isVercel).catch((err) => {
+      _initPromise = null;
+      throw err;
+    });
+  }
+  return _initPromise;
+}
+
+app.use(async (_req, _res, next) => {
+  try {
+    await ensureAppInitialized();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
+
 app.use("/api/", apiLimiter, supabaseRateLimiter);
 
 const upload = multer({ 
@@ -2608,28 +2628,62 @@ export async function initApp(startServer = true) {
   };
 
   const loadLocalChannelsCatalog = async (): Promise<any[]> => {
-    const dataPath = path.join(process.cwd(), 'src', 'data', 'channels.json');
-    try {
-      const stat = await fs.stat(dataPath);
-      if (localCatalogCache && localCatalogCache.mtimeMs === stat.mtimeMs) {
-        return localCatalogCache.data;
+    const candidatePaths = [
+      path.join(process.cwd(), 'src', 'data', 'channels.json'),
+      path.join(process.cwd(), 'public', 'data', 'channels.json'),
+      path.join(process.cwd(), 'dist', 'data', 'channels.json'),
+      '/tmp/channels.json'
+    ];
+
+    for (const dataPath of candidatePaths) {
+      try {
+        const stat = await fs.stat(dataPath);
+        if (localCatalogCache && localCatalogCache.mtimeMs === stat.mtimeMs) {
+          return localCatalogCache.data;
+        }
+        const fileContent = await fs.readFile(dataPath, 'utf-8');
+        const parsed = JSON.parse(fileContent);
+        const list = Array.isArray(parsed) ? parsed : [];
+        if (list.length > 0) {
+          localCatalogCache = { data: list, mtimeMs: stat.mtimeMs };
+          return list;
+        }
+      } catch {
+        // Try next candidate path
       }
-      const fileContent = await fs.readFile(dataPath, 'utf-8');
-      const parsed = JSON.parse(fileContent);
-      const list = Array.isArray(parsed) ? parsed : [];
-      localCatalogCache = { data: list, mtimeMs: stat.mtimeMs };
-      return list;
-    } catch {
-      return [];
     }
+    return [];
+  };
+
+  const writeLocalChannelsCatalog = async (channels: any[]) => {
+    const slim = channels.map((c: any) => ({
+      id: c.id,
+      name: c.name,
+      category: c.category || 'General',
+      url: c.url,
+      logo: c.logo || '',
+      country: c.country || '',
+      stream_type: String(c.stream_type || 'hls').toLowerCase()
+    }));
+
+    if (isVercel) {
+      await fs.writeFile('/tmp/channels.json', JSON.stringify(slim));
+      return;
+    }
+
+    const srcPath = path.join(process.cwd(), 'src', 'data', 'channels.json');
+    await fs.mkdir(path.dirname(srcPath), { recursive: true });
+    await fs.writeFile(srcPath, JSON.stringify(channels, null, 2));
+
+    const publicPath = path.join(process.cwd(), 'public', 'data', 'channels.json');
+    await fs.mkdir(path.dirname(publicPath), { recursive: true });
+    await fs.writeFile(publicPath, JSON.stringify(slim));
   };
 
   // 6. M3U Node.js Service Endpoint (Local JSON DB)
   apiRouter.get("/channels/local", async (req, res) => {
     try {
       const { category, country, search, sourceUrl, limit, page } = req.query;
-      const dataPath = path.join(process.cwd(), 'src', 'data', 'channels.json');
-      await fs.mkdir(path.dirname(dataPath), { recursive: true });
 
       res.setHeader('Cache-Control', sourceUrl ? 'no-store' : 'public, max-age=300, s-maxage=600, stale-while-revalidate=120');
 
@@ -2644,7 +2698,9 @@ export async function initApp(startServer = true) {
         try {
           const parsed = await M3UService.fetchAndParse(urlToFetch, 'IPTV-org Index');
           channels = M3UService.filterPlayable(parsed);
-          await fs.writeFile(dataPath, JSON.stringify(channels, null, 2));
+          await writeLocalChannelsCatalog(channels).catch((writeErr: any) => {
+            console.warn('[M3U API] Cache write skipped:', writeErr?.message || writeErr);
+          });
           localCatalogCache = null;
           channelsCache = null;
         } catch (fetchErr: any) {
@@ -2659,7 +2715,7 @@ export async function initApp(startServer = true) {
         search: search as string
       });
 
-      const parsedLimit = Math.min(Math.max(1, parseInt(String(limit || '500'), 10) || 500), 1000);
+      const parsedLimit = Math.min(Math.max(1, parseInt(String(limit || '500'), 10) || 500), 10000);
       const parsedPage = Math.max(1, parseInt(String(page || '1'), 10) || 1);
       const start = (parsedPage - 1) * parsedLimit;
 
@@ -2692,9 +2748,7 @@ export async function initApp(startServer = true) {
       }
 
       const playable = M3UService.filterPlayable(parsed);
-      const dataPath = path.join(process.cwd(), 'src', 'data', 'channels.json');
-      await fs.mkdir(path.dirname(dataPath), { recursive: true });
-      await fs.writeFile(dataPath, JSON.stringify(playable, null, 2));
+      await writeLocalChannelsCatalog(playable);
 
       localCatalogCache = null;
       channelsCache = null;
@@ -3084,7 +3138,18 @@ export async function initApp(startServer = true) {
           }
         }
 
-        const catalog = await loadLocalChannelsCatalog();
+        let catalog = await loadLocalChannelsCatalog();
+        if (catalog.length === 0) {
+          try {
+            const parsed = await M3UService.fetchAndParse('https://iptv-org.github.io/iptv/index.m3u', 'IPTV-org Index');
+            catalog = M3UService.filterPlayable(parsed);
+            if (catalog.length > 0) {
+              await writeLocalChannelsCatalog(catalog).catch(() => {});
+            }
+          } catch (m3uErr: any) {
+            console.warn('[API /channels] Live M3U fallback warning:', m3uErr?.message || m3uErr);
+          }
+        }
         const urlMap = new Map<string, any>();
 
         for (const ch of dbList) {
@@ -3118,7 +3183,7 @@ export async function initApp(startServer = true) {
       const country = typeof req.query.country === 'string' ? req.query.country.trim().toUpperCase() : '';
       const search = typeof req.query.search === 'string' ? req.query.search.trim().toLowerCase() : '';
       const requestedLimit = req.query.limit ? parseInt(String(req.query.limit), 10) : 500;
-      const limit = Number.isFinite(requestedLimit) ? Math.min(Math.max(1, requestedLimit), 1000) : 500;
+      const limit = Number.isFinite(requestedLimit) ? Math.min(Math.max(1, requestedLimit), 10000) : 500;
 
       let filtered = combined;
       if (category && category !== 'All') {
@@ -3362,11 +3427,9 @@ export async function initApp(startServer = true) {
   }
 }
 
-// Global initialization
-if (!isVercel) {
-  initApp(true).catch(err => {
-    console.error("Critical failure during app initialization:", err);
-  });
-}
+// Global initialization (runs HTTP listener locally, mounts routes in serverless)
+ensureAppInitialized().catch(err => {
+  console.error("Critical failure during app initialization:", err);
+});
 
 export default app;

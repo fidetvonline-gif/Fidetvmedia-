@@ -53,56 +53,57 @@ export default function Live() {
           setIsAdmin(true);
         }
 
-        const cacheKey = 'fidetv_channels_cache_v4';
-        const cacheTimeKey = 'fidetv_channels_time_v4';
         localStorage.removeItem('fidetv_channels_cache_v3');
         localStorage.removeItem('fidetv_channels_time_v3');
-        const cachedTime = localStorage.getItem(cacheTimeKey);
-        const cachedData = localStorage.getItem(cacheKey);
+        localStorage.removeItem('fidetv_channels_cache_v4');
+        localStorage.removeItem('fidetv_channels_time_v4');
 
         let channelsToUse: any[] = [];
-        if (cachedData && cachedTime && (Date.now() - Number(cachedTime) < 10 * 60 * 1000)) {
-          try {
-            channelsToUse = JSON.parse(cachedData);
-          } catch {}
+
+        try {
+          const apiRes = await fetch('/api/channels?limit=10000');
+          if (apiRes.ok) {
+            const apiData = await parseResponseJson(apiRes);
+            const list = Array.isArray(apiData) ? apiData : (apiData?.channels || apiData?.data || []);
+            if (Array.isArray(list) && list.length > DEFAULT_CHANNELS.length) {
+              channelsToUse = list;
+            }
+          }
+        } catch (e) {
+          console.warn('[Live] /api/channels fetch warning:', e);
         }
 
-        if (channelsToUse.length === 0) {
+        if (channelsToUse.length <= DEFAULT_CHANNELS.length) {
           try {
-            const apiRes = await fetch('/api/channels?limit=500');
-            if (apiRes.ok) {
-              const apiData = await parseResponseJson(apiRes);
-              const list = Array.isArray(apiData) ? apiData : (apiData?.channels || apiData?.data || []);
-              if (Array.isArray(list) && list.length > 0) {
-                channelsToUse = list.slice(0, 500);
+            const staticRes = await fetch('/data/channels.json');
+            if (staticRes.ok) {
+              const staticData = await parseResponseJson(staticRes);
+              const list = Array.isArray(staticData) ? staticData : (staticData?.channels || []);
+              if (Array.isArray(list) && list.length > channelsToUse.length) {
+                channelsToUse = list;
               }
             }
           } catch (e) {
-            console.warn('[Live] /api/channels fetch warning:', e);
+            console.warn('[Live] /data/channels.json fallback warning:', e);
           }
+        }
 
-          if (channelsToUse.length === 0) {
-            try {
-              const localRes = await fetch('/api/channels/local?limit=500');
-              if (localRes.ok) {
-                const localData = await parseResponseJson(localRes);
-                if (Array.isArray(localData?.channels) && localData.channels.length > 0) {
-                  channelsToUse = localData.channels.slice(0, 500);
-                }
-              }
-            } catch (e) {
-              console.warn('[Live] /api/channels/local fallback warning:', e);
-            }
-          }
-
-          if (!channelsToUse || channelsToUse.length === 0) {
-            channelsToUse = DEFAULT_CHANNELS;
-          }
-
+        if (channelsToUse.length <= DEFAULT_CHANNELS.length) {
           try {
-            localStorage.setItem(cacheKey, JSON.stringify(channelsToUse));
-            localStorage.setItem(cacheTimeKey, String(Date.now()));
-          } catch {}
+            const localRes = await fetch('/api/channels/local?limit=10000');
+            if (localRes.ok) {
+              const localData = await parseResponseJson(localRes);
+              if (Array.isArray(localData?.channels) && localData.channels.length > channelsToUse.length) {
+                channelsToUse = localData.channels;
+              }
+            }
+          } catch (e) {
+            console.warn('[Live] /api/channels/local fallback warning:', e);
+          }
+        }
+
+        if (!channelsToUse || channelsToUse.length === 0) {
+          channelsToUse = DEFAULT_CHANNELS;
         }
 
         setDbChannels(channelsToUse);

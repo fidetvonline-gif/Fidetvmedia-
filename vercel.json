@@ -4,7 +4,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/*.ts": {
-      "includeFiles": "{data,public}/auto_blogs.json"
+      "includeFiles": "{data/auto_blogs.json,public/auto_blogs.json,public/data/channels.json}"
     }
   },
   "rewrites": [
@@ -13,6 +13,8 @@
     { "source": "/icon.svg", "destination": "/icon.svg" },
     { "source": "/feed", "destination": "/api/feed" },
     { "source": "/rss.xml", "destination": "/api/feed?format=rss" },
+    { "source": "/api/channels", "destination": "/api/channels" },
+    { "source": "/api/channels/local", "destination": "/api/channels?local=1" },
     {
       "source": "/news/(.*)",
       "has": [
@@ -89,6 +91,12 @@
     },
     {
       "source": "/api/channels/local",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=600, stale-while-revalidate=120" }
+      ]
+    },
+    {
+      "source": "/data/channels.json",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=600, stale-while-revalidate=120" }
       ]

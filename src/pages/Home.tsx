@@ -125,24 +125,44 @@ export default function Home() {
   const fetchTvChannels = async () => {
     try {
       setLoadingChannels(true);
-      const res = await fetch('/api/channels?limit=24');
-      if (res.ok) {
-        const payload = await parseResponseJson(res);
-        const list = Array.isArray(payload) ? payload : (payload?.channels || []);
-        if (Array.isArray(list) && list.length > 0) {
-          const mappedChannels = list.map((ch: any) => ({
-            id: ch.id,
-            name: ch.name,
-            category: ch.category || 'General',
-            thumbnail: ch.thumbnail || ch.logo || '',
-            url: ch.url,
-            icon: Tv,
-            description: ch.description || 'Watch live broadcast stream.',
-            isLive: ch.is_active ?? true
-          }));
-          setChannels(mappedChannels);
-          return;
+      let list: any[] = [];
+      try {
+        const res = await fetch('/api/channels?limit=24');
+        if (res.ok) {
+          const payload = await parseResponseJson(res);
+          const candidate = Array.isArray(payload) ? payload : (payload?.channels || []);
+          if (Array.isArray(candidate) && candidate.length > 0) {
+            list = candidate;
+          }
         }
+      } catch {}
+
+      if (list.length === 0) {
+        try {
+          const staticRes = await fetch('/data/channels.json');
+          if (staticRes.ok) {
+            const payload = await parseResponseJson(staticRes);
+            const candidate = Array.isArray(payload) ? payload : (payload?.channels || []);
+            if (Array.isArray(candidate) && candidate.length > 0) {
+              list = candidate.slice(0, 24);
+            }
+          }
+        } catch {}
+      }
+
+      if (list.length > 0) {
+        const mappedChannels = list.map((ch: any) => ({
+          id: ch.id,
+          name: ch.name,
+          category: ch.category || 'General',
+          thumbnail: ch.thumbnail || ch.logo || '',
+          url: ch.url,
+          icon: Tv,
+          description: ch.description || 'Watch live broadcast stream.',
+          isLive: ch.is_active ?? true
+        }));
+        setChannels(mappedChannels);
+        return;
       }
       setChannels(DEFAULT_CHANNELS);
     } catch (err) {
