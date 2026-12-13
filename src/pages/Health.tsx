@@ -80,7 +80,7 @@ export default function Health() {
 
         setResults(stats);
       } catch (err: any) {
-        setError(err.message);
+        console.error('[Health] Technical error hidden from user:', err); setError('This service is temporarily unavailable. Please try again later.');
       } finally {
         setLoading(false);
       }
