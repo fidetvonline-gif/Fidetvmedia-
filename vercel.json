@@ -11,7 +11,7 @@
     { "source": "/sitemap.xml", "destination": "/server.js" },
     { "source": "/sitemap-pages.xml", "destination": "/server.js" },
     { "source": "/sitemap-news.xml", "destination": "/api/sitemap-news" },
-    { "source": "/robots.txt", "destination": "/robots.txt" },
+    { "source": "/robots.txt", "destination": "/robots.txt" }, { "source": "/ads.txt", "destination": "/ads.txt" }, { "source": "/manifest.webmanifest", "destination": "/manifest.webmanifest" }, { "source": "/sw.js", "destination": "/sw.js" }, { "source": "/icon-192.svg", "destination": "/icon-192.svg" }, { "source": "/icon-512.svg", "destination": "/icon-512.svg" }, { "source": "/icon-maskable.svg", "destination": "/icon-maskable.svg" },
     { "source": "/icon.svg", "destination": "/icon.svg" },
     { "source": "/og-share.jpg", "destination": "/og-share.jpg" },
     { "source": "/feed", "destination": "/api/feed" },
