@@ -1,0 +1,1 @@
+export async function onRequest(){const r=await fetch('https://fidetv-test-api.fidetvonline.workers.dev/feed');return new Response(r.body,{status:r.status,headers:{'content-type':'application/rss+xml; charset=utf-8','cache-control':'public, max-age=300, s-maxage=300'}});}
