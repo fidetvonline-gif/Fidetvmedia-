@@ -12,9 +12,8 @@ const NEWS_SOURCES = [
   { name: 'Entertainment & Arts Wire', url: 'https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml', category: 'Entertainment' },
   { name: 'Media Tech Disruptions', url: 'https://techcrunch.com/feed/', category: 'Technology' }
 ];
-function tag(xml: string, name: string) { const m = xml.match(new RegExp('<' + name + '[^>]*>([\\s\\S]*?)</' + name + '>', 'i')); return m ? m[1].replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1').trim() : ''; }
-function clean(s: string) { return (s || '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim(); }
-Deno.serve(async (_req) => {
+function tag(xml: string, name: string) { const m = xml.match(new RegExp('<' + name + '[^>]*>([\s\S]*?)</' + name + '>', 'i')); return m ? m[1].split('<![CDATA[').join('').split(']]>').join('').trim() : ''; } function clean(s: string) { return (s || '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim(); }
+function clean(s: string) { return (s || '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); } Deno.serve(async (_req) => {
   const items: any[] = [];
   for (const source of NEWS_SOURCES) {
     try {
@@ -30,9 +29,9 @@ Deno.serve(async (_req) => {
         const img = block.match(/<media:content[^>]*url="([^"]+)"/i) || block.match(/<enclosure[^>]*url="([^"]+)"/i);
         items.push({ url, source_name: source.name, title: clean(tag(block, 'title')).slice(0, 300), description, content, category: clean(tag(block, 'category')) || source.category, image_url: img ? img[1] : '', status: 'pending' });
       }
-    } } catch (e) { console.error('Error fetching ' + source.name, e); } }
+    } } catch (e) { console.error('Error fetching ' + source.name, e); }
   }
-  const { error } = await supabase.from('news_queue').upsert(items, { onConflict: 'url', ignoreDuplicates: true });
+  } const { error } = await supabase.from('news_queue').upsert(items, { onConflict: 'url', ignoreDuplicates: true });
   if (error) return new Response(JSON.stringify({ success: false, error }), { status: 500 });
   return new Response(JSON.stringify({ success: true, added: items.length }), { status: 200 });
 });
