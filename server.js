@@ -4950,7 +4950,7 @@ async function initApp(startServer = true) {
         return res.status(403).json({ error: "Unauthorized access: " + (authError?.message || "Invalid session.") });
       }
       console.log("[Admin API] Requester validated as:", user.email);
-      if (user.email !== "fidetvonline@gmail.com") {
+      if (!['fidetvonline@gmail.com', 'fidelissibe@gmail.com'].includes(user.email)) {
         console.error("[Admin API] Forbidden: Non-admin attempt by", user.email);
         return res.status(403).json({ error: "Access denied: Administrative privileges required." });
       }
