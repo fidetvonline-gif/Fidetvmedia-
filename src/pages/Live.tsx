@@ -217,7 +217,7 @@ export default function Live() {
   }, [filteredChannelsByCategory]);
 
   const activeChannel = useMemo(
-    () => allChannels.find((c) => c.id === activeChannelId) || allChannels[0],
+    () => allChannels.find((c) => c.id === activeChannelId) || allChannels.find((c) => String(c.name || '').toLowerCase().includes('bride tv')) || allChannels.find((c) => c.country === 'NG') || allChannels[0],
     [allChannels, activeChannelId]
   );
 
