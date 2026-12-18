@@ -1,0 +1,34 @@
+// Shared full-text extraction: JSON-LD articleBody, og:description, article/main paragraphs.
+function decode(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&nbsp;/g,' ');}
+function clean(s){return decode(s).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();}
+export async function extractFull(url,rss){
+  let best=rss||'';
+  try{
+    const r=await fetch(url,{headers:{'user-agent':'Mozilla/5.0 FideTVBot/1.0',accept:'text/html'},signal:AbortSignal.timeout(8000)});
+    if(!r.ok)return best.slice(0,20000);
+    const html=(await r.text()).slice(0,1500000),texts=[];
+    const ld=html.match(/"articleBody"\s*:\s*"((?:\\.|[^"\\])*)"/);
+    if(ld){try{texts.push(JSON.parse('"'+ld[1]+'"'));}catch(e){texts.push(ld[1]);}}
+    const og=html.match(/property="og:description"[^>]*content="([^"]+)"/i)||html.match(/content="([^"]+)"[^>]*property="og:description"/i);
+    if(og)texts.push(og[1]);
+    const paras=[],re=/<p[^>]*>([\s\S]*?)<\/p>/gi;let m;
+    while((m=re.exec(html))&&paras.join(' ').length<20000){const t=clean(m[1]);if(t.length>60)paras.push(t);}
+    if(paras.length)texts.push(paras.join(' '));
+    texts.forEach(function(t){t=clean(t);if(t.length>best.length)best=t;});
+  }catch(e){}
+  return best.slice(0,20000);
+}
+export async function backfillFull(env,url){
+  const limit=Math.min(25,Math.max(1,parseInt(url.searchParams.get('limit')||'25',10)||25));
+  const res=await env.DB.prepare("SELECT id,slug,excerpt,description,content,source_url FROM news WHERE source_url IS NOT NULL AND length(coalesce(content,''))<300 ORDER BY published_at DESC LIMIT ?").bind(limit).all();
+  let updated=0,skipped=0,supa=0;
+  for(const row of res.results||[]){
+    const full=await extractFull(row.source_url,row.content||row.description||row.excerpt||'');
+    if(full.length>=300&&full.length>(row.content||'').length){
+      await env.DB.prepare("UPDATE news SET content=?,excerpt=?,description=?,updated_at=datetime('now') WHERE id=?").bind(full,full.slice(0,280),full.slice(0,600),row.id).run();
+      updated++;
+      try{const pr=await fetch('https://gdjbqqfekgzmylgwaaso.supabase.co/rest/v1/news?slug=eq.'+encodeURIComponent(row.slug),{method:'PATCH',headers:{apikey:'sb_publishable_5wwzjE-XRemLDeU4XCxVKw_2F7yyhgr','content-type':'application/json',prefer:'return=minimal'},body:JSON.stringify({content:full,excerpt:full.slice(0,280),description:full.slice(0,600)})});if(pr.ok)supa++;}catch(e){}
+    }else skipped++;
+  }
+  return{ok:true,checked:(res.results||[]).length,updated:updated,supabase_updated:supa,skipped:skipped};
+}
