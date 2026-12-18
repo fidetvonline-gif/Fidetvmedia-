@@ -1,6 +1,6 @@
 // fidetv-test-api (TEST) - news API + autoblog cron + RSS feed
 // Limits: max 60 inserts/run, 12 items/source, 10s/source timeout, HTTP sync cooldown 10 min, logs pruned 30 days/latest 200.
-import {extractFull,backfillFull} from './extract.js';const SITE='https://fidetv-test.pages.dev';
+import {extractFull,backfillFull} from './extract.js';const SITE='https://fidetv.online';
 const MAX_PER_RUN=60;
 const SOURCES=[
 {name:'Channels TV',url:'https://www.channelstv.com/feed/',category:'National News',region:'Nigeria'},
