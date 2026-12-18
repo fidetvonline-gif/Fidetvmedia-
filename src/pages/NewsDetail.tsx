@@ -294,7 +294,7 @@ export default function NewsDetail() {
       const res = await fetch(`${import.meta.env.VITE_NEWS_API_BASE || ''}/api/news/posts?limit=4`);
       if (res.ok) {
         const payload = await res.json();
-        const posts = Array.isArray(payload?.posts) ? payload.posts : [];
+        const posts = Array.isArray(payload) ? payload : Array.isArray(payload?.posts) ? payload.posts : [];
         const filtered = posts.filter((p: any) => p.id !== currentId).slice(0, 3);
         if (filtered.length > 0) {
           setRelatedNews(filtered);
