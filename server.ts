@@ -1583,7 +1583,7 @@ export async function initApp(startServer = true) {
       if (!adminClient) throw new Error("Supabase Admin not configured");
 
       const { data: { user }, error: authError } = await adminClient.auth.getUser(token);
-      if (authError || !user || user.email !== "fidetvonline@gmail.com") {
+      if (authError || !user || !['fidetvonline@gmail.com', 'fidelissibe@gmail.com'].includes(user.email)) {
         return res.status(403).json({ error: "Forbidden: Admin access required." });
       }
 
@@ -1669,7 +1669,7 @@ export async function initApp(startServer = true) {
       }
 
       console.log("[Admin API] Requester validated as:", user.email);
-      if (user.email !== "fidetvonline@gmail.com") {
+      if (!['fidetvonline@gmail.com', 'fidelissibe@gmail.com'].includes(user.email)) {
         console.error("[Admin API] Forbidden: Non-admin attempt by", user.email);
         return res.status(403).json({ error: "Access denied: Administrative privileges required." });
       }
