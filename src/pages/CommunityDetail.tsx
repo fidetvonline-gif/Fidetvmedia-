@@ -484,8 +484,8 @@ export default function CommunityDetail() {
     fetchMembers();
   };
 
-  const isModerator = memberRole === 'moderator' || memberRole === 'admin' || user?.email === 'fidetvonline@gmail.com';
-  const isAdminCheck = user?.email === 'fidetvonline@gmail.com';
+  const isModerator = memberRole === 'moderator' || memberRole === 'admin' || ['fidetvonline@gmail.com', 'fidelissibe@gmail.com'].includes(user?.email || '');
+  const isAdminCheck = ['fidetvonline@gmail.com', 'fidelissibe@gmail.com'].includes(user?.email || '');
   const hasAccess = !community?.is_private || isMember || isModerator || isAdminCheck;
 
   if (loading && !community) return <div className="max-w-4xl mx-auto py-40 text-center text-gray-500">Loading Hub...</div>;
