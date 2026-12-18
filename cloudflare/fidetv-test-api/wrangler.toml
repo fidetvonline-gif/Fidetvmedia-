@@ -1,0 +1,12 @@
+name = "fidetv-test-api"
+main = "worker.js"
+compatibility_date = "2026-12-18"
+workers_dev = true
+
+[triggers]
+crons = ["*/30 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fidetv-test-db"
+database_id = "9f102689-d31d-44ba-8a19-e838c9ccd6ac"
