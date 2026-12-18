@@ -52,7 +52,7 @@ export default function Live() {
           console.warn('[Live] Auth state check warning:', authError.message);
         }
 
-        if (session?.user?.email === 'fidetvonline@gmail.com') {
+        if (['fidetvonline@gmail.com', 'fidelissibe@gmail.com'].includes(session?.user?.email || '')) {
           console.log('[Live] Administrator session verified.');
           setIsAdmin(true);
         }
