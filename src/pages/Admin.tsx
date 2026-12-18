@@ -862,7 +862,7 @@ export default function Admin() {
   const checkAdmin = async () => {
     const { data: { session } } = await supabase.auth.getSession();
     if (!session?.user) return;
-    if (session.user.email === 'fidetvonline@gmail.com') {
+    if (['fidetvonline@gmail.com', 'fidelissibe@gmail.com'].includes(session.user.email)) {
       setIsAdmin(true);
       return;
     }
@@ -1519,7 +1519,7 @@ ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'active
 
 -- Create dynamic access policy allowing bloggers to manage news
 CREATE POLICY "Admin and Bloggers can manage news" ON public.news FOR ALL USING (
-  (auth.jwt() ->> 'email' = 'fidetvonline@gmail.com') OR 
+  ((auth.jwt() ->> 'email') IN ('fidetvonline@gmail.com', 'fidelissibe@gmail.com')) OR 
   (auth.uid() IN (
     SELECT id FROM public.profiles WHERE role = 'blogger'
   ))
@@ -1538,7 +1538,7 @@ CREATE TABLE IF NOT EXISTS public.ad_units (
 
 ALTER TABLE public.ad_units ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "Ad units viewable by everyone" ON public.ad_units FOR SELECT USING (true);
-CREATE POLICY "Admin manage ad units" ON public.ad_units FOR ALL USING (auth.jwt() ->> 'email' = 'fidetvonline@gmail.com');
+CREATE POLICY "Admin manage ad units" ON public.ad_units FOR ALL USING ((auth.jwt() ->> 'email') IN ('fidetvonline@gmail.com', 'fidelissibe@gmail.com'));
 
 CREATE TABLE IF NOT EXISTS public.site_settings (
   key TEXT PRIMARY KEY,
@@ -1556,7 +1556,7 @@ CREATE POLICY "Admins manage member roles" ON public.community_members FOR UPDAT
     WHERE m.community_id = public.community_members.community_id
     AND m.user_id = auth.uid()
     AND m.role IN ('moderator', 'admin')
-  ) OR (auth.jwt() ->> 'email' = 'fidetvonline@gmail.com')
+  ) OR ((auth.jwt() ->> 'email') IN ('fidetvonline@gmail.com', 'fidelissibe@gmail.com'))
 );
 CREATE POLICY "Admins manage member removal" ON public.community_members FOR DELETE USING (
   EXISTS (
@@ -1564,9 +1564,9 @@ CREATE POLICY "Admins manage member removal" ON public.community_members FOR DEL
     WHERE m.community_id = public.community_members.community_id
     AND m.user_id = auth.uid()
     AND m.role IN ('moderator', 'admin')
-  ) OR (auth.jwt() ->> 'email' = 'fidetvonline@gmail.com')
+  ) OR ((auth.jwt() ->> 'email') IN ('fidetvonline@gmail.com', 'fidelissibe@gmail.com'))
 );
-CREATE POLICY "Admin manage settings" ON public.site_settings FOR ALL USING (auth.jwt() ->> 'email' = 'fidetvonline@gmail.com');
+CREATE POLICY "Admin manage settings" ON public.site_settings FOR ALL USING ((auth.jwt() ->> 'email') IN ('fidetvonline@gmail.com', 'fidelissibe@gmail.com'));
 
 CREATE TABLE IF NOT EXISTS public.news_likes (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
