@@ -12,7 +12,7 @@ export async function extractFull(url,rss){
     const og=html.match(/property="og:description"[^>]*content="([^"]+)"/i)||html.match(/content="([^"]+)"[^>]*property="og:description"/i);
     if(og)texts.push(og[1]);
     const paras=[],re=/<p[^>]*>([\s\S]*?)<\/p>/gi;let m;
-    while((m=re.exec(html))&&paras.join(' ').length<20000){const t=clean(m[1]);if(t.length>60)paras.push(t);}
+    while((m=re.exec(html))&&paras.join(' ').length<20000){const t=clean(m[1]);if(t.length>60&&!/Subscribe:|E-Paper|PunchNG Menu|-->|Detty December/.test(t))paras.push(t);}
     if(paras.length)texts.push(paras.join(' '));
     texts.forEach(function(t){t=clean(t);if(t.length>best.length)best=t;});
   }catch(e){}
@@ -20,14 +20,14 @@ export async function extractFull(url,rss){
 }
 export async function backfillFull(env,url){
   const limit=Math.min(25,Math.max(1,parseInt(url.searchParams.get('limit')||'25',10)||25));const offset=Math.max(0,parseInt(url.searchParams.get('offset')||'0',10)||0);
-  const res=await env.DB.prepare("SELECT id,slug,excerpt,description,content,source_url FROM news WHERE source_url IS NOT NULL AND length(coalesce(content,''))<300 ORDER BY published_at DESC LIMIT ? OFFSET ?").bind(limit,offset).all();
+  const res=await env.DB.prepare("SELECT id,slug,excerpt,description,content,source_url FROM news WHERE source_url IS NOT NULL AND (length(coalesce(content,''))<300 OR excerpt LIKE '%Subscribe:%' OR content LIKE '%PunchNG Menu%') ORDER BY published_at DESC LIMIT ? OFFSET ?").bind(limit,offset).all();
   let updated=0,skipped=0,supa=0;
   for(const row of res.results||[]){
-    const full=await extractFull(row.source_url,row.content||row.description||row.excerpt||'');
-    if(full.length>=300&&full.length>(row.content||'').length){
+    const nav=/Subscribe:|PunchNG Menu/.test(row.content||row.excerpt||'');const full=await extractFull(row.source_url,nav?'':(row.content||row.description||row.excerpt||''));
+    if(full.length>=300&&(nav||full.length>(row.content||'').length)){
       await env.DB.prepare("UPDATE news SET content=?,excerpt=?,description=?,updated_at=datetime('now') WHERE id=?").bind(full,full.slice(0,280),full.slice(0,600),row.id).run();
       updated++;
-      try{const pr=await fetch('https://gdjbqqfekgzmylgwaaso.supabase.co/rest/v1/news?slug=eq.'+encodeURIComponent(row.slug),{method:'PATCH',headers:{apikey:'sb_publishable_5wwzjE-XRemLDeU4XCxVKw_2F7yyhgr','content-type':'application/json',prefer:'return=minimal'},body:JSON.stringify({content:full,excerpt:full.slice(0,280),description:full.slice(0,600)})});if(pr.ok)supa++;}catch(e){}
+      try{const pr=await fetch('https://gdjbqqfekgzmylgwaaso.supabase.co/rest/v1/news?source_url=eq.'+encodeURIComponent(row.source_url),{method:'PATCH',headers:{apikey:'sb_publishable_5wwzjE-XRemLDeU4XCxVKw_2F7yyhgr','content-type':'application/json',prefer:'return=minimal'},body:JSON.stringify({content:full,excerpt:full.slice(0,280),description:full.slice(0,600)})});if(pr.ok)supa++;}catch(e){}
     }else skipped++;
   }
   return{ok:true,checked:(res.results||[]).length,updated:updated,supabase_updated:supa,skipped:skipped};
