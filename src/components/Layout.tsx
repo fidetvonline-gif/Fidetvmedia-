@@ -132,7 +132,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         (path !== '/' && (location.pathname.startsWith(path) || location.pathname.startsWith('/news')))
     );
 
-    if (email === 'fidetvonline@gmail.com') setIsAdmin(true);
+    if (['fidetvonline@gmail.com', 'fidelissibe@gmail.com'].includes(email)) setIsAdmin(true);
 
     if (hasProfileSet !== null && isPublicPath) {
       return;
