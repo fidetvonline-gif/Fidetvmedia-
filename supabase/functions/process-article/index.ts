@@ -8,7 +8,7 @@ async function extractFull(url: string, rss: string) {
   let best = rss || '';
   try {
     const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 FideTVBot/1.0', accept: 'text/html' }, signal: AbortSignal.timeout(8000) });
-    if (!r.ok) return best.slice(0, 20000);
+    if (!r.ok) return { text: best.slice(0, 20000), title: '', image: '' };
     const html = (await r.text()).slice(0, 1500000);
     const $ = load(html);
     const texts: string[] = [];
