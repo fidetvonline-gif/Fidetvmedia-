@@ -19,12 +19,12 @@ export async function extractFull(url,rss){
   return best.slice(0,20000);
 }
 export async function backfillFull(env,url){
-  const limit=Math.min(25,Math.max(1,parseInt(url.searchParams.get('limit')||'25',10)||25));const offset=Math.max(0,parseInt(url.searchParams.get('offset')||'0',10)||0);
-  const res=await env.DB.prepare("SELECT id,slug,excerpt,description,content,source_url FROM news WHERE source_url IS NOT NULL AND (length(coalesce(content,''))<300 OR excerpt LIKE '%Subscribe:%' OR content LIKE '%PunchNG Menu%') ORDER BY published_at DESC LIMIT ? OFFSET ?").bind(limit,offset).all();
+  const limit=Math.min(25,Math.max(1,parseInt(url.searchParams.get('limit')||'25',10)||25));const offset=Math.max(0,parseInt(url.searchParams.get('offset')||'0',10)||0);const force=url.searchParams.get('force')||'0';
+  const res=await env.DB.prepare("SELECT id,slug,excerpt,description,content,source_url FROM news WHERE source_url IS NOT NULL AND ((length(coalesce(content,''))<300 OR excerpt LIKE '%Subscribe:%' OR content LIKE '%PunchNG Menu%') OR ?='1') ORDER BY published_at DESC LIMIT ? OFFSET ?").bind(force,limit,offset).all();
   let updated=0,skipped=0,supa=0;
   for(const row of res.results||[]){
     const nav=/Subscribe:|PunchNG Menu/.test(row.content||row.excerpt||'');const full=await extractFull(row.source_url,nav?'':(row.content||row.description||row.excerpt||''));
-    if(full.length>=300&&(nav||full.length>(row.content||'').length)){
+    if(full.length>=300&&(nav||force==='1'||full.length>(row.content||'').length)){
       await env.DB.prepare("UPDATE news SET content=?,excerpt=?,description=?,updated_at=datetime('now') WHERE id=?").bind(full,full.slice(0,280),full.slice(0,600),row.id).run();
       updated++;
       try{const pr=await fetch('https://gdjbqqfekgzmylgwaaso.supabase.co/rest/v1/news?source_url=eq.'+encodeURIComponent(row.source_url),{method:'PATCH',headers:{apikey:'sb_publishable_5wwzjE-XRemLDeU4XCxVKw_2F7yyhgr','content-type':'application/json',prefer:'return=minimal'},body:JSON.stringify({content:full,excerpt:full.slice(0,280),description:full.slice(0,600)})});if(pr.ok)supa++;}catch(e){}
