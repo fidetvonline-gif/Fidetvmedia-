@@ -184,7 +184,7 @@ export default function NewsDetail() {
 
       try {
         const endpoints = [
-          `/api/news/posts/${encodeURIComponent(targetSlug)}`,
+          `${import.meta.env.VITE_NEWS_API_BASE || ''}/api/news/posts/${encodeURIComponent(targetSlug)}`,
           `/api/news/${encodeURIComponent(targetSlug)}`,
           `/api/blog/posts/${encodeURIComponent(targetSlug)}`,
         ];
