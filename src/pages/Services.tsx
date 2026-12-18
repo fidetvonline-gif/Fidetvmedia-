@@ -72,7 +72,7 @@ export default function Services() {
     const {
       data: { session },
     } = await supabase.auth.getSession();
-    if (session?.user?.email === 'fidetvonline@gmail.com') {
+    if (['fidetvonline@gmail.com', 'fidelissibe@gmail.com'].includes(session?.user?.email || '')) {
       setIsAdmin(true);
     }
   };
