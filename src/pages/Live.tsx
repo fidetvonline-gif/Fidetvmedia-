@@ -125,7 +125,7 @@ export default function Live() {
 
         if (channelsToUse.length > 0) {
           const randomIndex = Math.floor(Math.random() * channelsToUse.length);
-          setActiveChannelId(selectedChannelIdFromQuery || channelsToUse[randomIndex].id);
+          setActiveChannelId(selectedChannelIdFromQuery || (channelsToUse.find((c: any) => String(c.name || '').toLowerCase().includes('bride tv')) || channelsToUse.find((c: any) => c.country === 'NG') || channelsToUse[0]).id);
         }
 
         try {
