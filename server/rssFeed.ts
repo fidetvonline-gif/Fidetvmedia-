@@ -8,14 +8,14 @@ const SITE_BASE_URL = 'https://fidetv.online';
 const FEED_CACHE_TTL_MS = 10 * 60 * 1000; // 600 seconds (10 minutes)
 const RSS_FEED_LIMIT = 20;
 const OG_ARTICLE_CACHE_TTL_MS = 10 * 60 * 1000; // 600 seconds
-const NEWS_METADATA_COLUMNS = 'id, slug, title, excerpt, description, category, image_url, image_urls, is_published, created_at';
+const NEWS_METADATA_COLUMNS = 'id, slug, title, excerpt, description, content, category, image_url, image_urls, is_published, created_at';
 
 export interface RssNewsRow {
   id: string;
   slug?: string | null;
   title: string;
   excerpt?: string | null;
-  description?: string | null;
+  description?: string | null; content?: string | null;
   category?: string | null;
   image_url?: string | null;
   image_urls?: string[] | null;
@@ -176,7 +176,7 @@ export function buildArticleUrl(row: Pick<RssNewsRow, 'id' | 'slug' | 'title'>):
   return `${SITE_BASE_URL}/news/${encodeURIComponent(rawSlug)}`;
 }
 
-export function buildArticleExcerpt(row: Pick<RssNewsRow, 'title' | 'excerpt' | 'description'>): string {
+export async function extractFullText(url: string, rss = ''): Promise<string> { let best = rss || ''; try { const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 FideTVBot/1.0' }, signal: AbortSignal.timeout(8000) }); if (!r.ok) return best.slice(0, 20000); const html = (await r.text()).slice(0, 1500000); const ld = html.match(/"articleBody"\s*:\s*"((?:\.|[^"\])*)"/); const texts: string[] = []; if (ld) { try { texts.push(JSON.parse('"' + ld[1] + '"')); } catch { texts.push(ld[1]); } } const og = html.match(/property="og:description"[^>]*content="([^"]+)"/i); if (og) texts.push(og[1]); const paras = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => m[1].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()).filter((t) => t.length > 60); if (paras.length) texts.push(paras.join(' ')); texts.forEach((t) => { if (t.length > best.length) best = t; }); } catch {} return best.slice(0, 20000); } export function buildArticleExcerpt(row: Pick<RssNewsRow, 'title' | 'excerpt' | 'description' | 'content'>): string {
   const raw =
     (row.excerpt && String(row.excerpt).trim()) ||
     (row.description && String(row.description).trim()) ||
