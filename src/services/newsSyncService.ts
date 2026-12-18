@@ -18,6 +18,7 @@ export interface PaginatedNewsResponse {
 const CLIENT_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes client-side cache cooldown
 const DEFAULT_PAGE_SIZE = 24;
 const MAX_PAGE_SIZE = 30;
+const NEWS_API_BASE = import.meta.env.VITE_NEWS_API_BASE || '';
 
 class NewsSyncService {
   private static instance: NewsSyncService | null = null;
@@ -119,7 +120,7 @@ class NewsSyncService {
     if (force) qs.set('refresh', 'true');
 
     try {
-      const res = await fetch(`/api/news/posts?${qs.toString()}`, force ? { cache: 'no-store' } : undefined);
+      const res = await fetch(`${NEWS_API_BASE}/api/news/posts?${qs.toString()}`, force ? { cache: 'no-store' } : undefined);
       if (res.ok) {
         const data = await res.json();
         const rawPosts = Array.isArray(data?.posts) ? data.posts : Array.isArray(data) ? data : [];
@@ -208,7 +209,7 @@ class NewsSyncService {
    */
   public async triggerFullSync(): Promise<{ success: boolean; message: string; count: number }> {
     try {
-      const res = await fetch('/api/news/sync', { method: 'POST' });
+      const res = await fetch(`${NEWS_API_BASE}/api/news/sync`, { method: 'POST' });
       const data = await res.json();
       this.pageCache.clear();
       await this.refreshNews(true);
