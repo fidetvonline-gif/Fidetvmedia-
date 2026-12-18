@@ -31,7 +31,7 @@ Deno.serve(async (_req) => {
     const title = got.title || (article as any).title || 'Untitled';
     const content = got.text;
     const rawSlug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').substring(0, 80) || `article-${Date.now()}`;
-    const slug = (article as any).slug || `${rawSlug}-${Math.random().toString(36).substring(2, 7)}`;
+    const { data: ex } = await supabase.from('news').select('slug').eq('source_url', article.url).maybeSingle(); const slug = ex?.slug || (article as any).slug || `${rawSlug}-${Math.random().toString(36).substring(2, 7)}`;
     const excerpt = content ? content.substring(0, 280).trim() : '';
     const { error: insertError } = await supabase.from('news').upsert({ title, excerpt, description: content.substring(0, 600), content: content.substring(0, 20000), image_url: got.image || 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=800', slug, is_published: true, category: (article as any).category || 'Global News & Culture', source_name: (article as any).source_name || 'FideTV Wire', source_url: article.url, read_time: '4 min read', created_at: new Date().toISOString() }, { onConflict: 'slug' });
     if (insertError) throw insertError;
