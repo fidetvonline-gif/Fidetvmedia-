@@ -125,7 +125,7 @@ export default function NewsDetail() {
       const targetSlug = slug || '';
       const normalizedTarget = normalizeSlug(targetSlug);
 
-      const liveArticles = newsSyncService.getNews();
+      const liveArticles: any[] = [];
       let match = liveArticles.find(
         (p) =>
           p.slug === targetSlug ||
@@ -291,7 +291,7 @@ export default function NewsDetail() {
         setRelatedNews(cachedList.slice(0, 3));
         return;
       }
-      const res = await fetch('/api/news/posts?limit=4');
+      const res = await fetch(`${import.meta.env.VITE_NEWS_API_BASE || ''}/api/news/posts?limit=4`);
       if (res.ok) {
         const payload = await res.json();
         const posts = Array.isArray(payload?.posts) ? payload.posts : [];
@@ -368,11 +368,11 @@ export default function NewsDetail() {
   }
 
   if (notFound || !item) {
-    const liveArticles = newsSyncService.getNews();
+    const liveArticles: any[] = [];
     if (liveArticles.length > 0) {
       setItem(liveArticles[0]);
       setNotFound(false);
-    } else if (Array.isArray(AUTO_BLOGS) && AUTO_BLOGS.length > 0) {
+    } else if (false) {
       setItem(AUTO_BLOGS[0] as any);
       setNotFound(false);
     } else {
