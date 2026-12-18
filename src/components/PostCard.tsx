@@ -163,7 +163,7 @@ export default function PostCard({ post, onDelete, onUpdate }: { post: Post, onD
   }, [showComments]);
 
   const canEdit = user && user.id === post.author_id;
-  const canDelete = user && (user.id === post.author_id || user.email === 'fidetvonline@gmail.com');
+  const canDelete = user && (user.id === post.author_id || ['fidetvonline@gmail.com', 'fidelissibe@gmail.com'].includes(user.email));
 
   const urlRegex = /(https?:\/\/[^\s]+)/g;
   const urls = post.content.match(urlRegex) || [];
