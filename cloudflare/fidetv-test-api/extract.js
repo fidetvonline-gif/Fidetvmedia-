@@ -19,8 +19,8 @@ export async function extractFull(url,rss){
   return best.slice(0,20000);
 }
 export async function backfillFull(env,url){
-  const limit=Math.min(25,Math.max(1,parseInt(url.searchParams.get('limit')||'25',10)||25));
-  const res=await env.DB.prepare("SELECT id,slug,excerpt,description,content,source_url FROM news WHERE source_url IS NOT NULL AND length(coalesce(content,''))<300 ORDER BY published_at DESC LIMIT ?").bind(limit).all();
+  const limit=Math.min(25,Math.max(1,parseInt(url.searchParams.get('limit')||'25',10)||25));const offset=Math.max(0,parseInt(url.searchParams.get('offset')||'0',10)||0);
+  const res=await env.DB.prepare("SELECT id,slug,excerpt,description,content,source_url FROM news WHERE source_url IS NOT NULL AND length(coalesce(content,''))<300 ORDER BY published_at DESC LIMIT ? OFFSET ?").bind(limit,offset).all();
   let updated=0,skipped=0,supa=0;
   for(const row of res.results||[]){
     const full=await extractFull(row.source_url,row.content||row.description||row.excerpt||'');
