@@ -1,19 +1,30 @@
 const API='https://fidetv-test-api.fidetvonline.workers.dev';
 const FALLBACK='https://fidetv.online/og-share.jpg';
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 function imgFrom(h){const m=String(h||'').match(/<img[^>]+src=["']([^"']+)["']/i);return m?m[1]:'';}
+function setMeta(html,attr,key,val){const re=new RegExp('(<meta[^>]+'+attr+'=["']'+key.replace(/:/g,'\\:')+'["'][^>]*content=["'])[^"']*(["'])','i');if(re.test(html))return html.replace(re,'$1'+esc(val)+'$2');const re2=new RegExp('(<meta[^>]+content=["'])[^"']*(["'][^>]*'+attr+'=["']'+key+'["'])','i');return html.replace(re2,'$1'+esc(val)+'$2');}
 export async function onRequest(context){
- try{
-  const slug=context.params.slug;
-  const page=await context.next();
-  let post=null;
-  try{const r=await fetch(API+'/api/news/posts/'+encodeURIComponent(slug));if(r.ok){const d=await r.json();post=d.post||d;}}catch(e){}
-  if(!post||!post.title)return page;
+ const slug=context.params.slug;
+ const asset=await context.env.ASSETS.fetch(new URL('/index.html',context.request.url));
+ let html=await asset.text();
+ let post=null;
+ try{const r=await fetch(API+'/api/news/posts/'+encodeURIComponent(slug));if(r.ok){const d=await r.json();post=d.post||d;}}catch(e){}
+ if(post&&post.title){
   const url='https://fidetv.online/news/'+slug;
   let image=post.image_url||(Array.isArray(post.image_urls)&&post.image_urls[0])||imgFrom(post.content)||FALLBACK;
   try{image=new URL(image,post.source_url||url).href;}catch(e){image=FALLBACK;}
   const title=post.title+' | FideTV Media';
   const desc=String(post.excerpt||post.description||post.title).replace(/<[^>]+>/g,'').slice(0,300);
-  const set=v=>({element(el){el.setAttribute('content',v);}});
-  return new HTMLRewriter().on('title',{element(el){el.setInnerContent(title);}}).on('meta[property="og:title"]',set(title)).on('meta[property="og:description"]',set(desc)).on('meta[property="og:image"]',set(image)).on('meta[property="og:url"]',set(url)).on('meta[property="og:type"]',set('article')).on('meta[name="twitter:title"]',set(title)).on('meta[name="twitter:description"]',set(desc)).on('meta[name="twitter:image"]',set(image)).on('meta[name="description"]',set(desc)).transform(page);
- }catch(e){return context.next();}
+  html=html.replace(/<title>[^<]*<\/title>/i,'<title>'+esc(title)+'</title>');
+  html=setMeta(html,'property','og:title',title);
+  html=setMeta(html,'property','og:description',desc);
+  html=setMeta(html,'property','og:image',image);
+  html=setMeta(html,'property','og:url',url);
+  html=setMeta(html,'property','og:type','article');
+  html=setMeta(html,'name','twitter:title',title);
+  html=setMeta(html,'name','twitter:description',desc);
+  html=setMeta(html,'name','twitter:image',image);
+  html=setMeta(html,'name','description',desc);
+ }
+ return new Response(html,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300'}});
 }
