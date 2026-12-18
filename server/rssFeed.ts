@@ -176,8 +176,7 @@ export function buildArticleUrl(row: Pick<RssNewsRow, 'id' | 'slug' | 'title'>):
   return `${SITE_BASE_URL}/news/${encodeURIComponent(rawSlug)}`;
 }
 
-export async function extractFullText(url: string, rss = ''): Promise<string> { let best = rss || ''; try { const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 FideTVBot/1.0' }, signal: AbortSignal.timeout(8000) }); if (!r.ok) return best.slice(0, 20000); const html = (await r.text()).slice(0, 1500000); const ld = html.match(/"articleBody"\s*:\s*"((?:\.|[^"\])*)"/); const texts: string[] = []; if (ld) { try { texts.push(JSON.parse('"' + ld[1] + '"')); } catch { texts.push(ld[1]); } } const og = html.match(/property="og:description"[^>]*content="([^"]+)"/i); if (og) texts.push(og[1]); const paras = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => m[1].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()).filter((t) => t.length > 60); if (paras.length) texts.push(paras.join(' ')); texts.forEach((t) => { if (t.length > best.length) best = t; }); } catch {} return best.slice(0, 20000); } export function buildArticleExcerpt(row: Pick<RssNewsRow, 'title' | 'excerpt' | 'description' | 'content'>): string {
-  const raw =
+export async function extractFullText(url: string, rss = ''): Promise<string> { return (rss || '').slice(0, 20000); } export function buildArticleExcerpt(row: Pick<RssNewsRow, 'title' | 'excerpt' | 'description' | 'content'>): string { const raw =
     (row.excerpt && String(row.excerpt).trim()) ||
     (row.description && String(row.description).trim()) ||
     String(row.title || '').trim();
