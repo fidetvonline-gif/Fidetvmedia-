@@ -29,7 +29,7 @@
       ],
       "destination": "/api/og?slug=$1"
     },
-    { "source": "/api/((?!channels$|channels/local$|feed$|og$|sitemap-news$|media/analyze$|video-download-proxy$).*)", "destination": "/server.js" },
+    { "source": "/api/((?!channels$|channels/local$|feed$|og$|sitemap-news$|media/analyze$|video-download-proxy$|news/posts$|news/posts/.+$|news/sync$).*)", "destination": "/server.js" },
     { "source": "/((?!api/|data/|assets/|sitemap\\.xml|sitemap-pages\\.xml|sitemap-news\\.xml|robots\\.txt|ads\\.txt|icon\\.svg|og-share\\.jpg|sw\\.js|sw-cleanup\\.js|workbox-|manifest\\.webmanifest|feed|rss\\.xml).*)", "destination": "/index.html" }
   ],
   "trailingSlash": false,
