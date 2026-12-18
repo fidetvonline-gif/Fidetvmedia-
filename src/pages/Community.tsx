@@ -707,7 +707,7 @@ export default function Community() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <AnimatePresence initial={false}>
                 {shouts.slice(0, 6).map((shout) => {
-                  const isAdmin = currentUser?.email === 'fidetvonline@gmail.com';
+                  const isAdmin = ['fidetvonline@gmail.com', 'fidelissibe@gmail.com'].includes(currentUser?.email || '');
                   const isShoutAuthor = currentUserProfile?.username === shout.username || shout.username === currentUser?.email?.split('@')[0];
                   const canManageShout = isAdmin || isShoutAuthor;
                   const isEditingThis = editingShoutId === shout.id;
