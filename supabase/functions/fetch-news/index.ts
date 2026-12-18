@@ -30,7 +30,7 @@ Deno.serve(async (_req) => {
         const img = block.match(/<media:content[^>]*url="([^"]+)"/i) || block.match(/<enclosure[^>]*url="([^"]+)"/i);
         items.push({ url, source_name: source.name, title: clean(tag(block, 'title')).slice(0, 300), description, content, category: clean(tag(block, 'category')) || source.category, image_url: img ? img[1] : '', status: 'pending' });
       }
-    } catch (e) { console.error('Error fetching ' + source.name, e); }
+    } } catch (e) { console.error('Error fetching ' + source.name, e); } }
   }
   const { error } = await supabase.from('news_queue').upsert(items, { onConflict: 'url', ignoreDuplicates: true });
   if (error) return new Response(JSON.stringify({ success: false, error }), { status: 500 });
