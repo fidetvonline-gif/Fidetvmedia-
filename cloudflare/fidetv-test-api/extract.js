@@ -27,7 +27,7 @@ export async function backfillFull(env,url){
     if(full.length>=300&&(nav||force==='1'||full.length>(row.content||'').length)){
       await env.DB.prepare("UPDATE news SET content=?,excerpt=?,description=?,updated_at=datetime('now') WHERE id=?").bind(full,full.slice(0,280),full.slice(0,600),row.id).run();
       updated++;
-      try{const pr=await fetch('https://gdjbqqfekgzmylgwaaso.supabase.co/rest/v1/news?slug=like.'+encodeURIComponent(row.slug.replace(/-[a-z0-9]{5,8}$/,''))+'*',{method:'PATCH',headers:{Prefer:'return=representation',apikey:'sb_publishable_5wwzjE-XRemLDeU4XCxVKw_2F7yyhgr','content-type':'application/json',prefer:'return=minimal'},body:JSON.stringify({content:full,excerpt:full.slice(0,280),description:full.slice(0,600)})});if(pr.ok)supa++;}catch(e){}
+      try{const pr=await fetch('https://gdjbqqfekgzmylgwaaso.supabase.co/rest/v1/news?source_url=eq.'+encodeURIComponent(row.source_url),{method:'PATCH',headers:{Prefer:'return=representation',apikey:'sb_publishable_5wwzjE-XRemLDeU4XCxVKw_2F7yyhgr','content-type':'application/json',prefer:'return=minimal'},body:JSON.stringify({content:full,excerpt:full.slice(0,280),description:full.slice(0,600)})});if(pr.ok)supa++;}catch(e){}
     }else skipped++;
   }
   return{ok:true,checked:(res.results||[]).length,updated:updated,supabase_updated:supa,skipped:skipped};
