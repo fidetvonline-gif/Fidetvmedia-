@@ -1,0 +1,19 @@
+name = "fidetv-fb-poster"
+main = "worker.js"
+compatibility_date = "2026-12-18"
+workers_dev = true
+
+[triggers]
+crons = ["0 */2 * * *"]
+
+[vars]
+FB_PAGE_ID = "100227588468337"
+SITE_BASE = "https://fidetv.online"
+FB_POSTING_ENABLED = "false"
+FB_PUBLISHED = "false"
+FB_BATCH_LIMIT = "1"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fidetv-test-db"
+database_id = "9f102689-d31d-44ba-8a19-e838c9ccd6ac"
