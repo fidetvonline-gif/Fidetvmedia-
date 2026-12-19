@@ -3,7 +3,7 @@
 // (e.g. Punch Read More link) is never treated as full content.
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const BOILER_START = /^(advertisement|read also|read more|related( articles| stories)?|you may also like|more stories|subscribe|follow us|copyright|share this|watch( the)? video|click here|e-paper|punchng menu|sign up|join our|download our app)/i;
-const BOILER_ANY = /(subscribe to (our|the)|sign up for (our|the) newsletter|follow us on|all rights reserved|punchng menu|e-paper|news flash:|profitable forex|attention nigerians|premium domains|follow the punch newspaper|unlock the full print|stay informed and ahead|click here to start|earn as much as|make punch part)/i;
+const BOILER_ANY = /(subscribe to (our|the)|sign up for (our|the) newsletter|follow us on|all rights reserved|punchng menu|e-paper|news flash:|profitable forex|attention nigerians|premium domains|follow the punch newspaper|unlock the full print|stay informed and ahead|click here to start|earn as much as|make punch part|stay in the know|instant alerts and exclusive stories)/i;
 function decode(s) {
   return String(s || '')
     .replace(/&nbsp;/gi, ' ').replace(/&quot;/gi, '"').replace(/&#0?39;|&apos;/gi, "'")
