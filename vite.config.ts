@@ -26,7 +26,7 @@ export default defineConfig(({ mode }) => {
           maximumFileSizeToCacheInBytes: 15 * 1024 * 1024, // 15MB
           cleanupOutdatedCaches: true,
           navigateFallback: '/index.html',
-          navigateFallbackDenylist: [/^\/ads\.txt$/, /^\/manifest\.webmanifest$/, /^\/sw\.js$/, /^\/feed$/, /^\/rss\.xml$/, /^\/sitemap\.xml$/, /^\/sitemap-news\.xml$/, /^\/sitemap-pages\.xml$/, /^\/robots\.txt$/, /^\/api\//, /^\/data\//, /\.json$/],
+          navigateFallbackDenylist: [/^\/ads\.txt$/, /^\/manifest\.webmanifest$/, /^\/sw\.js$/, /^\/feed$/, /^\/rss\.xml$/, /^\/sitemap\.xml$/, /^\/sitemap-news\.xml$/, /^\/sitemap-pages\.xml$/, /^\/robots\.txt$/, /^\/api\//, /^\/data\//, /\.json$/, /^\//],
           runtimeCaching: [
             {
               urlPattern: /^https?:\/\/[^/]+\/data\//i,
