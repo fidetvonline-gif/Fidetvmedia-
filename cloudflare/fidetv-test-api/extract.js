@@ -45,7 +45,7 @@ function parasScoped(html) {
   return paras.join('\n\n');
 }
 function parasFromHtml(html) { const scoped = parasScoped(html); if (scoped.length >= 600) return scoped; const whole = parasScoped(String(html || '').replace(/(entry-content|post-content|article-body|story-content|td-post-content|article__body|wysiwyg--all-content)/gi, 'x-scope')); return whole.length > scoped.length ? whole : scoped; } function jsonLdText(html) {
-  function jsonLdText(html) { const ld = String(html || '').match(/"articleBody"\s*:\s*"((?:\\.|[^"\\])*)"/);
+  const ld = String(html || '').match(/"articleBody"\s*:\s*"((?:\\.|[^"\\])*)"/);
   if (!ld) return '';
   try { return stripReadMore(cleanText(JSON.parse('"' + ld[1] + '"'))); }
   catch (e) { return stripReadMore(cleanText(ld[1])); }
