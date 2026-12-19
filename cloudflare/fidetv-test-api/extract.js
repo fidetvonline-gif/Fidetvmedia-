@@ -26,9 +26,9 @@ function acceptable(text, before) {
   const n = (text || '').length;
   return n >= 600 || (n >= 400 && n >= Math.max(before || 0, 1) * 1.5);
 }
-function parasFromHtml(html) {
+function parasScoped(html) {
   let scope = String(html || '');
-  const at = scope.search(/(entry-content|post-content|article-body|story-content|td-post-content|article__body)/i);
+  const at = scope.search(/(entry-content|post-content|article-body|story-content|td-post-content|article__body|wysiwyg--all-content)/i);
   if (at >= 0) scope = scope.slice(Math.max(0, at - 200), at + 500000);
   const cut = scope.search(/(related articles|you may also like|more stories|read also)/i);
   if (cut > 3000) scope = scope.slice(0, cut);
@@ -44,8 +44,8 @@ function parasFromHtml(html) {
   }
   return paras.join('\n\n');
 }
-function jsonLdText(html) {
-  const ld = String(html || '').match(/"articleBody"\s*:\s*"((?:\\.|[^"\\])*)"/);
+function parasFromHtml(html) { const scoped = parasScoped(html); if (scoped.length >= 600) return scoped; const whole = parasScoped(String(html || '').replace(/(entry-content|post-content|article-body|story-content|td-post-content|article__body|wysiwyg--all-content)/gi, 'x-scope')); return whole.length > scoped.length ? whole : scoped; } function jsonLdText(html) {
+  function jsonLdText(html) { const ld = String(html || '').match(/"articleBody"\s*:\s*"((?:\\.|[^"\\])*)"/);
   if (!ld) return '';
   try { return stripReadMore(cleanText(JSON.parse('"' + ld[1] + '"'))); }
   catch (e) { return stripReadMore(cleanText(ld[1])); }
