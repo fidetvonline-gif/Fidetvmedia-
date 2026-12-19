@@ -21,3 +21,5 @@ Keep Make ON until a test batch is verified. Test first with `FB_PUBLISHED=false
 (Settings > Variables and Secrets). Never commit or report its value.
 `GET /` reports only whether it is configured. `GET /preview?limit=10`
 shows the next candidate captions/covers without posting.
+
+Worker URL: https://fidetv-fb-poster.fidetvonline.workers.dev/
