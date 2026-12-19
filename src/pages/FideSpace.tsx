@@ -17,7 +17,7 @@ export default function FideSpace(){
   pc.onconnectionstatechange=()=>{if(['failed','disconnected','closed'].includes(pc.connectionState))setPeers(prev=>prev.filter(p=>p.id!==id));};
   return pc;};
  const join=async(r:string)=>{if(!name.trim()){setErr('Enter a display name first.');return;}localStorage.setItem('fidespace-name',name.trim());setErr('');
-  try{const s=await navigator.mediaDevices.getUserMedia({video:true,audio:true});streamRef.current=s;if(localRef.current)localRef.current.srcObject=s;}catch(e:any){setErr('Camera/mic permission needed: '+(e?.message||e));return;}
+  try{const s=await navigator.mediaDevices.getUserMedia({video:true,audio:true});streamRef.current=s;if(localRef.current)localRef.current.srcObject=s;}catch(e:any){try{const s=await navigator.mediaDevices.getUserMedia({audio:true});streamRef.current=s;setErr('Joined audio-only (no camera): '+(e?.message||e));}catch{setErr('Joined without camera/mic: '+(e?.message||e));}}
   setRoom(r);setJoined(true);nav('/fidespace/'+r,{replace:true});
   const ch=supabase.channel('fidespace-'+r,{config:{broadcast:{self:false}}});chanRef.current=ch;
   ch.on('broadcast',{event:'hello'},async({payload}:any)=>{const pc=makePc(payload.from,payload.name);const offer=await pc.createOffer();await pc.setLocalDescription(offer);send('offer',{to:payload.from,sdp:offer});});
