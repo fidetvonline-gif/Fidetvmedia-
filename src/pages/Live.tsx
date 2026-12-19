@@ -227,7 +227,7 @@ export default function Live() {
   }, [activeChannel?.name]);
 
   useEffect(()=>{const c:any=activeChannel;const url=c?.url||c?.stream_url||c?.streamUrl;if(c&&url)window.dispatchEvent(new CustomEvent('fidetv:mini',{detail:{name:c.name,url,logo:c.logo}}));},[activeChannel]);  const handleShare = async () => {
-    const handleShare = async () => {    if (navigator.share) {
+    if (navigator.share) {
       try {
         await navigator.share({ title: `Watch ${activeChannel?.name} on FideTV`, url: window.location.href });
       } catch (e) {
@@ -723,5 +723,3 @@ export default function Live() {
     </div>
   );
   }
-
-}
