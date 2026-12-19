@@ -3,7 +3,7 @@
 // (e.g. Punch Read More link) is never treated as full content.
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const BOILER_START = /^(advertisement|read also|read more|related( articles| stories)?|you may also like|more stories|subscribe|follow us|copyright|share this|watch( the)? video|click here|e-paper|punchng menu|sign up|join our|download our app)/i;
-const BOILER_ANY = /(subscribe to (our|the)|sign up for (our|the) newsletter|follow us on|all rights reserved|punchng menu|e-paper)/i;
+const BOILER_ANY = /(subscribe to (our|the)|sign up for (our|the) newsletter|follow us on|all rights reserved|punchng menu|e-paper|news flash:|profitable forex|attention nigerians|premium domains|follow the punch newspaper|unlock the full print|stay informed and ahead|click here to start|earn as much as|make punch part)/i;
 function decode(s) {
   return String(s || '')
     .replace(/&nbsp;/gi, ' ').replace(/&quot;/gi, '"').replace(/&#0?39;|&apos;/gi, "'")
@@ -19,7 +19,7 @@ export function cleanText(s) {
 export function stripReadMore(s) {
   return String(s || '')
     .replace(/\s*\bRead More\s*:?\s*https?:\/\/\S+/gi, '')
-    .replace(/\s*\bThe post [\s\S]*? appeared first on [\s\S]*$/i, '')
+    .replace(/\s*\bThe post [\s\S]*? appeared first on [\s\S]*$/i, '').replace(/\s*Make PUNCH part of your everyday experience\.?\s*Add us to your Preferred Sources\.?/gi, '')
     .replace(/[ \t]+/g, ' ').trim();
 }
 function acceptable(text, before) {
@@ -117,8 +117,8 @@ export async function backfillFull(env, url) {
   const limit = Math.min(15, Math.max(1, parseInt(url.searchParams.get('limit') || '10', 10) || 10));
   const offset = Math.min(500, Math.max(0, parseInt(url.searchParams.get('offset') || '0', 10) || 0));
   const days = Math.min(14, Math.max(1, parseInt(url.searchParams.get('days') || '3', 10) || 3));
-  const hold = url.searchParams.get('hold') !== '0';
-  const pub = url.searchParams.get('include_held') === '1' ? '1=1' : 'is_published=1'; const where = pub + " AND source_url IS NOT NULL AND source_url<>'' AND length(coalesce(content,''))<600 AND date(published_at)>=date('now',?)";
+  const hold = url.searchParams.get('hold') !== '0'; const force = url.searchParams.get('force') === '1';
+  const pub = url.searchParams.get('include_held') === '1' ? '1=1' : 'is_published=1'; const where = pub + " AND source_url IS NOT NULL AND source_url<>'' AND (length(coalesce(content,''))<600 OR " + (force ? '1=1' : '1=0') + ") AND date(published_at)>=date('now',?)";
   const res = await env.DB.prepare('SELECT id,slug,source_name,source_url,excerpt,content FROM news WHERE ' + where + ' ORDER BY published_at DESC LIMIT ? OFFSET ?')
     .bind('-' + days + ' days', limit, offset).all();
   let updated = 0, held = 0, skipped = 0;
@@ -127,7 +127,7 @@ export async function backfillFull(env, url) {
     const before = (row.content || '').length;
     const d = await extractDetailed(row.source_url, row.content || row.excerpt || '');
     const item = { slug: row.slug, source: row.source_name, before: before, after: d.text.length, via: d.via, status: d.status };
-    if (acceptable(d.text, before) && d.text.length > before + 80) {
+    if (acceptable(d.text, force ? 0 : before) && (force ? d.text.length >= 600 : d.text.length > before + 80)) {
       const excerpt = stripReadMore(d.text).slice(0, 280);
       await env.DB.prepare("UPDATE news SET content=?,excerpt=?,description=?,is_published=1,updated_at=datetime('now') WHERE id=?")
         .bind(d.text.slice(0, 20000), excerpt, excerpt, row.id).run();
