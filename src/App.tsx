@@ -175,7 +175,7 @@ export default function App() {
               <Route path="/debug" element={<Debug />} />
               <Route path="/signal-debug" element={<SignalDebug />} />
               <Route path="/policies" element={<Policies />} />
-              <Route path="/download" element={<DownloadApp />} />
+              <Route path="/download" element={<DownloadApp />} />            <Route path="/download-app" element={<DownloadApp />} />
               <Route path="/advertise" element={<Advertise />} />
               <Route path="/fidesave" element={<Fidesave />} />
               <Route path="/downloader" element={<Downloader />} />
