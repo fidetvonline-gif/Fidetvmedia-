@@ -54,7 +54,7 @@ export default function About() {
               Broadcasting and creative engineering under one roof.
             </h1>
             <p className="text-base text-[#9AA3AF] leading-[1.55]">
-              FideTV Media combines live broadcast streaming, independent news publishing, and commercial software production for clients across Nigeria and the diaspora.
+              FideTV Media combines live broadcast streaming, independent news publishing, and commercial software production for clients across Nigeria and the diaspora.</p><h2 className="text-[24px] font-display font-bold text-[#F5F7FA]">Ownership & Editorial Accountability</h2><p className="text-base text-[#9AA3AF] leading-[1.55]">FideTV Media is the operator and publisher of fidetv.online, based in Uyo, Akwa Ibom State, Nigeria. The business is registered with the Corporate Affairs Commission (CAC BN 3647744) and certified by SMEDAN (SUIN28515358), as shown in the registration details on this page. Editorial responsibility for this site rests with FideTV Media management and its news desk; we do not publish under invented bylines or claim team members we have not named.</p><p className="text-base text-[#9AA3AF] leading-[1.55]">Our original studio, production and client work is produced by FideTV Media. News coverage includes reporting and material from agencies and other sources, which should be attributed to its source; sponsored or promotional content must be labelled as such. Readers, sources and rights holders can reach the editorial desk at fidetvonline@gmail.com for corrections, attribution questions, and copyright or takedown requests, as set out in our <a href="/policies" className="text-[#F5F7FA] underline">Legal & Policies</a> page. General enquiries: <a href="/contact" className="text-[#F5F7FA] underline">Contact FideTV Media</a>.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -121,7 +121,7 @@ export default function About() {
             <div className="aspect-video rounded-[8px] overflow-hidden border border-[#1E242E] bg-[#12161D] relative">
               <img
                 src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=1600"
-                alt="FideTV Production Team"
+                alt="Video production studio equipment (illustrative photo)"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />

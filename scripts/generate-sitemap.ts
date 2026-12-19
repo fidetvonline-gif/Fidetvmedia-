@@ -65,10 +65,10 @@ async function fetchPostsFromSupabase(): Promise<any[]> {
   }
 }
 
-async function generateSitemap() {
+async function fetchPostsFromNewsApi(): Promise<any[]> { const posts: any[] = []; const seen = new Set<string>(); try { for (let page = 0; page < 4; page++) { const res = await fetch(`https://fidetv-test-api.fidetvonline.workers.dev/api/news/posts?limit=30&offset=${page * 30}`, { headers: { accept: 'application/json' } }); if (!res.ok) break; const data: any = await res.json(); const batch = Array.isArray(data) ? data : data.posts || data.data || []; if (!batch.length) break; for (const post of batch) { if (post && post.slug && !seen.has(post.slug)) { seen.add(post.slug); posts.push(post); } } if (batch.length < 30) break; } } catch (err: any) { console.warn('[Generate Sitemap] News API fetch failed:', err.message); } console.log(`[Generate Sitemap] Loaded ${posts.length} posts from bounded news API (max 120)`); return posts.slice(0, 120); } async function generateSitemap() {
   console.log('[Generate Sitemap] Starting XML sitemap generation for', BASE_URL);
 
-  let posts = await fetchPostsFromSupabase();
+  let posts = await fetchPostsFromNewsApi(); if (posts.length === 0) posts = await fetchPostsFromSupabase();
 
   // Fallback to local storage if supabase query returned empty
   if (posts.length === 0) {
@@ -113,7 +113,7 @@ async function generateSitemap() {
 
     const slug = encodeURIComponent(rawSlug);
     const postUrl = `${BASE_URL}/news/${slug}`;
-    const pubDate = post.created_at ? new Date(post.created_at).toISOString().split('T')[0] : '';
+    const pubDate = (post.updated_at || post.published_at || post.created_at) ? new Date((post.updated_at || post.published_at || post.created_at)).toISOString().split('T')[0] : '';
     const imgUrl = post.image_url && typeof post.image_url === 'string' && post.image_url.startsWith('http')
       ? post.image_url.trim()
       : '';

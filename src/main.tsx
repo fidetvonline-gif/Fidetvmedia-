@@ -1,10 +1,10 @@
-import {StrictMode} from 'react';
-import {createRoot} from 'react-dom/client';
-import {HelmetProvider} from 'react-helmet-async';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { HelmetProvider } from 'react-helmet-async';
 import App from './App.tsx';
 import './index.css';
 
-// Purge legacy channel caches that could pin a capped channel list in returning browsers
+// One-time cleanup of the old localStorage channel cache (replaced by IndexedDB).
 try {
   localStorage.removeItem('fidetv_channels_cache_v3');
   localStorage.removeItem('fidetv_channels_time_v3');
@@ -14,13 +14,22 @@ try {
   // Ignore storage restrictions
 }
 
+// Drop stale runtime caches from previous PWA versions, but NEVER delete
+// Workbox's precache ('workbox-precache-v2-...'): deleting it on every load
+// broke the service worker's navigation fallback and made deep links and
+// refreshes fail with ERR_FAILED for returning visitors.
 if (typeof window !== 'undefined' && 'caches' in window) {
   caches
     .keys()
     .then((keys) =>
       Promise.all(
         keys
-          .filter((key) => !key.includes('fidetv-pwa-v3') && !key.endsWith('-v3'))
+          .filter(
+            (key) =>
+              !key.includes('workbox-precache') &&
+              !key.includes('fidetv-pwa-v3') &&
+              !key.endsWith('-v3')
+          )
           .map((key) => caches.delete(key))
       )
     )
@@ -33,8 +42,8 @@ if (typeof window !== 'undefined' && 'serviceWorker' in navigator && import.meta
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (refreshing) return;
       try {
-        if (sessionStorage.getItem('fidetv_sw_reloaded_v3') === '1') return;
-        sessionStorage.setItem('fidetv_sw_reloaded_v3', '1');
+        if (sessionStorage.getItem('fidetv_sw_reloaded_v4') === '1') return;
+        sessionStorage.setItem('fidetv_sw_reloaded_v4', '1');
       } catch {
         // Ignore sessionStorage restrictions
       }
