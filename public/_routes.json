@@ -1,1 +1,1 @@
-{"version":1,"include":["/news/*","/feed","/feed.xml","/rss"],"exclude":["/assets/*"]}
+{"version":1,"include":["/*"],"exclude":["/assets/*"]}
