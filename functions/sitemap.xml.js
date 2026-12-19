@@ -1,0 +1,122 @@
+// Dynamic sitemap: static pages plus the latest published news articles.
+// Bounded and cached to protect D1 limits:
+// - at most 4 API pages x 30 posts = 120 articles per regeneration
+// - the generated XML is cached at the edge for 30 minutes
+// - API subrequests are also edge-cached for 30 minutes
+// So D1 sees at most 4 bounded list queries per cache window per colo,
+// regardless of how often crawlers request /sitemap.xml.
+
+const SITE = 'https://fidetv.online';
+const NEWS_API = 'https://fidetv-test-api.fidetvonline.workers.dev/api/news/posts';
+const PAGE_SIZE = 30; // API maximum
+const MAX_PAGES = 4; // hard cap: 120 articles
+const CACHE_SECONDS = 1800;
+
+const STATIC_PAGES = [
+  ['/', 'daily', '1.0'],
+  ['/live', 'daily', '0.9'],
+  ['/news', 'hourly', '0.9'],
+  ['/services', 'weekly', '0.8'],
+  ['/portfolio', 'weekly', '0.7'],
+  ['/advertise', 'monthly', '0.6'],
+  ['/about', 'monthly', '0.7'],
+  ['/contact', 'monthly', '0.6'],
+  ['/policies', 'monthly', '0.5'],
+  ['/content', 'weekly', '0.7'],
+  ['/fidesave', 'weekly', '0.6'],
+  ['/booking', 'weekly', '0.6'],
+  ['/broadcast', 'weekly', '0.7'],
+  ['/community', 'weekly', '0.6'],
+  ['/download-app', 'monthly', '0.6'],
+];
+
+function escapeXml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function isoDate(value) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date.toISOString().slice(0, 10);
+}
+
+async function fetchPage(offset) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  try {
+    const res = await fetch(`${NEWS_API}?limit=${PAGE_SIZE}&offset=${offset}`, {
+      headers: { accept: 'application/json' },
+      signal: controller.signal,
+      cf: { cacheTtl: CACHE_SECONDS, cacheEverything: true },
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? data : data.posts || data.data || [];
+  } catch {
+    return [];
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function buildSitemap() {
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = STATIC_PAGES.map(
+    ([path, changefreq, priority]) =>
+      `  <url><loc>${SITE}${path}</loc><lastmod>${today}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`
+  );
+
+  const pages = await Promise.all(
+    Array.from({ length: MAX_PAGES }, (_, i) => fetchPage(i * PAGE_SIZE))
+  );
+  const seen = new Set();
+  let articleCount = 0;
+  for (const post of pages.flat()) {
+    if (articleCount >= PAGE_SIZE * MAX_PAGES) break;
+    const slug = post && post.slug;
+    if (!slug || seen.has(slug) || !/^[a-z0-9][a-z0-9-]*$/i.test(slug)) continue;
+    seen.add(slug);
+    const lastmod = isoDate(post.updated_at || post.published_at || post.created_at) || today;
+    const image = post.image_url || post.image || post.thumbnail;
+    const imageTag = image
+      ? `<image:image><image:loc>${escapeXml(image)}</image:loc></image:image>`
+      : '';
+    urls.push(
+      `  <url><loc>${SITE}/news/${escapeXml(slug)}</loc><lastmod>${lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>${imageTag}</url>`
+    );
+    articleCount += 1;
+  }
+
+  const xml =
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
+    urls.join('\n') +
+    `\n</urlset>\n`;
+  return { xml, articleCount };
+}
+
+export async function onRequestGet(context) {
+  const cache = caches.default;
+  const cacheKey = new Request(new URL('/sitemap.xml', context.request.url).toString(), {
+    method: 'GET',
+  });
+  const cached = await cache.match(cacheKey);
+  if (cached) return cached;
+
+  const { xml, articleCount } = await buildSitemap();
+  // If the news API was unreachable, cache only briefly so articles return soon.
+  const ttl = articleCount > 0 ? CACHE_SECONDS : 300;
+  const response = new Response(xml, {
+    headers: {
+      'content-type': 'application/xml; charset=utf-8',
+      'cache-control': `public, max-age=${ttl}, s-maxage=${ttl}, stale-while-revalidate=86400`,
+      'x-sitemap-articles': String(articleCount),
+    },
+  });
+  context.waitUntil(cache.put(cacheKey, response.clone()));
+  return response;
+}
