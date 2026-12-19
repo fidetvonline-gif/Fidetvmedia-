@@ -22,7 +22,7 @@ export function stripReadMore(s) {
     .replace(/\s*\bThe post [\s\S]*? appeared first on [\s\S]*$/i, '').replace(/\s*Make PUNCH part of your everyday experience\.?\s*Add us to your Preferred Sources\.?/gi, '')
     .replace(/[ \t]+/g, ' ').trim();
 }
-function acceptable(text, before) {
+function cleanParas(text) { var NL = String.fromCharCode(10); return String(text || '').split(NL + NL).map(function (p) { return stripReadMore(p); }).filter(function (p) { return p && !BOILER_START.test(p) && !BOILER_ANY.test(p); }).join(NL + NL); } function acceptable(text, before) {
   const n = (text || '').length;
   return n >= 600 || (n >= 400 && n >= Math.max(before || 0, 1) * 1.5); 
 }
@@ -75,7 +75,7 @@ async function wpJsonText(url) {
   } catch (e) { return ''; }
 }
 async function wpFeedText(url) {   try {     const u = new URL(url);     const slug = decodeURIComponent(u.pathname.split('/').filter(Boolean).pop() || '');     if (slug.length < 8) return '';     const r = await fetchText(u.origin + '/?feed=rss2&name=' + encodeURIComponent(slug), 'application/rss+xml,text/xml', 'FideTV-Autoblog/1.0 (+https://fidetv.online)');     if (!r.ok) return '';     const m = r.text.match(/<content:encoded>([\s\S]*?)<\/content:encoded>/i);     if (!m) return '';     const body = m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');     return parasFromHtml(body) || stripReadMore(cleanText(body));   } catch (e) { return ''; } } export async function extractDetailed(url, rss) {
-  const rssText = stripReadMore(cleanText(rss || ''));
+  const rssText = cleanParas(cleanText(rss || ''));
   const diag = { text: rssText, via: 'rss', status: 0, html_len: 0, para_len: 0, jsonld_len: 0, wp_len: 0, amp_len: 0 };
   if (rssText.length >= 600) { diag.via = 'rss-full'; return diag; }
   if (!url) return diag;
@@ -108,7 +108,7 @@ async function wpFeedText(url) {   try {     const u = new URL(url);     const s
 export async function extractFull(url, rss) {
   const before = stripReadMore(cleanText(rss || '')).length;
   const d = await extractDetailed(url, rss);
-  return acceptable(d.text, before) ? d.text : '';
+  d.text = cleanParas(d.text); return acceptable(d.text, before) ? d.text : '';
 }
 // Bounded backfill of recent short published rows (content < 600 chars).
 // One small batch per call; sequential fetches; rows that still cannot be
@@ -126,7 +126,7 @@ export async function backfillFull(env, url) {
   for (const row of res.results || []) {
     const before = (row.content || '').length;
     const d = await extractDetailed(row.source_url, row.content || row.excerpt || '');
-    const item = { slug: row.slug, source: row.source_name, before: before, after: d.text.length, via: d.via, status: d.status };
+    d.text = cleanParas(d.text); const item = { slug: row.slug, source: row.source_name, before: before, after: d.text.length, via: d.via, status: d.status };
     if (acceptable(d.text, force ? 0 : before) && (force ? d.text.length >= 600 : d.text.length > before + 80)) {
       const excerpt = stripReadMore(d.text).slice(0, 280);
       await env.DB.prepare("UPDATE news SET content=?,excerpt=?,description=?,is_published=1,updated_at=datetime('now') WHERE id=?")
