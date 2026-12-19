@@ -167,7 +167,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     { name: 'Services', path: '/services', icon: Briefcase },
     { name: 'Advertise', path: '/advertise', icon: Megaphone },
     { name: 'Content', path: '/content', icon: LayoutDashboard, id: 'nav-content' },
-    { name: 'Fidesave', path: '/fidesave', icon: DownloadCloud },
+    { name: 'Fidesave', path: '/fidesave', icon: DownloadCloud },    { name: 'FideSpace', path: '/fidespace', icon: Headset },
     { name: 'About', path: '/about', icon: Info },
     { name: 'Contact', path: '/contact', icon: Mail },
   ];
