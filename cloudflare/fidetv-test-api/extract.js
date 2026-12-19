@@ -24,7 +24,7 @@ export function stripReadMore(s) {
 }
 function acceptable(text, before) {
   const n = (text || '').length;
-  return n >= 600 || (n >= 400 && n >= Math.max(before || 0, 1) * 1.5);
+  return n >= 600 || (n >= 400 && n >= Math.max(before || 0, 1) * 1.5); 
 }
 function parasScoped(html) {
   let scope = String(html || '');
