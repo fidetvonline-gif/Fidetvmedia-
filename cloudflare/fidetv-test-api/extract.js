@@ -50,10 +50,10 @@ function jsonLdText(html) {
   try { return stripReadMore(cleanText(JSON.parse('"' + ld[1] + '"'))); }
   catch (e) { return stripReadMore(cleanText(ld[1])); }
 }
-async function fetchText(url, accept) {
+async function fetchText(url, accept, ua) {
   try {
     const r = await fetch(url, {
-      headers: { 'user-agent': UA, accept: accept, 'accept-language': 'en-NG,en;q=0.9', referer: 'https://www.google.com/' },
+      headers: { 'user-agent': ua || UA, accept: accept, 'accept-language': 'en-NG,en;q=0.9', referer: 'https://www.google.com/' },
       signal: AbortSignal.timeout(12000), cf: { cacheTtl: 0 }
     });
     return { ok: r.ok, status: r.status, text: r.ok ? (await r.text()).slice(0, 1500000) : '' };
@@ -74,12 +74,12 @@ async function wpJsonText(url) {
     return parasFromHtml(rendered) || stripReadMore(cleanText(rendered));
   } catch (e) { return ''; }
 }
-export async function extractDetailed(url, rss) {
+async function wpFeedText(url) {   try {     const u = new URL(url);     const slug = decodeURIComponent(u.pathname.split('/').filter(Boolean).pop() || '');     if (slug.length < 8) return '';     const r = await fetchText(u.origin + '/?feed=rss2&name=' + encodeURIComponent(slug), 'application/rss+xml,text/xml', 'FideTV-Autoblog/1.0 (+https://fidetv.online)');     if (!r.ok) return '';     const m = r.text.match(/<content:encoded>([\s\S]*?)<\/content:encoded>/i);     if (!m) return '';     const body = m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');     return parasFromHtml(body) || stripReadMore(cleanText(body));   } catch (e) { return ''; } } export async function extractDetailed(url, rss) {
   const rssText = stripReadMore(cleanText(rss || ''));
   const diag = { text: rssText, via: 'rss', status: 0, html_len: 0, para_len: 0, jsonld_len: 0, wp_len: 0, amp_len: 0 };
   if (rssText.length >= 600) { diag.via = 'rss-full'; return diag; }
   if (!url) return diag;
-  const page = await fetchText(url, 'text/html,application/xhtml+xml');
+  let page = await fetchText(url, 'text/html,application/xhtml+xml');  if (!page.ok && (page.status === 403 || page.status === 401)) page = await fetchText(url, 'text/html,application/xhtml+xml', 'FideTV-Autoblog/1.0 (+https://fidetv.online)');
   diag.status = page.status; diag.html_len = page.text.length;
   if (page.ok) {
     const paras = parasFromHtml(page.text);
@@ -96,7 +96,7 @@ export async function extractDetailed(url, rss) {
   try {
     const u = new URL(url);
     u.pathname = u.pathname.replace(/\/?$/, '/') + 'amp/'; u.search = '';
-    const amp = await fetchText(u.href, 'text/html');
+    const feed = await wpFeedText(url); diag.feed_len = feed.length; if (feed.length > diag.text.length) { diag.text = feed; diag.via = 'wp-feed'; } if (diag.text.length >= 600) return diag; const amp = await fetchText(u.href, 'text/html');
     if (amp.ok) {
       const paras = parasFromHtml(amp.text);
       diag.amp_len = paras.length;
@@ -118,7 +118,7 @@ export async function backfillFull(env, url) {
   const offset = Math.min(500, Math.max(0, parseInt(url.searchParams.get('offset') || '0', 10) || 0));
   const days = Math.min(14, Math.max(1, parseInt(url.searchParams.get('days') || '3', 10) || 3));
   const hold = url.searchParams.get('hold') !== '0';
-  const where = "is_published=1 AND source_url IS NOT NULL AND source_url<>'' AND length(coalesce(content,''))<600 AND date(published_at)>=date('now',?)";
+  const pub = url.searchParams.get('include_held') === '1' ? '1=1' : 'is_published=1'; const where = pub + " AND source_url IS NOT NULL AND source_url<>'' AND length(coalesce(content,''))<600 AND date(published_at)>=date('now',?)";
   const res = await env.DB.prepare('SELECT id,slug,source_name,source_url,excerpt,content FROM news WHERE ' + where + ' ORDER BY published_at DESC LIMIT ? OFFSET ?')
     .bind('-' + days + ' days', limit, offset).all();
   let updated = 0, held = 0, skipped = 0;
@@ -132,7 +132,7 @@ export async function backfillFull(env, url) {
       await env.DB.prepare("UPDATE news SET content=?,excerpt=?,description=?,is_published=1,updated_at=datetime('now') WHERE id=?")
         .bind(d.text.slice(0, 20000), excerpt, excerpt, row.id).run();
       updated++; item.action = 'updated';
-    } else if (hold && (/read more\s*:?\s*https?:/i.test(row.content || '') || before < 400)) {
+    } else if (hold) {
       await env.DB.prepare("UPDATE news SET content=?,is_published=0,updated_at=datetime('now') WHERE id=?")
         .bind(stripReadMore(row.content || ''), row.id).run();
       held++; item.action = 'held';
