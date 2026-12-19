@@ -722,4 +722,7 @@ export default function Live() {
       )}
     </div>
   );
+  }
+}
+
 }
