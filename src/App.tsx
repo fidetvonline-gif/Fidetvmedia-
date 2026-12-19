@@ -33,7 +33,7 @@ import Fidesave from '@/pages/Fidesave';
 import Downloader from '@/pages/Downloader';
 import ReloadPrompt from '@/components/ReloadPrompt';
 import InstallPrompt from '@/components/InstallPrompt';
-import MessageNotifier from '@/components/MessageNotifier';
+import MessageNotifier from '@/components/MessageNotifier';import MiniPlayer from '@/components/MiniPlayer';import FideSpace from '@/pages/FideSpace';
 import MonetagScript from '@/components/MonetagScript';
 import SplashScreen from '@/components/SplashScreen';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
@@ -169,7 +169,7 @@ export default function App() {
               <Route path="/onboarding" element={<Onboarding />} />
               <Route path="/profile" element={<Profile />} />
               <Route path="/profile/:username" element={<Profile />} />
-              <Route path="/spaces" element={<Navigate to="/" replace />} />
+              <Route path="/fidespace" element={<FideSpace />} /><Route path="/fidespace/:room" element={<FideSpace />} /><Route path="/spaces" element={<Navigate to="/fidespace" replace />} />
               <Route path="/messages" element={<Messages />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="/debug" element={<Debug />} />
@@ -187,7 +187,7 @@ export default function App() {
         </ErrorBoundary>
         <ReloadPrompt />
         <InstallPrompt />
-        <MessageNotifier />
+        <MessageNotifier /><MiniPlayer />
         <MonetagScript />
       </Router>
     </MotionConfig>
