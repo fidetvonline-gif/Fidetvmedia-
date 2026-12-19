@@ -1,34 +1,148 @@
-// Shared full-text extraction: JSON-LD articleBody, og:description, article/main paragraphs.
-function decode(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&nbsp;/g,' ');}
-function clean(s){return decode(s).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();}
-export async function extractFull(url,rss){
-  let best=rss||'';
-  try{
-    const r=await fetch(url,{headers:{'user-agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36 FideTVBot/1.0',accept:'text/html'},signal:AbortSignal.timeout(8000)});
-    if(!r.ok)if(clean(best).length<300){try{const u=new URL(url);let alt='';if(u.hostname.includes('premiumtimesng')){const slug=u.pathname.split('/').filter(Boolean).pop().replace(/\.html$/,'').replace(/^\d+-/,'');alt='https://www.premiumtimesng.com/wp-json/wp/v2/posts?slug='+encodeURIComponent(slug);}else if(u.hostname.includes('aljazeera')){alt=url+(url.includes('?')?'&':'?')+'output=1';}if(alt){const r2=await fetch(alt,{headers:{'user-agent':'Mozilla/5.0'},signal:AbortSignal.timeout(8000)});if(r2.ok){const t2=await r2.text();let cand='';try{const j=JSON.parse(t2);if(j[0]&&j[0].content)cand=clean(j[0].content.rendered);}catch(e){const ps=[...t2.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map(x=>clean(x[1])).filter(x=>x.length>60);cand=ps.join(' ');}if(cand.length>clean(best).length)best=cand;}}}catch(e){}} return clean(best).slice(0,20000);
-    let html=(await r.text()).slice(0,1500000);const texts=[];const raw=html;html=html.replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<style[\s\S]*?<\/style>/gi,' ');
-    const ld=raw.match(/"articleBody"\s*:\s*"((?:\\.|[^"\\])*)"/);
-    if(ld){try{texts.push(JSON.parse('"'+ld[1]+'"'));}catch(e){texts.push(ld[1]);}}
-    const og=html.match(/property="og:description"[^>]*content="([^"]+)"/i)||html.match(/content="([^"]+)"[^>]*property="og:description"/i);
-    if(og)texts.push(og[1]);
-    const paras=[],re=/<p[^>]*>([\s\S]*?)<\/p>/gi;let m;
-    while((m=re.exec(html))&&paras.join(' ').length<20000){const t=clean(m[1]);if(t.length>60&&!/Subscribe:|E-Paper|PunchNG Menu|-->|Detty December|window\.|addEventListener|Copyright|All rights reserved|Follow us on/.test(t))paras.push(t);}
-    if(paras.length)texts.push(paras.join(' '));
-    texts.forEach(function(t){t=clean(t);if(t.length>best.length)best=t;});
-  }catch(e){}
-  if(clean(best).length<300){try{const u=new URL(url);let alt='';if(u.hostname.includes('premiumtimesng')){const slug=u.pathname.split('/').filter(Boolean).pop().replace(/\.html$/,'').replace(/^\d+-/,'');alt='https://www.premiumtimesng.com/wp-json/wp/v2/posts?slug='+encodeURIComponent(slug);}else if(u.hostname.includes('aljazeera')){alt=url+(url.includes('?')?'&':'?')+'output=1';}if(alt){const r2=await fetch(alt,{headers:{'user-agent':'Mozilla/5.0'},signal:AbortSignal.timeout(8000)});if(r2.ok){const t2=await r2.text();let cand='';try{const j=JSON.parse(t2);if(j[0]&&j[0].content)cand=clean(j[0].content.rendered);}catch(e){const ps=[...t2.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map(x=>clean(x[1])).filter(x=>x.length>60);cand=ps.join(' ');}if(cand.length>clean(best).length)best=cand;}}}catch(e){}} return clean(best).slice(0,20000);
+// Full-text extraction for autoblog: RSS full text, article paragraphs,
+// JSON-LD articleBody, WordPress REST, then AMP. Excerpt-only text
+// (e.g. Punch Read More link) is never treated as full content.
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+const BOILER_START = /^(advertisement|read also|read more|related( articles| stories)?|you may also like|more stories|subscribe|follow us|copyright|share this|watch( the)? video|click here|e-paper|punchng menu|sign up|join our|download our app)/i;
+const BOILER_ANY = /(subscribe to (our|the)|sign up for (our|the) newsletter|follow us on|all rights reserved|punchng menu|e-paper)/i;
+function decode(s) {
+  return String(s || '')
+    .replace(/&nbsp;/gi, ' ').replace(/&quot;/gi, '"').replace(/&#0?39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, '<').replace(/&gt;/gi, '>')
+    .replace(/&#x([0-9a-f]+);/gi, function (_, h) { return String.fromCharCode(parseInt(h, 16)); })
+    .replace(/&#(\d+);/g, function (_, d) { return String.fromCharCode(parseInt(d, 10)); })
+    .replace(/&amp;/gi, '&');
 }
-export async function backfillFull(env,url){
-  const limit=Math.min(25,Math.max(1,parseInt(url.searchParams.get('limit')||'25',10)||25));const offset=Math.max(0,parseInt(url.searchParams.get('offset')||'0',10)||0);const force=url.searchParams.get('force')||'0';
-  const res=await env.DB.prepare("SELECT id,slug,title,excerpt,description,content,source_url FROM news WHERE source_url IS NOT NULL AND ((length(coalesce(content,''))<300 OR excerpt LIKE '%Subscribe:%' OR content LIKE '%PunchNG Menu%') OR ?='1') ORDER BY published_at DESC LIMIT ? OFFSET ?").bind(force,limit,offset).all();
-  let updated=0,skipped=0,supa=0;
-  for(const row of res.results||[]){
-    const nav=/Subscribe:|PunchNG Menu/.test(row.content||row.excerpt||'');const full=await extractFull(row.source_url,nav?'':(row.content||row.description||row.excerpt||''));
-    if(full.length>=300&&(nav||force==='1'||full.length>(row.content||'').length)){
-      await env.DB.prepare("UPDATE news SET content=?,excerpt=?,description=?,updated_at=datetime('now') WHERE id=?").bind(full,full.slice(0,280),full.slice(0,600),row.id).run();
-      updated++;
-      try{const pr={ok:false};if(false)await fetch('https://gdjbqqfekgzmylgwaaso.supabase.co/rest/v1/news?source_url=eq.'+encodeURIComponent(row.source_url),{method:'PATCH',headers:{Prefer:'return=representation',apikey:'sb_publishable_5wwzjE-XRemLDeU4XCxVKw_2F7yyhgr','content-type':'application/json',prefer:'return=minimal'},body:JSON.stringify({content:full,excerpt:full.slice(0,280),description:full.slice(0,600)})});if(pr.ok)supa++;}catch(e){}
-    }else skipped++;
+export function cleanText(s) {
+  return decode(String(s || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n\n').replace(/<[^>]*>/g, ' '))
+    .replace(/\r/g, '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+}
+export function stripReadMore(s) {
+  return String(s || '')
+    .replace(/\s*\bRead More\s*:?\s*https?:\/\/\S+/gi, '')
+    .replace(/\s*\bThe post [\s\S]*? appeared first on [\s\S]*$/i, '')
+    .replace(/[ \t]+/g, ' ').trim();
+}
+function acceptable(text, before) {
+  const n = (text || '').length;
+  return n >= 600 || (n >= 400 && n >= Math.max(before || 0, 1) * 1.5);
+}
+function parasFromHtml(html) {
+  let scope = String(html || '');
+  const at = scope.search(/(entry-content|post-content|article-body|story-content|td-post-content|article__body)/i);
+  if (at >= 0) scope = scope.slice(Math.max(0, at - 200), at + 500000);
+  const cut = scope.search(/(related articles|you may also like|more stories|read also)/i);
+  if (cut > 3000) scope = scope.slice(0, cut);
+  scope = scope.replace(/<(script|style|nav|header|footer|aside|form|noscript|svg)[\s\S]*?<\/\1>/gi, ' ');
+  const paras = [], seen = new Set(), re = /<p\b[^>]*>([\s\S]*?)<\/p>/gi;
+  let m, total = 0;
+  while ((m = re.exec(scope)) && total < 24000) {
+    const t = stripReadMore(cleanText(m[1]));
+    if (t.length < 40 || seen.has(t)) continue;
+    if (/^(read also|related|you may also|more stories)/i.test(t)) break;
+    if (BOILER_START.test(t) || BOILER_ANY.test(t)) continue;
+    seen.add(t); paras.push(t); total += t.length;
   }
-  return{ok:true,checked:(res.results||[]).length,updated:updated,supabase_updated:supa,skipped:skipped};
+  return paras.join('\n\n');
+}
+function jsonLdText(html) {
+  const ld = String(html || '').match(/"articleBody"\s*:\s*"((?:\\.|[^"\\])*)"/);
+  if (!ld) return '';
+  try { return stripReadMore(cleanText(JSON.parse('"' + ld[1] + '"'))); }
+  catch (e) { return stripReadMore(cleanText(ld[1])); }
+}
+async function fetchText(url, accept) {
+  try {
+    const r = await fetch(url, {
+      headers: { 'user-agent': UA, accept: accept, 'accept-language': 'en-NG,en;q=0.9', referer: 'https://www.google.com/' },
+      signal: AbortSignal.timeout(12000), cf: { cacheTtl: 0 }
+    });
+    return { ok: r.ok, status: r.status, text: r.ok ? (await r.text()).slice(0, 1500000) : '' };
+  } catch (e) { return { ok: false, status: 0, text: '', error: String((e && e.message) || e) }; }
+}
+async function wpJsonText(url) {
+  try {
+    const u = new URL(url);
+    if (/(bbc\.|cnn\.com|aljazeera\.com|techcrunch\.com|theguardian\.com)/i.test(u.hostname)) return '';
+    const slug = decodeURIComponent(u.pathname.split('/').filter(Boolean).pop() || '');
+    if (slug.length < 8 || /^\d+$/.test(slug)) return '';
+    const api = u.origin + '/wp-json/wp/v2/posts?slug=' + encodeURIComponent(slug) + '&_fields=content';
+    const r = await fetchText(api, 'application/json');
+    if (!r.ok) return '';
+    const data = JSON.parse(r.text);
+    const rendered = data && data[0] && data[0].content && data[0].content.rendered;
+    if (!rendered) return '';
+    return parasFromHtml(rendered) || stripReadMore(cleanText(rendered));
+  } catch (e) { return ''; }
+}
+export async function extractDetailed(url, rss) {
+  const rssText = stripReadMore(cleanText(rss || ''));
+  const diag = { text: rssText, via: 'rss', status: 0, html_len: 0, para_len: 0, jsonld_len: 0, wp_len: 0, amp_len: 0 };
+  if (rssText.length >= 600) { diag.via = 'rss-full'; return diag; }
+  if (!url) return diag;
+  const page = await fetchText(url, 'text/html,application/xhtml+xml');
+  diag.status = page.status; diag.html_len = page.text.length;
+  if (page.ok) {
+    const paras = parasFromHtml(page.text);
+    const ld = jsonLdText(page.text);
+    diag.para_len = paras.length; diag.jsonld_len = ld.length;
+    const best = paras.length >= ld.length ? { text: paras, via: 'paragraphs' } : { text: ld, via: 'json-ld' };
+    if (best.text.length > diag.text.length) { diag.text = best.text; diag.via = best.via; }
+    if (diag.text.length >= 600) return diag;
+  }
+  const wp = await wpJsonText(url);
+  diag.wp_len = wp.length;
+  if (wp.length > diag.text.length) { diag.text = wp; diag.via = 'wp-json'; }
+  if (diag.text.length >= 600) return diag;
+  try {
+    const u = new URL(url);
+    u.pathname = u.pathname.replace(/\/?$/, '/') + 'amp/'; u.search = '';
+    const amp = await fetchText(u.href, 'text/html');
+    if (amp.ok) {
+      const paras = parasFromHtml(amp.text);
+      diag.amp_len = paras.length;
+      if (paras.length > diag.text.length) { diag.text = paras; diag.via = 'amp'; }
+    }
+  } catch (e) {}
+  return diag;
+}
+export async function extractFull(url, rss) {
+  const before = stripReadMore(cleanText(rss || '')).length;
+  const d = await extractDetailed(url, rss);
+  return acceptable(d.text, before) ? d.text : '';
+}
+// Bounded backfill of recent short published rows (content < 600 chars).
+// One small batch per call; sequential fetches; rows that still cannot be
+// extracted and look excerpt-only are held (unpublished), not left live.
+export async function backfillFull(env, url) {
+  const limit = Math.min(15, Math.max(1, parseInt(url.searchParams.get('limit') || '10', 10) || 10));
+  const offset = Math.min(500, Math.max(0, parseInt(url.searchParams.get('offset') || '0', 10) || 0));
+  const days = Math.min(14, Math.max(1, parseInt(url.searchParams.get('days') || '3', 10) || 3));
+  const hold = url.searchParams.get('hold') !== '0';
+  const where = "is_published=1 AND source_url IS NOT NULL AND source_url<>'' AND length(coalesce(content,''))<600 AND date(published_at)>=date('now',?)";
+  const res = await env.DB.prepare('SELECT id,slug,source_name,source_url,excerpt,content FROM news WHERE ' + where + ' ORDER BY published_at DESC LIMIT ? OFFSET ?')
+    .bind('-' + days + ' days', limit, offset).all();
+  let updated = 0, held = 0, skipped = 0;
+  const details = [];
+  for (const row of res.results || []) {
+    const before = (row.content || '').length;
+    const d = await extractDetailed(row.source_url, row.content || row.excerpt || '');
+    const item = { slug: row.slug, source: row.source_name, before: before, after: d.text.length, via: d.via, status: d.status };
+    if (acceptable(d.text, before) && d.text.length > before + 80) {
+      const excerpt = stripReadMore(d.text).slice(0, 280);
+      await env.DB.prepare("UPDATE news SET content=?,excerpt=?,description=?,is_published=1,updated_at=datetime('now') WHERE id=?")
+        .bind(d.text.slice(0, 20000), excerpt, excerpt, row.id).run();
+      updated++; item.action = 'updated';
+    } else if (hold && (/read more\s*:?\s*https?:/i.test(row.content || '') || before < 400)) {
+      await env.DB.prepare("UPDATE news SET content=?,is_published=0,updated_at=datetime('now') WHERE id=?")
+        .bind(stripReadMore(row.content || ''), row.id).run();
+      held++; item.action = 'held';
+    } else { skipped++; item.action = 'skipped'; }
+    details.push(item);
+  }
+  let remaining = null;
+  try {
+    const c = await env.DB.prepare('SELECT COUNT(*) AS c FROM news WHERE ' + where).bind('-' + days + ' days').first();
+    remaining = c ? c.c : null;
+  } catch (e) {}
+  return { ok: true, checked: (res.results || []).length, updated: updated, held: held, skipped: skipped, remaining_short_recent: remaining, limit: limit, offset: offset, days: days, details: details };
 }
