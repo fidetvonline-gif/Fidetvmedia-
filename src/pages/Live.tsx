@@ -234,7 +234,7 @@ export default function Live() {
         console.error(e);
       }
     } else {
-      await navigator.clipboard.writeText(window.location.href); } };
+      await navigator.clipboard.writeText(window.location.href);
     }
   };
 
@@ -723,3 +723,5 @@ export default function Live() {
     </div>
   );
   }
+
+}
