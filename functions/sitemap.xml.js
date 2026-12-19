@@ -14,20 +14,20 @@ const CACHE_SECONDS = 1800;
 
 const STATIC_PAGES = [
   ['/', 'daily', '1.0'],
-  ['/live', 'daily', '0.9'],
-  ['/news', 'hourly', '0.9'],
-  ['/services', 'weekly', '0.8'],
-  ['/portfolio', 'weekly', '0.7'],
-  ['/advertise', 'monthly', '0.6'],
+  ['/live', 'always', '0.9'],
+  ['/news', 'always', '0.9'],
+  ['/services', 'weekly', '0.9'],
+  ['/broadcast-hub', 'weekly', '0.8'],
+  ['/advertise', 'monthly', '0.8'],
   ['/about', 'monthly', '0.7'],
-  ['/contact', 'monthly', '0.6'],
-  ['/policies', 'monthly', '0.5'],
-  ['/content', 'weekly', '0.7'],
-  ['/fidesave', 'weekly', '0.6'],
-  ['/booking', 'weekly', '0.6'],
-  ['/broadcast', 'weekly', '0.7'],
-  ['/community', 'weekly', '0.6'],
-  ['/download-app', 'monthly', '0.6'],
+  ['/contact', 'monthly', '0.7'],
+  ['/policies', 'yearly', '0.4'],
+  ['/content', 'daily', '0.8'],
+  ['/fidesave', 'daily', '0.7'],
+  ['/booking', 'monthly', '0.7'],
+  ['/downloader', 'daily', '0.7'],
+  ['/download', 'monthly', '0.7'],
+  ['/partner', 'monthly', '0.6'],
 ];
 
 function escapeXml(value) {
