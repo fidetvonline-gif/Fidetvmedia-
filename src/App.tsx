@@ -31,6 +31,8 @@ import BroadcastHub from '@/pages/BroadcastHub';
 import Health from '@/pages/Health';
 import Fidesave from '@/pages/Fidesave';
 import Downloader from '@/pages/Downloader';
+import WebsiteDesignNigeria from '@/pages/WebsiteDesignNigeria';
+import WatchLiveTvNigeria from '@/pages/WatchLiveTvNigeria';
 import ReloadPrompt from '@/components/ReloadPrompt';
 import InstallPrompt from '@/components/InstallPrompt';
 import MessageNotifier from '@/components/MessageNotifier';import MiniPlayer from '@/components/MiniPlayer';import FideSpace from '@/pages/FideSpace';
@@ -181,6 +183,8 @@ export default function App() {
               <Route path="/downloader" element={<Downloader />} />
               <Route path="/broadcast-hub" element={<BroadcastHub />} />
               <Route path="/health" element={<Health />} />
+              <Route path="/website-design-nigeria" element={<WebsiteDesignNigeria />} />
+              <Route path="/watch-live-tv-nigeria" element={<WatchLiveTvNigeria />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Layout>
