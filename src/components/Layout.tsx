@@ -501,6 +501,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                         </Link>
                       </li>
                       <li>
+                        <Link to="/website-design-nigeria" className="hover:text-[#3B82F6] transition-colors duration-150">
+                          Website Design Nigeria
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/watch-live-tv-nigeria" className="hover:text-[#3B82F6] transition-colors duration-150">
+                          Watch Live TV in Nigeria
+                        </Link>
+                      </li>
+                      <li>
                         <Link to="/download" className="hover:text-[#3B82F6] transition-colors duration-150">
                           Download
                         </Link>
