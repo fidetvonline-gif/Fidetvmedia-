@@ -1,9 +1,9 @@
-# AGENTS.md — Read before editing (Google AI Studio, Copilot, any AI/human)
+# AGENTS.md — Read before editing (Copilot, any AI/human)
 
 Production https://fidetv.online runs on Cloudflare Pages (project `fidetv-test`, custom domains fidetv.online + www) + Worker `fidetv-test-api` + D1 `fidetv-test-db`. Supabase and Vercel are rollback only — do not delete them. Subdomains fashionstore/fidelissibe/attendix/spicycircle.fidetv.online stay on Vercel via DNS-only CNAMEs in the Cloudflare zone; do not remove them.
 
 ## Workflow (mandatory)
-1. Pull latest `main` before editing. Never edit from a stale AI Studio snapshot.
+1. Pull latest `main` before editing. Never edit from a stale snapshot.
 2. Work on a branch; merge to `main` only after a test build passes (`npm run build`).
 3. Never force-push or rewrite `main` history. If your tool cannot pull, stop and ask Fidelis.
 
