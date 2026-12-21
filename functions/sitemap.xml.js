@@ -28,6 +28,8 @@ const STATIC_PAGES = [
   ['/downloader', 'daily', '0.7'],
   ['/download', 'monthly', '0.7'],
   ['/partner', 'monthly', '0.6'],
+  ['/watch-live-tv-nigeria', 'monthly', '0.6'],
+  ['/website-design-nigeria', 'monthly', '0.6'],
 ];
 
 function escapeXml(value) {
