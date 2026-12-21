@@ -787,7 +787,7 @@ export class AutoBlogService {
         apiKey,
         httpOptions: {
           headers: {
-            'User-Agent': 'aistudio-build'
+            'User-Agent': 'fidetv-media'
           }
         }
       });
