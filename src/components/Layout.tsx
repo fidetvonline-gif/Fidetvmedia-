@@ -167,7 +167,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     { name: 'Services', path: '/services', icon: Briefcase },
     { name: 'Advertise', path: '/advertise', icon: Megaphone },
     { name: 'Content', path: '/content', icon: LayoutDashboard, id: 'nav-content' },
-    { name: 'Fidesave', path: '/fidesave', icon: DownloadCloud },    { name: 'FideSpace', path: '/fidespace', icon: Headset }, { name: 'Download', path: '/download', icon: DownloadCloud },
+    { name: 'Fidesave', path: '/fidesave', icon: DownloadCloud },    { name: 'FideSpace', path: '/fidespace', icon: Headset },
     { name: 'About', path: '/about', icon: Info },
     { name: 'Contact', path: '/contact', icon: Mail },
   ];
@@ -502,7 +502,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       </li>
                       <li>
                         <Link to="/download" className="hover:text-[#3B82F6] transition-colors duration-150">
-                          Download App
+                          Download
                         </Link>
                       </li>
                     </ul>
@@ -549,10 +549,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
               <div className="mt-10 pt-6 border-t border-[#1E242E] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div className="flex flex-wrap items-center gap-4">
-                  <p className="text-xs text-[#9AA3AF]">
-                    &copy; {new Date().getFullYear()} FideTV Media.
+                  <p className="text-xs text-[#9AA3AF] whitespace-nowrap">
+                    &copy; {new Date().getFullYear()} <a href="https://fidelissibe.fidetv.online/" target="_blank" rel="noopener noreferrer" className="hover:text-[#FF8C00] transition-colors">FideTV Media Studio</a>. All rights reserved.
                   </p>
-                  <div className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-gray-400 flex items-center gap-1.5"><span>Audience measured with</span><Link to="/policies" className="text-[#F5F7FA] font-medium hover:text-[#FF8C00] transition-colors">Google Analytics</Link></div><a href="https://fidelissibe.fidetv.online/" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-400 hover:text-[#FF8C00] transition-colors">FideTV Media Studio</a>
+                  <div className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-xs text-gray-400 flex items-center gap-1.5"><span>Audience measured with</span><Link to="/policies" className="text-[#F5F7FA] font-medium hover:text-[#FF8C00] transition-colors">Google Analytics</Link></div>
                 </div>
                 <div className="flex items-center gap-5 text-xs text-[#9AA3AF]">
                   <Link to="/profile" className="hover:text-[#3B82F6] transition-colors duration-150 inline-flex items-center gap-1.5">
