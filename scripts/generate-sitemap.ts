@@ -21,6 +21,8 @@ const staticPages = [
   { url: '/about', priority: '0.7', changefreq: 'monthly' },
   { url: '/contact', priority: '0.7', changefreq: 'monthly' },
   { url: '/booking', priority: '0.7', changefreq: 'monthly' },
+  { url: '/website-design-nigeria', priority: '0.6', changefreq: 'monthly' },
+  { url: '/watch-live-tv-nigeria', priority: '0.6', changefreq: 'monthly' },
   { url: '/partner', priority: '0.6', changefreq: 'monthly' },
   { url: '/policies', priority: '0.4', changefreq: 'yearly' },
 ];
