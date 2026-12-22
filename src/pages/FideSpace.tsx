@@ -16,6 +16,7 @@ const ICE: RTCConfiguration = {
 };
 
 type Peer = { id: string; name: string; stream?: MediaStream; state?: string };
+type Source = { id: string; url: string; title: string; addedBy: string };
 
 // Turn raw getUserMedia errors into instructions a person can act on.
 const friendly = (e: any, kind: string) => {
@@ -28,6 +29,29 @@ const friendly = (e: any, kind: string) => {
   if (n === 'NotReadableError' || n === 'AbortError')
     return `Your ${kind} is busy in another app or tab. Close that app, then tap "${retry}" to try again.`;
   return `Could not start your ${kind}. You can still join the room; tap "${retry}" to try again.`;
+};
+
+// Work out how an external source URL should be shown in a tile.
+const sourceKind = (url: string): { kind: 'youtube' | 'vimeo' | 'video' | 'iframe'; embed: string } => {
+  try {
+    const u = new URL(url);
+    const host = u.hostname.replace(/^www\./, '');
+    if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtu.be' || host === 'youtube-nocookie.com') {
+      let id = '';
+      if (host === 'youtu.be') id = u.pathname.slice(1);
+      else if (u.pathname.startsWith('/shorts/') || u.pathname.startsWith('/live/') || u.pathname.startsWith('/embed/')) id = u.pathname.split('/')[2] || '';
+      else id = u.searchParams.get('v') || '';
+      if (id) return { kind: 'youtube', embed: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` };
+    }
+    if (host === 'vimeo.com' || host === 'player.vimeo.com') {
+      const id = u.pathname.split('/').filter(Boolean).pop() || '';
+      if (/^\d+$/.test(id)) return { kind: 'vimeo', embed: `https://player.vimeo.com/video/${id}?autoplay=1` };
+    }
+    if (/\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(u.pathname + u.search)) return { kind: 'video', embed: url };
+    return { kind: 'iframe', embed: url };
+  } catch {
+    return { kind: 'iframe', embed: url };
+  }
 };
 
 export default function FideSpace() {
@@ -43,14 +67,33 @@ export default function FideSpace() {
   const [status, setStatus] = useState('');
   const [err, setErr] = useState('');
   const [copied, setCopied] = useState(false);
+  // Sources, pinning, speaker, full screen, lobby preview, camera choice.
+  const [sources, setSources] = useState<Source[]>([]);
+  const [showSourcePanel, setShowSourcePanel] = useState(false);
+  const [sourceUrl, setSourceUrl] = useState('');
+  const [sourceTitle, setSourceTitle] = useState('');
+  const [pinnedKey, setPinnedKey] = useState<string | null>(null);
+  const [followSpeaker, setFollowSpeaker] = useState(false);
+  const [speakingKey, setSpeakingKey] = useState<string | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [previewOn, setPreviewOn] = useState(false);
+  const [cameras, setCameras] = useState<MediaDeviceInfo[]>([]);
+  const [cameraId, setCameraId] = useState('');
 
   const localRef = useRef<HTMLVideoElement | null>(null);
+  const previewRef = useRef<HTMLVideoElement | null>(null);
+  const previewStreamRef = useRef<MediaStream | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const screenRef = useRef<MediaStream | null>(null);
   const pcs = useRef(new Map<string, RTCPeerConnection>());
   const chanRef = useRef<any>(null);
   const joinedRef = useRef(false);
   const sharingRef = useRef(false);
+  const sourcesRef = useRef<Source[]>([]);
+  const peersRef = useRef<Peer[]>([]);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const analysersRef = useRef(new Map<string, AnalyserNode>());
   // Unique per tab: sessionStorage is per-tab, and the random suffix also
   // separates duplicated tabs that copy sessionStorage.
   const myId = useRef((() => {
@@ -81,6 +124,7 @@ export default function FideSpace() {
     iceQueue.current.delete(id);
     peerStreams.current.delete(id);
     presenceIds.current.delete(id);
+    analysersRef.current.delete('peer-' + id);
     setPeers(prev => prev.filter(p => p.id !== id));
   };
 
@@ -179,15 +223,43 @@ export default function FideSpace() {
     return pc;
   };
 
+  const refreshCameras = async () => {
+    try {
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      setCameras(devices.filter(d => d.kind === 'videoinput'));
+    } catch {}
+  };
+
   const setLocalStream = (s: MediaStream) => {
     if (!streamRef.current) streamRef.current = new MediaStream();
     s.getTracks().forEach(track => {
       streamRef.current!.getTracks().filter(t => t.kind === track.kind).forEach(t => { t.stop(); streamRef.current!.removeTrack(t); });
       streamRef.current!.addTrack(track);
       if (track.kind === 'audio') { setMuted(false); attachTrackToPcs('audio', track); }
-      if (track.kind === 'video') { setCamOff(false); if (!sharingRef.current) attachTrackToPcs('video', track); }
+      if (track.kind === 'video') {
+        setCamOff(false);
+        const devId = track.getSettings?.().deviceId;
+        if (devId) setCameraId(devId);
+        if (!sharingRef.current) attachTrackToPcs('video', track);
+      }
     });
     attachLocalPreview();
+    refreshCameras();
+  };
+
+  // Switch to another camera feed on this device (front/back/external).
+  const switchCamera = async (deviceId: string) => {
+    setCameraId(deviceId);
+    if (!deviceId) return;
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({
+        video: { deviceId: { exact: deviceId }, width: { ideal: 1280 }, height: { ideal: 720 } },
+      });
+      setLocalStream(s);
+      setErr('');
+    } catch (e: any) {
+      setErr(friendly(e, 'camera'));
+    }
   };
 
   // Media is acquired after signaling starts, so a blocked/failed camera or
@@ -221,9 +293,63 @@ export default function FideSpace() {
     }
   };
 
+  // ---- External sources shared with the whole room ----
+  const applySources = (list: Source[]) => {
+    sourcesRef.current = list;
+    setSources(list);
+  };
+  const addSourceLocal = (src: Source) => {
+    if (sourcesRef.current.some(s => s.id === src.id)) return;
+    applySources([...sourcesRef.current, src]);
+  };
+  const addSource = () => {
+    const url = sourceUrl.trim();
+    if (!url) { setErr('Paste a source link first — a YouTube/Vimeo link, a direct video file, or any https page.'); return; }
+    let parsed: URL;
+    try { parsed = new URL(url); } catch { setErr('That link does not look complete. Paste the full https link and try again.'); return; }
+    if (parsed.protocol !== 'https:') { setErr('For safety, sources must start with https:// — paste a secure link and try again.'); return; }
+    const src: Source = {
+      id: Math.random().toString(36).slice(2, 10),
+      url,
+      title: sourceTitle.trim() || parsed.hostname.replace(/^www\./, ''),
+      addedBy: name.trim() || 'Guest',
+    };
+    addSourceLocal(src);
+    send('source', { source: src });
+    setPinnedKey('source-' + src.id);
+    setSourceUrl('');
+    setSourceTitle('');
+    setShowSourcePanel(false);
+    setErr('');
+  };
+  const removeSource = (id: string) => {
+    applySources(sourcesRef.current.filter(s => s.id !== id));
+    send('source-remove', { id });
+    setPinnedKey(prev => (prev === 'source-' + id ? null : prev));
+  };
+
+  const stopPreview = () => {
+    previewStreamRef.current?.getTracks().forEach(t => t.stop());
+    previewStreamRef.current = null;
+    setPreviewOn(false);
+  };
+  const togglePreview = async () => {
+    if (previewOn) { stopPreview(); return; }
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 } } });
+      previewStreamRef.current = s;
+      setPreviewOn(true);
+      setErr('');
+      refreshCameras();
+    } catch (e: any) {
+      setErr(friendly(e, 'camera'));
+    }
+  };
+
   const join = (r: string) => {
     if (!name.trim()) { setErr('Enter a display name first.'); return; }
     if (joinedRef.current) return;
+    stopPreview();
     localStorage.setItem('fidespace-name', name.trim());
     setErr('');
     setRoom(r);
@@ -253,7 +379,24 @@ export default function FideSpace() {
         presenceIds.current = now;
       });
       ch.on('broadcast', { event: 'hello' }, ({ payload }: any) => {
-        if (payload.from && payload.from !== myId.current) makePc(payload.from, payload.name);
+        if (payload.from && payload.from !== myId.current) {
+          makePc(payload.from, payload.name);
+          // Bring late joiners up to date with the room's sources.
+          if (sourcesRef.current.length) send('source-sync', { to: payload.from, sources: sourcesRef.current });
+        }
+      });
+      ch.on('broadcast', { event: 'source' }, ({ payload }: any) => {
+        if (payload.source?.id && payload.source?.url) addSourceLocal(payload.source);
+      });
+      ch.on('broadcast', { event: 'source-remove' }, ({ payload }: any) => {
+        if (payload.id) {
+          applySources(sourcesRef.current.filter(s => s.id !== payload.id));
+          setPinnedKey(prev => (prev === 'source-' + payload.id ? null : prev));
+        }
+      });
+      ch.on('broadcast', { event: 'source-sync' }, ({ payload }: any) => {
+        if (payload.to !== myId.current || !Array.isArray(payload.sources)) return;
+        payload.sources.forEach((s: Source) => { if (s?.id && s?.url) addSourceLocal(s); });
       });
       ch.on('broadcast', { event: 'offer' }, async ({ payload }: any) => {
         if (payload.to !== myId.current) return;
@@ -319,9 +462,14 @@ export default function FideSpace() {
     screenRef.current = null;
     if (chanRef.current) { try { supabase.removeChannel(chanRef.current); } catch {} chanRef.current = null; }
     presenceIds.current.clear();
+    analysersRef.current.clear();
+    applySources([]);
+    setPinnedKey(null);
+    setSpeakingKey(null);
     setPeers([]);
     setJoined(false);
     setStatus('');
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     nav('/fidespace');
   };
 
@@ -383,26 +531,192 @@ export default function FideSpace() {
     catch { setErr('Copy failed — select the invite link above and copy it manually.'); }
   };
 
+  const toggleFullscreen = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await stageRef.current?.requestFullscreen();
+    } catch {
+      setErr('Full screen is not available in this browser right now. You can still use the stage below.');
+    }
+  };
+
   useEffect(() => { if (roomParam) setRoom(roomParam); }, [roomParam]);
-  // The local <video> only mounts after joining, so attach the preview then
-  // (attaching before join left the local tile black).
-  useEffect(() => { if (joined) attachLocalPreview(); }, [joined, sharing]);
+  useEffect(() => { peersRef.current = peers; }, [peers]);
+  // The local <video> only mounts after joining / moving to the stage, so
+  // attach the preview then (attaching earlier left the local tile black).
+  useEffect(() => { if (joined) attachLocalPreview(); });
+  useEffect(() => {
+    if (previewOn && previewRef.current) previewRef.current.srcObject = previewStreamRef.current;
+  }, [previewOn]);
+  useEffect(() => {
+    const onFs = () => setIsFullscreen(!!document.fullscreenElement);
+    document.addEventListener('fullscreenchange', onFs);
+    const onDevices = () => refreshCameras();
+    navigator.mediaDevices?.addEventListener?.('devicechange', onDevices);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFs);
+      navigator.mediaDevices?.removeEventListener?.('devicechange', onDevices);
+    };
+  }, []);
+  // Active-speaker detection: light WebAudio level checks on each audio
+  // track we can hear (plus our own mic). Purely cosmetic highlighting.
+  useEffect(() => {
+    if (!joined) return;
+    const timer = setInterval(() => {
+      try {
+        if (!audioCtxRef.current) {
+          const AC = (window as any).AudioContext || (window as any).webkitAudioContext;
+          if (!AC) return;
+          audioCtxRef.current = new AC();
+        }
+        const ctx = audioCtxRef.current;
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        const level = (key: string, stream?: MediaStream | null) => {
+          if (!stream || !stream.getAudioTracks().length) return 0;
+          let analyser = analysersRef.current.get(key);
+          if (!analyser) {
+            analyser = ctx.createAnalyser();
+            analyser.fftSize = 512;
+            try { ctx.createMediaStreamSource(stream).connect(analyser); } catch { return 0; }
+            analysersRef.current.set(key, analyser);
+          }
+          const data = new Uint8Array(analyser.fftSize);
+          analyser.getByteTimeDomainData(data);
+          let sum = 0;
+          for (let i = 0; i < data.length; i++) { const v = (data[i] - 128) / 128; sum += v * v; }
+          return Math.sqrt(sum / data.length);
+        };
+        let bestKey: string | null = null;
+        let best = 0.04;
+        const localLevel = muted ? 0 : level('local', streamRef.current);
+        if (localLevel > best) { best = localLevel; bestKey = 'local'; }
+        peersRef.current.forEach(p => {
+          const l = level('peer-' + p.id, p.stream);
+          if (l > best) { best = l; bestKey = 'peer-' + p.id; }
+        });
+        setSpeakingKey(prev => (prev === bestKey ? prev : bestKey));
+      } catch {}
+    }, 350);
+    return () => clearInterval(timer);
+  }, [joined, muted]);
   useEffect(() => () => {
     pcs.current.forEach(pc => pc.close());
     streamRef.current?.getTracks().forEach(t => t.stop());
     screenRef.current?.getTracks().forEach(t => t.stop());
+    previewStreamRef.current?.getTracks().forEach(t => t.stop());
     if (chanRef.current) { try { supabase.removeChannel(chanRef.current); } catch {} }
   }, []);
 
+  // ---- Tiles: stage + filmstrip ----
+  type Tile = { key: string; label: string; peer?: Peer; source?: Source };
+  const tiles: Tile[] = [
+    { key: 'welcome', label: 'Welcome screen' },
+    ...sources.map(s => ({ key: 'source-' + s.id, label: s.title, source: s })),
+    { key: 'local', label: `${name} (you)` },
+    ...peers.map(p => ({ key: 'peer-' + p.id, label: p.name, peer: p })),
+  ];
+  const alone = peers.length === 0 && sources.length === 0;
+  const stageKey =
+    (pinnedKey && tiles.some(t => t.key === pinnedKey) ? pinnedKey : null) ||
+    (followSpeaker && speakingKey && tiles.some(t => t.key === speakingKey) ? speakingKey : null) ||
+    (alone ? 'welcome' : tiles.find(t => t.key !== 'welcome')?.key || 'welcome');
+  const stageTile = tiles.find(t => t.key === stageKey) || tiles[0];
+  const filmTiles = tiles.filter(t => t.key !== stageKey);
+
   const btn = { padding: '10px 16px', borderRadius: 10, border: 0, cursor: 'pointer', fontWeight: 700 } as React.CSSProperties;
+  const smallBtn = { ...btn, padding: '6px 10px', fontSize: 13 } as React.CSSProperties;
+
+  const renderTile = (tile: Tile, big: boolean) => {
+    const speaking = speakingKey === tile.key;
+    const frame: React.CSSProperties = {
+      width: '100%', aspectRatio: '16/9', background: '#000', borderRadius: 14,
+      objectFit: 'cover', display: 'block',
+      outline: speaking ? '3px solid #22c55e' : 'none', outlineOffset: -3,
+    };
+    let body: React.ReactNode;
+    if (tile.key === 'welcome') {
+      body = (
+        <div style={{ ...frame, background: '#111827', color: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, textAlign: 'center', padding: 16, boxSizing: 'border-box' }}>
+          <div style={{ fontSize: big ? 40 : 20, fontWeight: 800 }}>Welcome to FideSpace</div>
+          <div style={{ opacity: 0.85, fontSize: big ? 17 : 13 }}>
+            {alone ? 'Share your invite link — your guests will appear here.' : 'FideTV meeting space · display name only, no account needed.'}
+          </div>
+          <div style={{ color: '#fb7185', fontWeight: 700, fontSize: big ? 15 : 12 }}>fidetv.online/fidespace</div>
+        </div>
+      );
+    } else if (tile.source) {
+      const { kind, embed } = sourceKind(tile.source.url);
+      body = kind === 'video' ? (
+        <video src={embed} autoPlay playsInline controls style={frame} />
+      ) : (
+        <iframe
+          src={embed}
+          title={tile.source.title}
+          style={{ ...frame, border: 0 }}
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
+      );
+    } else if (tile.key === 'local') {
+      body = <video ref={localRef} autoPlay playsInline muted style={frame} />;
+    } else if (tile.peer) {
+      const p = tile.peer;
+      body = (
+        <video
+          autoPlay
+          playsInline
+          ref={el => { if (el && p.stream && el.srcObject !== p.stream) el.srcObject = p.stream; }}
+          style={frame}
+        />
+      );
+    }
+    const caption =
+      tile.key === 'local'
+        ? `${name} (you)${muted ? ' · muted' : ''}${camOff && !sharing ? ' · camera off' : ''}${sharing ? ' · sharing screen' : ''}`
+        : tile.peer
+          ? `${tile.peer.name}${tile.peer.state && tile.peer.state !== 'connected' ? ` · ${tile.peer.state}` : ''}`
+          : tile.source
+            ? `${tile.source.title} · added by ${tile.source.addedBy}`
+            : 'Welcome screen';
+    return (
+      <figure key={tile.key} style={{ margin: 0, minWidth: big ? undefined : 180 }}>
+        {body}
+        <figcaption style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginTop: 6 }}>
+          <span>{caption}{speaking ? ' · speaking' : ''}</span>
+          <button
+            style={smallBtn}
+            onClick={() => setPinnedKey(pinnedKey === tile.key ? null : tile.key)}
+            aria-label={(pinnedKey === tile.key ? 'Unpin ' : 'Pin ') + tile.label}
+          >
+            {pinnedKey === tile.key ? 'Unpin' : 'Pin'}
+          </button>
+          {tile.source && (
+            <button style={smallBtn} onClick={() => removeSource(tile.source!.id)} aria-label={'Remove source ' + tile.label}>
+              Remove source
+            </button>
+          )}
+        </figcaption>
+      </figure>
+    );
+  };
+
   return (
     <div style={{ maxWidth: 1100, margin: '0 auto', padding: 24, color: 'inherit' }}>
       <h1 style={{ fontSize: 36, marginBottom: 6 }}>FideSpace</h1>
       <p style={{ opacity: 0.85 }}>Your own FideTV meeting space. Display name only — no account needed. Create a room and share the invite link.</p>
       {err && <p style={{ color: '#f87171' }} role="alert">{err}</p>}
       {!joined ? (
-        <div style={{ display: 'grid', gap: 12, maxWidth: 460, marginTop: 24 }}>
+        <div style={{ display: 'grid', gap: 12, maxWidth: 520, marginTop: 24 }}>
+          <div style={{ background: '#111827', color: '#fff', borderRadius: 14, padding: 20 }}>
+            <div style={{ fontSize: 24, fontWeight: 800 }}>Welcome to FideSpace</div>
+            <p style={{ opacity: 0.85, margin: '8px 0 0' }}>1. Enter your name · 2. Create a room · 3. Share the invite link. Pin speakers, add sources and go full screen inside.</p>
+          </div>
+          {previewOn && (
+            <video ref={previewRef} autoPlay playsInline muted style={{ width: '100%', aspectRatio: '16/9', background: '#000', borderRadius: 14, objectFit: 'cover' }} />
+          )}
           <input aria-label="Display name" placeholder="Your display name" value={name} onChange={e => setName(e.target.value)} style={{ padding: 12, borderRadius: 10 }} />
+          <button style={btn} onClick={togglePreview}>{previewOn ? 'Turn preview off' : 'Preview my camera'}</button>
           <button style={{ ...btn, background: '#e11d48', color: '#fff' }} onClick={create}>Create new room</button>
           <div style={{ display: 'flex', gap: 8 }}>
             <input aria-label="Room code" placeholder="Room code" value={room} onChange={e => setRoom(e.target.value.trim())} style={{ flex: 1, padding: 12, borderRadius: 10 }} />
@@ -416,24 +730,51 @@ export default function FideSpace() {
             <input readOnly value={invite} aria-label="Invite link" style={{ flex: 1, minWidth: 240, padding: 10, borderRadius: 8 }} />
             <button style={btn} onClick={copyInvite}>{copied ? 'Copied!' : 'Copy invite link'}</button>
           </div>
-          <p style={{ opacity: 0.85 }}>{status}{status ? ' · ' : ''}{peers.length + 1} participant{peers.length === 0 ? '' : 's'} in this room</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 14 }}>
-            <figure style={{ margin: 0 }}>
-              <video ref={localRef} autoPlay playsInline muted style={{ width: '100%', aspectRatio: '16/9', background: '#000', borderRadius: 14, objectFit: 'cover' }} />
-              <figcaption>{name} (you){muted ? ' · muted' : ''}{camOff && !sharing ? ' · camera off' : ''}{sharing ? ' · sharing screen' : ''}</figcaption>
-            </figure>
-            {peers.map(p => (
-              <figure key={p.id} style={{ margin: 0 }}>
-                <video autoPlay playsInline ref={el => { if (el && p.stream && el.srcObject !== p.stream) el.srcObject = p.stream; }} style={{ width: '100%', aspectRatio: '16/9', background: '#000', borderRadius: 14, objectFit: 'cover' }} />
-                <figcaption>{p.name}{p.state && p.state !== 'connected' ? ` · ${p.state}` : ''}</figcaption>
-              </figure>
-            ))}
+          <p style={{ opacity: 0.85 }}>{status}{status ? ' · ' : ''}{peers.length + 1} participant{peers.length === 0 ? '' : 's'} in this room{sources.length ? ` · ${sources.length} source${sources.length === 1 ? '' : 's'}` : ''}</p>
+
+          <div ref={stageRef} style={{ background: isFullscreen ? '#000' : 'transparent', padding: isFullscreen ? 16 : 0, boxSizing: 'border-box', overflow: 'auto' }}>
+            {renderTile(stageTile, true)}
+            {filmTiles.length > 0 && (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 12, marginTop: 14 }}>
+                {filmTiles.map(t => renderTile(t, false))}
+              </div>
+            )}
           </div>
-          {peers.length === 0 && <p style={{ opacity: 0.8 }}>Waiting for others to join with your invite link…</p>}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 18 }}>
+          {alone && <p style={{ opacity: 0.8 }}>Waiting for others to join with your invite link…</p>}
+
+          {showSourcePanel && (
+            <div style={{ display: 'grid', gap: 8, maxWidth: 560, marginTop: 16, padding: 14, border: '1px solid rgba(128,128,128,0.4)', borderRadius: 12 }}>
+              <strong>Add a source for everyone in this room</strong>
+              <span style={{ opacity: 0.85, fontSize: 14 }}>Paste a YouTube or Vimeo link, a direct video file (.mp4/.webm), or any https page — it appears as a tile for all participants.</span>
+              <input aria-label="Source link" placeholder="https://…" value={sourceUrl} onChange={e => setSourceUrl(e.target.value)} style={{ padding: 11, borderRadius: 10 }} />
+              <input aria-label="Source title" placeholder="Title (optional)" value={sourceTitle} onChange={e => setSourceTitle(e.target.value)} style={{ padding: 11, borderRadius: 10 }} />
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <button style={{ ...btn, background: '#e11d48', color: '#fff' }} onClick={addSource}>Add source</button>
+                <button style={btn} onClick={() => setShowSourcePanel(false)}>Cancel</button>
+              </div>
+            </div>
+          )}
+
+          <div style={{ position: 'sticky', bottom: 0, display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 18, padding: '12px 0', background: 'inherit' }}>
             <button style={btn} onClick={() => toggle('audio')}>{muted ? 'Unmute' : 'Mute'}</button>
             <button style={btn} onClick={() => toggle('video')}>{camOff ? 'Camera on' : 'Camera off'}</button>
+            {cameras.length > 1 && (
+              <select aria-label="Choose camera" value={cameraId} onChange={e => switchCamera(e.target.value)} style={{ padding: '10px 12px', borderRadius: 10, fontWeight: 700 }}>
+                <option value="">Choose camera…</option>
+                {cameras.map((c, i) => (
+                  <option key={c.deviceId || i} value={c.deviceId}>{c.label || `Camera ${i + 1}`}</option>
+                ))}
+              </select>
+            )}
             <button style={btn} onClick={share}>{sharing ? 'Stop sharing' : 'Share screen'}</button>
+            <button style={btn} onClick={() => setShowSourcePanel(v => !v)}>Add source</button>
+            <button style={btn} onClick={() => setPinnedKey(pinnedKey === 'welcome' ? null : 'welcome')}>
+              {pinnedKey === 'welcome' ? 'Hide welcome' : 'Welcome screen'}
+            </button>
+            <button style={btn} onClick={() => setFollowSpeaker(v => !v)} aria-pressed={followSpeaker}>
+              {followSpeaker ? 'Following speaker ✓' : 'Follow speaker'}
+            </button>
+            <button style={btn} onClick={toggleFullscreen}>{isFullscreen ? 'Exit full screen' : 'Full screen'}</button>
             <button style={{ ...btn, background: '#dc2626', color: '#fff' }} onClick={leave}>Leave</button>
           </div>
         </div>
