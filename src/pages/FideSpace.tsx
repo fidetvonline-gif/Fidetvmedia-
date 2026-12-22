@@ -105,6 +105,7 @@ export default function FideSpace() {
   const makingOffer = useRef(new Set<string>());
   const presenceIds = useRef(new Set<string>());
   const peerStreams = useRef(new Map<string, MediaStream>());
+  const acquiringRef = useRef(false);
 
   const invite = room ? location.origin + '/fidespace/' + room : '';
   const send = (event: string, payload: any) => {
@@ -132,7 +133,8 @@ export default function FideSpace() {
     screenRef.current?.getVideoTracks()[0] || streamRef.current?.getVideoTracks()[0] || null;
 
   const attachLocalPreview = () => {
-    if (localRef.current) localRef.current.srcObject = screenRef.current || streamRef.current;
+    const next = screenRef.current || streamRef.current;
+    if (localRef.current && localRef.current.srcObject !== next) localRef.current.srcObject = next;
   };
 
   // Point every peer connection's sender for this kind at the given track.
@@ -233,11 +235,18 @@ export default function FideSpace() {
   const setLocalStream = (s: MediaStream) => {
     if (!streamRef.current) streamRef.current = new MediaStream();
     s.getTracks().forEach(track => {
-      streamRef.current!.getTracks().filter(t => t.kind === track.kind).forEach(t => { t.stop(); streamRef.current!.removeTrack(t); });
+      const replaced = streamRef.current!.getTracks().filter(t => t.kind === track.kind);
+      // Switching device must not silently turn a muted/off track back on.
+      if (replaced.length && replaced.every(t => !t.enabled)) track.enabled = false;
+      replaced.forEach(t => { t.stop(); streamRef.current!.removeTrack(t); });
       streamRef.current!.addTrack(track);
-      if (track.kind === 'audio') { setMuted(false); attachTrackToPcs('audio', track); }
+      track.onended = () => {
+        if (track.kind === 'video') { setCamOff(true); setErr('Your camera stopped (it may have been unplugged or taken by another app). Tap "Camera on" to try again.'); }
+        else { setMuted(true); setErr('Your microphone stopped. Tap "Unmute" to try again.'); }
+      };
+      if (track.kind === 'audio') { setMuted(!track.enabled); attachTrackToPcs('audio', track); }
       if (track.kind === 'video') {
-        setCamOff(false);
+        setCamOff(!track.enabled);
         const devId = track.getSettings?.().deviceId;
         if (devId) setCameraId(devId);
         if (!sharingRef.current) attachTrackToPcs('video', track);
@@ -249,17 +258,23 @@ export default function FideSpace() {
 
   // Switch to another camera feed on this device (front/back/external).
   const switchCamera = async (deviceId: string) => {
-    setCameraId(deviceId);
-    if (!deviceId) return;
+    if (!deviceId || acquiringRef.current) return;
+    acquiringRef.current = true;
     try {
       const s = await navigator.mediaDevices.getUserMedia({
         video: { deviceId: { exact: deviceId }, width: { ideal: 1280 }, height: { ideal: 720 } },
       });
-      setLocalStream(s);
+      if (!joinedRef.current) { s.getTracks().forEach(t => t.stop()); return; }
+      setLocalStream(s); // replaces track on every peer connection too
+      setCameraId(deviceId);
+      const label = cameras.find(c => c.deviceId === deviceId)?.label || s.getVideoTracks()[0]?.label || 'selected camera';
+      setStatus(sharingRef.current
+        ? `Camera switched to ${label} — it will show when you stop sharing your screen.`
+        : `Camera switched to ${label}.`);
       setErr('');
     } catch (e: any) {
       setErr(friendly(e, 'camera'));
-    }
+    } finally { acquiringRef.current = false; }
   };
 
   // Media is acquired after signaling starts, so a blocked/failed camera or
@@ -463,6 +478,8 @@ export default function FideSpace() {
     if (chanRef.current) { try { supabase.removeChannel(chanRef.current); } catch {} chanRef.current = null; }
     presenceIds.current.clear();
     analysersRef.current.clear();
+    audioCtxRef.current?.close().catch(() => {});
+    audioCtxRef.current = null;
     applySources([]);
     setPinnedKey(null);
     setSpeakingKey(null);
@@ -481,14 +498,18 @@ export default function FideSpace() {
       return;
     }
     // No track yet (permission/device failed at join): try to acquire it now
-    // instead of just flipping the button label.
+    // instead of just flipping the button label. Guard against double-taps
+    // starting two getUserMedia calls that fight over the device.
+    if (acquiringRef.current) return;
+    acquiringRef.current = true;
     try {
       const s = await navigator.mediaDevices.getUserMedia(kind === 'audio' ? { audio: true } : { video: { width: { ideal: 1280 }, height: { ideal: 720 } } });
+      if (!joinedRef.current) { s.getTracks().forEach(t => t.stop()); return; }
       setLocalStream(s);
       setErr('');
     } catch (e: any) {
       setErr(friendly(e, kind === 'audio' ? 'microphone' : 'camera'));
-    }
+    } finally { acquiringRef.current = false; }
   };
 
   const stopShare = () => {
@@ -600,6 +621,7 @@ export default function FideSpace() {
     return () => clearInterval(timer);
   }, [joined, muted]);
   useEffect(() => () => {
+    audioCtxRef.current?.close().catch(() => {});
     pcs.current.forEach(pc => pc.close());
     streamRef.current?.getTracks().forEach(t => t.stop());
     screenRef.current?.getTracks().forEach(t => t.stop());
@@ -619,7 +641,7 @@ export default function FideSpace() {
   const stageKey =
     (pinnedKey && tiles.some(t => t.key === pinnedKey) ? pinnedKey : null) ||
     (followSpeaker && speakingKey && tiles.some(t => t.key === speakingKey) ? speakingKey : null) ||
-    (alone ? 'welcome' : tiles.find(t => t.key !== 'welcome')?.key || 'welcome');
+    (alone ? (camOff && !sharing ? 'welcome' : 'local') : tiles.find(t => t.key !== 'welcome')?.key || 'welcome');
   const stageTile = tiles.find(t => t.key === stageKey) || tiles[0];
   const filmTiles = tiles.filter(t => t.key !== stageKey);
 
@@ -629,7 +651,9 @@ export default function FideSpace() {
   const renderTile = (tile: Tile, big: boolean) => {
     const speaking = speakingKey === tile.key;
     const frame: React.CSSProperties = {
-      width: '100%', aspectRatio: '16/9', background: '#000', borderRadius: 14,
+      width: '100%', height: big ? '100%' : undefined, aspectRatio: big ? undefined : '16/9',
+      minHeight: big ? 0 : undefined, flex: big ? 1 : undefined,
+      background: '#000', borderRadius: 14,
       objectFit: 'cover', display: 'block',
       outline: speaking ? '3px solid #22c55e' : 'none', outlineOffset: -3,
     };
@@ -637,7 +661,7 @@ export default function FideSpace() {
     if (tile.key === 'welcome') {
       body = (
         <div style={{ ...frame, background: '#111827', color: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, textAlign: 'center', padding: 16, boxSizing: 'border-box' }}>
-          <div style={{ fontSize: big ? 40 : 20, fontWeight: 800 }}>Welcome to FideSpace</div>
+          <div style={{ fontSize: big ? 'clamp(22px, 4.5vw, 38px)' : 16, fontWeight: 800 }}>Welcome to FideSpace</div>
           <div style={{ opacity: 0.85, fontSize: big ? 17 : 13 }}>
             {alone ? 'Share your invite link — your guests will appear here.' : 'FideTV meeting space · display name only, no account needed.'}
           </div>
@@ -680,7 +704,9 @@ export default function FideSpace() {
             ? `${tile.source.title} · added by ${tile.source.addedBy}`
             : 'Welcome screen';
     return (
-      <figure key={tile.key} style={{ margin: 0, minWidth: big ? undefined : 180 }}>
+      <figure key={tile.key} style={big
+        ? { margin: 0, height: '100%', display: 'flex', flexDirection: 'column', minHeight: 0 }
+        : { margin: 0, flex: '0 0 172px', width: 172 }}>
         {body}
         <figcaption style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginTop: 6 }}>
           <span>{caption}{speaking ? ' · speaking' : ''}</span>
@@ -691,6 +717,11 @@ export default function FideSpace() {
           >
             {pinnedKey === tile.key ? 'Unpin' : 'Pin'}
           </button>
+          {stageKey !== tile.key && (
+            <button style={smallBtn} onClick={() => setPinnedKey(tile.key)} aria-label={'Show ' + tile.label + ' on stage'}>
+              Show
+            </button>
+          )}
           {tile.source && (
             <button style={smallBtn} onClick={() => removeSource(tile.source!.id)} aria-label={'Remove source ' + tile.label}>
               Remove source
@@ -702,18 +733,20 @@ export default function FideSpace() {
   };
 
   return (
-    <div style={{ maxWidth: 1100, margin: '0 auto', padding: 24, color: 'inherit' }}>
-      <h1 style={{ fontSize: 36, marginBottom: 6 }}>FideSpace</h1>
-      <p style={{ opacity: 0.85 }}>Your own FideTV meeting space. Display name only — no account needed. Create a room and share the invite link.</p>
+    <div style={{ maxWidth: 1100, margin: '0 auto', padding: joined ? '10px 16px' : 24, color: 'inherit' }}>
+      {!joined && (<>
+        <h1 style={{ fontSize: 36, marginBottom: 6 }}>FideSpace</h1>
+        <p style={{ opacity: 0.85 }}>Your own FideTV meeting space. Display name only — no account needed. Create a room and share the invite link.</p>
+      </>)}
       {err && <p style={{ color: '#f87171' }} role="alert">{err}</p>}
       {!joined ? (
         <div style={{ display: 'grid', gap: 12, maxWidth: 520, marginTop: 24 }}>
-          <div style={{ background: '#111827', color: '#fff', borderRadius: 14, padding: 20 }}>
-            <div style={{ fontSize: 24, fontWeight: 800 }}>Welcome to FideSpace</div>
+          <div style={{ background: '#111827', color: '#fff', borderRadius: 14, padding: 14 }}>
+            <div style={{ fontSize: 20, fontWeight: 800 }}>Welcome to FideSpace</div>
             <p style={{ opacity: 0.85, margin: '8px 0 0' }}>1. Enter your name · 2. Create a room · 3. Share the invite link. Pin speakers, add sources and go full screen inside.</p>
           </div>
           {previewOn && (
-            <video ref={previewRef} autoPlay playsInline muted style={{ width: '100%', aspectRatio: '16/9', background: '#000', borderRadius: 14, objectFit: 'cover' }} />
+            <video ref={previewRef} autoPlay playsInline muted style={{ width: '100%', height: 'min(36dvh, 56vw)', background: '#000', borderRadius: 14, objectFit: 'cover' }} />
           )}
           <input aria-label="Display name" placeholder="Your display name" value={name} onChange={e => setName(e.target.value)} style={{ padding: 12, borderRadius: 10 }} />
           <button style={btn} onClick={togglePreview}>{previewOn ? 'Turn preview off' : 'Preview my camera'}</button>
@@ -724,26 +757,26 @@ export default function FideSpace() {
           </div>
         </div>
       ) : (
-        <div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', margin: '16px 0' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100dvh - 150px)', minHeight: 380 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', margin: '4px 0 8px', flex: 'none' }}>
             <strong>Room: {room}</strong>
             <input readOnly value={invite} aria-label="Invite link" style={{ flex: 1, minWidth: 240, padding: 10, borderRadius: 8 }} />
             <button style={btn} onClick={copyInvite}>{copied ? 'Copied!' : 'Copy invite link'}</button>
           </div>
-          <p style={{ opacity: 0.85 }}>{status}{status ? ' · ' : ''}{peers.length + 1} participant{peers.length === 0 ? '' : 's'} in this room{sources.length ? ` · ${sources.length} source${sources.length === 1 ? '' : 's'}` : ''}</p>
+          <p style={{ opacity: 0.85, margin: '0 0 8px', fontSize: 14, flex: 'none' }}>{status}{status ? ' · ' : ''}{peers.length + 1} participant{peers.length === 0 ? '' : 's'} in this room{sources.length ? ` · ${sources.length} source${sources.length === 1 ? '' : 's'}` : ''}</p>
 
-          <div ref={stageRef} style={{ background: isFullscreen ? '#000' : 'transparent', padding: isFullscreen ? 16 : 0, boxSizing: 'border-box', overflow: 'auto' }}>
-            {renderTile(stageTile, true)}
+          <div ref={stageRef} style={{ background: isFullscreen ? '#000' : 'transparent', padding: isFullscreen ? 16 : 0, boxSizing: 'border-box', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', height: isFullscreen ? '100%' : undefined }}>
+            <div style={{ flex: 1, minHeight: 0 }}>{renderTile(stageTile, true)}</div>
             {filmTiles.length > 0 && (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 12, marginTop: 14 }}>
+              <div style={{ display: 'flex', gap: 10, marginTop: 10, overflowX: 'auto', overflowY: 'hidden', flex: 'none', paddingBottom: 4 }}>
                 {filmTiles.map(t => renderTile(t, false))}
               </div>
             )}
           </div>
-          {alone && <p style={{ opacity: 0.8 }}>Waiting for others to join with your invite link…</p>}
+          {alone && <p style={{ opacity: 0.8, margin: '6px 0 0', fontSize: 14, flex: 'none' }}>Waiting for others to join with your invite link…</p>}
 
           {showSourcePanel && (
-            <div style={{ display: 'grid', gap: 8, maxWidth: 560, marginTop: 16, padding: 14, border: '1px solid rgba(128,128,128,0.4)', borderRadius: 12 }}>
+            <div style={{ display: 'grid', gap: 8, maxWidth: 560, marginTop: 10, padding: 14, maxHeight: '38dvh', overflowY: 'auto', flex: 'none', border: '1px solid rgba(128,128,128,0.4)', borderRadius: 12 }}>
               <strong>Add a source for everyone in this room</strong>
               <span style={{ opacity: 0.85, fontSize: 14 }}>Paste a YouTube or Vimeo link, a direct video file (.mp4/.webm), or any https page — it appears as a tile for all participants.</span>
               <input aria-label="Source link" placeholder="https://…" value={sourceUrl} onChange={e => setSourceUrl(e.target.value)} style={{ padding: 11, borderRadius: 10 }} />
@@ -755,7 +788,7 @@ export default function FideSpace() {
             </div>
           )}
 
-          <div style={{ position: 'sticky', bottom: 0, display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 18, padding: '12px 0', background: 'inherit' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10, padding: '8px 0', flex: 'none' }}>
             <button style={btn} onClick={() => toggle('audio')}>{muted ? 'Unmute' : 'Mute'}</button>
             <button style={btn} onClick={() => toggle('video')}>{camOff ? 'Camera on' : 'Camera off'}</button>
             {cameras.length > 1 && (
