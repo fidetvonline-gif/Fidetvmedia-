@@ -79,6 +79,8 @@ export default function FideSpace() {
   const [previewOn, setPreviewOn] = useState(false);
   const [cameras, setCameras] = useState<MediaDeviceInfo[]>([]);
   const [cameraId, setCameraId] = useState('');
+  const [joinMuted, setJoinMuted] = useState(false);
+  const [joinCamOff, setJoinCamOff] = useState(false);
 
   const localRef = useRef<HTMLVideoElement | null>(null);
   const previewRef = useRef<HTMLVideoElement | null>(null);
@@ -106,6 +108,7 @@ export default function FideSpace() {
   const presenceIds = useRef(new Set<string>());
   const peerStreams = useRef(new Map<string, MediaStream>());
   const acquiringRef = useRef(false);
+  const joinPrefsRef = useRef({ muted: false, camOff: false });
 
   const invite = room ? location.origin + '/fidespace/' + room : '';
   const send = (event: string, payload: any) => {
@@ -238,6 +241,7 @@ export default function FideSpace() {
       const replaced = streamRef.current!.getTracks().filter(t => t.kind === track.kind);
       // Switching device must not silently turn a muted/off track back on.
       if (replaced.length && replaced.every(t => !t.enabled)) track.enabled = false;
+      if (!replaced.length && ((track.kind === 'audio' && joinPrefsRef.current.muted) || (track.kind === 'video' && joinPrefsRef.current.camOff))) track.enabled = false;
       replaced.forEach(t => { t.stop(); streamRef.current!.removeTrack(t); });
       streamRef.current!.addTrack(track);
       track.onended = () => {
@@ -365,6 +369,7 @@ export default function FideSpace() {
     if (!name.trim()) { setErr('Enter a display name first.'); return; }
     if (joinedRef.current) return;
     stopPreview();
+    joinPrefsRef.current = { muted: joinMuted, camOff: joinCamOff };
     localStorage.setItem('fidespace-name', name.trim());
     setErr('');
     setRoom(r);
@@ -491,6 +496,7 @@ export default function FideSpace() {
   };
 
   const toggle = async (kind: 'audio' | 'video') => {
+    joinPrefsRef.current = { muted: false, camOff: false };
     const track = streamRef.current?.getTracks().find(t => t.kind === kind);
     if (track) {
       track.enabled = !track.enabled;
@@ -632,7 +638,6 @@ export default function FideSpace() {
   // ---- Tiles: stage + filmstrip ----
   type Tile = { key: string; label: string; peer?: Peer; source?: Source };
   const tiles: Tile[] = [
-    { key: 'welcome', label: 'Welcome screen' },
     ...sources.map(s => ({ key: 'source-' + s.id, label: s.title, source: s })),
     { key: 'local', label: `${name} (you)` },
     ...peers.map(p => ({ key: 'peer-' + p.id, label: p.name, peer: p })),
@@ -641,12 +646,14 @@ export default function FideSpace() {
   const stageKey =
     (pinnedKey && tiles.some(t => t.key === pinnedKey) ? pinnedKey : null) ||
     (followSpeaker && speakingKey && tiles.some(t => t.key === speakingKey) ? speakingKey : null) ||
-    (alone ? (camOff && !sharing ? 'welcome' : 'local') : tiles.find(t => t.key !== 'welcome')?.key || 'welcome');
+    (sources.length ? 'source-' + sources[sources.length - 1].id : peers.length ? 'peer-' + peers[0].id : 'local');
   const stageTile = tiles.find(t => t.key === stageKey) || tiles[0];
   const filmTiles = tiles.filter(t => t.key !== stageKey);
 
-  const btn = { padding: '10px 16px', borderRadius: 10, border: 0, cursor: 'pointer', fontWeight: 700 } as React.CSSProperties;
-  const smallBtn = { ...btn, padding: '6px 10px', fontSize: 13 } as React.CSSProperties;
+  const btn = { padding: '10px 16px', borderRadius: 999, border: '1px solid #374151', background: '#1f2937', color: '#fff', cursor: 'pointer', fontWeight: 700, opacity: 1, boxShadow: '0 2px 8px rgba(0,0,0,0.35)' } as React.CSSProperties;
+  const activeBtn = { ...btn, background: '#e11d48', borderColor: '#e11d48' } as React.CSSProperties;
+  const smallBtn = { ...btn, padding: '6px 12px', fontSize: 13 } as React.CSSProperties;
+  const inputStyle = { padding: 12, borderRadius: 10, border: '1px solid #374151', background: '#111827', color: '#fff' } as React.CSSProperties;
 
   const renderTile = (tile: Tile, big: boolean) => {
     const speaking = speakingKey === tile.key;
@@ -658,17 +665,7 @@ export default function FideSpace() {
       outline: speaking ? '3px solid #22c55e' : 'none', outlineOffset: -3,
     };
     let body: React.ReactNode;
-    if (tile.key === 'welcome') {
-      body = (
-        <div style={{ ...frame, background: '#111827', color: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, textAlign: 'center', padding: 16, boxSizing: 'border-box' }}>
-          <div style={{ fontSize: big ? 'clamp(22px, 4.5vw, 38px)' : 16, fontWeight: 800 }}>Welcome to FideSpace</div>
-          <div style={{ opacity: 0.85, fontSize: big ? 17 : 13 }}>
-            {alone ? 'Share your invite link — your guests will appear here.' : 'FideTV meeting space · display name only, no account needed.'}
-          </div>
-          <div style={{ color: '#fb7185', fontWeight: 700, fontSize: big ? 15 : 12 }}>fidetv.online/fidespace</div>
-        </div>
-      );
-    } else if (tile.source) {
+    if (tile.source) {
       const { kind, embed } = sourceKind(tile.source.url);
       body = kind === 'video' ? (
         <video src={embed} autoPlay playsInline controls style={frame} />
@@ -683,16 +680,31 @@ export default function FideSpace() {
         />
       );
     } else if (tile.key === 'local') {
-      body = <video ref={localRef} autoPlay playsInline muted style={frame} />;
+      body = (
+        <div style={{ position: 'relative', height: big ? '100%' : undefined }}>
+          <video ref={localRef} autoPlay playsInline muted style={frame} />
+          {camOff && !sharing && (
+            <div style={{ position: 'absolute', inset: 0, background: '#111827', color: '#fff', borderRadius: 14, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, textAlign: 'center', padding: 16, boxSizing: 'border-box' }}>
+              <div style={{ width: big ? 84 : 44, height: big ? 84 : 44, borderRadius: '50%', background: '#e11d48', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: big ? 34 : 18, fontWeight: 800 }}>{(name.trim()[0] || 'F').toUpperCase()}</div>
+              <div style={{ fontWeight: 700, fontSize: big ? 20 : 13 }}>{name} (you)</div>
+              {big && <div style={{ opacity: 0.85, fontSize: 15 }}>{alone ? 'You are in the room. Copy the invite link above and share it — guests will appear here.' : 'Your camera is off. Tap "Camera on" below when you are ready.'}</div>}
+            </div>
+          )}
+        </div>
+      );
     } else if (tile.peer) {
       const p = tile.peer;
       body = (
-        <video
-          autoPlay
-          playsInline
-          ref={el => { if (el && p.stream && el.srcObject !== p.stream) el.srcObject = p.stream; }}
-          style={frame}
-        />
+        <div style={{ position: 'relative', height: big ? '100%' : undefined }}>
+          <video autoPlay playsInline ref={el => { if (el && p.stream && el.srcObject !== p.stream) el.srcObject = p.stream; }} style={frame} />
+          {!p.stream && (
+            <div style={{ position: 'absolute', inset: 0, background: '#111827', color: '#fff', borderRadius: 14, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, textAlign: 'center', padding: 16, boxSizing: 'border-box' }}>
+              <div style={{ width: big ? 84 : 44, height: big ? 84 : 44, borderRadius: '50%', background: '#374151', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: big ? 34 : 18, fontWeight: 800 }}>{(p.name.trim()[0] || 'G').toUpperCase()}</div>
+              <div style={{ fontWeight: 700, fontSize: big ? 20 : 13 }}>{p.name}</div>
+              {big && <div style={{ opacity: 0.85, fontSize: 15 }}>Connecting…</div>}
+            </div>
+          )}
+        </div>
       );
     }
     const caption =
@@ -702,13 +714,13 @@ export default function FideSpace() {
           ? `${tile.peer.name}${tile.peer.state && tile.peer.state !== 'connected' ? ` · ${tile.peer.state}` : ''}`
           : tile.source
             ? `${tile.source.title} · added by ${tile.source.addedBy}`
-            : 'Welcome screen';
+            : tile.label;
     return (
       <figure key={tile.key} style={big
         ? { margin: 0, height: '100%', display: 'flex', flexDirection: 'column', minHeight: 0 }
         : { margin: 0, flex: '0 0 172px', width: 172 }}>
         {body}
-        <figcaption style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginTop: 6 }}>
+        <figcaption style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginTop: 6, background: '#111827', color: '#fff', borderRadius: 10, padding: '6px 10px' }}>
           <span>{caption}{speaking ? ' · speaking' : ''}</span>
           <button
             style={smallBtn}
@@ -740,33 +752,49 @@ export default function FideSpace() {
       </>)}
       {err && <p style={{ color: '#f87171' }} role="alert">{err}</p>}
       {!joined ? (
-        <div style={{ display: 'grid', gap: 12, maxWidth: 520, marginTop: 24 }}>
-          <div style={{ background: '#111827', color: '#fff', borderRadius: 14, padding: 14 }}>
-            <div style={{ fontSize: 20, fontWeight: 800 }}>Welcome to FideSpace</div>
-            <p style={{ opacity: 0.85, margin: '8px 0 0' }}>1. Enter your name · 2. Create a room · 3. Share the invite link. Pin speakers, add sources and go full screen inside.</p>
+        <div style={{ display: 'grid', gap: 14, maxWidth: 560, margin: '24px auto 0', background: '#0b1220', color: '#fff', border: '1px solid #1f2937', borderRadius: 20, padding: 22, boxShadow: '0 18px 50px rgba(0,0,0,0.35)' }}>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', fontSize: 13, fontWeight: 700 }}>
+            <span style={{ background: '#1f2937', borderRadius: 999, padding: '6px 12px' }}>1 · Your name</span>
+            <span style={{ background: '#1f2937', borderRadius: 999, padding: '6px 12px' }}>2 · Check camera &amp; mic</span>
+            <span style={{ background: '#1f2937', borderRadius: 999, padding: '6px 12px' }}>3 · Create or join</span>
           </div>
-          {previewOn && (
-            <video ref={previewRef} autoPlay playsInline muted style={{ width: '100%', height: 'min(36dvh, 56vw)', background: '#000', borderRadius: 14, objectFit: 'cover' }} />
+          {previewOn ? (
+            <video ref={previewRef} autoPlay playsInline muted style={{ width: '100%', height: 'min(36dvh, 56vw)', background: '#000', borderRadius: 16, objectFit: 'cover' }} />
+          ) : (
+            <div style={{ height: 'min(30dvh, 48vw)', minHeight: 150, background: '#111827', border: '1px dashed #374151', borderRadius: 16, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, textAlign: 'center', padding: 16 }}>
+              <div style={{ width: 64, height: 64, borderRadius: '50%', background: '#e11d48', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 26, fontWeight: 800 }}>{(name.trim()[0] || 'F').toUpperCase()}</div>
+              <div style={{ opacity: 0.85, fontSize: 14 }}>Preview your camera before joining — optional.</div>
+            </div>
           )}
-          <input aria-label="Display name" placeholder="Your display name" value={name} onChange={e => setName(e.target.value)} style={{ padding: 12, borderRadius: 10 }} />
-          <button style={btn} onClick={togglePreview}>{previewOn ? 'Turn preview off' : 'Preview my camera'}</button>
-          <button style={{ ...btn, background: '#e11d48', color: '#fff' }} onClick={create}>Create new room</button>
+          <input aria-label="Display name" placeholder="Your display name" value={name} onChange={e => setName(e.target.value)} style={inputStyle} />
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <button style={previewOn ? activeBtn : btn} onClick={togglePreview} aria-pressed={previewOn}>{previewOn ? 'Preview on ✓' : 'Preview my camera'}</button>
+            <button style={joinMuted ? activeBtn : btn} onClick={() => setJoinMuted(v => !v)} aria-pressed={joinMuted}>{joinMuted ? 'Join muted ✓' : 'Join with mic on'}</button>
+            <button style={joinCamOff ? activeBtn : btn} onClick={() => setJoinCamOff(v => !v)} aria-pressed={joinCamOff}>{joinCamOff ? 'Join camera off ✓' : 'Join with camera on'}</button>
+          </div>
+          <button style={{ ...btn, background: '#e11d48', borderColor: '#e11d48', padding: '14px 16px', fontSize: 16 }} onClick={create}>Create new room</button>
           <div style={{ display: 'flex', gap: 8 }}>
-            <input aria-label="Room code" placeholder="Room code" value={room} onChange={e => setRoom(e.target.value.trim())} style={{ flex: 1, padding: 12, borderRadius: 10 }} />
+            <input aria-label="Room code" placeholder="Room code" value={room} onChange={e => setRoom(e.target.value.trim())} style={{ ...inputStyle, flex: 1 }} />
             <button style={btn} onClick={() => room && join(room)}>Join room</button>
           </div>
+          <p style={{ opacity: 0.75, margin: 0, fontSize: 13 }}>Inside: pin or show any speaker/source on stage, follow the active speaker, share your screen, add YouTube/Vimeo/video sources, and go full screen.</p>
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100dvh - 150px)', minHeight: 380 }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', margin: '4px 0 8px', flex: 'none' }}>
             <strong>Room: {room}</strong>
-            <input readOnly value={invite} aria-label="Invite link" style={{ flex: 1, minWidth: 240, padding: 10, borderRadius: 8 }} />
+            <input readOnly value={invite} aria-label="Invite link" style={{ ...inputStyle, flex: 1, minWidth: 200, padding: 10 }} />
             <button style={btn} onClick={copyInvite}>{copied ? 'Copied!' : 'Copy invite link'}</button>
           </div>
           <p style={{ opacity: 0.85, margin: '0 0 8px', fontSize: 14, flex: 'none' }}>{status}{status ? ' · ' : ''}{peers.length + 1} participant{peers.length === 0 ? '' : 's'} in this room{sources.length ? ` · ${sources.length} source${sources.length === 1 ? '' : 's'}` : ''}</p>
 
           <div ref={stageRef} style={{ background: isFullscreen ? '#000' : 'transparent', padding: isFullscreen ? 16 : 0, boxSizing: 'border-box', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', height: isFullscreen ? '100%' : undefined }}>
-            <div style={{ flex: 1, minHeight: 0 }}>{renderTile(stageTile, true)}</div>
+            <div style={{ flex: 1, minHeight: 0, position: 'relative' }}>
+              {renderTile(stageTile, true)}
+              {isFullscreen && (
+                <button style={{ ...btn, position: 'absolute', top: 12, right: 12, zIndex: 5 }} onClick={toggleFullscreen}>Exit full screen ✕</button>
+              )}
+            </div>
             {filmTiles.length > 0 && (
               <div style={{ display: 'flex', gap: 10, marginTop: 10, overflowX: 'auto', overflowY: 'hidden', flex: 'none', paddingBottom: 4 }}>
                 {filmTiles.map(t => renderTile(t, false))}
@@ -776,11 +804,11 @@ export default function FideSpace() {
           {alone && <p style={{ opacity: 0.8, margin: '6px 0 0', fontSize: 14, flex: 'none' }}>Waiting for others to join with your invite link…</p>}
 
           {showSourcePanel && (
-            <div style={{ display: 'grid', gap: 8, maxWidth: 560, marginTop: 10, padding: 14, maxHeight: '38dvh', overflowY: 'auto', flex: 'none', border: '1px solid rgba(128,128,128,0.4)', borderRadius: 12 }}>
+            <div style={{ display: 'grid', gap: 8, maxWidth: 560, marginTop: 10, padding: 14, maxHeight: '38dvh', overflowY: 'auto', flex: 'none', border: '1px solid #374151', borderRadius: 16, background: '#0b1220', color: '#fff' }}>
               <strong>Add a source for everyone in this room</strong>
               <span style={{ opacity: 0.85, fontSize: 14 }}>Paste a YouTube or Vimeo link, a direct video file (.mp4/.webm), or any https page — it appears as a tile for all participants.</span>
-              <input aria-label="Source link" placeholder="https://…" value={sourceUrl} onChange={e => setSourceUrl(e.target.value)} style={{ padding: 11, borderRadius: 10 }} />
-              <input aria-label="Source title" placeholder="Title (optional)" value={sourceTitle} onChange={e => setSourceTitle(e.target.value)} style={{ padding: 11, borderRadius: 10 }} />
+              <input aria-label="Source link" placeholder="https://…" value={sourceUrl} onChange={e => setSourceUrl(e.target.value)} style={{ ...inputStyle, padding: 11 }} />
+              <input aria-label="Source title" placeholder="Title (optional)" value={sourceTitle} onChange={e => setSourceTitle(e.target.value)} style={{ ...inputStyle, padding: 11 }} />
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 <button style={{ ...btn, background: '#e11d48', color: '#fff' }} onClick={addSource}>Add source</button>
                 <button style={btn} onClick={() => setShowSourcePanel(false)}>Cancel</button>
@@ -788,27 +816,24 @@ export default function FideSpace() {
             </div>
           )}
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10, padding: '8px 0', flex: 'none' }}>
-            <button style={btn} onClick={() => toggle('audio')}>{muted ? 'Unmute' : 'Mute'}</button>
-            <button style={btn} onClick={() => toggle('video')}>{camOff ? 'Camera on' : 'Camera off'}</button>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10, padding: 12, flex: 'none', background: '#0b1220', border: '1px solid #1f2937', borderRadius: 18, position: 'sticky', bottom: 8, zIndex: 10, boxShadow: '0 10px 30px rgba(0,0,0,0.4)' }}>
+            <button style={muted ? activeBtn : btn} onClick={() => toggle('audio')} aria-pressed={!muted}>{muted ? '🎙 Unmute' : '🎙 Mute'}</button>
+            <button style={camOff ? activeBtn : btn} onClick={() => toggle('video')} aria-pressed={!camOff}>{camOff ? '📷 Camera on' : '📷 Camera off'}</button>
             {cameras.length > 1 && (
-              <select aria-label="Choose camera" value={cameraId} onChange={e => switchCamera(e.target.value)} style={{ padding: '10px 12px', borderRadius: 10, fontWeight: 700 }}>
+              <select aria-label="Choose camera" value={cameraId} onChange={e => switchCamera(e.target.value)} style={{ padding: '10px 12px', borderRadius: 999, fontWeight: 700, background: '#1f2937', color: '#fff', border: '1px solid #374151' }}>
                 <option value="">Choose camera…</option>
                 {cameras.map((c, i) => (
                   <option key={c.deviceId || i} value={c.deviceId}>{c.label || `Camera ${i + 1}`}</option>
                 ))}
               </select>
             )}
-            <button style={btn} onClick={share}>{sharing ? 'Stop sharing' : 'Share screen'}</button>
-            <button style={btn} onClick={() => setShowSourcePanel(v => !v)}>Add source</button>
-            <button style={btn} onClick={() => setPinnedKey(pinnedKey === 'welcome' ? null : 'welcome')}>
-              {pinnedKey === 'welcome' ? 'Hide welcome' : 'Welcome screen'}
-            </button>
-            <button style={btn} onClick={() => setFollowSpeaker(v => !v)} aria-pressed={followSpeaker}>
+            <button style={sharing ? activeBtn : btn} onClick={share} aria-pressed={sharing}>{sharing ? 'Stop sharing' : 'Share screen'}</button>
+            <button style={showSourcePanel ? activeBtn : btn} onClick={() => setShowSourcePanel(v => !v)} aria-pressed={showSourcePanel}>＋ Add source</button>
+            <button style={followSpeaker ? activeBtn : btn} onClick={() => setFollowSpeaker(v => !v)} aria-pressed={followSpeaker}>
               {followSpeaker ? 'Following speaker ✓' : 'Follow speaker'}
             </button>
             <button style={btn} onClick={toggleFullscreen}>{isFullscreen ? 'Exit full screen' : 'Full screen'}</button>
-            <button style={{ ...btn, background: '#dc2626', color: '#fff' }} onClick={leave}>Leave</button>
+            <button style={{ ...btn, background: '#dc2626', borderColor: '#dc2626' }} onClick={leave}>Leave</button>
           </div>
         </div>
       )}
