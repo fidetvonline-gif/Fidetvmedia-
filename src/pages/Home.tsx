@@ -391,7 +391,7 @@ export default function Home() {
   return (
     <div className="bg-[#0B0E13] text-[#F5F7FA]">
       <SEO
-        title="FideTV Media – Movies Playlist, Live Featured Channels, News Updates & FideSpace"
+        title="FideTV Media – We Build, Broadcast & Grow Brands Online"
         description="FideTV is an innovative media agency — live TV, news and production, breaking Nigerian news, live streaming services, video production, and web design by FideTV Media."
         url="/"
         schemaType="home"
@@ -447,10 +447,10 @@ export default function Home() {
                 Digital Broadcast Network · CAC &amp; SMEDAN Registered
               </p>
               <h1 className="text-[36px] sm:text-[44px] md:text-[56px] font-display font-bold leading-[1.12] tracking-tight text-[#F5F7FA]">
-                Movies playlist, Live featured channels, News updates & FideSpace.
+                We Build, Broadcast & Grow Brands Online.
               </h1>
               <p className="text-base text-[#9AA3AF] leading-[1.55] max-w-xl">
-                Explore the Movies playlist, Live featured channels, News updates and FideSpace. FideTV is an innovative agency that specializes in various services to help individuals and businesses — live TV, daily news, video production, event live streaming, and web and digital services.
+                FideTV Media Studio is a digital agency for websites & software, live TV & event streaming, movies & video production, daily news, FideSpace meetings and brand growth — everything your audience needs, in one place.
               </p>
 
               <div className="pt-1 flex flex-wrap items-center gap-3">
