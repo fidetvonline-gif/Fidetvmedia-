@@ -5,6 +5,8 @@ import { SEO } from '@/components/SEO';
 import MovieShare from '@/components/MovieShare';
 import MovieReactions from '@/components/MovieReactions';
 import PushOptIn from '@/components/PushOptIn';
+import MoviePlaylistPlayer from '@/components/MoviePlaylistPlayer';
+import { queueFrom } from '@/data/playlist';
 import {
   FALLBACK_MOVIES,
   formatDate,
@@ -80,22 +82,12 @@ export default function MovieWatch() {
         type="video.movie"
       />
       <section className="py-8 md:py-12">
-        <div className="max-w-[1100px] mx-auto px-4 sm:px-6 space-y-5">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 space-y-5">
           <Link to="/movies" className="inline-flex items-center gap-2 text-sm text-[#9AA3AF] hover:text-white min-h-[44px]">
             <ArrowLeft className="w-4 h-4" /> All movies
           </Link>
           {/* Plays immediately on arrival — no second click-to-play. */}
-          <div className="relative aspect-video bg-black border border-[#1E242E] rounded-[8px] overflow-hidden">
-            <iframe
-              key={movie.id}
-              title={movie.title}
-              src={`${movie.embedUrl}&autoplay=1&playsinline=1`}
-              className="absolute inset-0 w-full h-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
-          </div>
+          <MoviePlaylistPlayer queue={queueFrom(movies, movie)} autoPlay />
           <div className="space-y-2">
             <h1 className="text-[28px] md:text-[38px] font-display font-bold leading-tight">{movie.title}</h1>
             <p className="text-sm text-[#9AA3AF]">
