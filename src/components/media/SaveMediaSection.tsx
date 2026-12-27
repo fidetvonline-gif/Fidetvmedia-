@@ -79,6 +79,19 @@ function formatRelativeTime(timestamp: number): string {
   }
 }
 
+
+export type LinkKind = { kind:'youtube'|'vimeo'|'platform'|'direct'|'other'; embedUrl?:string; platform?:string };
+export function classifyLink(urlStr:string):LinkKind{
+ try{const u=new URL(urlStr.trim());const h=u.hostname.toLowerCase().replace(/^www\./,'');
+  if(h==='youtu.be'||h.endsWith('youtube.com')){const id=h==='youtu.be'?u.pathname.slice(1):(u.searchParams.get('v')||u.pathname.match(/\/(?:shorts|embed|live)\/([\w-]{6,})/)?.[1]);if(id)return{kind:'youtube',platform:'YouTube',embedUrl:`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1`};}
+  if(h.endsWith('vimeo.com')){const id=u.pathname.match(/\/(\d+)/)?.[1];if(id)return{kind:'vimeo',platform:'Vimeo',embedUrl:`https://player.vimeo.com/video/${id}`};}
+  const plats:[string,string][]=[['tiktok.com','TikTok'],['instagram.com','Instagram'],['facebook.com','Facebook'],['x.com','X'],['twitter.com','X'],['spotify.com','Spotify'],['soundcloud.com','SoundCloud'],['reddit.com','Reddit']];
+  for(const[d,n]of plats)if(h===d||h.endsWith('.'+d))return{kind:'platform',platform:n};
+  if(/\.(mp4|webm|mov|mp3|wav|ogg|m4a|flac|jpg|jpeg|png|webp|gif)(\?|#|$)/i.test(u.pathname+u.search))return{kind:'direct'};
+ }catch{}
+ return{kind:'other'};
+}
+
 function validateInput(urlStr: string): { valid: boolean; error?: string } {
   if (!urlStr || !urlStr.trim()) {
     return { valid: false, error: 'Please enter a valid media URL.' };
@@ -89,7 +102,7 @@ function validateInput(urlStr: string): { valid: boolean; error?: string } {
   }
   try {
     const parsed = new URL(trimmed);
-    const host = parsed.hostname.toLowerCase();     const platformHosts = ['youtube.com', 'youtu.be', 'tiktok.com', 'instagram.com', 'facebook.com', 'x.com', 'twitter.com', 'spotify.com', 'soundcloud.com', 'reddit.com'];     if (platformHosts.some((platformHost) => host === platformHost || host.endsWith(`.${platformHost}`))) {       return { valid: false, error: "YouTube and other platform page links can't be saved here. Paste a direct media file link for your own, public-domain, or licensed content, or use the platform's own download options." };     }
+    const host = parsed.hostname.toLowerCase();
     if (host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host === '::1' || host.endsWith('.local') || host.endsWith('.internal')) {
       return { valid: false, error: 'This resource is not publicly accessible.' };
     }
@@ -110,6 +123,7 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
   const [analyzedMedia, setAnalyzedMedia] = useState<MediaItem | null>(null);
   const [errorMessage, setErrorMessage] = useState('');
   const [confirmedRights, setConfirmedRights] = useState(false);
+  const [embed, setEmbed] = useState<(LinkKind & {url:string})|null>(null);
 
   const [downloading, setDownloading] = useState(false);
   const [downloadStatus, setDownloadStatus] = useState<string>('');
@@ -123,6 +137,7 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
 
     setErrorMessage('');
     setAnalyzedMedia(null);
+    setEmbed(null);
 
     const validation = validateInput(trimmed);
     if (!validation.valid) {
@@ -130,6 +145,9 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
       return;
     }
 
+    const cls = classifyLink(trimmed);
+    if (cls.kind==='youtube'||cls.kind==='vimeo'||cls.kind==='platform') { setEmbed({...cls,url:trimmed}); return; }
+    setEmbed(null);
     setAnalyzing(true);
     try {
       const res = await fetch('/api/media/analyze', {
@@ -301,10 +319,10 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
       <div className="bg-[#12161D] border border-[#1E242E] p-6 sm:p-8 rounded-[8px] space-y-6">
         <div className="space-y-2">
           <h2 className="text-[24px] font-display font-bold text-[#F5F7FA]">
-            Save Media from URL
+            Preview & Save Media
           </h2>
           <p className="text-[14px] text-[#9AA3AF] leading-[1.55] max-w-2xl">
-            Paste a direct media file link (MP4, MP3, WebM, or image) for your own, public-domain, or licensed content. YouTube and other platform page links can't be saved here — use the platform's own download options.
+            Paste any link: YouTube/Vimeo play right here, direct MP4/WebM/MP3 files preview and download. Platform videos stay on their platform — open the original to use its own save options.
           </p>
         </div>
 
@@ -368,7 +386,7 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
               className="w-full sm:w-auto min-h-[44px] px-6 bg-[#F5F7FA] hover:bg-white text-[#0B0E13] font-semibold text-[14px] rounded-[6px] flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
             >
               <Download size={16} />
-              <span>{analyzing ? 'Analyzing URL...' : 'Analyze & Save'}</span>
+              <span>{analyzing ? 'Loading...' : 'Preview / Save'}</span>
             </button>
           </div>
         </form>
@@ -382,6 +400,22 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
           </div>
         )}
       </div>
+
+
+      {embed && (
+        <div className="bg-[#12161D] border border-[#1E242E] rounded-[8px] p-6 space-y-4">
+          <h3 className="text-[18px] font-display font-semibold text-[#F5F7FA]">{embed.platform} preview</h3>
+          {embed.embedUrl ? (
+            <div className="aspect-video w-full overflow-hidden rounded-[8px] bg-black">
+              <iframe src={embed.embedUrl} title={`${embed.platform} player`} className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+            </div>
+          ) : (
+            <p className="text-[14px] text-[#9AA3AF]">{embed.platform} doesn't allow this video to play or download here. Open the original and use {embed.platform}'s own save/download option if available.</p>
+          )}
+          {embed.embedUrl && <p className="text-[13px] text-[#9AA3AF]">Playing inside FideSave via {embed.platform}'s official player. Download isn't available for platform videos — use {embed.platform}'s own save option, or paste a direct MP4/WebM/MP3 file link to download.</p>}
+          <a href={embed.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-[#F5F7FA] px-5 font-semibold text-[#0B0E13]"><ExternalLink size={16}/> Open original on {embed.platform}</a>
+        </div>
+      )}
 
       {/* Analyzed Media Preview Card */}
       {analyzedMedia && (
@@ -437,6 +471,9 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
                 {analyzedMedia.sourceUrl}
               </p>
 
+              {analyzedMedia.type === 'video' && (
+                <video controls playsInline preload="metadata" src={analyzedMedia.downloadUrl} poster={analyzedMedia.thumbnail} className="aspect-video w-full rounded-[8px] bg-black" />
+              )}
               {analyzedMedia.type === 'audio' && (
                 <div className="pt-1">
                   <audio
