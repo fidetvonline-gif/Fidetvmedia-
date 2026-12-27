@@ -22,7 +22,7 @@ import { format } from 'date-fns';
 import { fetchYouTubeStats, YouTubeStats, fetchPlaylistItems } from '@/services/youtubeService';
 import { DEFAULT_CHANNELS } from '@/constants/channels';
 import { mergeChannels } from '@/lib/channelUtils';
-import AdBanner from '@/components/AdBanner';
+import AdBanner from '@/components/AdBanner'; import AdminCommandCenter from '@/components/AdminCommandCenter';
 import AdminAdManagement from '@/components/AdminAdManagement';
 import InlineAdsManager from '@/components/InlineAdsManager';
 import StreamManager from '@/components/StreamManager';
@@ -2579,7 +2579,7 @@ INSERT INTO public.site_settings (key, value) VALUES ('showreel_url', 'https://w
 
           {activeTab === 'overview' && (
             <div className="space-y-12">
-              {/* Database Health Warning */}
+              <AdminCommandCenter />{/* Database Health Warning */}
               {Object.keys(dbErrors).length > 0 && (
                 <div className="bg-red-500/10 border border-red-500/20 rounded-[2.5rem] p-10 space-y-6 animate-in fade-in slide-in-from-top-4 duration-700">
                   <div className="flex items-center gap-4">
