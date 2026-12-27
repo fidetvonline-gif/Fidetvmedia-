@@ -3,6 +3,8 @@ export interface Movie {
   title: string;
   channel: string;
   channelId?: string;
+  region?: 'Nigeria' | 'Ghana' | 'Hollywood' | string;
+  kind?: 'full' | 'trailer' | string;
   category: string;
   publishedAt: string | null;
   thumbnail: string;
@@ -16,9 +18,24 @@ export interface Movie {
 // official embed player only.
 export const FALLBACK_MOVIES: Movie[] = [
   {
+    id: 'CKkuFOL0LSk',
+    title: 'OKOSISI - UCHE MONTANA, YUL EDOCHIE, Latest 2026 Nigerian Full Movie',
+    channel: 'Uche Montana TV',
+    region: 'Nigeria',
+    kind: 'full',
+    category: 'Romance & Family',
+    publishedAt: '2026-12-12T00:00:00Z',
+    thumbnail: 'https://i.ytimg.com/vi/CKkuFOL0LSk/hqdefault.jpg',
+    views: 0,
+    watchUrl: 'https://www.youtube.com/watch?v=CKkuFOL0LSk',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/CKkuFOL0LSk?rel=0',
+  },
+  {
     id: 'zBKQo1_eT78',
     title: 'The Rising — Sonia Uche, Teniola Aladese, Bryan Okwara',
     channel: 'Sonia Uche TV',
+    region: 'Nigeria',
+    kind: 'full',
     category: 'Romance & Family',
     publishedAt: '2026-11-26T00:00:00Z',
     thumbnail: 'https://i.ytimg.com/vi/zBKQo1_eT78/hqdefault.jpg',
@@ -30,6 +47,8 @@ export const FALLBACK_MOVIES: Movie[] = [
     id: 'IxWjMw6ClJQ',
     title: 'No Way Out — Maurice Sam, Onyii Alex',
     channel: 'Maurice Sam TV',
+    region: 'Nigeria',
+    kind: 'full',
     category: 'Thriller & Suspense',
     publishedAt: '2026-11-24T00:00:00Z',
     thumbnail: 'https://i.ytimg.com/vi/IxWjMw6ClJQ/hqdefault.jpg',
@@ -39,7 +58,43 @@ export const FALLBACK_MOVIES: Movie[] = [
   },
 ];
 
-export const MOVIE_CHANNELS = ['RuthKadiri247', 'Maurice Sam TV', 'Sonia Uche TV'];
+export const MOVIE_CHANNELS = [
+  'RuthKadiri247',
+  'Maurice Sam TV',
+  'Sonia Uche TV',
+  'Uche Montana TV',
+  'Mercyjohnsonokojie TV',
+  'DestinyEtiko Tv',
+  'Bimbo Ademoye TV',
+  'Uche Jombo Tv',
+  'Uche Nancy Update Tv',
+  'Omoni Oboli TV',
+  'Ekene Umenwa TV',
+  'Ini Edo Tv',
+  'LizzyGold Tv',
+  'Yul Edochie TV',
+  'Uchenna Mbunabo Tv',
+  'P O B MULTIMEDIA',
+  "Emelia's Hour",
+  'ABC Pictures GH',
+  'Rich TV',
+  'Jackie Appiah',
+  'Kwadwo Nkansah TV',
+  'Nana Ama McBrown',
+  'Van Vicker TV',
+  'Warner Bros.',
+  'Universal Pictures',
+  'Paramount Pictures',
+  'Sony Pictures',
+  'Lionsgate Movies',
+  '20th Century Studios',
+  'A24',
+  'NEON',
+  'STXfilms',
+  'FilmRise',
+];
+
+export const MOVIE_REGIONS = ['All', 'Nigeria', 'Ghana', 'Hollywood'];
 
 export function movieSlug(movie: Movie): string {
   const slug = movie.title

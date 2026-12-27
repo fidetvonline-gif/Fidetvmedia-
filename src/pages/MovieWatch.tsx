@@ -15,7 +15,6 @@ export default function MovieWatch() {
   const videoId = slug.slice(-11);
   const validId = /^[A-Za-z0-9_-]{11}$/.test(videoId);
   const [movies, setMovies] = useState<Movie[]>(FALLBACK_MOVIES);
-  const [started, setStarted] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -81,36 +80,24 @@ export default function MovieWatch() {
           <Link to="/movies" className="inline-flex items-center gap-2 text-sm text-[#9AA3AF] hover:text-white min-h-[44px]">
             <ArrowLeft className="w-4 h-4" /> All movies
           </Link>
+          {/* Plays immediately on arrival — no second click-to-play. */}
           <div className="relative aspect-video bg-black border border-[#1E242E] rounded-[8px] overflow-hidden">
-            {started ? (
-              <iframe
-                title={movie.title}
-                src={`${movie.embedUrl}&autoplay=1`}
-                className="absolute inset-0 w-full h-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                referrerPolicy="strict-origin-when-cross-origin"
-              />
-            ) : (
-              <button
-                type="button"
-                onClick={() => setStarted(true)}
-                className="absolute inset-0 w-full h-full group"
-                aria-label={`Play ${movie.title}`}
-              >
-                <img src={movie.thumbnail} alt="" className="absolute inset-0 w-full h-full object-cover" />
-                <span className="absolute inset-0 bg-black/35 flex items-center justify-center">
-                  <span className="w-16 h-16 rounded-full bg-[#E10600] flex items-center justify-center group-hover:scale-105 transition-transform">
-                    <Play className="w-7 h-7 text-white fill-white" />
-                  </span>
-                </span>
-              </button>
-            )}
+            <iframe
+              key={movie.id}
+              title={movie.title}
+              src={`${movie.embedUrl}&autoplay=1&playsinline=1`}
+              className="absolute inset-0 w-full h-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
           </div>
           <div className="space-y-2">
             <h1 className="text-[28px] md:text-[38px] font-display font-bold leading-tight">{movie.title}</h1>
             <p className="text-sm text-[#9AA3AF]">
               {movie.channel}
+              {movie.kind === 'trailer' ? ' · Trailer' : ' · Full Movie'}
+              {movie.region ? ` · ${movie.region}` : ''}
               {movie.publishedAt ? ` · ${formatDate(movie.publishedAt)}` : ''}
               {movie.views ? ` · ${formatViews(movie.views)}` : ''} · {movie.category}
             </p>
@@ -136,11 +123,22 @@ export default function MovieWatch() {
                   <Link
                     key={item.id}
                     to={`/movies/watch/${movieSlug(item)}`}
-                    onClick={() => setStarted(false)}
                     className="block border border-[#1E242E] rounded-[8px] overflow-hidden bg-[#10141B]"
                   >
                     <span className="relative block aspect-video bg-black">
                       <img src={item.thumbnail} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                      <span
+                        className={`absolute top-2 left-2 text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                          item.kind === 'trailer' ? 'bg-[#F5C518] text-black' : 'bg-[#E10600] text-white'
+                        }`}
+                      >
+                        {item.kind === 'trailer' ? 'Trailer' : 'Full Movie'}
+                      </span>
+                      <span className="absolute inset-0 flex items-center justify-center bg-black/25">
+                        <span className="w-11 h-11 rounded-full bg-[#E10600] flex items-center justify-center">
+                          <Play className="w-5 h-5 text-white fill-white" />
+                        </span>
+                      </span>
                     </span>
                     <span className="block p-4 space-y-1">
                       <span className="block text-sm font-semibold leading-snug line-clamp-2">{item.title}</span>

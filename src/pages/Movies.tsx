@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Clapperboard, Flame, Play, Search } from 'lucide-react';
+import { Clapperboard, Flame, Play, Search, X } from 'lucide-react';
 import { SEO } from '@/components/SEO';
 import {
   FALLBACK_MOVIES,
   MOVIE_CHANNELS,
+  MOVIE_REGIONS,
   formatDate,
   formatViews,
   movieSlug,
@@ -13,11 +14,25 @@ import {
 
 type SortMode = 'latest' | 'trending';
 
-function MovieCard({ movie }: { movie: Movie }) {
+function KindBadge({ movie }: { movie: Movie }) {
   return (
-    <Link
-      to={`/movies/watch/${movieSlug(movie)}`}
-      className="group block border border-[#1E242E] rounded-[8px] overflow-hidden bg-[#10141B] focus-visible:outline-2 focus-visible:outline-[#3B82F6]"
+    <span
+      className={`absolute top-2 left-2 text-[11px] font-bold px-2 py-0.5 rounded-full ${
+        movie.kind === 'trailer' ? 'bg-[#F5C518] text-black' : 'bg-[#E10600] text-white'
+      }`}
+    >
+      {movie.kind === 'trailer' ? 'Trailer' : 'Full Movie'}
+    </span>
+  );
+}
+
+function MovieCard({ movie, onPlay }: { movie: Movie; onPlay: (movie: Movie) => void }) {
+  return (
+    <button
+      type="button"
+      onClick={() => onPlay(movie)}
+      aria-label={`Play ${movie.title} now`}
+      className="group block w-full text-left border border-[#1E242E] rounded-[8px] overflow-hidden bg-[#10141B] focus-visible:outline-2 focus-visible:outline-[#3B82F6]"
     >
       <span className="relative block aspect-video bg-black">
         <img
@@ -26,6 +41,7 @@ function MovieCard({ movie }: { movie: Movie }) {
           loading="lazy"
           className="absolute inset-0 w-full h-full object-cover"
         />
+        <KindBadge movie={movie} />
         <span className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/10 transition-colors">
           <span className="w-12 h-12 rounded-full bg-[#E10600] flex items-center justify-center">
             <Play className="w-5 h-5 text-white fill-white" />
@@ -36,6 +52,7 @@ function MovieCard({ movie }: { movie: Movie }) {
         <span className="block text-sm font-semibold leading-snug line-clamp-2">{movie.title}</span>
         <span className="block text-xs text-[#9AA3AF]">
           {movie.channel}
+          {movie.region ? ` · ${movie.region}` : ''}
           {movie.publishedAt ? ` · ${formatDate(movie.publishedAt)}` : ''}
           {movie.views ? ` · ${formatViews(movie.views)}` : ''}
         </span>
@@ -43,7 +60,7 @@ function MovieCard({ movie }: { movie: Movie }) {
           {movie.category}
         </span>
       </span>
-    </Link>
+    </button>
   );
 }
 
@@ -54,7 +71,9 @@ export default function Movies() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
   const [channel, setChannel] = useState('All channels');
+  const [region, setRegion] = useState('All');
   const [sort, setSort] = useState<SortMode>('latest');
+  const [playing, setPlaying] = useState<Movie | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -79,6 +98,19 @@ export default function Movies() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!playing) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setPlaying(null);
+    };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [playing]);
+
   const categories = useMemo(
     () => ['All', ...Array.from(new Set(movies.map((m) => m.category)))],
     [movies]
@@ -90,6 +122,7 @@ export default function Movies() {
       (movie) =>
         (category === 'All' || movie.category === category) &&
         (channel === 'All channels' || movie.channel === channel) &&
+        (region === 'All' || movie.region === region) &&
         (!q || `${movie.title} ${movie.channel}`.toLowerCase().includes(q))
     );
     return [...filtered].sort((a, b) =>
@@ -97,30 +130,30 @@ export default function Movies() {
         ? b.views - a.views
         : new Date(b.publishedAt || 0).getTime() - new Date(a.publishedAt || 0).getTime()
     );
-  }, [movies, query, category, channel, sort]);
+  }, [movies, query, category, channel, region, sort]);
 
-  const featured = visible[0];
+  const featured = visible.find((m) => m.kind !== 'trailer') || visible[0];
 
   return (
     <div className="bg-[#0B0E13] text-[#F5F7FA] pb-20">
       <SEO
         title="Watch Nollywood Movies Online — Latest Nigerian Full Movies"
-        description="Watch the latest Nollywood full movies on FideTV Movies, embedded from official YouTube channels including RuthKadiri247, Maurice Sam TV and Sonia Uche TV."
+        description="Watch the latest Nollywood full movies on FideTV Movies, playing instantly inside FideTV from official YouTube channels — RuthKadiri247, Uche Montana TV, Maurice Sam TV, Sonia Uche TV and more, plus Ghana and Hollywood trailers."
         url="/movies"
         type="video.movie"
       />
       <section className="py-10 md:py-14 border-b border-[#1E242E]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 space-y-4">
           <p className="text-[11px] font-medium uppercase tracking-wider text-[#9AA3AF] flex items-center gap-2">
-            <Clapperboard className="w-4 h-4" /> FideTV Movies · Nollywood
+            <Clapperboard className="w-4 h-4" /> FideTV Movies · Nollywood first
           </p>
           <h1 className="text-[36px] md:text-[52px] font-display font-bold leading-[1.12] max-w-3xl">
             Watch Nollywood movies, right here.
           </h1>
           <p className="text-base text-[#9AA3AF] max-w-2xl leading-[1.55]">
-            The latest full Nigerian movies from official channels — RuthKadiri247, Maurice Sam TV
-            and Sonia Uche TV — playing inside FideTV through YouTube's official player. New
-            uploads appear here automatically.
+            Tap any movie and it plays immediately inside FideTV — full Nigerian movies from
+            official channels like RuthKadiri247, Uche Montana TV, Maurice Sam TV and Sonia Uche
+            TV, plus Ghana movies and Hollywood trailers. New uploads appear here automatically.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 pt-2">
             <label className="relative flex-1 max-w-xl">
@@ -150,6 +183,22 @@ export default function Movies() {
                 </button>
               ))}
             </div>
+          </div>
+          <div className="flex flex-wrap gap-2" aria-label="Movie regions">
+            {MOVIE_REGIONS.map((item) => (
+              <button
+                key={item}
+                type="button"
+                onClick={() => setRegion(item)}
+                className={`min-h-[36px] px-3 text-xs font-semibold rounded-full border ${
+                  region === item
+                    ? 'bg-[#E10600] text-white border-[#E10600]'
+                    : 'border-[#1E242E] text-[#9AA3AF]'
+                }`}
+              >
+                {item === 'All' ? 'All regions' : item}
+              </button>
+            ))}
           </div>
           <div className="flex flex-wrap gap-2" aria-label="Movie categories">
             {categories.map((item) => (
@@ -202,6 +251,7 @@ export default function Movies() {
                   setQuery('');
                   setCategory('All');
                   setChannel('All channels');
+                  setRegion('All');
                 }}
                 className="min-h-[44px] px-4 bg-[#E10600] text-white text-sm font-semibold rounded-[6px]"
               >
@@ -215,13 +265,16 @@ export default function Movies() {
                   Showing featured picks while the latest-uploads feed refreshes.
                 </p>
               )}
-              {featured && !query && category === 'All' && channel === 'All channels' && (
-                <Link
-                  to={`/movies/watch/${movieSlug(featured)}`}
-                  className="group grid md:grid-cols-2 border border-[#1E242E] rounded-[8px] overflow-hidden bg-[#10141B] mb-8"
+              {featured && !query && category === 'All' && channel === 'All channels' && region === 'All' && (
+                <button
+                  type="button"
+                  onClick={() => setPlaying(featured)}
+                  aria-label={`Play ${featured.title} now`}
+                  className="group grid md:grid-cols-2 w-full text-left border border-[#1E242E] rounded-[8px] overflow-hidden bg-[#10141B] mb-8"
                 >
                   <span className="relative block aspect-video bg-black">
                     <img src={featured.thumbnail} alt="" className="absolute inset-0 w-full h-full object-cover" />
+                    <KindBadge movie={featured} />
                     <span className="absolute inset-0 flex items-center justify-center bg-black/25">
                       <span className="w-14 h-14 rounded-full bg-[#E10600] flex items-center justify-center">
                         <Play className="w-6 h-6 text-white fill-white" />
@@ -230,7 +283,7 @@ export default function Movies() {
                   </span>
                   <span className="p-6 flex flex-col justify-center gap-2">
                     <span className="text-[11px] uppercase tracking-wider text-[#E10600] font-semibold">
-                      {sort === 'trending' ? 'Trending now' : 'Latest upload'}
+                      {sort === 'trending' ? 'Trending now' : 'Latest upload'} · plays instantly
                     </span>
                     <span className="text-2xl font-display font-bold leading-tight">{featured.title}</span>
                     <span className="text-sm text-[#9AA3AF]">
@@ -238,27 +291,78 @@ export default function Movies() {
                       {featured.publishedAt ? ` · ${formatDate(featured.publishedAt)}` : ''}
                       {featured.views ? ` · ${formatViews(featured.views)}` : ''}
                     </span>
-                    <span className="text-sm font-semibold text-[#3B82F6]">Watch now →</span>
+                    <span className="text-sm font-semibold text-[#3B82F6]">▶ Watch now</span>
                   </span>
-                </Link>
+                </button>
               )}
               <h2 className="text-[24px] font-display font-semibold mb-4">
                 {sort === 'trending' ? 'Trending movies' : 'Latest movies'} ({visible.length})
               </h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {visible.map((movie) => (
-                  <MovieCard key={movie.id} movie={movie} />
+                  <MovieCard key={movie.id} movie={movie} onPlay={setPlaying} />
                 ))}
               </div>
             </>
           )}
           <p className="text-xs text-[#9AA3AF] leading-[1.6] mt-10 max-w-3xl">
             Movies remain on their owners' YouTube channels and play through YouTube's official
-            embedded player. FideTV does not host, download or re-upload these films. If a channel
-            makes a video private or disables embedding, it will stop playing here automatically.
+            embedded player. FideTV does not host, download or re-upload these films. Trailers are
+            labelled. If a channel makes a video private or disables embedding, it will stop
+            playing here automatically.
           </p>
         </div>
       </section>
+
+      {playing && (
+        <div
+          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-3 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Now playing: ${playing.title}`}
+          onClick={() => setPlaying(null)}
+        >
+          <div className="w-full max-w-[1100px] space-y-3" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-base sm:text-lg font-semibold leading-snug line-clamp-2">
+                  {playing.title}
+                </p>
+                <p className="text-xs text-[#9AA3AF]">
+                  {playing.channel}
+                  {playing.kind === 'trailer' ? ' · Trailer' : ' · Full Movie'}
+                  {playing.region ? ` · ${playing.region}` : ''}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPlaying(null)}
+                aria-label="Close player"
+                className="shrink-0 w-11 h-11 rounded-full bg-[#10141B] border border-[#1E242E] flex items-center justify-center"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="relative aspect-video bg-black rounded-[8px] overflow-hidden">
+              <iframe
+                key={playing.id}
+                title={playing.title}
+                src={`${playing.embedUrl}&autoplay=1&playsinline=1`}
+                className="absolute inset-0 w-full h-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            </div>
+            <Link
+              to={`/movies/watch/${movieSlug(playing)}`}
+              className="inline-flex min-h-[44px] items-center px-4 border border-[#1E242E] rounded-[6px] text-sm font-semibold"
+            >
+              Open watch page
+            </Link>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
