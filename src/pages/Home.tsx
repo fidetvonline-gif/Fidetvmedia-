@@ -930,3 +930,5 @@ export default function Home() {
     </div>
   );
 }
+// Restored previous slide homepage: Movies playlist, Live featured channels, News updates, FideSpace.
+
