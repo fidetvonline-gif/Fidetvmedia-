@@ -32,7 +32,7 @@ export default function Live(){
  return <main style={S.page}><div style={S.wrap}>
   <p style={{color:'#fb7185',fontWeight:900,letterSpacing:2}}>● FIDETV LIVE TV</p>
   <h1 style={{fontSize:'clamp(32px,6vw,56px)',margin:'6px 0'}}>Watch Live TV</h1>
-  <p style={{color:'#cbd5e1'}}>Nigerian news, Ghana, international news, gospel, music & more — official live channels first. {all.length?`${all.length.toLocaleString()} channels`:''}</p>
+  <p style={{color:'#cbd5e1'}}>Nigerian news, Ghana, international news, gospel, music & more — official live channels first. Featured official channels first — pick a working channel below.</p>
   {err&&<p style={{color:'#fda4af'}}>{err}</p>}
   {cur&&<section style={{background:'#000',borderRadius:20,overflow:'hidden',border:'1px solid #22304a'}}>
     {cur.stream_type==='youtube'
