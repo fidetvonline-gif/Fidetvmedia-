@@ -15,7 +15,7 @@ import {
   DownloadCloud,
   Megaphone,
   Construction,
-  Newspaper,
+Newspaper, Clapperboard,
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { safeLocalStorage } from '@/lib/storage';
@@ -124,7 +124,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       '/advertise',
       '/spaces',
       '/community',
-      '/content',
+      '/content', '/movies',
     ];
     const isPublicPath = publicPaths.some(
       (path) =>
@@ -163,7 +163,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const navLinks = [
     { name: 'Home', path: '/', icon: HomeIcon },
     { name: 'Live TV', path: '/live', icon: PlayCircle, id: 'nav-live' },
-    { name: 'News', path: '/news', icon: Newspaper },
+    { name: 'News', path: '/news', icon: Newspaper }, { name: 'Movies', path: '/movies', icon: Clapperboard },
     { name: 'Services', path: '/services', icon: Briefcase },
     { name: 'Advertise', path: '/advertise', icon: Megaphone },
     { name: 'Content', path: '/content', icon: LayoutDashboard, id: 'nav-content' },

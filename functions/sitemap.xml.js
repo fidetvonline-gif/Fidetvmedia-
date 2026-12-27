@@ -15,7 +15,7 @@ const CACHE_SECONDS = 1800;
 const STATIC_PAGES = [
   ['/', 'daily', '1.0'],
   ['/live', 'always', '0.9'],
-  ['/news', 'always', '0.9'],
+  ['/news', 'always', '0.9'], ['/movies', 'daily', '0.9'],
   ['/services', 'weekly', '0.9'],
   ['/broadcast-hub', 'weekly', '0.8'],
   ['/advertise', 'monthly', '0.8'],
