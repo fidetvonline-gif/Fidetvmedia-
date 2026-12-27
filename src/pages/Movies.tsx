@@ -2,13 +2,18 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Clapperboard, Flame, Play, Search, X } from 'lucide-react';
 import { SEO } from '@/components/SEO';
+import MovieShare from '@/components/MovieShare';
+import PushOptIn from '@/components/PushOptIn';
 import {
   FALLBACK_MOVIES,
   MOVIE_CHANNELS,
   MOVIE_REGIONS,
   formatDate,
   formatViews,
+  channelSlug,
+  movieOfTheDay,
   movieSlug,
+  trendingMovies,
   type Movie,
 } from '@/data/movies';
 
@@ -28,11 +33,12 @@ function KindBadge({ movie }: { movie: Movie }) {
 
 function MovieCard({ movie, onPlay }: { movie: Movie; onPlay: (movie: Movie) => void }) {
   return (
+    <div className="group block w-full text-left border border-[#1E242E] rounded-[8px] overflow-hidden bg-[#10141B]">
     <button
       type="button"
       onClick={() => onPlay(movie)}
       aria-label={`Play ${movie.title} now`}
-      className="group block w-full text-left border border-[#1E242E] rounded-[8px] overflow-hidden bg-[#10141B] focus-visible:outline-2 focus-visible:outline-[#3B82F6]"
+      className="block w-full text-left focus-visible:outline-2 focus-visible:outline-[#3B82F6]"
     >
       <span className="relative block aspect-video bg-black">
         <img
@@ -61,6 +67,13 @@ function MovieCard({ movie, onPlay }: { movie: Movie; onPlay: (movie: Movie) => 
         </span>
       </span>
     </button>
+    <div className="px-4 pb-4 flex items-center justify-between gap-2 flex-wrap">
+      <MovieShare movie={movie} compact />
+      <Link to={`/movies/actor/${channelSlug(movie.channel)}`} className="text-xs font-semibold text-[#3B82F6] min-h-[40px] inline-flex items-center">
+        More from {movie.channel}
+      </Link>
+    </div>
+    </div>
   );
 }
 
@@ -132,7 +145,9 @@ export default function Movies() {
     );
   }, [movies, query, category, channel, region, sort]);
 
-  const featured = visible.find((m) => m.kind !== 'trailer') || visible[0];
+  const featured = movieOfTheDay(movies) || visible[0];
+  const trending = trendingMovies(movies, 10);
+  const maxViews = Math.max(1, ...trending.map((m) => m.views || 0));
 
   return (
     <div className="bg-[#0B0E13] text-[#F5F7FA] pb-20">
@@ -283,7 +298,7 @@ export default function Movies() {
                   </span>
                   <span className="p-6 flex flex-col justify-center gap-2">
                     <span className="text-[11px] uppercase tracking-wider text-[#E10600] font-semibold">
-                      {sort === 'trending' ? 'Trending now' : 'Latest upload'} · plays instantly
+                      🎬 Movie of the Day · plays instantly
                     </span>
                     <span className="text-2xl font-display font-bold leading-tight">{featured.title}</span>
                     <span className="text-sm text-[#9AA3AF]">
@@ -294,6 +309,29 @@ export default function Movies() {
                     <span className="text-sm font-semibold text-[#3B82F6]">▶ Watch now</span>
                   </span>
                 </button>
+              )}
+              {featured && !query && category === 'All' && channel === 'All channels' && region === 'All' && (
+                <div className="mb-8 space-y-6">
+                  <MovieShare movie={featured} />
+                  <div className="border border-[#1E242E] rounded-[8px] bg-[#10141B] p-5">
+                    <h2 className="text-[20px] font-display font-semibold mb-4 flex items-center gap-2"><Flame className="w-5 h-5 text-[#E10600]" /> Trending chart — most watched</h2>
+                    <ol className="space-y-2.5">
+                      {trending.map((m, i) => (
+                        <li key={m.id}>
+                          <button type="button" onClick={() => setPlaying(m)} className="w-full text-left grid grid-cols-[28px_1fr_auto] items-center gap-3 min-h-[44px]">
+                            <span className="font-display font-bold text-[#F5C518]">{i + 1}</span>
+                            <span className="min-w-0">
+                              <span className="block text-sm font-semibold truncate">{m.title}</span>
+                              <span className="block h-1.5 mt-1 rounded-full bg-[#1E242E]"><span className="block h-full rounded-full bg-[#E10600]" style={{ width: `${Math.max(4, ((m.views || 0) / maxViews) * 100)}%` }} /></span>
+                            </span>
+                            <span className="text-xs text-[#9AA3AF]">{formatViews(m.views)}</span>
+                          </button>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                  <PushOptIn />
+                </div>
               )}
               <h2 className="text-[24px] font-display font-semibold mb-4">
                 {sort === 'trending' ? 'Trending movies' : 'Latest movies'} ({visible.length})
@@ -360,6 +398,7 @@ export default function Movies() {
             >
               Open watch page
             </Link>
+            <MovieShare movie={playing} />
           </div>
         </div>
       )}
