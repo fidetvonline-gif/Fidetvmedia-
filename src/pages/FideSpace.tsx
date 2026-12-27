@@ -844,9 +844,6 @@ export default function FideSpace() {
             )}
             <button style={sharing ? activeBtn : btn} onClick={share} aria-pressed={sharing}>{sharing ? 'Stop sharing' : 'Share screen'}</button>
             <button style={showSourcePanel ? activeBtn : btn} onClick={() => setShowSourcePanel(v => !v)} aria-pressed={showSourcePanel}>＋ Add source</button>
-            <button style={followSpeaker ? activeBtn : btn} onClick={() => setFollowSpeaker(v => !v)} aria-pressed={followSpeaker}>
-              {followSpeaker ? 'Following speaker ✓' : 'Follow speaker'}
-            </button>
             <button style={btn} onClick={toggleFullscreen}>{isFullscreen ? 'Exit full screen' : 'Full screen'}</button>
             <button style={showPeople?activeBtn:btn} onClick={()=>setShowPeople(v=>!v)}>👥 {peers.length+1}</button>
             <button style={showChat?activeBtn:btn} onClick={()=>setShowChat(v=>!v)}>💬 Chat</button>
