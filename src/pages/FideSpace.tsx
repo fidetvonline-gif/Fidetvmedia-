@@ -79,8 +79,13 @@ export default function FideSpace() {
   const [previewOn, setPreviewOn] = useState(false);
   const [cameras, setCameras] = useState<MediaDeviceInfo[]>([]);
   const [cameraId, setCameraId] = useState('');
-  const [joinMuted, setJoinMuted] = useState(false);
-  const [joinCamOff, setJoinCamOff] = useState(false);
+  const [joinMuted, setJoinMuted] = useState(true);
+  const [joinCamOff, setJoinCamOff] = useState(true);
+  const [chat,setChat]=useState<{from:string;text:string;at:number}[]>([]);
+  const [chatText,setChatText]=useState('');
+  const [showChat,setShowChat]=useState(false);
+  const [showPeople,setShowPeople]=useState(false);
+  const [reactions,setReactions]=useState<{id:string;emoji:string;left:number}[]>([]);
 
   const localRef = useRef<HTMLVideoElement | null>(null);
   const previewRef = useRef<HTMLVideoElement | null>(null);
@@ -453,12 +458,16 @@ export default function FideSpace() {
           iceQueue.current.set(payload.from, q);
         }
       });
+      ch.on('broadcast',{event:'chat'},({payload}:any)=>{if(payload.text)setChat(prev=>[...prev.slice(-99),{from:payload.name||'Guest',text:String(payload.text).slice(0,500),at:Date.now()}]);});
+      ch.on('broadcast',{event:'reaction'},({payload}:any)=>{const id=Math.random().toString(36).slice(2);setReactions(prev=>[...prev,{id,emoji:payload.emoji||'❤️',left:10+Math.random()*80}]);setTimeout(()=>setReactions(prev=>prev.filter(r=>r.id!==id)),3500);});
       ch.on('broadcast', { event: 'bye' }, ({ payload }: any) => { if (payload.from) removePeer(payload.from); });
       ch.subscribe((s: string) => {
         if (s === 'SUBSCRIBED') {
           setStatus('Connected');
           ch.track({ name: name.trim(), id: myId.current });
           send('hello', {});
+          const q=new URLSearchParams(location.search);const wp=q.get('source');
+          if(wp && !sourcesRef.current.some(x=>x.url===wp)){const src={id:Math.random().toString(36).slice(2,10),url:wp,title:q.get('title')||'Watch Party',addedBy:name.trim()||'Guest'};addSourceLocal(src);send('source',{source:src});setPinnedKey('source-'+src.id);}
         } else if (s === 'CHANNEL_ERROR' || s === 'TIMED_OUT' || s === 'CLOSED') {
           setStatus('Connection problem — retrying…');
         }
@@ -553,6 +562,8 @@ export default function FideSpace() {
     }
   };
 
+  const sendChat=()=>{const text=chatText.trim().slice(0,500);if(!text)return;setChat(prev=>[...prev.slice(-99),{from:name.trim()||'You',text,at:Date.now()}]);send('chat',{text});setChatText('');};
+  const sendReaction=(emoji:string)=>{const id=Math.random().toString(36).slice(2);setReactions(prev=>[...prev,{id,emoji,left:10+Math.random()*80}]);setTimeout(()=>setReactions(prev=>prev.filter(r=>r.id!==id)),3500);send('reaction',{emoji});};
   const copyInvite = async () => {
     try { await navigator.clipboard.writeText(invite); setCopied(true); }
     catch { setErr('Copy failed — select the invite link above and copy it manually.'); }
@@ -568,6 +579,7 @@ export default function FideSpace() {
   };
 
   useEffect(() => { if (roomParam) setRoom(roomParam); }, [roomParam]);
+  useEffect(()=>{const q=new URLSearchParams(location.search);const src=q.get('source');const t=q.get('title');if(src){setSourceUrl(src);if(t)setSourceTitle(t);}},[]);
   useEffect(() => { peersRef.current = peers; }, [peers]);
   // The local <video> only mounts after joining / moving to the stage, so
   // attach the preview then (attaching earlier left the local tile black).
@@ -745,9 +757,9 @@ export default function FideSpace() {
   };
 
   return (
-    <div style={{ maxWidth: 1100, margin: '0 auto', padding: joined ? '10px 16px' : 24, color: 'inherit' }}>
+    <div style={{ maxWidth: 1240, margin: '0 auto', background:'radial-gradient(1000px 500px at 50% -10%, rgba(225,29,72,.25), transparent), #05070d', borderRadius:24, padding: joined ? '10px 16px' : 24, color: 'inherit' }}>
       {!joined && (<>
-        <h1 style={{ fontSize: 36, marginBottom: 6 }}>FideSpace</h1>
+        <h1 style={{ fontSize: 42, marginBottom: 6, letterSpacing:-1 }}>🎬 FideSpace <span style={{color:'#e11d48'}}>Premium</span></h1>
         <p style={{ opacity: 0.85 }}>Your own FideTV meeting space. Display name only — no account needed. Create a room and share the invite link.</p>
       </>)}
       {err && <p style={{ color: '#f87171' }} role="alert">{err}</p>}
@@ -803,6 +815,9 @@ export default function FideSpace() {
           </div>
           {alone && <p style={{ opacity: 0.8, margin: '6px 0 0', fontSize: 14, flex: 'none' }}>Waiting for others to join with your invite link…</p>}
 
+          {reactions.map(r=><div key={r.id} style={{position:'fixed',bottom:110,left:r.left+'%',fontSize:42,zIndex:50,pointerEvents:'none',transition:'all 3s'}}>{r.emoji}</div>)}
+          {showPeople && <div style={{flex:'none',marginTop:10,padding:14,borderRadius:16,background:'#0b1220',color:'#fff',border:'1px solid #1f2937'}}><strong>Participants ({peers.length+1})</strong><div>{name} (you)</div>{peers.map(p=><div key={p.id}>{p.name} · {p.state||'connected'}</div>)}</div>}
+          {showChat && <div style={{flex:'none',marginTop:10,padding:14,borderRadius:16,background:'#0b1220',color:'#fff',border:'1px solid #1f2937',maxHeight:'32dvh',display:'flex',flexDirection:'column'}}><strong>Room chat</strong><div style={{overflowY:'auto',flex:1,margin:'8px 0'}}>{chat.length?chat.map((m,i)=><div key={i}><b>{m.from}:</b> {m.text}</div>):<span style={{opacity:.7}}>No messages yet — say hello 👋</span>}</div><div style={{display:'flex',gap:8}}><input aria-label="Chat message" value={chatText} onChange={e=>setChatText(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')sendChat();}} placeholder="Message everyone…" style={{...inputStyle,flex:1}}/><button style={btn} onClick={sendChat}>Send</button></div></div>}
           {showSourcePanel && (
             <div style={{ display: 'grid', gap: 8, maxWidth: 560, marginTop: 10, padding: 14, maxHeight: '38dvh', overflowY: 'auto', flex: 'none', border: '1px solid #374151', borderRadius: 16, background: '#0b1220', color: '#fff' }}>
               <strong>Add a source for everyone in this room</strong>
@@ -833,6 +848,9 @@ export default function FideSpace() {
               {followSpeaker ? 'Following speaker ✓' : 'Follow speaker'}
             </button>
             <button style={btn} onClick={toggleFullscreen}>{isFullscreen ? 'Exit full screen' : 'Full screen'}</button>
+            <button style={showPeople?activeBtn:btn} onClick={()=>setShowPeople(v=>!v)}>👥 {peers.length+1}</button>
+            <button style={showChat?activeBtn:btn} onClick={()=>setShowChat(v=>!v)}>💬 Chat</button>
+            {['❤️','🔥','👏','😂'].map(e=><button key={e} style={btn} onClick={()=>sendReaction(e)} aria-label={'React '+e}>{e}</button>)}
             <button style={{ ...btn, background: '#dc2626', borderColor: '#dc2626' }} onClick={leave}>Leave</button>
           </div>
         </div>
