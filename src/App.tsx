@@ -33,6 +33,7 @@ import Fidesave from '@/pages/Fidesave';
 import Downloader from '@/pages/Downloader';
 import WebsiteDesignNigeria from '@/pages/WebsiteDesignNigeria';
 import WatchLiveTvNigeria from '@/pages/WatchLiveTvNigeria';
+import NotFound from '@/pages/NotFound';
 import Movies from '@/pages/Movies';
 import MovieWatch from '@/pages/MovieWatch';
 import MovieActor from '@/pages/MovieActor';
@@ -191,7 +192,7 @@ export default function App() {
               <Route path="/movies" element={<Movies />} />
               <Route path="/movies/watch/:slug" element={<MovieWatch />} />
               <Route path="/movies/actor/:slug" element={<MovieActor />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Layout>
         </ErrorBoundary>
