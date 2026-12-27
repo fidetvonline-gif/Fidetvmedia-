@@ -391,7 +391,7 @@ export default function Home() {
   return (
     <div className="bg-[#0B0E13] text-[#F5F7FA]">
       <SEO
-        title="FideTV Media – Innovative Media Agency, Live TV, News & Studio Services"
+        title="FideTV Media – Movies Playlist, Live Featured Channels, News Updates & FideSpace"
         description="FideTV is an innovative media agency — live TV, news and production, breaking Nigerian news, live streaming services, video production, and web design by FideTV Media."
         url="/"
         schemaType="home"
@@ -447,10 +447,10 @@ export default function Home() {
                 Digital Broadcast Network · CAC &amp; SMEDAN Registered
               </p>
               <h1 className="text-[36px] sm:text-[44px] md:text-[56px] font-display font-bold leading-[1.12] tracking-tight text-[#F5F7FA]">
-                An innovative media agency for live TV, news, and production.
+                Movies playlist, Live featured channels, News updates & FideSpace.
               </h1>
               <p className="text-base text-[#9AA3AF] leading-[1.55] max-w-xl">
-                FideTV is an innovative agency that specializes in various services to help individuals and businesses — live TV, daily news, video production, event live streaming, and web and digital services.
+                Explore the Movies playlist, Live featured channels, News updates and FideSpace. FideTV is an innovative agency that specializes in various services to help individuals and businesses — live TV, daily news, video production, event live streaming, and web and digital services.
               </p>
 
               <div className="pt-1 flex flex-wrap items-center gap-3">
@@ -463,18 +463,18 @@ export default function Home() {
                   <span>Watch Live</span>
                 </Link>
                 <Link
-                  to="/services"
+                  to="/movies"
                   id="hero-services-btn"
                   className="min-h-[44px] px-6 inline-flex items-center justify-center gap-2 bg-[#F5F7FA] hover:bg-[#E5E7EB] text-[#0B0E13] text-sm font-semibold rounded-[6px] transition-colors duration-150 ease-out"
                 >
-                  <span>Our Services</span>
+                  <span>Movies playlist</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  to="/advertise"
+                  to="/fidespace"
                   className="min-h-[44px] px-3 inline-flex items-center gap-1.5 text-sm font-medium text-[#9AA3AF] hover:text-[#3B82F6] transition-colors duration-150 ease-out"
                 >
-                  <span>Advertise</span>
+                  <span>FideSpace</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -544,13 +544,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. LIVE NOW */}
+      {/* 2. Live featured channels */}
       <section className="border-b border-[#1E242E] py-12 md:py-[72px]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div className="space-y-2">
               <h2 className="text-[28px] md:text-[40px] font-display font-semibold leading-[1.15] text-[#F5F7FA]">
-                Live Now
+                Live featured channels
               </h2>
               <p className="text-sm text-[#9AA3AF]">
                 Active international, African, and Nigerian television streams ready to play.
@@ -601,14 +601,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. LATEST NEWS */}
+      {/* 3. News updates */}
       {latestNews.length > 0 && (
         <section className="border-b border-[#1E242E] py-12 md:py-[72px]">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
               <div className="space-y-2">
                 <h2 className="text-[28px] md:text-[40px] font-display font-semibold leading-[1.15] text-[#F5F7FA]">
-                  Latest News
+                  News updates
                 </h2>
                 <p className="text-sm text-[#9AA3AF]">
                   Reporting and dispatches published from the FideTV News Desk.
@@ -623,7 +623,7 @@ export default function Home() {
               </Link>
             </div>
 
-            <SectionErrorBoundary sectionName="Latest News">
+            <SectionErrorBoundary sectionName="News updates">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {latestNews.map((item) => (
                   <Link
@@ -678,7 +678,7 @@ export default function Home() {
               </p>
             </div>
             <Link
-              to="/services"
+              to="/movies"
               className="min-h-[44px] px-5 inline-flex items-center justify-center gap-2 bg-[#F5F7FA] text-[#0B0E13] hover:bg-[#E5E7EB] text-sm font-semibold rounded-[6px] transition-colors duration-150 ease-out shrink-0"
             >
               <span>Explore Services</span>
@@ -707,13 +707,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. FEATURED WORK */}
+      {/* 5. Movies playlist & Featured Work */}
       <section className="border-b border-[#1E242E] py-12 md:py-[72px]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div className="space-y-2">
               <h2 className="text-[28px] md:text-[40px] font-display font-semibold leading-[1.15] text-[#F5F7FA]">
-                Featured Work
+                Movies playlist & Featured Work
               </h2>
               <p className="text-sm text-[#9AA3AF]">
                 Original studio recordings, interviews, and broadcast segments.
@@ -728,7 +728,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <SectionErrorBoundary sectionName="Featured Work">
+          <SectionErrorBoundary sectionName="Movies playlist & Featured Work">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {featuredVideoItems.map((show, i) => (
                 <button
@@ -895,7 +895,7 @@ export default function Home() {
               </p>
               <div className="pt-1">
                 <Link
-                  to="/advertise"
+                  to="/fidespace"
                   className="min-h-[44px] px-6 inline-flex items-center justify-center gap-2 bg-[#F5F7FA] text-[#0B0E13] hover:bg-[#E5E7EB] text-sm font-semibold rounded-[6px] transition-colors duration-150 ease-out"
                 >
                   <span>Request Rate Card</span>
