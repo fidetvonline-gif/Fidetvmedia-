@@ -60,7 +60,7 @@ export default function PushOptIn() {
       <div className="flex-1 space-y-1">
         <h2 className="font-display font-semibold flex items-center gap-2">
           {state === 'granted' ? <BellRing className="w-5 h-5 text-[#F5C518]" /> : <Bell className="w-5 h-5 text-[#F5C518]" />}
-          Never miss a new movie
+          New movie alerts coming soon
         </h2>
         <p className="text-sm text-[#9AA3AF]">
           {note || (state === 'granted'
@@ -78,7 +78,7 @@ export default function PushOptIn() {
         )}
         {state !== 'granted' && state !== 'unsupported' && (
           <button type="button" onClick={enablePush} className="min-h-[44px] px-4 bg-[#E10600] text-white rounded-[6px] text-sm font-semibold">
-            Turn on alerts
+            Notify me when alerts launch
           </button>
         )}
       </div>
