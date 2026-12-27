@@ -4,6 +4,16 @@ import { Phone, Mail, MapPin, MessageCircle, Send, ArrowUpRight } from 'lucide-r
 import SupportWidget from '@/components/SupportWidget';
 
 export default function Contact() {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const name = String(fd.get('name') || ''); const email = String(fd.get('email') || '');
+    const type = String(fd.get('type') || 'General'); const brief = String(fd.get('brief') || '');
+    const subject = encodeURIComponent(`FideTV inquiry: ${type} — ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nInquiry: ${type}\n\n${brief}`);
+    window.location.href = `mailto:fidetvonline@gmail.com?subject=${subject}&body=${body}`;
+  };
+
   const contactInfo = [
     { label: 'General Email', value: 'fidetvonline@gmail.com', icon: Mail, action: 'mailto:fidetvonline@gmail.com' },
     { label: 'Support Email', value: 'fidetvmedia@gmail.com', icon: Mail, action: 'mailto:fidetvmedia@gmail.com' },
@@ -91,10 +101,11 @@ export default function Contact() {
 
           <div className="lg:col-span-6">
             <div className="bg-[#12161D] rounded-[8px] p-6 sm:p-8 border border-[#1E242E]">
-              <form className="space-y-5">
+              <form className="space-y-5" onSubmit={handleSubmit}>
                 <div className="space-y-2">
                   <label className="block text-sm font-medium text-[#F5F7FA]">Full Name</label>
                   <input
+                    name="name" required
                     type="text"
                     placeholder="Your name"
                     className="w-full min-h-[44px] bg-[#171D27] border border-[#1E242E] rounded-[6px] px-4 text-sm text-[#F5F7FA] placeholder-[#9AA3AF] focus:outline-none focus:border-[#3B82F6]"
@@ -103,6 +114,7 @@ export default function Contact() {
                 <div className="space-y-2">
                   <label className="block text-sm font-medium text-[#F5F7FA]">Email Address</label>
                   <input
+                    name="email" required
                     type="email"
                     placeholder="you@example.com"
                     className="w-full min-h-[44px] bg-[#171D27] border border-[#1E242E] rounded-[6px] px-4 text-sm text-[#F5F7FA] placeholder-[#9AA3AF] focus:outline-none focus:border-[#3B82F6]"
@@ -110,7 +122,7 @@ export default function Contact() {
                 </div>
                 <div className="space-y-2">
                   <label className="block text-sm font-medium text-[#F5F7FA]">Inquiry Type</label>
-                  <select className="w-full min-h-[44px] bg-[#171D27] border border-[#1E242E] rounded-[6px] px-4 text-sm text-[#F5F7FA] focus:outline-none focus:border-[#3B82F6]">
+                  <select name="type" className="w-full min-h-[44px] bg-[#171D27] border border-[#1E242E] rounded-[6px] px-4 text-sm text-[#F5F7FA] focus:outline-none focus:border-[#3B82F6]">
                     <option>Strategic Partnership</option>
                     <option>Web & App Development</option>
                     <option>Video Production</option>
@@ -121,6 +133,7 @@ export default function Contact() {
                 <div className="space-y-2">
                   <label className="block text-sm font-medium text-[#F5F7FA]">Project Brief</label>
                   <textarea
+                    name="brief" required
                     placeholder="Tell us about your event, schedule, or project goals..."
                     className="w-full bg-[#171D27] border border-[#1E242E] rounded-[6px] p-4 text-sm text-[#F5F7FA] placeholder-[#9AA3AF] focus:outline-none focus:border-[#3B82F6] min-h-[140px] resize-none"
                   />
