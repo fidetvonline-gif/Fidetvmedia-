@@ -119,3 +119,44 @@ export function formatDate(value: string | null): string {
     ? ''
     : date.toLocaleDateString('en-NG', { day: 'numeric', month: 'short', year: 'numeric' });
 }
+
+export const SITE_ORIGIN = 'https://fidetv.online';
+
+export function channelSlug(channel: string): string {
+  return channel.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+export function channelFromSlug(slug: string): string | undefined {
+  return MOVIE_CHANNELS.find((c) => channelSlug(c) === slug);
+}
+export function moviePageUrl(movie: Movie): string {
+  return `${SITE_ORIGIN}/movies/watch/${movieSlug(movie)}`;
+}
+export function shareLinks(movie: Movie) {
+  const url = moviePageUrl(movie);
+  const text = `🎬 ${movie.title} — watch free on FideTV Movies`;
+  return {
+    url,
+    text,
+    whatsapp: `https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
+    x: `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
+  };
+}
+/** Deterministic daily pick: highest-view recent Nigerian full movie, rotating by date. */
+export function movieOfTheDay(movies: Movie[], date = new Date()): Movie | undefined {
+  const pool = movies
+    .filter((m) => m.kind !== 'trailer')
+    .sort((a, b) => (b.views || 0) - (a.views || 0))
+    .slice(0, 10);
+  if (!pool.length) return movies[0];
+  const day = Math.floor(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) / 86400000);
+  return pool[day % pool.length];
+}
+export function trendingMovies(movies: Movie[], limit = 10): Movie[] {
+  return [...movies].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, limit);
+}
+/** Watch Party: FideSpace room prefilled via query (host adds source in one tap). */
+export function watchPartyUrl(movie: Movie): string {
+  const room = `movie-${movie.id.toLowerCase()}`;
+  return `/fidespace/${encodeURIComponent(room)}?source=${encodeURIComponent(movie.watchUrl)}&title=${encodeURIComponent(movie.title)}`;
+}
