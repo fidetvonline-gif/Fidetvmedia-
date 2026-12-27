@@ -4,6 +4,8 @@ import { Clapperboard, Flame, Play, Search, X } from 'lucide-react';
 import { SEO } from '@/components/SEO';
 import MovieShare from '@/components/MovieShare';
 import PushOptIn from '@/components/PushOptIn';
+import MoviePlaylistPlayer from '@/components/MoviePlaylistPlayer';
+import { queueFrom } from '@/data/playlist';
 import {
   FALLBACK_MOVIES,
   MOVIE_CHANNELS,
@@ -360,7 +362,7 @@ export default function Movies() {
           aria-label={`Now playing: ${playing.title}`}
           onClick={() => setPlaying(null)}
         >
-          <div className="w-full max-w-[1100px] space-y-3" onClick={(e) => e.stopPropagation()}>
+          <div className="w-full max-w-[1280px] max-h-[94vh] overflow-y-auto space-y-3" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-base sm:text-lg font-semibold leading-snug line-clamp-2">
@@ -381,17 +383,7 @@ export default function Movies() {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="relative aspect-video bg-black rounded-[8px] overflow-hidden">
-              <iframe
-                key={playing.id}
-                title={playing.title}
-                src={`${playing.embedUrl}&autoplay=1&playsinline=1`}
-                className="absolute inset-0 w-full h-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                referrerPolicy="strict-origin-when-cross-origin"
-              />
-            </div>
+            <MoviePlaylistPlayer queue={queueFrom(visible.length?visible:movies, playing)} autoPlay />
             <Link
               to={`/movies/watch/${movieSlug(playing)}`}
               className="inline-flex min-h-[44px] items-center px-4 border border-[#1E242E] rounded-[6px] text-sm font-semibold"
