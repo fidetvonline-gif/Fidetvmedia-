@@ -504,7 +504,13 @@ export default function Home() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative aspect-video bg-[#12161D] border border-[#1E242E] rounded-[8px] overflow-hidden">
+              {/* Hero picture: show the full image / full length — no crop.
+                  The frame centres the picture and lets it keep its natural
+                  aspect ratio (object-contain) instead of forcing it into a
+                  16:9 aspect-video box with object-cover, which cut off the
+                  top/bottom. Height is capped responsively so a tall/portrait
+                  picture still fits the slide on mobile and desktop. */}
+              <div className="relative flex items-center justify-center min-h-[340px] sm:min-h-[460px] lg:min-h-[560px] bg-[#12161D] border border-[#1E242E] rounded-[8px] overflow-hidden">
                 <img
                   src={
                     heroImageUrl ||
@@ -514,9 +520,9 @@ export default function Home() {
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
-                  className="w-full h-full object-cover object-top"
+                  className="block w-auto max-w-full h-auto max-h-[520px] sm:max-h-[620px] lg:max-h-[720px] object-contain object-center mx-auto"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none" />
+                <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none" />
 
                 <div className="absolute top-4 left-4 flex items-center gap-2">
                   <span className="px-2.5 py-1 rounded-full bg-[#E10600] text-[#F5F7FA] text-xs font-semibold">
