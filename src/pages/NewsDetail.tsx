@@ -499,7 +499,7 @@ export default function NewsDetail() {
               </p>
             </div>
           )}
-<InlineAd />
+<InlineAd slot="" variant="in-article" />
           <article className="prose prose-invert max-w-none">
             <ReactMarkdown
               components={{
@@ -546,7 +546,7 @@ export default function NewsDetail() {
               {articleContent}
             </ReactMarkdown>
           </article>
-<InlineAd />
+<InlineAd slot="" />
           {/* Comments */}
           <SectionErrorBoundary sectionName="Article Comments">
             <section className="space-y-6 pt-8 border-t border-[#1E242E]">
