@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { useRef,useState } from 'react';
+const SHOWREEL='r8u0lN4UQhU';
 const WA='https://wa.me/2348124323608?text=';
 const groups=[
  {icon:'🌐',title:'Websites & Software',items:[
@@ -23,9 +25,10 @@ const groups=[
   ['Logo Design','from ₦80,000','Concepts, revisions, full file pack'],
   ['Brand Identity','from ₦250,000','Logo, colours, fonts, templates, mini guide'],
   ['Flyer / Graphics','from ₦15,000/design','Print + digital files']]}];
-export default function Services(){return <main className="mx-auto max-w-6xl px-4 py-14 text-white">
+export default function Services(){const [muted,setMuted]=useState(true);const box=useRef<HTMLDivElement>(null);const src=`https://www.youtube-nocookie.com/embed/${SHOWREEL}?autoplay=1&mute=${muted?1:0}&playsinline=1&loop=1&playlist=${SHOWREEL}&rel=0&modestbranding=1`;return <main className="mx-auto max-w-6xl px-4 py-14 text-white">
  <p className="text-red-400 font-bold">FIDETV MEDIA STUDIO</p>
  <h1 className="text-4xl md:text-5xl font-black mt-2">We Build, Broadcast & Grow Brands Online.</h1>
+ <section className="mt-8 max-w-2xl"><h2 className="font-bold mb-2">🎬 Studio Showreel</h2><div ref={box} className="relative aspect-video rounded-2xl overflow-hidden bg-black border border-zinc-800"><iframe key={src} src={src} title="FideTV Studio Showreel" className="absolute inset-0 h-full w-full" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/><div className="absolute bottom-2 right-2 flex gap-2"><button onClick={()=>setMuted(!muted)} className="rounded-full bg-black/70 px-3 py-1 text-sm font-bold">{muted?'🔇 Unmute':'🔊 Mute'}</button><button onClick={()=>box.current?.requestFullscreen?.()} aria-label="Expand showreel" className="rounded-full bg-black/70 px-3 py-1 text-sm font-bold">⛶ Expand</button></div></div><p className="text-zinc-500 text-sm mt-2">Plays automatically muted — tap Unmute for sound, Expand for fullscreen.</p></section>
  <p className="mt-4 text-zinc-300 max-w-3xl">Real Nigerian starting prices — final quote confirmed before work starts, based on scope. 50% deposit to start, balance on delivery. Based in Akwa Ibom, serving Nigeria & diaspora clients online.</p>
  {groups.map(g=><section key={g.title} className="mt-12"><h2 className="text-2xl font-bold">{g.icon} {g.title}</h2>
  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">{g.items.map(([n,p,d])=><article key={n} className="rounded-2xl bg-zinc-900 border border-zinc-800 p-5">
