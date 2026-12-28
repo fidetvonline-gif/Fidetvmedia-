@@ -8,11 +8,12 @@ import { format, formatDistanceToNow } from 'date-fns';
 import ReactMarkdown from 'react-markdown';
 import { cn, getHighQualityImage } from '@/lib/utils';
 import { getClientContentImage } from '@/lib/imageValidator';
+import ArticleBody from '@/components/ArticleBody';
+import InlineAd from '@/components/InlineAd';
 import AUTO_BLOGS from '@/data/auto_blogs.json';
 import { safeLocalStorage } from '@/lib/storage';
 import { newsSyncService } from '@/services/newsSyncService';
 import { SectionErrorBoundary } from '@/components/SectionErrorBoundary';
-import InlineAd from '@/components/InlineAd';
 
 const STATIC_RELEASE_POST: News = {
   id: 'fidetv-release-v2',
@@ -499,54 +500,9 @@ export default function NewsDetail() {
               </p>
             </div>
           )}
-<InlineAd slot="" variant="in-article" />
-          <article className="prose prose-invert max-w-none">
-            <ReactMarkdown
-              components={{
-                h1: ({ node, ...props }) => (
-                  <h2
-                    className="text-[28px] font-display font-semibold text-[#F5F7FA] mt-10 mb-4 leading-[1.15]"
-                    {...props}
-                  />
-                ),
-                h2: ({ node, ...props }) => (
-                  <h2
-                    className="text-[28px] font-display font-semibold text-[#F5F7FA] mt-10 mb-4 leading-[1.15]"
-                    {...props}
-                  />
-                ),
-                h3: ({ node, ...props }) => (
-                  <h3
-                    className="text-[20px] font-display font-semibold text-[#F5F7FA] mt-8 mb-3 leading-[1.2]"
-                    {...props}
-                  />
-                ),
-                p: ({ node, ...props }) => (
-                  <p className="text-[#F5F7FA]/90 text-base leading-[1.6] mb-5" {...props} />
-                ),
-                ul: ({ node, ...props }) => (
-                  <ul className="list-disc pl-6 space-y-2 text-[#F5F7FA]/90 my-5" {...props} />
-                ),
-                ol: ({ node, ...props }) => (
-                  <ol className="list-decimal pl-6 space-y-2 text-[#F5F7FA]/90 my-5" {...props} />
-                ),
-                li: ({ node, ...props }) => <li className="text-base" {...props} />,
-                blockquote: ({ node, ...props }) => (
-                  <blockquote
-                    className="border-l-2 border-[#3B82F6] pl-4 py-1 my-6 text-[#9AA3AF] bg-[#12161D] rounded-r-[6px]"
-                    {...props}
-                  />
-                ),
-                strong: ({ node, ...props }) => <strong className="font-semibold text-[#F5F7FA]" {...props} />,
-                a: ({ node, ...props }) => (
-                  <a className="text-[#3B82F6] hover:underline font-medium" target="_blank" rel="noopener noreferrer" {...props} />
-                ),
-              }}
-            >
-              {articleContent}
-            </ReactMarkdown>
-          </article>
-<InlineAd slot="" />
+
+          <InlineAd slot="" variant="in-article" /><article className="prose prose-invert max-w-none"><ArticleBody content={articleContent} extraImages={(item.image_urls||[]).filter((u:string)=>u!==item.image_url)} /></article>
+
           {/* Comments */}
           <SectionErrorBoundary sectionName="Article Comments">
             <section className="space-y-6 pt-8 border-t border-[#1E242E]">
