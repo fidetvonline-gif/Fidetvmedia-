@@ -1,14 +1,15 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
-import FideTVFacebookLive from '@/components/FideTVFacebookLive';
 import DirectStreamLive from '@/components/DirectStreamLive';
+import FideTVFacebookLive from '@/components/FideTVFacebookLive';
+import FEATURED_FALLBACK from '@/data/featured-live-channels.json';
 type Channel={id:string;name:string;category?:string;country?:string;url:string;logo?:string;cover?:string;stream_type?:string;featured?:boolean;official?:string};
 const S:any={page:{background:'#070b14',color:'#fff',minHeight:'100vh',fontFamily:'system-ui'},wrap:{maxWidth:1280,margin:'0 auto',padding:'18px 14px 56px'},card:{background:'#101827',border:'1px solid #22304a',borderRadius:16,padding:14,textAlign:'left',color:'#fff',cursor:'pointer',width:'100%'},chip:{background:'#1e293b',color:'#fff',border:'1px solid #334155',padding:'8px 14px',borderRadius:999,cursor:'pointer',fontWeight:700,whiteSpace:'nowrap'},btn:{background:'#e11d48',color:'#fff',border:0,padding:'10px 16px',borderRadius:999,fontWeight:800,cursor:'pointer',textDecoration:'none',display:'inline-block'}};
 export default function Live(){
  const [featured,setFeatured]=useState<Channel[]>([]),[all,setAll]=useState<Channel[]>([]),[cur,setCur]=useState<Channel|null>(null),[q,setQ]=useState(''),[cat,setCat]=useState('Featured'),[err,setErr]=useState(''),[note,setNote]=useState(''),[favs,setFavs]=useState<string[]>(()=>{try{return JSON.parse(localStorage.getItem('fidetv-live-favs')||'[]')}catch{return[]}});
  const videoRef=useRef<HTMLVideoElement>(null);
  useEffect(()=>{(async()=>{try{
-   const [f,a]=await Promise.all([fetch('/api/channels?featured=1').then(r=>r.json()),fetch('/api/channels?limit=10000').then(r=>r.json())]);
-   const fc=f.channels||[];setFeatured(fc);setAll(a.channels||fc);setCur(fc[0]||(a.channels||[])[0]||null);
+   const bust='&_='+Date.now();const [f,a]=await Promise.all([fetch('/api/channels?featured=1'+bust,{cache:'no-store'}).then(r=>r.json()).catch(()=>({})),fetch('/api/channels?limit=10000'+bust,{cache:'no-store'}).then(r=>r.json()).catch(()=>({}))]);
+   const fc=(f.channels?.length?f.channels:FEATURED_FALLBACK) as Channel[];const rest=(a.channels||[]).filter((c:Channel)=>!fc.some(x=>x.id===c.id));setFeatured(fc);setAll([...fc,...rest]);setCur(fc[0]||null);
  }catch{setErr('Live channels could not load. Please refresh.')}})()},[]);
  useEffect(()=>{ // HLS playback (native Safari + hls.js elsewhere)
    const v=videoRef.current;if(!v||!cur||cur.stream_type==='youtube')return;setNote('');
@@ -18,11 +19,11 @@ export default function Live(){
    import('hls.js').then(m=>{if(cancelled)return;const H=m.default;if(H.isSupported()){hls=new H();hls.loadSource(cur.url);hls.attachMedia(v);hls.on(H.Events.ERROR,(_e:any,d:any)=>{if(d.fatal)setNote('This channel is resting right now — try another channel below.')});v.play().catch(()=>{})}else setNote('This channel is resting right now — try another channel below.')}).catch(()=>setNote('This channel is resting right now — try another channel below.'));
    return ()=>{cancelled=true;hls?.destroy()};
  },[cur]);
- const cats=useMemo(()=>['Featured','Favourites',...Array.from(new Set([...featured,...all].map(c=>c.category||'Live'))).slice(0,40)], [featured,all]);
+ const cats=useMemo(()=>['Featured','Sports','Favourites',...Array.from(new Set([...featured,...all].map(c=>c.category||'Live'))).filter(c=>c!=='Sports').slice(0,40)], [featured,all]);
  const list=useMemo(()=>{let base=cat==='Featured'?featured:cat==='Favourites'?all.filter(c=>favs.includes(c.id)):all.filter(c=>(c.category||'Live')===cat);
-   if(q)base=all.filter(c=>c.name.toLowerCase().includes(q.toLowerCase()));return base.slice(0,120)},[cat,q,featured,all,favs]);
+   if(q)base=all.filter(c=>c.name.toLowerCase().includes(q.toLowerCase()));base=[...base].sort((x,y)=>Number(y.id==='ng-sportytv')-Number(x.id==='ng-sportytv')||Number(!!y.featured)-Number(!!x.featured));return base.slice(0,120)},[cat,q,featured,all,favs]);
  const toggleFav=(id:string)=>{const n=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];setFavs(n);localStorage.setItem('fidetv-live-favs',JSON.stringify(n))};
- const grouped=useMemo(()=>{const g:Record<string,Channel[]>={};featured.forEach(c=>{(g[c.category||'Featured']??=[]).push(c)});return g},[featured]);
+ const grouped=useMemo(()=>{const g:Record<string,Channel[]>={};featured.forEach(c=>{(g[c.category||'Featured']??=[]).push(c)});const order=['Nigerian News','Sports'];return Object.fromEntries(Object.entries(g).sort((a,b)=>(order.indexOf(a[0])<0?99:order.indexOf(a[0]))-(order.indexOf(b[0])<0?99:order.indexOf(b[0]))))},[featured]);
  const Card=(c:Channel)=><div key={c.id} style={{...S.card,outline:cur?.id===c.id?'2px solid #e11d48':'none'}} onClick={()=>{setCur(c);window.scrollTo({top:0,behavior:'smooth'})}}>
    <div style={{position:'relative',height:110,borderRadius:12,overflow:'hidden',background:'linear-gradient(135deg,#1e293b,#7f1d1d)',display:'flex',alignItems:'center',justifyContent:'center'}}>
      {(c.cover||c.logo)?<img src={c.cover||c.logo} alt={c.name+' cover'} loading="lazy" onError={e=>{(e.target as HTMLImageElement).style.display='none'}} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover'}}/>:null}
@@ -32,13 +33,10 @@ export default function Live(){
    <div style={{display:'flex',justifyContent:'space-between',marginTop:8}}><b style={{color:'#fb7185'}}>● Watch live</b>
    <button aria-label="Favourite" onClick={e=>{e.stopPropagation();toggleFav(c.id)}} style={{background:'none',border:0,fontSize:18,cursor:'pointer'}}>{favs.includes(c.id)?'❤️':'🤍'}</button></div></div>;
  return <main style={S.page}><div style={S.wrap}>
-  <DirectStreamLive />
-  
   <p style={{color:'#fb7185',fontWeight:900,letterSpacing:2}}>● FIDETV LIVE TV</p>
   <h1 style={{fontSize:'clamp(32px,6vw,56px)',margin:'6px 0'}}>Watch Live TV</h1>
-  <p style={{color:'#cbd5e1'}}>Nigerian news, Ghana, international news, gospel, music & more — official live channels first. Featured official channels first — pick a working channel below.</p>
-  {err&&<p style={{color:'#fda4af'}}>{err}</p>}
-  <FideTVFacebookLive variant="pinned"/>
+  <p style={{color:'#cbd5e1'}}>Nigerian news, Ghana, international news, sports, gospel, music & more — official live channels first. {all.length?`${all.length.toLocaleString()} channels`:''}</p>
+  {err&&<p style={{color:'#fda4af'}}>{err}</p>}<DirectStreamLive/><FideTVFacebookLive/>
   {cur&&<section style={{background:'#000',borderRadius:20,overflow:'hidden',border:'1px solid #22304a'}}>
     {cur.stream_type==='youtube'
       ?<iframe key={cur.id} title={cur.name} src={cur.url} style={{width:'100%',aspectRatio:'16/9',border:0,display:'block'}} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>
