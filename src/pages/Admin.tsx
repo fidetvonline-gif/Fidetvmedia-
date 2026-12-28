@@ -26,6 +26,7 @@ import AdBanner from '@/components/AdBanner'; import AdminCommandCenter from '@/
 import AdminAdManagement from '@/components/AdminAdManagement';
 import InlineAdsManager from '@/components/InlineAdsManager';
 import StreamManager from '@/components/StreamManager';
+import DirectStreamAdmin from '@/components/DirectStreamAdmin';
 import { ReferralAnalytics } from '@/components/ReferralAnalytics';
 import MDEditor from '@uiw/react-md-editor';
 import { safeLocalStorage } from '@/lib/storage';
@@ -3767,6 +3768,7 @@ INSERT INTO public.site_settings (key, value) VALUES ('showreel_url', 'https://w
 
           {activeTab === 'streaming' && (
             <div className="animate-fade-in">
+              <DirectStreamAdmin />
               <StreamManager />
             </div>
           )}
