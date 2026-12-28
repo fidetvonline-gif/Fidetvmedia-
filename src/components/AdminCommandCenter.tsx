@@ -3,7 +3,7 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {supabase} from '@/lib/supabase';
 import FacebookLiveAdminToggle from '@/components/FacebookLiveAdminToggle';
-import DirectStreamAdmin from '@/components/DirectStreamAdmin';
+import DirectStreamAdmin from '@/components/DirectStreamAdmin';import AdminDownloads from '@/components/AdminDownloads';
 const C:any={card:{background:'#101827',border:'1px solid #22304a',borderRadius:16,padding:16,color:'#fff'},
 btn:{background:'#e11d48',color:'#fff',border:0,padding:'10px 16px',borderRadius:999,fontWeight:800,cursor:'pointer'},
 chip:{background:'#1e293b',color:'#fff',border:'1px solid #334155',padding:'8px 14px',borderRadius:999,textDecoration:'none',fontWeight:700,display:'inline-block',cursor:'pointer'},
