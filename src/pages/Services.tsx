@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useRef,useState } from 'react';
-const SHOWREEL='r8u0lN4UQhU';
+// Latest trailer from FideTV Movies API (2026-12-22), oEmbed-verified embeddable.
+// Previous FideTV intro ID r8u0lN4UQhU returns oEmbed 404 / unavailable.
+const SHOWREEL='yW3DHx51x-o'; // THE LEGEND OF ZELDA - Official Movie Trailer (Sony Pictures Entertainment)
 const WA='https://wa.me/2348124323608?text=';
 const groups=[
  {icon:'🌐',title:'Websites & Software',items:[
