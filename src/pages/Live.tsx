@@ -1,5 +1,6 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
 import FideTVFacebookLive from '@/components/FideTVFacebookLive';
+import DirectStreamLive from '@/components/DirectStreamLive';
 type Channel={id:string;name:string;category?:string;country?:string;url:string;logo?:string;cover?:string;stream_type?:string;featured?:boolean;official?:string};
 const S:any={page:{background:'#070b14',color:'#fff',minHeight:'100vh',fontFamily:'system-ui'},wrap:{maxWidth:1280,margin:'0 auto',padding:'18px 14px 56px'},card:{background:'#101827',border:'1px solid #22304a',borderRadius:16,padding:14,textAlign:'left',color:'#fff',cursor:'pointer',width:'100%'},chip:{background:'#1e293b',color:'#fff',border:'1px solid #334155',padding:'8px 14px',borderRadius:999,cursor:'pointer',fontWeight:700,whiteSpace:'nowrap'},btn:{background:'#e11d48',color:'#fff',border:0,padding:'10px 16px',borderRadius:999,fontWeight:800,cursor:'pointer',textDecoration:'none',display:'inline-block'}};
 export default function Live(){
@@ -31,6 +32,8 @@ export default function Live(){
    <div style={{display:'flex',justifyContent:'space-between',marginTop:8}}><b style={{color:'#fb7185'}}>● Watch live</b>
    <button aria-label="Favourite" onClick={e=>{e.stopPropagation();toggleFav(c.id)}} style={{background:'none',border:0,fontSize:18,cursor:'pointer'}}>{favs.includes(c.id)?'❤️':'🤍'}</button></div></div>;
  return <main style={S.page}><div style={S.wrap}>
+  <DirectStreamLive />
+  
   <p style={{color:'#fb7185',fontWeight:900,letterSpacing:2}}>● FIDETV LIVE TV</p>
   <h1 style={{fontSize:'clamp(32px,6vw,56px)',margin:'6px 0'}}>Watch Live TV</h1>
   <p style={{color:'#cbd5e1'}}>Nigerian news, Ghana, international news, gospel, music & more — official live channels first. Featured official channels first — pick a working channel below.</p>
