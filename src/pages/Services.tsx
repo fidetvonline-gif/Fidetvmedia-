@@ -1,4 +1,4 @@
-
+import { Link } from 'react-router-dom';
 import { useRef, useState } from 'react';
 
 // Latest trailer from FideTV Movies API (2026-12-22), oEmbed-verified embeddable.
@@ -198,4 +198,4 @@ export default function Services() {
       </section>
     </main>
   );
-}import { Link } from 'react-router-dom';
+}
