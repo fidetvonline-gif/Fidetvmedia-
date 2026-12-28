@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, Play } from 'lucide-react';
 import { SEO } from '@/components/SEO';
-import MovieShare from '@/components/MovieShare';
+import MovieShare from '@/components/MovieShare';import DownloadButton from '@/components/DownloadButton';
 import MovieReactions from '@/components/MovieReactions';
 import PushOptIn from '@/components/PushOptIn';
 import MoviePlaylistPlayer from '@/components/MoviePlaylistPlayer';
