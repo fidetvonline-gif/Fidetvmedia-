@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useRef, useState } from 'react';
 
-// Latest trailer from FideTV Movies API (2026-12-22), oEmbed-verified embeddable.
-const SHOWREEL = 'yW3DHx51x-o';
+// Media/broadcast showreel: "Event Production Company Showreel" by K2 Productions
+// (camera crews, multi-camera live broadcast, studio production), oEmbed-verified
+// embeddable 2026-12-28. Replace with FideTV's own showreel footage when available.
+const SHOWREEL = 'Hvbi2KQqk1o';
 const WA = 'https://wa.me/2348124323608?text=';
 
 type Service = {
@@ -102,7 +104,7 @@ export default function Services() {
               </button>
             </div>
           </div>
-          <p className="mt-3 text-xs tracking-wide text-zinc-500">Studio showreel — plays automatically, muted. Unmute for sound.</p>
+          <p className="mt-3 text-xs tracking-wide text-zinc-500">Media &amp; broadcast production — plays automatically, muted. Unmute for sound, Expand for fullscreen.</p>
         </div>
       </div>
 
