@@ -3,6 +3,7 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {supabase} from '@/lib/supabase';
 import FacebookLiveAdminToggle from '@/components/FacebookLiveAdminToggle';
+import DirectStreamAdmin from '@/components/DirectStreamAdmin';
 const C:any={card:{background:'#101827',border:'1px solid #22304a',borderRadius:16,padding:16,color:'#fff'},
 btn:{background:'#e11d48',color:'#fff',border:0,padding:'10px 16px',borderRadius:999,fontWeight:800,cursor:'pointer'},
 chip:{background:'#1e293b',color:'#fff',border:'1px solid #334155',padding:'8px 14px',borderRadius:999,textDecoration:'none',fontWeight:700,display:'inline-block',cursor:'pointer'},
@@ -15,34 +16,68 @@ function audit(action:string){try{const k='fidetv-admin-audit';const log=JSON.pa
 const LINKS:[string,string][]=[['🎬 Movies','/movies'],['📺 Live TV','/live'],['📰 News','/news'],['🎥 FideSpace','/fidespace'],['⬇️ FideSave','/fidesave'],['📱 Download','/download'],['💬 WhatsApp Manager','https://whatsapp.fidetv.online/'],['🐙 GitHub','https://github.com/fidetvonline-gif/Fidetvmedia-'],['☁️ Cloudflare','https://dash.cloudflare.com/'],['📊 Analytics','https://analytics.google.com/']];
 
 function BlogComposer(){
- const [title,setTitle]=useState(''),[body,setBody]=useState(''),[img,setImg]=useState(''),[imgName,setImgName]=useState(''),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false);
+ const [title,setTitle]=useState(''),[body,setBody]=useState(''),[img,setImg]=useState(''),[imgName,setImgName]=useState(''),[msg,setMsg]=useState(''),[busy,setBusy]=useState(false),[urlInput,setUrlInput]=useState('');
  const fileRef=useRef<HTMLInputElement>(null);
- const pick=(f:File|undefined)=>{if(!f)return;if(!f.type.startsWith('image/')){setMsg('Choose an image file.');return}setImgName(f.name);const r=new FileReader();r.onload=()=>setImg(String(r.result));r.readAsDataURL(f);setMsg('Image ready: '+f.name)};
- const upload=async()=>{const f=fileRef.current?.files?.[0];if(!f)return img;setBusy(true);
-  try{const path='blog/'+Date.now()+'-'+f.name.replace(/[^a-z0-9.]+/gi,'-');
-   const {error}=await supabase.storage.from('event-thumbnails').upload(path,f,{upsert:true});if(error)throw error;
-   const url=supabase.storage.from('event-thumbnails').getPublicUrl(path).data.publicUrl;setImg(url);setMsg('Image uploaded ✓ '+url);return url;
-  }catch(e:any){setMsg('Upload kept on this device (storage: '+(e?.message||'unavailable')+'). Draft still saves.');return img}finally{setBusy(false)}};
- const saveDraft=async()=>{const url=await upload();const draft={title,body,image:url||img,savedAt:new Date().toISOString()};
-  const all=JSON.parse(localStorage.getItem('fidetv-blog-drafts')||'[]');all.unshift(draft);localStorage.setItem('fidetv-blog-drafts',JSON.stringify(all.slice(0,50)));
-  audit('Blog draft saved: '+title);setMsg('Draft saved ✓ — copy caption or download, then post to FideTv Blog.')};
+ // Compress to max 1600px JPEG so upload + local fallback both succeed
+ const compress=(f:File)=>new Promise<{blob:Blob,dataUrl:string}>((res,rej)=>{
+  const url=URL.createObjectURL(f);const im=new Image();
+  im.onload=()=>{const scale=Math.min(1,1600/Math.max(im.width,im.height));
+   const c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);
+   c.getContext('2d')!.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
+   c.toBlob(b=>b?res({blob:b,dataUrl:c.toDataURL('image/jpeg',0.82)}):rej(new Error('compress failed')),'image/jpeg',0.82)};
+  im.onerror=()=>rej(new Error('This image format cannot be read here (HEIC?). Convert to JPG/PNG and try again.'));im.src=url});
+ const uploadBlob=async(blob:Blob,name:string)=>{
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session)throw new Error('not signed in — sign in at /auth first, then upload again');
+  const path='blog/'+Date.now()+'-'+name.replace(/[^a-z0-9.]+/gi,'-').replace(/\.[^.]+$/,'')+'.jpg';
+  let lastErr:any=null;
+  for(const bucket of ['event-thumbnails','blog-images','news-images']){
+   const {error}=await supabase.storage.from(bucket).upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000',upsert:false});
+   if(!error)return supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+   lastErr=error; if(!/bucket|not found/i.test(error.message||''))break;
+  }
+  throw lastErr||new Error('storage unavailable')};
+ const pick=async(f:File|undefined)=>{if(!f)return;
+  if(f.size>15*1024*1024){setMsg('Image too large (max 15MB).');return}
+  setImgName(f.name);setBusy(true);setMsg('Preparing featured image…');
+  try{const {blob,dataUrl}=await compress(f);setImg(dataUrl); // preview immediately
+   try{const url=await uploadBlob(blob,f.name);setImg(url);setMsg('Featured image uploaded ✓')}
+   catch(e:any){setMsg('Preview ready ✓ — cloud upload failed: '+(e?.message||e)+'. Image is kept in the draft on this device; tap Retry upload after signing in.')}
+  }catch(e:any){setMsg(e?.message||'Could not read that image.')}
+  finally{setBusy(false);if(fileRef.current)fileRef.current.value=''}};
+ const retry=async()=>{if(!img.startsWith('data:')){setMsg('Featured image already uploaded ✓');return}
+  setBusy(true);try{const blob=await(await fetch(img)).blob();const url=await uploadBlob(blob,imgName||'cover.jpg');setImg(url);setMsg('Featured image uploaded ✓')}
+  catch(e:any){setMsg('Upload failed: '+(e?.message||e))}finally{setBusy(false)}};
+ const saveDraft=()=>{try{const draft={title,body,image:img,savedAt:new Date().toISOString()};
+  const all=JSON.parse(localStorage.getItem('fidetv-blog-drafts')||'[]');all.unshift(draft);
+  localStorage.setItem('fidetv-blog-drafts',JSON.stringify(all.slice(0,20)));
+  audit('Blog draft saved: '+title);setMsg('Draft saved ✓ with featured image — copy caption or download, then post to FideTv Blog.')}
+  catch{setMsg('Draft too large for this device — upload the image to cloud first (Retry upload), then save.')}};
  const caption=`🔥 Just in from FideTv Blog!\n📰 ${title}\n${body}\n👉 Read more on FideTV: https://fidetv.online/news\nFollow @FIDE TV for more updates.\n#FideTV #News`;
  const download=()=>{const html=`<!doctype html><title>${title}</title><h1>${title}</h1>${img?`<img src="${img}" style="max-width:100%">`:''}<p>${body.replace(/\n/g,'<br>')}</p>`;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=(title||'fidetv-blog').replace(/[^a-z0-9]+/gi,'-')+'.html';a.click()};
  const inp:any={width:'100%',boxSizing:'border-box',padding:14,borderRadius:12,border:'1px solid #334155',background:'#0f172a',color:'#fff',fontSize:16,marginBottom:12};
  return <div style={C.card}><h3>✍️ Write blog post</h3>
   <input style={inp} value={title} onChange={e=>setTitle(e.target.value)} placeholder="Headline"/>
-  <textarea style={{...inp,minHeight:150}} value={body} onChange={e=>setBody(e.target.value)} placeholder="Write the full story…"/>
-  <input ref={fileRef} type="file" accept="image/*" onChange={e=>pick(e.target.files?.[0])} style={{marginBottom:12}}/>
-  {img&&<img src={img} alt="Blog cover preview" style={{width:'100%',maxHeight:340,objectFit:'cover',borderRadius:14,marginBottom:12}}/>}
-  {imgName&&<p style={C.muted}>Cover: {imgName}</p>}
+  <textarea style={{...inp,minHeight:150}} value={body} onChange={e=>setBody(e.target.value)} placeholder="Write the full story… (paste a YouTube or MP4 link on its own line and it will play inside the article)"/>
+  <label style={{display:'block',border:'2px dashed #334155',borderRadius:14,padding:18,textAlign:'center',cursor:'pointer',marginBottom:12,color:'#e2e8f0',fontWeight:700}}>
+   {busy?'Uploading featured image…':img?'✅ Featured image set — tap to change':'📷 Tap to upload Featured Image'}
+   <input ref={fileRef} type="file" accept="image/*,.heic,.heif" onChange={e=>pick(e.target.files?.[0])} style={{display:'none'}}/>
+  </label>
+  {img&&<img src={img} alt="Featured image preview" style={{width:'100%',maxHeight:340,objectFit:'cover',borderRadius:14,marginBottom:12}}/>}
+  {imgName&&<p style={C.muted}>Featured image: {imgName}</p>}
+  <div style={{display:'flex',gap:8,marginBottom:12}}>
+   <input style={{...inp,marginBottom:0,flex:1}} value={urlInput} onChange={e=>setUrlInput(e.target.value)} placeholder="…or paste image URL"/>
+   <button style={C.chip} onClick={()=>{if(/^https?:\/\//.test(urlInput)){setImg(urlInput);setMsg('Featured image set from URL ✓')}}}>Use URL</button>
+   {img.startsWith('data:')&&<button style={C.chip} disabled={busy} onClick={retry}>Retry upload</button>}
+  </div>
   <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
-   <button style={C.btn} disabled={busy||!title} onClick={saveDraft}>{busy?'Uploading…':'Save draft + upload image'}</button>
+   <button style={C.btn} disabled={busy||!title} onClick={saveDraft}>Save draft</button>
    <button style={C.chip} onClick={()=>{navigator.clipboard.writeText(caption);setMsg('Caption copied ✓')}}>Copy Facebook caption</button>
    <button style={C.chip} onClick={download}>Download post</button>
    <a style={C.chip} href="https://www.facebook.com/profile.php?id=100227588468337" target="_blank" rel="noreferrer">Publish on FideTv Blog Page</a>
   </div>{msg&&<p style={{color:'#fda4af',wordBreak:'break-all'}}>{msg}</p>}
-  <p style={C.muted}>Image uploads to Supabase storage (event-thumbnails/blog) when signed in; otherwise draft + preview stay on this device. Nothing publishes automatically.</p></div>;
+  <p style={C.muted}>Featured image uploads immediately (compressed) to Supabase storage when signed in; if cloud upload fails the preview/draft still keeps it on this device with a Retry button. Nothing publishes automatically.</p></div>;
 }
 
 export default function AdminCommandCenter(){
@@ -78,7 +113,7 @@ export default function AdminCommandCenter(){
 
   {tab==='write blog'&&<BlogComposer/>}
 
-  {tab==='live'&&<><FacebookLiveAdminToggle/><div style={C.card}><h3>📺 Featured live channels ({d?.featuredChannels??'…'})</h3>
+  {tab==='live'&&<><FacebookLiveAdminToggle/><DirectStreamAdmin/><div style={C.card}><h3>📺 Featured live channels ({d?.featuredChannels??'…'})</h3>
    {(d?.featuredLive||[]).map((c:any)=><p key={c.name} style={{display:'flex',gap:10,alignItems:'center'}}>{c.logo&&<img src={c.logo} alt="" style={{width:34,height:34,borderRadius:9,objectFit:'cover'}}/>}<span style={{flex:1}}>{c.name} <small style={C.muted}>{c.category}</small></span>{c.official&&<a style={C.link} href={c.official} target="_blank" rel="noreferrer">Official</a>}</p>)}
    <a style={C.chip} href="/live">Manage / watch Live TV</a></div></>}
 
