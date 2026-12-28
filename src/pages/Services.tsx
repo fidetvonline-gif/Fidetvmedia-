@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 // Media/broadcast showreel: "Event Production Company Showreel" by K2 Productions
 // (camera crews, multi-camera live broadcast, studio production), oEmbed-verified
 // embeddable 2026-12-28. Replace with FideTV's own showreel footage when available.
-const SHOWREEL = 'Hvbi2KQqk1o';
+const SHOWREEL = '9JMGTx4y57k';
 const WA = 'https://wa.me/2348124323608?text=';
 
 type Service = {
