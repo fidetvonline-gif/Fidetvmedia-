@@ -28,6 +28,7 @@ import { YouTubeVideoPlayer } from '@/components/YouTubeVideoPlayer';
 import { newsSyncService } from '@/services/newsSyncService';
 import AUTO_BLOGS from '@/data/auto_blogs.json';
 import { SectionErrorBoundary } from '@/components/SectionErrorBoundary';
+import FideTVFacebookLive from '@/components/FideTVFacebookLive';
 
 function formatNewsDateTime(dateValue?: string): string {
   if (!dateValue) return 'Recent';
@@ -390,6 +391,7 @@ export default function Home() {
 
   return (
     <div className="bg-[#0B0E13] text-[#F5F7FA]">
+      <FideTVFacebookLive variant="banner" />
       <SEO
         title="FideTV Media – We Build, Broadcast & Grow Brands Online"
         description="FideTV is an innovative media agency — live TV, news and production, breaking Nigerian news, live streaming services, video production, and web design by FideTV Media."

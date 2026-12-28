@@ -1,4 +1,5 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
+import FideTVFacebookLive from '@/components/FideTVFacebookLive';
 type Channel={id:string;name:string;category?:string;country?:string;url:string;logo?:string;cover?:string;stream_type?:string;featured?:boolean;official?:string};
 const S:any={page:{background:'#070b14',color:'#fff',minHeight:'100vh',fontFamily:'system-ui'},wrap:{maxWidth:1280,margin:'0 auto',padding:'18px 14px 56px'},card:{background:'#101827',border:'1px solid #22304a',borderRadius:16,padding:14,textAlign:'left',color:'#fff',cursor:'pointer',width:'100%'},chip:{background:'#1e293b',color:'#fff',border:'1px solid #334155',padding:'8px 14px',borderRadius:999,cursor:'pointer',fontWeight:700,whiteSpace:'nowrap'},btn:{background:'#e11d48',color:'#fff',border:0,padding:'10px 16px',borderRadius:999,fontWeight:800,cursor:'pointer',textDecoration:'none',display:'inline-block'}};
 export default function Live(){
@@ -34,6 +35,7 @@ export default function Live(){
   <h1 style={{fontSize:'clamp(32px,6vw,56px)',margin:'6px 0'}}>Watch Live TV</h1>
   <p style={{color:'#cbd5e1'}}>Nigerian news, Ghana, international news, gospel, music & more — official live channels first. Featured official channels first — pick a working channel below.</p>
   {err&&<p style={{color:'#fda4af'}}>{err}</p>}
+  <FideTVFacebookLive variant="pinned"/>
   {cur&&<section style={{background:'#000',borderRadius:20,overflow:'hidden',border:'1px solid #22304a'}}>
     {cur.stream_type==='youtube'
       ?<iframe key={cur.id} title={cur.name} src={cur.url} style={{width:'100%',aspectRatio:'16/9',border:0,display:'block'}} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>

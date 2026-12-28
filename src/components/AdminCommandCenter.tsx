@@ -2,6 +2,7 @@
 // PIN gate (hashed, device-local) + real stats from /api/admin + local audit log.
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {supabase} from '@/lib/supabase';
+import FacebookLiveAdminToggle from '@/components/FacebookLiveAdminToggle';
 const C:any={card:{background:'#101827',border:'1px solid #22304a',borderRadius:16,padding:16,color:'#fff'},
 btn:{background:'#e11d48',color:'#fff',border:0,padding:'10px 16px',borderRadius:999,fontWeight:800,cursor:'pointer'},
 chip:{background:'#1e293b',color:'#fff',border:'1px solid #334155',padding:'8px 14px',borderRadius:999,textDecoration:'none',fontWeight:700,display:'inline-block',cursor:'pointer'},
@@ -77,9 +78,9 @@ export default function AdminCommandCenter(){
 
   {tab==='write blog'&&<BlogComposer/>}
 
-  {tab==='live'&&<div style={C.card}><h3>📺 Featured live channels ({d?.featuredChannels??'…'})</h3>
+  {tab==='live'&&<><FacebookLiveAdminToggle/><div style={C.card}><h3>📺 Featured live channels ({d?.featuredChannels??'…'})</h3>
    {(d?.featuredLive||[]).map((c:any)=><p key={c.name} style={{display:'flex',gap:10,alignItems:'center'}}>{c.logo&&<img src={c.logo} alt="" style={{width:34,height:34,borderRadius:9,objectFit:'cover'}}/>}<span style={{flex:1}}>{c.name} <small style={C.muted}>{c.category}</small></span>{c.official&&<a style={C.link} href={c.official} target="_blank" rel="noreferrer">Official</a>}</p>)}
-   <a style={C.chip} href="/live">Manage / watch Live TV</a></div>}
+   <a style={C.chip} href="/live">Manage / watch Live TV</a></div></>}
 
   {tab==='movies'&&<div style={C.card}><h3>🎬 Latest movies ({d?.movies??'…'} live)</h3>
    {(d?.latestMovies||[]).map((m:any,i:number)=><p key={i}><a style={C.link} href={m.url}>{m.title}</a> <small style={C.muted}>{m.channel} · {m.region} · {m.kind}</small></p>)}
