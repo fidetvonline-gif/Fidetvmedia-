@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Link } from 'react-router-dom';
 import {
@@ -29,12 +29,75 @@ import { newsSyncService } from '@/services/newsSyncService';
 import AUTO_BLOGS from '@/data/auto_blogs.json';
 import { SectionErrorBoundary } from '@/components/SectionErrorBoundary';
 import FideTVFacebookLive from '@/components/FideTVFacebookLive';
+import { TESTIMONIALS } from '@/data/testimonials';
 
 function formatNewsDateTime(dateValue?: string): string {
   if (!dateValue) return 'Recent';
   const parsed = new Date(dateValue);
   if (Number.isNaN(parsed.getTime())) return 'Recent';
   return format(parsed, 'MMM d, yyyy · HH:mm');
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Site-settings images (hero + advertise promo) — no-flash loading    */
+/*                                                                     */
+/* Flash cause: heroImageUrl started as '' so the first render showed */
+/* the hardcoded default Unsplash picture; when the async Supabase    */
+/* site_settings fetch resolved, setHeroImageUrl swapped in the real  */
+/* hero — a visible default -> real image flash on every load.        */
+/*                                                                     */
+/* Fix: never render a placeholder/default that will be swapped.      */
+/*  - The last known URL is cached in localStorage and read           */
+/*    synchronously on first render, so repeat visits paint the real  */
+/*    image immediately (index.html preloads that same cached URL).   */
+/*  - First visit (no cache): the frame stays on its dark background  */
+/*    until settings resolve, then the real image blur-ups in.        */
+/*  - A changed URL is preloaded/decoded off-screen first and only    */
+/*    swapped in once ready; the default is shown only when settings  */
+/*    confirm there is no custom image (or time out, after which a    */
+/*    late response only updates the cache — never a visible swap).   */
+/* ------------------------------------------------------------------ */
+const DEFAULT_HERO_IMAGE =
+  'https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?q=80&w=1200';
+// Black Nigerian professionals with a laptop (Pexels 30678212) — replaces the
+// previous default stock photo of two white men at laptops.
+const DEFAULT_ADVERTISE_IMAGE =
+  'https://images.pexels.com/photos/30678212/pexels-photo-30678212.jpeg?auto=compress&cs=tinysrgb&w=1200';
+const HERO_IMAGE_CACHE_KEY = 'fidetv:hero_image_url';
+const ADVERTISE_IMAGE_CACHE_KEY = 'fidetv:advertise_promo_image_url';
+
+function readCachedImage(key: string): string {
+  try {
+    return window.localStorage.getItem(key) || '';
+  } catch {
+    return '';
+  }
+}
+
+function cacheImage(key: string, url: string) {
+  try {
+    if (url) window.localStorage.setItem(key, url);
+  } catch {
+    /* storage unavailable (private mode etc.) — image still displays */
+  }
+}
+
+/** Preload + decode off-screen so a swap never paints a half-loaded image. */
+function preloadImage(url: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    (img as HTMLImageElement & { fetchPriority?: string }).fetchPriority = 'high';
+    img.onload = () => {
+      if (typeof img.decode === 'function') {
+        img.decode().then(() => resolve(true)).catch(() => resolve(true));
+      } else {
+        resolve(true);
+      }
+    };
+    img.onerror = () => resolve(false);
+    img.src = url;
+  });
 }
 
 export default function Home() {
@@ -50,8 +113,18 @@ export default function Home() {
   const [displayedChannels, setDisplayedChannels] = useState<any[]>([]);
   const [displayedVideos, setDisplayedVideos] = useState<PortfolioItem[]>([]);
 
-  const [heroImageUrl, setHeroImageUrl] = useState<string>('');
-  const [advertisePromoImageUrl, setAdvertisePromoImageUrl] = useState<string>('');
+  // Synchronous cache read: first paint is already the real image (repeat
+  // visits) or an empty dark frame (first visit) — never the default picture.
+  const [heroImageUrl, setHeroImageUrl] = useState<string>(() =>
+    readCachedImage(HERO_IMAGE_CACHE_KEY)
+  );
+  const [advertisePromoImageUrl, setAdvertisePromoImageUrl] = useState<string>(() =>
+    readCachedImage(ADVERTISE_IMAGE_CACHE_KEY)
+  );
+  const [heroImageLoaded, setHeroImageLoaded] = useState(false);
+  const [advertiseImageLoaded, setAdvertiseImageLoaded] = useState(false);
+  const heroDisplayedRef = useRef(heroImageUrl);
+  const advertiseDisplayedRef = useRef(advertisePromoImageUrl);
   const [channels, setChannels] = useState<any[]>([]);
   const [loadingChannels, setLoadingChannels] = useState(true);
   const [loadingPortfolio, setLoadingPortfolio] = useState(true);
@@ -150,22 +223,92 @@ export default function Home() {
   };
 
   const fetchSiteSettings = async () => {
+    // Apply one settings image without ever flashing a placeholder:
+    // same URL as displayed -> nothing; new URL -> preload, then swap;
+    // no custom URL -> default only if nothing is displayed yet.
+    const applyImage = async (
+      customUrl: string | undefined,
+      fallbackUrl: string,
+      cacheKey: string,
+      displayedRef: { current: string },
+      setUrl: (url: string) => void,
+      setLoaded: (loaded: boolean) => void,
+      allowVisibleSwap: boolean
+    ) => {
+      if (customUrl) {
+        cacheImage(cacheKey, customUrl);
+        if (customUrl === displayedRef.current) return;
+        if (!allowVisibleSwap) return; // late response: cache only, no flash
+        const ready = await preloadImage(customUrl);
+        if (!ready && displayedRef.current) return; // keep current image
+        displayedRef.current = customUrl;
+        setLoaded(ready);
+        setUrl(customUrl);
+      } else if (!displayedRef.current) {
+        displayedRef.current = fallbackUrl;
+        setLoaded(false);
+        setUrl(fallbackUrl);
+      }
+    };
+
+    // If settings hang, show the default after 6s rather than an empty frame
+    // forever — and treat any later response as cache-only so the picture
+    // the visitor is already looking at never swaps under them.
+    let timedOut = false;
+    const timer = window.setTimeout(() => {
+      timedOut = true;
+      if (!heroDisplayedRef.current) {
+        heroDisplayedRef.current = DEFAULT_HERO_IMAGE;
+        setHeroImageLoaded(false);
+        setHeroImageUrl(DEFAULT_HERO_IMAGE);
+      }
+      if (!advertiseDisplayedRef.current) {
+        advertiseDisplayedRef.current = DEFAULT_ADVERTISE_IMAGE;
+        setAdvertiseImageLoaded(false);
+        setAdvertisePromoImageUrl(DEFAULT_ADVERTISE_IMAGE);
+      }
+    }, 6000);
+
     try {
       const { data, error } = await supabase.from('site_settings').select('key, value').limit(50);
+      window.clearTimeout(timer);
       if (!error && data) {
         const settings = data.reduce((acc: any, curr: any) => {
           acc[curr.key] = curr.value;
           return acc;
         }, {});
-        if (settings.hero_image_url) {
-          setHeroImageUrl(settings.hero_image_url);
-        }
-        if (settings.advertise_promo_image_url) {
-          setAdvertisePromoImageUrl(settings.advertise_promo_image_url);
-        }
+        await Promise.all([
+          applyImage(
+            settings.hero_image_url,
+            DEFAULT_HERO_IMAGE,
+            HERO_IMAGE_CACHE_KEY,
+            heroDisplayedRef,
+            setHeroImageUrl,
+            setHeroImageLoaded,
+            !timedOut
+          ),
+          applyImage(
+            settings.advertise_promo_image_url,
+            DEFAULT_ADVERTISE_IMAGE,
+            ADVERTISE_IMAGE_CACHE_KEY,
+            advertiseDisplayedRef,
+            setAdvertisePromoImageUrl,
+            setAdvertiseImageLoaded,
+            !timedOut
+          ),
+        ]);
+      } else if (!heroDisplayedRef.current) {
+        // Settings unavailable and nothing cached: default is the final image.
+        heroDisplayedRef.current = DEFAULT_HERO_IMAGE;
+        setHeroImageUrl(DEFAULT_HERO_IMAGE);
       }
     } catch (err) {
+      window.clearTimeout(timer);
       console.error('Error fetching site settings', err);
+      if (!heroDisplayedRef.current) {
+        heroDisplayedRef.current = DEFAULT_HERO_IMAGE;
+        setHeroImageUrl(DEFAULT_HERO_IMAGE);
+      }
     }
   };
 
@@ -353,29 +496,7 @@ export default function Home() {
     },
   ];
 
-  const testimonials = [
-    {
-      name: 'Mrs. Sarah Ogunleye',
-      role: 'Wedding Broadcast Client',
-      quote:
-        'FideTV streamed our wedding live and our family in Canada and the UK watched without interruption. Picture and audio stayed clear throughout.',
-      avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150',
-    },
-    {
-      name: 'Pastor Emmanuel David',
-      role: 'Grace Life Ministry',
-      quote:
-        'We engaged FideTV to cover and broadcast our annual convention. The crew set up ahead of schedule and delivered clean audio and multi-angle video.',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150',
-    },
-    {
-      name: 'Chinedu Alvan',
-      role: 'Founder, Bestway Deliveries',
-      quote:
-        'The FideTV team built our company website in clear steps and handled hosting cleanly. Customer inquiries started arriving the same week we launched.',
-      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150',
-    },
-  ];
+  const testimonials = TESTIMONIALS;
 
   const liveGridItems = loadingChannels
     ? Array(3).fill({})
@@ -511,17 +632,27 @@ export default function Home() {
                   top/bottom. Height is capped responsively so a tall/portrait
                   picture still fits the slide on mobile and desktop. */}
               <div className="relative flex items-center justify-center min-h-[340px] sm:min-h-[460px] lg:min-h-[560px] bg-[#12161D] border border-[#1E242E] rounded-[8px] overflow-hidden">
-                <img
-                  src={
-                    heroImageUrl ||
-                    'https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?q=80&w=1200'
-                  }
-                  alt="FideTV Media live broadcast studio desk"
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="async"
-                  className="block w-auto max-w-full h-auto max-h-[520px] sm:max-h-[620px] lg:max-h-[720px] object-contain object-center mx-auto"
-                />
+                {/* No placeholder/default swap: the <img> exists only once
+                    the real URL is known (cache or settings). Blur-up is
+                    the same image sharpening in, over the dark frame. */}
+                {heroImageUrl && (
+                  <img
+                    src={heroImageUrl}
+                    alt="FideTV Media live broadcast studio desk"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                    ref={(el) => {
+                      if (el?.complete && el.naturalWidth > 0) setHeroImageLoaded(true);
+                    }}
+                    onLoad={() => setHeroImageLoaded(true)}
+                    className={`block w-auto max-w-full h-auto max-h-[520px] sm:max-h-[620px] lg:max-h-[720px] object-contain object-center mx-auto transition-[opacity,filter,transform] duration-500 ease-out ${
+                      heroImageLoaded
+                        ? 'opacity-100 blur-0 scale-100'
+                        : 'opacity-0 blur-md scale-[1.02]'
+                    }`}
+                  />
+                )}
                 <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none" />
 
                 <div className="absolute top-4 left-4 flex items-center gap-2">
@@ -876,8 +1007,11 @@ export default function Home() {
                   <img
                     src={t.avatar}
                     alt={t.name}
+                    width={40}
+                    height={40}
                     loading="lazy"
-                    className="w-10 h-10 rounded-full object-cover border border-[#1E242E] bg-[#171D27]"
+                    decoding="async"
+                    className="w-10 h-10 rounded-full object-cover object-top border border-[#1E242E] bg-[#171D27]"
                   />
                   <div>
                     <p className="text-sm font-semibold text-[#F5F7FA]">{t.name}</p>
@@ -914,15 +1048,21 @@ export default function Home() {
 
             <div className="lg:col-span-6">
               <div className="relative aspect-video bg-[#171D27] border border-[#1E242E] rounded-[8px] overflow-hidden">
-                <img
-                  src={
-                    advertisePromoImageUrl ||
-                    'https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1200'
-                  }
-                  alt="FideTV Advertising & Commercial Placements"
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
+                {advertisePromoImageUrl && (
+                  <img
+                    src={advertisePromoImageUrl}
+                    alt="FideTV Advertising & Commercial Placements"
+                    loading="lazy"
+                    decoding="async"
+                    ref={(el) => {
+                      if (el?.complete && el.naturalWidth > 0) setAdvertiseImageLoaded(true);
+                    }}
+                    onLoad={() => setAdvertiseImageLoaded(true)}
+                    className={`w-full h-full object-cover transition-[opacity,filter] duration-500 ease-out ${
+                      advertiseImageLoaded ? 'opacity-100 blur-0' : 'opacity-0 blur-md'
+                    }`}
+                  />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
                 <div className="absolute bottom-4 left-4 right-4">
                   <p className="text-sm font-semibold text-[#F5F7FA]">Commercial Placements</p>
