@@ -12,6 +12,7 @@ import AUTO_BLOGS from '@/data/auto_blogs.json';
 import { safeLocalStorage } from '@/lib/storage';
 import { newsSyncService } from '@/services/newsSyncService';
 import { SectionErrorBoundary } from '@/components/SectionErrorBoundary';
+import InlineAd from '@/components/InlineAd';
 
 const STATIC_RELEASE_POST: News = {
   id: 'fidetv-release-v2',
@@ -498,7 +499,7 @@ export default function NewsDetail() {
               </p>
             </div>
           )}
-
+<InlineAd />
           <article className="prose prose-invert max-w-none">
             <ReactMarkdown
               components={{
@@ -545,7 +546,7 @@ export default function NewsDetail() {
               {articleContent}
             </ReactMarkdown>
           </article>
-
+<InlineAd />
           {/* Comments */}
           <SectionErrorBoundary sectionName="Article Comments">
             <section className="space-y-6 pt-8 border-t border-[#1E242E]">
