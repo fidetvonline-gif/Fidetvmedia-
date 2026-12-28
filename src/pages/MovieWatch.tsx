@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, Play } from 'lucide-react';
 import { SEO } from '@/components/SEO';
-import MovieShare from '@/components/MovieShare';
+import MovieShare from '@/components/MovieShare';import DownloadButton from '@/components/DownloadButton';
 import MovieReactions from '@/components/MovieReactions';
 import PushOptIn from '@/components/PushOptIn';
 import MoviePlaylistPlayer from '@/components/MoviePlaylistPlayer';
@@ -111,7 +111,7 @@ export default function MovieWatch() {
             </a>
             <div className="pt-2 space-y-3">
               <p className="text-sm font-semibold">Share this movie — or start a Watch Party with friends:</p>
-              <MovieShare movie={movie} />
+              <DownloadButton youtubeVideoId={movie.id} /><MovieShare movie={movie} />
               <Link to={`/movies/actor/${channelSlug(movie.channel)}`} className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#3B82F6]">
                 More movies from {movie.channel} →
               </Link>

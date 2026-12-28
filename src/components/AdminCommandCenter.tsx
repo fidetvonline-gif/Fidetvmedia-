@@ -3,14 +3,14 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {supabase} from '@/lib/supabase';
 import FacebookLiveAdminToggle from '@/components/FacebookLiveAdminToggle';
-import DirectStreamAdmin from '@/components/DirectStreamAdmin';
+import DirectStreamAdmin from '@/components/DirectStreamAdmin';import AdminDownloads from '@/components/AdminDownloads';
 const C:any={card:{background:'#101827',border:'1px solid #22304a',borderRadius:16,padding:16,color:'#fff'},
 btn:{background:'#e11d48',color:'#fff',border:0,padding:'10px 16px',borderRadius:999,fontWeight:800,cursor:'pointer'},
 chip:{background:'#1e293b',color:'#fff',border:'1px solid #334155',padding:'8px 14px',borderRadius:999,textDecoration:'none',fontWeight:700,display:'inline-block',cursor:'pointer'},
 tab:{background:'transparent',color:'#94a3b8',border:'1px solid #334155',padding:'9px 16px',borderRadius:999,fontWeight:800,cursor:'pointer',textTransform:'capitalize'},
 tabOn:{background:'#e11d48',color:'#fff',border:'1px solid #e11d48',padding:'9px 16px',borderRadius:999,fontWeight:800,cursor:'pointer',textTransform:'capitalize'},
 muted:{color:'#94a3b8'},link:{color:'#fb7185',textDecoration:'none'}};
-const TABS=['overview','write blog','live','movies','news','pages','system'] as const;
+const TABS=['overview','write blog','live','movies','downloads','news','pages','system'] as const;
 async function sha(t:string){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function audit(action:string){try{const k='fidetv-admin-audit';const log=JSON.parse(localStorage.getItem(k)||'[]');log.unshift({at:new Date().toISOString(),action});localStorage.setItem(k,JSON.stringify(log.slice(0,100)))}catch{}}
 const LINKS:[string,string][]=[['🎬 Movies','/movies'],['📺 Live TV','/live'],['📰 News','/news'],['🎥 FideSpace','/fidespace'],['⬇️ FideSave','/fidesave'],['📱 Download','/download'],['💬 WhatsApp Manager','https://whatsapp.fidetv.online/'],['🐙 GitHub','https://github.com/fidetvonline-gif/Fidetvmedia-'],['☁️ Cloudflare','https://dash.cloudflare.com/'],['📊 Analytics','https://analytics.google.com/']];
@@ -121,7 +121,7 @@ export default function AdminCommandCenter(){
    {(d?.latestMovies||[]).map((m:any,i:number)=><p key={i}><a style={C.link} href={m.url}>{m.title}</a> <small style={C.muted}>{m.channel} · {m.region} · {m.kind}</small></p>)}
    <a style={C.chip} href="/movies">Open Movies / playlist</a></div>}
 
-  {tab==='news'&&<div style={C.card}><h3>📰 Latest news + Blog autopost</h3>
+  {tab==='downloads'&&<AdminDownloads/>}{tab==='news'&&<div style={C.card}><h3>📰 Latest news + Blog autopost</h3>
    {(d?.latestNews||[]).map((n:any,i:number)=><p key={i}><a style={C.link} href={n.url}>{n.title}</a></p>)}
    <p style={C.muted}>Auto-post: {d?.blog?.cadence} to {d?.blog?.page}. Approval cards may appear.</p>
    <div style={{display:'flex',gap:8,flexWrap:'wrap'}}><a style={C.chip} href="/news">Open News</a>
