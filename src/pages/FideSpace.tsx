@@ -712,17 +712,17 @@ export default function FideSpace() {
   const stageTile = tiles.find(t => t.key === stageKey) || tiles[0];
   const filmTiles = tiles.filter(t => t.key !== stageKey);
 
-  // FideSpace design tokens — flat, standard meeting-app palette.
-  // Charcoal room, white lobby, FideTV red reserved for the primary
-  // action / Leave / mic-or-camera-off. Blue marks an open panel.
-  const btn = { flex: 'none', whiteSpace: 'nowrap', minHeight: 44, padding: '9px 14px', borderRadius: 10, border: '1px solid #343B47', background: '#232833', color: '#F2F4F7', cursor: 'pointer', fontWeight: 600, fontSize: 14, lineHeight: 1.25 } as React.CSSProperties;
-  const activeBtn = { ...btn, background: '#175CD3', borderColor: '#175CD3', color: '#fff' } as React.CSSProperties;
-  const offBtn = { ...btn, background: '#D92D20', borderColor: '#D92D20', color: '#fff' } as React.CSSProperties;
+  // FideSpace design tokens — Option 2 (Fidelis, 2026-12-29):
+  // charcoal dark + red, lobby and room. Flat, no gradients.
+  // Red = primary action / Leave / mic-or-camera-off / open panel.
+  const btn = { flex: 'none', whiteSpace: 'nowrap', minHeight: 44, padding: '9px 14px', borderRadius: 10, border: '1px solid #34353F', background: '#22232A', color: '#F5F5F7', cursor: 'pointer', fontWeight: 600, fontSize: 14, lineHeight: 1.25 } as React.CSSProperties;
+  const activeBtn = { ...btn, background: '#E01E3C', borderColor: '#E01E3C', color: '#fff' } as React.CSSProperties;
+  const offBtn = { ...btn, background: '#E01E3C', borderColor: '#E01E3C', color: '#fff' } as React.CSSProperties;
   const smallBtn = { ...btn, minHeight: 34, padding: '5px 10px', fontSize: 13, borderRadius: 8 } as React.CSSProperties;
-  const inputStyle = { padding: '11px 12px', borderRadius: 10, border: '1px solid #343B47', background: '#101318', color: '#F2F4F7', fontSize: 16, lineHeight: 1.4, boxSizing: 'border-box' } as React.CSSProperties;
-  const lightInput = { ...inputStyle, background: '#fff', border: '1px solid #D0D5DD', color: '#101828' } as React.CSSProperties;
-  const lightBtn = { ...btn, background: '#fff', border: '1px solid #D0D5DD', color: '#101828' } as React.CSSProperties;
-  const toggleOn = { ...lightBtn, background: '#101828', border: '1px solid #101828', color: '#fff' } as React.CSSProperties;
+  const inputStyle = { padding: '11px 12px', borderRadius: 10, border: '1px solid #2E2F38', background: '#0E0E12', color: '#F5F5F7', fontSize: 16, lineHeight: 1.4, boxSizing: 'border-box' } as React.CSSProperties;
+  const lobbyInput = { ...inputStyle } as React.CSSProperties;
+  const lobbyBtn = { ...btn, background: '#0E0E12', border: '1px solid #2E2F38', color: '#F5F5F7' } as React.CSSProperties;
+  const toggleOn = { ...lobbyBtn, background: '#E01E3C', border: '1px solid #E01E3C', color: '#fff' } as React.CSSProperties;
 
   const renderTile = (tile: Tile, big: boolean) => {
     const speaking = speakingKey === tile.key;
@@ -753,8 +753,8 @@ export default function FideSpace() {
         <div style={{ position: 'relative', height: big ? '100%' : undefined }}>
           <video ref={localRef} autoPlay playsInline muted style={{...frame,filter:blurBg?'blur(6px) brightness(1.05)':'none'}} />
           {camOff && !sharing && (
-            <div style={{ position: 'absolute', inset: 0, background: '#171A21', color: '#F2F4F7', borderRadius: 12, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, textAlign: 'center', padding: 16, boxSizing: 'border-box' }}>
-              <div style={{ width: big ? 84 : 44, height: big ? 84 : 44, borderRadius: '50%', background: '#B42318', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: big ? 34 : 18, fontWeight: 800 }}>{(name.trim()[0] || 'F').toUpperCase()}</div>
+            <div style={{ position: 'absolute', inset: 0, background: '#22232A', color: '#F5F5F7', borderRadius: 12, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, textAlign: 'center', padding: 16, boxSizing: 'border-box' }}>
+              <div style={{ width: big ? 84 : 44, height: big ? 84 : 44, borderRadius: '50%', background: '#E01E3C', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: big ? 34 : 18, fontWeight: 800 }}>{(name.trim()[0] || 'F').toUpperCase()}</div>
               <div style={{ fontWeight: 700, fontSize: big ? 20 : 13 }}>{name} (you)</div>
               {big && <div style={{ opacity: 0.85, fontSize: 15 }}>{alone ? 'Share the invite link above — guests will appear here.' : 'Your camera is off.'}</div>}
             </div>
@@ -767,8 +767,8 @@ export default function FideSpace() {
         <div style={{ position: 'relative', height: big ? '100%' : undefined }}>
           <video autoPlay playsInline ref={el => { if (el && p.stream && el.srcObject !== p.stream) el.srcObject = p.stream; }} style={frame} />
           {!p.stream && (
-            <div style={{ position: 'absolute', inset: 0, background: '#171A21', color: '#F2F4F7', borderRadius: 12, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, textAlign: 'center', padding: 16, boxSizing: 'border-box' }}>
-              <div style={{ width: big ? 84 : 44, height: big ? 84 : 44, borderRadius: '50%', background: '#344054', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: big ? 34 : 18, fontWeight: 800 }}>{(p.name.trim()[0] || 'G').toUpperCase()}</div>
+            <div style={{ position: 'absolute', inset: 0, background: '#22232A', color: '#F5F5F7', borderRadius: 12, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, textAlign: 'center', padding: 16, boxSizing: 'border-box' }}>
+              <div style={{ width: big ? 84 : 44, height: big ? 84 : 44, borderRadius: '50%', background: '#2A2B33', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: big ? 34 : 18, fontWeight: 800 }}>{(p.name.trim()[0] || 'G').toUpperCase()}</div>
               <div style={{ fontWeight: 700, fontSize: big ? 20 : 13 }}>{p.name}</div>
               {big && <div style={{ opacity: 0.85, fontSize: 15 }}>Connecting…</div>}
             </div>
@@ -789,7 +789,7 @@ export default function FideSpace() {
         ? { margin: 0, height: '100%', display: 'flex', flexDirection: 'column', minHeight: 0 }
         : { margin: 0, flex: '0 0 152px', width: 152 }}>
         {body}
-        <figcaption style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginTop: 8, color: '#D0D5DD', fontSize: 13, lineHeight: 1.45, padding: '0 2px' }}>
+        <figcaption style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginTop: 8, color: '#C9C9D4', fontSize: 13, lineHeight: 1.45, padding: '0 2px' }}>
           <span style={{ flex: '1 1 auto', minWidth: 0 }}>{caption}{speaking ? ' · speaking' : ''}</span>
           <button
             style={smallBtn}
@@ -817,53 +817,53 @@ export default function FideSpace() {
   };
 
   return (
-    <div className="fs-root" style={{ maxWidth: 1240, margin: '0 auto', background: joined ? '#111318' : '#F6F7F9', borderRadius: 16, padding: joined ? '12px clamp(10px,3vw,20px) 14px' : 'clamp(20px,5vw,40px) clamp(14px,4vw,32px) 36px', color: joined ? '#F2F4F7' : '#101828', fontFamily: "system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" }}>
-      <style>{'.fs-root button,.fs-root input,.fs-root select{font:inherit}.fs-root button:focus-visible,.fs-root input:focus-visible,.fs-root select:focus-visible{outline:2px solid #2E90FA;outline-offset:2px}.fs-toolbar{scrollbar-width:none}.fs-toolbar::-webkit-scrollbar{display:none}'}</style>
+    <div className="fs-root" style={{ maxWidth: 1240, margin: '0 auto', background: '#0B0B0F', borderRadius: 16, padding: joined ? '12px clamp(10px,3vw,20px) 14px' : 'clamp(20px,5vw,40px) clamp(14px,4vw,32px) 36px', color: '#F5F5F7', colorScheme: 'dark', fontFamily: "system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" }}>
+      <style>{'.fs-root button,.fs-root input,.fs-root select{font:inherit}.fs-root button:focus-visible,.fs-root input:focus-visible,.fs-root select:focus-visible{outline:2px solid #FF5C73;outline-offset:2px}.fs-root input::placeholder{color:#8E8E9A}.fs-toolbar{scrollbar-width:none}.fs-toolbar::-webkit-scrollbar{display:none}'}</style>
       {!joined && (<>
         <div style={{ maxWidth: 560, margin: '0 auto' }}>
-          <p style={{ margin: '0 0 6px', fontSize: 13, fontWeight: 700, letterSpacing: 1.2, textTransform: 'uppercase', color: '#B42318' }}>FideTV</p>
+          <p style={{ margin: '0 0 6px', fontSize: 13, fontWeight: 700, letterSpacing: 1.2, textTransform: 'uppercase', color: '#FF5C73' }}>FideTV</p>
           <h1 style={{ fontSize: 'clamp(30px,6vw,38px)', lineHeight: 1.15, margin: '0 0 10px', fontWeight: 700 }}>FideSpace meetings</h1>
-          <p style={{ margin: 0, color: '#475467', fontSize: 16, lineHeight: 1.55 }}>Free video meetings in your browser. No account, no install — just your name.</p>
+          <p style={{ margin: 0, color: '#A7A7B3', fontSize: 16, lineHeight: 1.55 }}>Free video meetings in your browser. No account, no install — just your name.</p>
         </div>
       </>)}
-      {err && <p style={{ color: joined ? '#F97066' : '#B42318' }} role="alert">{err}</p>}
+      {err && <p style={{ color: '#FF7A90' }} role="alert">{err}</p>}
       {!joined ? (
-        <div style={{ display: 'grid', gap: 16, maxWidth: 560, margin: '24px auto 0', background: '#fff', color: '#101828', border: '1px solid #E4E7EC', borderRadius: 16, padding: 'clamp(18px,4vw,26px)' }}>
-          <ol style={{ display: 'flex', gap: '6px 18px', flexWrap: 'wrap', fontSize: 13.5, color: '#475467', margin: 0, padding: 0, listStyle: 'none' }}>
-            <li><strong style={{ color: '#101828' }}>1.</strong> Your name</li>
-            <li><strong style={{ color: '#101828' }}>2.</strong> Check camera &amp; mic</li>
-            <li><strong style={{ color: '#101828' }}>3.</strong> Create or join</li>
+        <div style={{ display: 'grid', gap: 16, maxWidth: 560, margin: '24px auto 0', background: '#17181D', color: '#F5F5F7', border: '1px solid #2E2F38', borderRadius: 16, padding: 'clamp(18px,4vw,26px)' }}>
+          <ol style={{ display: 'flex', gap: '6px 18px', flexWrap: 'wrap', fontSize: 13.5, color: '#A7A7B3', margin: 0, padding: 0, listStyle: 'none' }}>
+            <li><strong style={{ color: '#F5F5F7' }}>1.</strong> Your name</li>
+            <li><strong style={{ color: '#F5F5F7' }}>2.</strong> Check camera &amp; mic</li>
+            <li><strong style={{ color: '#F5F5F7' }}>3.</strong> Create or join</li>
           </ol>
           {previewOn ? (
             <video ref={previewRef} autoPlay playsInline muted style={{ width: '100%', height: 'min(36dvh, 56vw)', background: '#000', borderRadius: 12, objectFit: 'cover' }} />
           ) : (
-            <div style={{ height: 'min(30dvh, 48vw)', minHeight: 150, background: '#171A21', borderRadius: 12, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, textAlign: 'center', padding: 16 }}>
-              <div style={{ width: 60, height: 60, borderRadius: '50%', background: '#344054', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, fontWeight: 700 }}>{(name.trim()[0] || 'F').toUpperCase()}</div>
-              <div style={{ color: '#D0D5DD', fontSize: 14 }}>Camera preview is optional.</div>
+            <div style={{ height: 'min(30dvh, 48vw)', minHeight: 150, background: '#22232A', borderRadius: 12, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, textAlign: 'center', padding: 16 }}>
+              <div style={{ width: 60, height: 60, borderRadius: '50%', background: '#E01E3C', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, fontWeight: 700 }}>{(name.trim()[0] || 'F').toUpperCase()}</div>
+              <div style={{ color: '#C9C9D4', fontSize: 14 }}>Camera preview is optional.</div>
             </div>
           )}
-          <input aria-label="Display name" placeholder="Your display name" value={name} onChange={e => setName(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')create();}} style={lightInput} />
+          <input aria-label="Display name" placeholder="Your display name" value={name} onChange={e => setName(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')create();}} style={lobbyInput} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 8 }}>
-            <button style={previewOn ? toggleOn : lightBtn} onClick={togglePreview} aria-pressed={previewOn}>{previewOn ? 'Preview on' : 'Preview camera'}</button>
-            <button style={joinMuted ? toggleOn : lightBtn} onClick={() => setJoinMuted(v => !v)} aria-pressed={joinMuted}>{joinMuted ? 'Join muted' : 'Join with mic on'}</button>
-            <button style={joinCamOff ? toggleOn : lightBtn} onClick={() => setJoinCamOff(v => !v)} aria-pressed={joinCamOff}>{joinCamOff ? 'Join camera off' : 'Join with camera on'}</button>
+            <button style={previewOn ? toggleOn : lobbyBtn} onClick={togglePreview} aria-pressed={previewOn}>{previewOn ? 'Preview on' : 'Preview camera'}</button>
+            <button style={joinMuted ? toggleOn : lobbyBtn} onClick={() => setJoinMuted(v => !v)} aria-pressed={joinMuted}>{joinMuted ? 'Join muted' : 'Join with mic on'}</button>
+            <button style={joinCamOff ? toggleOn : lobbyBtn} onClick={() => setJoinCamOff(v => !v)} aria-pressed={joinCamOff}>{joinCamOff ? 'Join camera off' : 'Join with camera on'}</button>
           </div>
-          <button style={{ ...btn, background: '#D92D20', borderColor: '#D92D20', color: '#fff', minHeight: 50, fontSize: 16 }} onClick={create}>Create new room</button>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, color: '#98A2B3', fontSize: 13 }}><span style={{ flex: 1, borderTop: '1px solid #EAECF0' }} />or join with a room code<span style={{ flex: 1, borderTop: '1px solid #EAECF0' }} /></div>
+          <button style={{ ...btn, background: '#E01E3C', borderColor: '#E01E3C', color: '#fff', minHeight: 50, fontSize: 16 }} onClick={create}>Create new room</button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, color: '#A7A7B3', fontSize: 13 }}><span style={{ flex: 1, borderTop: '1px solid #2E2F38' }} />or join with a room code<span style={{ flex: 1, borderTop: '1px solid #2E2F38' }} /></div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <input aria-label="Room code" placeholder="Room code" value={room} onChange={e => setRoom(e.target.value.trim())} style={{ ...lightInput, flex: '1 1 180px', minWidth: 0 }} />
-            <button style={lightBtn} onClick={() => room ? join(room) : setErr('Enter a room code, or tap Create new room.')}>Join room</button>
+            <input aria-label="Room code" placeholder="Room code" value={room} onChange={e => setRoom(e.target.value.trim())} style={{ ...lobbyInput, flex: '1 1 180px', minWidth: 0 }} />
+            <button style={lobbyBtn} onClick={() => room ? join(room) : setErr('Enter a room code, or tap Create new room.')}>Join room</button>
           </div>
-          <p style={{ color: '#667085', margin: 0, fontSize: 13.5, lineHeight: 1.6 }}>Inside the room: screen sharing, chat, polls, whiteboard and host controls.</p>
+          <p style={{ color: '#A7A7B3', margin: 0, fontSize: 13.5, lineHeight: 1.6 }}>Inside the room: screen sharing, chat, polls, whiteboard and host controls.</p>
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100dvh - 150px)', minHeight: 380, position: 'relative' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', margin: '2px 0 6px', flex: 'none' }}>
             <strong style={{ fontSize: 15 }}>Room {room}</strong>
-            <input readOnly value={invite} aria-label="Invite link" style={{ ...inputStyle, flex: '1 1 160px', minWidth: 0, padding: '9px 12px', fontSize: 14, color: '#98A2B3' }} />
+            <input readOnly value={invite} aria-label="Invite link" style={{ ...inputStyle, flex: '1 1 160px', minWidth: 0, padding: '9px 12px', fontSize: 14, color: '#A7A7B3' }} />
             <button style={btn} onClick={copyInvite}>{copied ? 'Copied' : 'Copy invite link'}</button>
           </div>
-          <p style={{ color: '#98A2B3', margin: '0 0 10px', fontSize: 13.5, flex: 'none' }}><span aria-hidden="true" style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: status === 'Connected' ? '#32D583' : '#FDB022', marginRight: 7 }} />{status}{status ? ' · ' : ''}{peers.length + 1} participant{peers.length === 0 ? '' : 's'}{sources.length ? ` · ${sources.length} source${sources.length === 1 ? '' : 's'}` : ''}</p>
+          <p style={{ color: '#A7A7B3', margin: '0 0 10px', fontSize: 13.5, flex: 'none' }}><span aria-hidden="true" style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: status === 'Connected' ? '#32D583' : '#FDB022', marginRight: 7 }} />{status}{status ? ' · ' : ''}{peers.length + 1} participant{peers.length === 0 ? '' : 's'}{sources.length ? ` · ${sources.length} source${sources.length === 1 ? '' : 's'}` : ''}</p>
 
           <div ref={stageRef} style={{ background: isFullscreen ? '#000' : 'transparent', padding: isFullscreen ? 16 : 0, boxSizing: 'border-box', flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', height: isFullscreen ? '100%' : undefined }}>
             <div style={{ flex: 1, minHeight: 0, position: 'relative' }}>
@@ -878,37 +878,37 @@ export default function FideSpace() {
               </div>
             )}
           </div>
-          {alone && <p style={{ color: '#98A2B3', margin: '8px 0 0', fontSize: 13.5, flex: 'none' }}>Waiting for others to join…</p>}
+          {alone && <p style={{ color: '#A7A7B3', margin: '8px 0 0', fontSize: 13.5, flex: 'none' }}>Waiting for others to join…</p>}
 
           <style>{'@keyframes fs-rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-46dvh);opacity:0}}'}</style>{reactions.map(r=><div key={r.id} style={{position:'fixed',bottom:110,left:r.left+'%',fontSize:42,zIndex:50,pointerEvents:'none',animation:'fs-rise 3.4s ease-out forwards'}}>{r.emoji}</div>)}
           {anyPanelOpen && <div role="dialog" aria-label="Meeting panel" style={{position:'absolute',top:64,right:8,bottom:86,width:'min(380px,calc(100% - 16px))',zIndex:30,overflowY:'auto',borderRadius:16,boxShadow:'0 16px 40px rgba(0,0,0,0.45)'}}><button style={{...smallBtn,position:'sticky',top:8,float:'right',margin:8,zIndex:2}} onClick={()=>openPanel('')} aria-label="Close panel">Close</button>
-          {showPeople && <div style={{marginTop:0,padding:18,borderRadius:16,background:'#171A21',color:'#F2F4F7',border:'1px solid #2A2F3A',lineHeight:1.55}}><strong>Participants ({peers.length+1})</strong> <span style={{color:'#98A2B3'}}>· {String(Math.floor(elapsed/60)).padStart(2,'0')}:{String(elapsed%60).padStart(2,'0')}</span><input aria-label="Search participants" placeholder="Search participants…" value={peopleSearch} onChange={e=>setPeopleSearch(e.target.value)} style={{...inputStyle,display:'block',margin:'8px 0',width:'100%',boxSizing:'border-box'}}/><div>{name} (you){isHost?' · host':''}{handRaised?' · hand raised':''}</div>{peers.filter(p=>p.name.toLowerCase().includes(peopleSearch.toLowerCase())).map(p=><div key={p.id} style={{display:'flex',gap:8,alignItems:'center'}}><span>{p.name} · {p.state||'connected'}{hands[p.id]?' · hand raised':''}</span>{isHost&&<button style={smallBtn} onClick={()=>{send('remove',{to:p.id});removePeer(p.id);}}>Remove</button>}</div>)}{Object.keys(hands).length>0&&<div style={{marginTop:8}}>Hands raised: {Object.values(hands).join(', ')}</div>}</div>}
-          {showChat && <div style={{flex:'none',marginTop:10,padding:18,borderRadius:16,background:'#171A21',color:'#F2F4F7',border:'1px solid #2A2F3A',lineHeight:1.55,minHeight:260,display:'flex',flexDirection:'column'}}><strong>Room chat</strong><div style={{overflowY:'auto',flex:1,margin:'8px 0'}}>{chat.length?chat.map((m,i)=><div key={i} style={{padding:'6px 0',borderBottom:'1px solid #232833',overflowWrap:'anywhere'}}><b>{m.from}</b><br/>{m.text}</div>):<span style={{opacity:.7}}>No messages yet. Say hello.</span>}</div><div style={{display:'flex',gap:8}}><input aria-label="Chat message" value={chatText} onChange={e=>setChatText(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')sendChat();}} placeholder="Message everyone…" style={{...inputStyle,flex:1}}/><button style={btn} onClick={sendChat}>Send</button></div></div>}
+          {showPeople && <div style={{marginTop:0,padding:18,borderRadius:16,background:'#17181D',color:'#F5F5F7',border:'1px solid #2E2F38',lineHeight:1.55}}><strong>Participants ({peers.length+1})</strong> <span style={{color:'#A7A7B3'}}>· {String(Math.floor(elapsed/60)).padStart(2,'0')}:{String(elapsed%60).padStart(2,'0')}</span><input aria-label="Search participants" placeholder="Search participants…" value={peopleSearch} onChange={e=>setPeopleSearch(e.target.value)} style={{...inputStyle,display:'block',margin:'8px 0',width:'100%',boxSizing:'border-box'}}/><div>{name} (you){isHost?' · host':''}{handRaised?' · hand raised':''}</div>{peers.filter(p=>p.name.toLowerCase().includes(peopleSearch.toLowerCase())).map(p=><div key={p.id} style={{display:'flex',gap:8,alignItems:'center'}}><span>{p.name} · {p.state||'connected'}{hands[p.id]?' · hand raised':''}</span>{isHost&&<button style={smallBtn} onClick={()=>{send('remove',{to:p.id});removePeer(p.id);}}>Remove</button>}</div>)}{Object.keys(hands).length>0&&<div style={{marginTop:8}}>Hands raised: {Object.values(hands).join(', ')}</div>}</div>}
+          {showChat && <div style={{flex:'none',marginTop:10,padding:18,borderRadius:16,background:'#17181D',color:'#F5F5F7',border:'1px solid #2E2F38',lineHeight:1.55,minHeight:260,display:'flex',flexDirection:'column'}}><strong>Room chat</strong><div style={{overflowY:'auto',flex:1,margin:'8px 0'}}>{chat.length?chat.map((m,i)=><div key={i} style={{padding:'6px 0',borderBottom:'1px solid #22232A',overflowWrap:'anywhere'}}><b>{m.from}</b><br/>{m.text}</div>):<span style={{opacity:.7}}>No messages yet. Say hello.</span>}</div><div style={{display:'flex',gap:8}}><input aria-label="Chat message" value={chatText} onChange={e=>setChatText(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')sendChat();}} placeholder="Message everyone…" style={{...inputStyle,flex:1}}/><button style={btn} onClick={sendChat}>Send</button></div></div>}
           {showSourcePanel && (
-            <div style={{ display: 'grid', gap: 8, padding: 18, border: '1px solid #2A2F3A', borderRadius: 16, background: '#171A21', color: '#F2F4F7', lineHeight: 1.55 }}>
+            <div style={{ display: 'grid', gap: 8, padding: 18, border: '1px solid #2E2F38', borderRadius: 16, background: '#22232A', color: '#F5F5F7', lineHeight: 1.55 }}>
               <strong>Add a source for everyone in this room</strong>
               <span style={{ opacity: 0.85, fontSize: 14 }}>Paste a YouTube or Vimeo link, a direct video file (.mp4/.webm), or any https page — it appears as a tile for all participants.</span>
               <input aria-label="Source link" placeholder="https://…" value={sourceUrl} onChange={e => setSourceUrl(e.target.value)} style={{ ...inputStyle, padding: 11 }} />
               <input aria-label="Source title" placeholder="Title (optional)" value={sourceTitle} onChange={e => setSourceTitle(e.target.value)} style={{ ...inputStyle, padding: 11 }} />
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                <button style={{ ...btn, background: '#D92D20', borderColor: '#D92D20', color: '#fff' }} onClick={addSource}>Add source</button>
+                <button style={{ ...btn, background: '#E01E3C', borderColor: '#E01E3C', color: '#fff' }} onClick={addSource}>Add source</button>
                 <button style={btn} onClick={() => openPanel('')}>Cancel</button>
               </div>
             </div>
           )}
 
           {inWaiting&&<div style={{padding:16,borderRadius:16,background:'#3A2A12',color:'#FEDF89',lineHeight:1.55,marginTop:10}}>You are in the waiting room. The host will admit you soon.</div>}
-          {caption&&<div style={{padding:'10px 14px',borderRadius:12,background:'rgba(16,24,40,.88)',color:'#fff',lineHeight:1.45,marginTop:10,fontSize:18}}>{caption}</div>}
-          {panel==='poll'&&<div style={{padding:14,minHeight:'100%',boxSizing:'border-box',borderRadius:16,background:'#171A21',color:'#F2F4F7',border:'1px solid #2A2F3A',lineHeight:1.55,marginTop:10}}><strong>Poll</strong>{poll?<div><p>{poll.q} <span style={{opacity:.7}}>by {poll.by}</span></p>{poll.opts.map((o:string,i:number)=><div key={i} style={{display:'flex',gap:8,alignItems:'center',margin:'6px 0'}}><button style={myVote===i?activeBtn:btn} onClick={()=>vote(i)}>{o}</button><span>{poll.votes[i]} vote{poll.votes[i]===1?'':'s'}</span><div style={{flex:1,height:8,background:'#232833',borderRadius:99}}><div style={{height:8,borderRadius:99,background:'#2E90FA',width:(poll.votes.reduce((a:number,b:number)=>a+b,0)?(poll.votes[i]/poll.votes.reduce((a:number,b:number)=>a+b,0)*100):0)+'%'}}/></div></div>)}</div>:<p style={{opacity:.8}}>No poll yet.</p>}<input aria-label="Poll question" placeholder="Poll question" value={pollQ} onChange={e=>setPollQ(e.target.value)} style={{...inputStyle,display:'block',width:'100%',boxSizing:'border-box',margin:'8px 0'}}/><input aria-label="Poll options" placeholder="Options, comma separated" value={pollOpts} onChange={e=>setPollOpts(e.target.value)} style={{...inputStyle,display:'block',width:'100%',boxSizing:'border-box',margin:'8px 0'}}/><button style={btn} onClick={createPoll}>Launch poll</button></div>}
-          {panel==='board'&&<div style={{padding:14,minHeight:'100%',boxSizing:'border-box',borderRadius:16,background:'#171A21',color:'#F2F4F7',border:'1px solid #2A2F3A',lineHeight:1.55,marginTop:10}}><strong>Whiteboard</strong> <span style={{color:'#98A2B3'}}>— everyone sees what you draw</span><canvas ref={boardRef} width={900} height={420} style={{width:'100%',height:280,background:'#fff',borderRadius:12,touchAction:'none',display:'block',marginTop:8}} onMouseDown={e=>{drawingRef.current=true;lastPtRef.current=boardPos(e);}} onMouseMove={e=>{if(!drawingRef.current)return;const pt=boardPos(e);drawStroke(lastPtRef.current.x,lastPtRef.current.y,pt.x,pt.y);lastPtRef.current=pt;}} onMouseUp={()=>drawingRef.current=false} onTouchStart={e=>{drawingRef.current=true;lastPtRef.current=boardPos(e);}} onTouchMove={e=>{if(!drawingRef.current)return;const pt=boardPos(e);drawStroke(lastPtRef.current.x,lastPtRef.current.y,pt.x,pt.y);lastPtRef.current=pt;}} onTouchEnd={()=>drawingRef.current=false}/><button style={btn} onClick={()=>{const c=boardRef.current;if(c)c.getContext('2d')?.clearRect(0,0,c.width,c.height);send('board-clear',{});}}>Clear board</button></div>}
-          {panel==='host'&&<div style={{padding:14,minHeight:'100%',boxSizing:'border-box',borderRadius:16,background:'#171A21',color:'#F2F4F7',border:'1px solid #2A2F3A',lineHeight:1.55,marginTop:10,display:'flex',flexWrap:'wrap',gap:8}}><strong style={{width:'100%'}}>Host & settings {isHost?'(you are host)':'(host controls work best for room creator)'}</strong>{isHost&&<><button style={waitingRoom?activeBtn:btn} onClick={toggleWaiting}>Waiting room {waitingRoom?'on ✓':'off'}</button><button style={btn} onClick={()=>send('mute-all',{})}>Mute all (request)</button></>}<button style={captionsOn?activeBtn:btn} onClick={toggleCaptions}>Captions {captionsOn?'on ✓':'off'}</button><button style={blurBg?activeBtn:btn} onClick={()=>setBlurBg(v=>!v)}>Background blur {blurBg?'on ✓':'off'} (local preview)</button><button style={noiseSupp?activeBtn:btn} onClick={toggleNoise}>Noise suppression {noiseSupp?'on ✓':'off'}</button><button style={recording?activeBtn:btn} onClick={toggleRecord}>{recording?'Stop recording':'Record locally'}</button>{waiting.map(w=><span key={w.id} style={{display:'flex',gap:6,alignItems:'center'}}>{w.name} is waiting<button style={smallBtn} onClick={()=>admit(w.id)}>Admit</button></span>)}</div>}
-          {panel==='breakout'&&<div style={{padding:14,minHeight:'100%',boxSizing:'border-box',borderRadius:16,background:'#171A21',color:'#F2F4F7',border:'1px solid #2A2F3A',lineHeight:1.55,marginTop:10}}><strong>Breakout rooms</strong><p style={{opacity:.8}}>Open a sub-room, share its link, return here anytime.</p>{[1,2,3,4].map(n=><div key={n} style={{display:'flex',gap:8,margin:'6px 0',flexWrap:'wrap'}}><span style={{flex:'1 1 100%',overflowWrap:'anywhere',color:'#D0D5DD'}}>Room {n}<br/><span style={{color:'#98A2B3',fontSize:13}}>{breakoutLink(n)}</span></span><button style={smallBtn} onClick={()=>copyText(breakoutLink(n))}>Copy</button><a style={{...smallBtn,textDecoration:'none'}} href={breakoutLink(n)} target="_blank" rel="noreferrer">Open</a></div>)}</div>}
-          {panel==='schedule'&&<div style={{padding:14,minHeight:'100%',boxSizing:'border-box',borderRadius:16,background:'#171A21',color:'#F2F4F7',border:'1px solid #2A2F3A',lineHeight:1.55,marginTop:10}}><strong>Schedule meeting</strong><input aria-label="Meeting title" value={schedTitle} onChange={e=>setSchedTitle(e.target.value)} style={{...inputStyle,display:'block',width:'100%',boxSizing:'border-box',margin:'8px 0'}}/><input aria-label="Meeting time" type="datetime-local" value={schedWhen} onChange={e=>setSchedWhen(e.target.value)} style={{...inputStyle,display:'block',width:'100%',boxSizing:'border-box',margin:'8px 0'}}/><button style={btn} onClick={()=>copyText(schedTitle+(schedWhen?' — '+new Date(schedWhen).toLocaleString():'')+'\nJoin: '+scheduleLink())}>Copy scheduled meeting invite</button></div>}</div>}
-          <div className="fs-toolbar" style={{ display: 'flex', flexWrap: 'nowrap', overflowX: 'auto', gap: 6, marginTop: 12, padding: 8, flex: 'none', background: '#171A21', border: '1px solid #2A2F3A', borderRadius: 14, position: 'sticky', bottom: 8, zIndex: 10 }}>
+          {caption&&<div style={{padding:'10px 14px',borderRadius:12,background:'rgba(11,11,15,.92)',color:'#fff',lineHeight:1.45,marginTop:10,fontSize:18}}>{caption}</div>}
+          {panel==='poll'&&<div style={{padding:14,minHeight:'100%',boxSizing:'border-box',borderRadius:16,background:'#17181D',color:'#F5F5F7',border:'1px solid #2E2F38',lineHeight:1.55,marginTop:10}}><strong>Poll</strong>{poll?<div><p>{poll.q} <span style={{opacity:.7}}>by {poll.by}</span></p>{poll.opts.map((o:string,i:number)=><div key={i} style={{display:'flex',gap:8,alignItems:'center',margin:'6px 0'}}><button style={myVote===i?activeBtn:btn} onClick={()=>vote(i)}>{o}</button><span>{poll.votes[i]} vote{poll.votes[i]===1?'':'s'}</span><div style={{flex:1,height:8,background:'#22232A',borderRadius:99}}><div style={{height:8,borderRadius:99,background:'#E01E3C',width:(poll.votes.reduce((a:number,b:number)=>a+b,0)?(poll.votes[i]/poll.votes.reduce((a:number,b:number)=>a+b,0)*100):0)+'%'}}/></div></div>)}</div>:<p style={{opacity:.8}}>No poll yet.</p>}<input aria-label="Poll question" placeholder="Poll question" value={pollQ} onChange={e=>setPollQ(e.target.value)} style={{...inputStyle,display:'block',width:'100%',boxSizing:'border-box',margin:'8px 0'}}/><input aria-label="Poll options" placeholder="Options, comma separated" value={pollOpts} onChange={e=>setPollOpts(e.target.value)} style={{...inputStyle,display:'block',width:'100%',boxSizing:'border-box',margin:'8px 0'}}/><button style={btn} onClick={createPoll}>Launch poll</button></div>}
+          {panel==='board'&&<div style={{padding:14,minHeight:'100%',boxSizing:'border-box',borderRadius:16,background:'#17181D',color:'#F5F5F7',border:'1px solid #2E2F38',lineHeight:1.55,marginTop:10}}><strong>Whiteboard</strong> <span style={{color:'#A7A7B3'}}>— everyone sees what you draw</span><canvas ref={boardRef} width={900} height={420} style={{width:'100%',height:280,background:'#fff',borderRadius:12,touchAction:'none',display:'block',marginTop:8}} onMouseDown={e=>{drawingRef.current=true;lastPtRef.current=boardPos(e);}} onMouseMove={e=>{if(!drawingRef.current)return;const pt=boardPos(e);drawStroke(lastPtRef.current.x,lastPtRef.current.y,pt.x,pt.y);lastPtRef.current=pt;}} onMouseUp={()=>drawingRef.current=false} onTouchStart={e=>{drawingRef.current=true;lastPtRef.current=boardPos(e);}} onTouchMove={e=>{if(!drawingRef.current)return;const pt=boardPos(e);drawStroke(lastPtRef.current.x,lastPtRef.current.y,pt.x,pt.y);lastPtRef.current=pt;}} onTouchEnd={()=>drawingRef.current=false}/><button style={btn} onClick={()=>{const c=boardRef.current;if(c)c.getContext('2d')?.clearRect(0,0,c.width,c.height);send('board-clear',{});}}>Clear board</button></div>}
+          {panel==='host'&&<div style={{padding:14,minHeight:'100%',boxSizing:'border-box',borderRadius:16,background:'#17181D',color:'#F5F5F7',border:'1px solid #2E2F38',lineHeight:1.55,marginTop:10,display:'flex',flexWrap:'wrap',gap:8}}><strong style={{width:'100%'}}>Host & settings {isHost?'(you are host)':'(host controls work best for room creator)'}</strong>{isHost&&<><button style={waitingRoom?activeBtn:btn} onClick={toggleWaiting}>Waiting room {waitingRoom?'on ✓':'off'}</button><button style={btn} onClick={()=>send('mute-all',{})}>Mute all (request)</button></>}<button style={captionsOn?activeBtn:btn} onClick={toggleCaptions}>Captions {captionsOn?'on ✓':'off'}</button><button style={blurBg?activeBtn:btn} onClick={()=>setBlurBg(v=>!v)}>Background blur {blurBg?'on ✓':'off'} (local preview)</button><button style={noiseSupp?activeBtn:btn} onClick={toggleNoise}>Noise suppression {noiseSupp?'on ✓':'off'}</button><button style={recording?activeBtn:btn} onClick={toggleRecord}>{recording?'Stop recording':'Record locally'}</button>{waiting.map(w=><span key={w.id} style={{display:'flex',gap:6,alignItems:'center'}}>{w.name} is waiting<button style={smallBtn} onClick={()=>admit(w.id)}>Admit</button></span>)}</div>}
+          {panel==='breakout'&&<div style={{padding:14,minHeight:'100%',boxSizing:'border-box',borderRadius:16,background:'#17181D',color:'#F5F5F7',border:'1px solid #2E2F38',lineHeight:1.55,marginTop:10}}><strong>Breakout rooms</strong><p style={{opacity:.8}}>Open a sub-room, share its link, return here anytime.</p>{[1,2,3,4].map(n=><div key={n} style={{display:'flex',gap:8,margin:'6px 0',flexWrap:'wrap'}}><span style={{flex:'1 1 100%',overflowWrap:'anywhere',color:'#C9C9D4'}}>Room {n}<br/><span style={{color:'#A7A7B3',fontSize:13}}>{breakoutLink(n)}</span></span><button style={smallBtn} onClick={()=>copyText(breakoutLink(n))}>Copy</button><a style={{...smallBtn,textDecoration:'none'}} href={breakoutLink(n)} target="_blank" rel="noreferrer">Open</a></div>)}</div>}
+          {panel==='schedule'&&<div style={{padding:14,minHeight:'100%',boxSizing:'border-box',borderRadius:16,background:'#17181D',color:'#F5F5F7',border:'1px solid #2E2F38',lineHeight:1.55,marginTop:10}}><strong>Schedule meeting</strong><input aria-label="Meeting title" value={schedTitle} onChange={e=>setSchedTitle(e.target.value)} style={{...inputStyle,display:'block',width:'100%',boxSizing:'border-box',margin:'8px 0'}}/><input aria-label="Meeting time" type="datetime-local" value={schedWhen} onChange={e=>setSchedWhen(e.target.value)} style={{...inputStyle,display:'block',width:'100%',boxSizing:'border-box',margin:'8px 0'}}/><button style={btn} onClick={()=>copyText(schedTitle+(schedWhen?' — '+new Date(schedWhen).toLocaleString():'')+'\nJoin: '+scheduleLink())}>Copy scheduled meeting invite</button></div>}</div>}
+          <div className="fs-toolbar" style={{ display: 'flex', flexWrap: 'nowrap', overflowX: 'auto', gap: 6, marginTop: 12, padding: 8, flex: 'none', background: '#22232A', border: '1px solid #2E2F38', borderRadius: 14, position: 'sticky', bottom: 8, zIndex: 10 }}>
             <button style={muted ? offBtn : btn} onClick={() => toggle('audio')} aria-pressed={!muted}>{muted ? 'Unmute' : 'Mute'}</button>
             <button style={camOff ? offBtn : btn} onClick={() => toggle('video')} aria-pressed={!camOff}>{camOff ? 'Camera on' : 'Camera off'}</button>
             {cameras.length > 1 && (
-              <select aria-label="Choose camera" value={cameraId} onChange={e => switchCamera(e.target.value)} style={{ padding: '10px 12px', borderRadius: 10, fontWeight: 600, background: '#232833', color: '#F2F4F7', border: '1px solid #343B47', minHeight: 44 }}>
+              <select aria-label="Choose camera" value={cameraId} onChange={e => switchCamera(e.target.value)} style={{ padding: '10px 12px', borderRadius: 10, fontWeight: 600, background: '#22232A', color: '#F5F5F7', border: '1px solid #34353F', minHeight: 44 }}>
                 <option value="">Choose camera…</option>
                 {cameras.map((c, i) => (
                   <option key={c.deviceId || i} value={c.deviceId}>{c.label || `Camera ${i + 1}`}</option>
@@ -923,8 +923,8 @@ export default function FideSpace() {
             {['❤️','🔥','👏','😂'].map(e=><button key={e} style={btn} onClick={()=>sendReaction(e)} aria-label={'React '+e}>{e}</button>)}
             <button style={handRaised?activeBtn:btn} onClick={toggleHand}>{handRaised?'Lower hand':'Raise hand'}</button>
             <button style={showMore?activeBtn:btn} onClick={()=>setShowMore(v=>!v)}>More</button>
-            {showMore&&<><button style={panel==='poll'?activeBtn:btn} onClick={()=>openPanel(panel==='poll'?'':'poll')}>Polls</button><button style={panel==='board'?activeBtn:btn} onClick={()=>openPanel(panel==='board'?'':'board')}>Whiteboard</button><button style={panel==='host'?activeBtn:btn} onClick={()=>openPanel(panel==='host'?'':'host')}>Host</button><button style={panel==='breakout'?activeBtn:btn} onClick={()=>openPanel(panel==='breakout'?'':'breakout')}>Breakout</button><button style={panel==='schedule'?activeBtn:btn} onClick={()=>openPanel(panel==='schedule'?'':'schedule')}>Schedule</button><span style={{alignSelf:'center',color:'#98A2B3',whiteSpace:'nowrap',padding:'0 4px'}}>{String(Math.floor(elapsed/60)).padStart(2,'0')}:{String(elapsed%60).padStart(2,'0')}{recording?' · REC':''}</span></>}
-            <button style={{ ...btn, background: '#D92D20', borderColor: '#D92D20', color: '#fff' }} onClick={leave}>Leave</button>
+            {showMore&&<><button style={panel==='poll'?activeBtn:btn} onClick={()=>openPanel(panel==='poll'?'':'poll')}>Polls</button><button style={panel==='board'?activeBtn:btn} onClick={()=>openPanel(panel==='board'?'':'board')}>Whiteboard</button><button style={panel==='host'?activeBtn:btn} onClick={()=>openPanel(panel==='host'?'':'host')}>Host</button><button style={panel==='breakout'?activeBtn:btn} onClick={()=>openPanel(panel==='breakout'?'':'breakout')}>Breakout</button><button style={panel==='schedule'?activeBtn:btn} onClick={()=>openPanel(panel==='schedule'?'':'schedule')}>Schedule</button><span style={{alignSelf:'center',color:'#A7A7B3',whiteSpace:'nowrap',padding:'0 4px'}}>{String(Math.floor(elapsed/60)).padStart(2,'0')}:{String(elapsed%60).padStart(2,'0')}{recording?' · REC':''}</span></>}
+            <button style={{ ...btn, background: '#E01E3C', borderColor: '#E01E3C', color: '#fff' }} onClick={leave}>Leave</button>
           </div>
         </div>
       )}
