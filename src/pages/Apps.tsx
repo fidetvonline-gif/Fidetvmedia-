@@ -20,19 +20,16 @@ const groups: { title: string; apps: AppItem[] }[] = [
     { name: 'Style Hub', purpose: 'Fashion storefront built by FideTV.', url: 'https://fashionstore.fidetv.online', label: 'fashionstore.fidetv.online' },
     { name: 'Fidelis Sibe Portfolio', purpose: 'Projects and work by Fidelis Emmanuel Sibe.', url: 'https://fidelissibe.fidetv.online', label: 'fidelissibe.fidetv.online' },
   ]},
-  { title: 'Client work', apps: [
-    { name: "God's Palace Evangelical Ministry Worldwide", purpose: 'Church website and ministry app built for the client.', url: 'https://godspalaceevangelicalministryworldwide.org', label: 'godspalaceevangelicalministryworldwide.org' },
-  ]},
 ];
 
 export default function Apps() {
   return (
     <div className="bg-[#0B0E13] text-[#F5F7FA] pb-16">
-      <SEO title="Our Apps – Applications Built by FideTV" description="All live applications built by Fidelis Emmanuel Sibe and FideTV Media Studio, in one place." url="/apps" />
+      <SEO title="Our Apps – Built by FideTV" description="Our own live applications on fidetv.online, built by Fidelis Emmanuel Sibe and FideTV Media Studio." url="/apps" />
       <section className="py-12 md:py-[72px] border-b border-[#1E242E]">
         <div className="max-w-[900px] mx-auto px-4 sm:px-6">
           <h1 className="font-display font-bold text-3xl md:text-4xl">Our Apps</h1>
-          <p className="text-[#9AA3AF] mt-3 max-w-[640px] leading-relaxed">Every live application built by Fidelis Emmanuel Sibe and FideTV Media Studio, listed in one place.</p>
+          <p className="text-[#9AA3AF] mt-3 max-w-[640px] leading-relaxed">Our own products, built by FideTV — every application below lives on fidetv.online. Work we build for clients carries the client's own domain and is not listed here.</p>
         </div>
       </section>
       {groups.map((group) => (
