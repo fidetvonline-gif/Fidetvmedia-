@@ -6,6 +6,7 @@ import { safeLocalStorage, safeSessionStorage } from '@/lib/storage';
 import Layout from '@/components/Layout';
 import Home from '@/pages/Home';
 import About from '@/pages/About';
+import Apps from '@/pages/Apps';
 import Services from '@/pages/Services';
 import Content from '@/pages/Content';
 import Contact from '@/pages/Contact';
@@ -158,6 +159,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
+              <Route path="/apps" element={<Apps />} />
               <Route path="/services" element={<Services />} />
               <Route path="/content" element={<Content />} />
               <Route path="/portfolio" element={<Navigate to="/content" replace />} />
