@@ -15,7 +15,7 @@ import {
   DownloadCloud,
   Megaphone,
   Construction,
-Newspaper, Clapperboard,
+Newspaper, Clapperboard, LayoutGrid,
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { safeLocalStorage } from '@/lib/storage';
@@ -168,6 +168,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     { name: 'Advertise', path: '/advertise', icon: Megaphone },
     { name: 'Content', path: '/content', icon: LayoutDashboard, id: 'nav-content' },
     { name: 'Fidesave', path: '/fidesave', icon: DownloadCloud },    { name: 'FideSpace', path: '/fidespace', icon: Headset },
+    { name: 'Apps', path: '/apps', icon: LayoutGrid },
     { name: 'About', path: '/about', icon: Info },
     { name: 'Contact', path: '/contact', icon: Mail },
   ];
@@ -488,6 +489,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       <li>
                         <Link to="/services" className="hover:text-[#3B82F6] transition-colors duration-150">
                           Agency Services
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/apps" className="hover:text-[#3B82F6] transition-colors duration-150">
+                          Our Apps
                         </Link>
                       </li>
                       <li>
