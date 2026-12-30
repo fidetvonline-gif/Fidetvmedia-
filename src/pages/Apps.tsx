@@ -6,11 +6,7 @@ import { SEO } from '@/components/SEO';
 type AppItem = { name: string; purpose: string; url: string; label: string; note?: string; internal?: boolean };
 const groups: { title: string; apps: AppItem[] }[] = [
   { title: 'FideTV products', apps: [
-    { name: 'FideTV', purpose: 'Live TV, news, movies and studio services.', url: '/', label: 'fidetv.online', internal: true },
-    { name: 'FideTV Live', purpose: 'Watch live Nigerian and international channels.', url: '/live', label: 'fidetv.online/live', internal: true },
-    { name: 'FideTV Movies', purpose: 'Browse and watch movies inside FideTV.', url: '/movies', label: 'fidetv.online/movies', internal: true },
-    { name: 'FideSpace', purpose: 'Online meeting rooms with camera, microphone and chat.', url: '/fidespace', label: 'fidetv.online/fidespace', internal: true },
-    { name: 'FideTV App Download', purpose: 'Download page for the FideTV Android app.', url: '/download', label: 'fidetv.online/download', internal: true, note: 'Page live; opening on a device is still being confirmed.' },
+    { name: 'FideTV', purpose: 'Live TV, news, movies, FideSpace meetings and studio services — all in one place.', url: '/', label: 'fidetv.online', internal: true },
   ]},
   { title: 'Tools and platforms', apps: [
     { name: 'Attendix', purpose: 'Biometric attendance for institutions, companies and parastatals.', url: 'https://attendixv2.fidetv.online', label: 'attendixv2.fidetv.online' },
