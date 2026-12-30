@@ -13,7 +13,6 @@ const groups: { title: string; apps: AppItem[] }[] = [
     { name: 'UKADA Ride', purpose: 'Okada and keke ride booking in Ukana, Akwa Ibom.', url: 'https://ukada.fidetv.online', label: 'ukada.fidetv.online' },
     { name: 'SpicyCircle', purpose: 'Truth-or-Dare party game for groups and couples.', url: 'https://spicycircle.fidetv.online', label: 'spicycircle.fidetv.online' },
     { name: 'FideTV WhatsApp Manager', purpose: 'Manage WhatsApp TV contacts and broadcasts.', url: 'https://whatsapp.fidetv.online', label: 'whatsapp.fidetv.online' },
-    { name: 'Style Hub', purpose: 'Fashion storefront built by FideTV.', url: 'https://fashionstore.fidetv.online', label: 'fashionstore.fidetv.online' },
     { name: 'Fidelis Sibe Portfolio', purpose: 'Projects and work by Fidelis Emmanuel Sibe.', url: 'https://fidelissibe.fidetv.online', label: 'fidelissibe.fidetv.online' },
   ]},
 ];
