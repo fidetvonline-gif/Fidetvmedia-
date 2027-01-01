@@ -680,16 +680,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured: Free File Tools + Live Scores */}
-      <section className="border-b border-[#1E242E] py-12 md:py-[72px]">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-          <h2 className="text-[28px] md:text-[40px] font-display font-semibold leading-[1.15] text-[#F5F7FA] mb-8">
-            Free on FideTV
-          </h2>
-          <FeaturedCards />
-        </div>
-      </section>
-
       {/* 2. Live featured channels */}
       <section className="border-b border-[#1E242E] py-12 md:py-[72px]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
@@ -897,6 +887,17 @@ export default function Home() {
               ))}
             </div>
           </SectionErrorBoundary>
+        </div>
+      </section>
+
+      {/* Featured: Free File Tools + Live Scores + How-To guides.
+          Fidelis (Jan 2): not after the hero — after Movies. */}
+      <section className="border-b border-[#1E242E] py-12 md:py-[72px]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+          <h2 className="text-[28px] md:text-[40px] font-display font-semibold leading-[1.15] text-[#F5F7FA] mb-8">
+            Free on FideTV
+          </h2>
+          <FeaturedCards />
         </div>
       </section>
 
