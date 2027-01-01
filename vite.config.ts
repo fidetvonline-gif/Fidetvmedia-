@@ -24,6 +24,8 @@ export default defineConfig(({ mode }) => {
           clientsClaim: true,
           importScripts: ['/sw-cleanup.js'],
           maximumFileSizeToCacheInBytes: 15 * 1024 * 1024, // 15MB
+          // Heavy file-tool libraries load only when a tool is used, not on every visit.
+          globIgnores: ['**/heic2any-*.js', '**/xlsx-*.js', '**/pptxgen*.js', '**/pdf-*.js', '**/pdf.worker*.mjs', '**/jszip*.js', '**/marked*.js', '**/fxp-*.js', '**/js-yaml-*.js'],
           cleanupOutdatedCaches: true,
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [/^\/ads\.txt$/, /^\/manifest\.webmanifest$/, /^\/sw\.js$/, /^\/feed$/, /^\/rss\.xml$/, /^\/sitemap\.xml$/, /^\/sitemap-news\.xml$/, /^\/sitemap-pages\.xml$/, /^\/robots\.txt$/, /^\/api\//, /^\/data\//, /\.json$/, /^\//],
