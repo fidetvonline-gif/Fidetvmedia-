@@ -967,7 +967,13 @@ export default function LiveScores() {
               to="/live?category=Sports"
               className="min-h-[44px] px-4 inline-flex items-center justify-center bg-[#E10600] hover:bg-[#C10500] text-white text-sm font-semibold rounded-[6px] transition-colors"
             >
-              Watch live sports
+              Watch live games
+            </Link>
+            <Link
+              to="/live"
+              className="min-h-[44px] px-4 inline-flex items-center justify-center border border-[#1E242E] hover:border-[#9AA3AF] text-[#F5F7FA] text-sm font-semibold rounded-[6px] transition-colors"
+            >
+              Watch live TV
             </Link>
             <p className="text-sm text-[#9AA3AF]" aria-live="polite">
               {lastUpdated
@@ -1264,7 +1270,7 @@ export default function LiveScores() {
             <p>
               Watching the game?{' '}
               <Link to="/live?category=Sports" className="text-[#F5F7FA] font-medium hover:underline">
-                Watch live sports on FideTV
+                Watch live games on FideTV
               </Link>{' '}
               ·{' '}
               <Link to="/news" className="text-[#F5F7FA] font-medium hover:underline">
@@ -1287,7 +1293,7 @@ export default function LiveScores() {
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold text-[#F5F7FA]">{toast.title}</span>
                 <span className="block text-sm text-[#9AA3AF]">{toast.body}</span>
-                <Link to="/live?category=Sports" className="block text-sm font-semibold text-[#F5F7FA] mt-1 hover:underline">Watch live sports →</Link>
+                <Link to="/live?category=Sports" className="block text-sm font-semibold text-[#F5F7FA] mt-1 hover:underline">Watch live games →</Link>
               </span>
               <button
                 type="button"
