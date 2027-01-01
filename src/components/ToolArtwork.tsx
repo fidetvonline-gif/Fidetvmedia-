@@ -382,6 +382,14 @@ function Scene({ id }: { id: string }) {
         <Wave x={252} y={72} w={104} label="MP3" color={GREEN} />
         <SizeTag x={274} y={166} text="2 MB" />
       </>);
+    case 'cv-builder':
+      return <Doc x={163} y={48} w={74} h={110} label="CV" lines={5} />;
+    case 'invoice-maker':
+      return (<><Doc x={140} y={52} w={74} h={102} label="NGN" lines={4} /><text x={232} y={112} fontSize={30} fontWeight={700} fill={PAPER}>₦</text></>);
+    case 'whatsapp-link':
+      return (<><rect x={150} y={48} width={100} height={100} rx={6} fill={PAPER} />{[0,1,2,3].map(r=>[0,1,2,3].map(c=>(r+c)%2===0?<rect key={r+'-'+c} x={162+c*20} y={60+r*20} width={14} height={14} fill="#0B0E13"/>:null))}</>);
+    case 'passport-photo':
+      return (<><rect x={158} y={42} width={84} height={108} rx={4} fill={PAPER} /><circle cx={200} cy={82} r={20} fill={BLUE} /><path d="M168 150 a32 26 0 0 1 64 0 z" fill={BLUE} /><rect x={158} y={42} width={84} height={108} rx={4} fill="none" stroke={RED} strokeWidth={3} strokeDasharray="7 6" /></>);
     default:
       return <Doc x={163} y={58} w={74} h={100} label="FILE" lines={3} />;
   }
