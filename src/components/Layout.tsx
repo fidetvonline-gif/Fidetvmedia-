@@ -473,6 +473,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       </Link>
                     </li>
                     <li>
+                      <Link to="/movies" className="hover:text-[#3B82F6] transition-colors duration-150">
+                        Movies
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/live-scores" className="hover:text-[#3B82F6] transition-colors duration-150">
+                        Live Scores
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/match-centre" className="hover:text-[#3B82F6] transition-colors duration-150">
+                        Match Centre
+                      </Link>
+                    </li>
+                    <li>
                       <Link to="/fidesave" className="hover:text-[#3B82F6] transition-colors duration-150">
                         Fidesave Downloader
                       </Link>
@@ -497,6 +512,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       <li>
                         <Link to="/apps" className="hover:text-[#3B82F6] transition-colors duration-150">
                           Our Apps
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/tools" className="hover:text-[#3B82F6] transition-colors duration-150">
+                          Free File Tools
+                        </Link>
+                      </li>
+                      <li>
+                        <Link to="/how-to" className="hover:text-[#3B82F6] transition-colors duration-150">
+                          How-To Guides
                         </Link>
                       </li>
                       <li>
