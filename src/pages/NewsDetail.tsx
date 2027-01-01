@@ -210,7 +210,7 @@ export default function NewsDetail() {
 
       try {
         const SINGLE_ARTICLE_COLUMNS =
-          'id, slug, title, excerpt, description, content, category, tags, image_url, image_urls, read_time, source_name, author_id, is_published, created_at';
+          'id, slug, title, excerpt, description, content, category, tags, image_url, image_urls, read_time, source_name, source_url, author_id, is_published, created_at';
         let dbData: any = null;
         let dbError: any = null;
 
@@ -417,7 +417,7 @@ export default function NewsDetail() {
         url={`/news/${item.slug || item.id}`}
         type="article"
         publishedTime={item.created_at}
-        author={item.profiles?.username || 'FideTV News Desk'}
+        author="FideTV News"
         tags={item.tags || []}
       />
 
@@ -447,19 +447,10 @@ export default function NewsDetail() {
           </h1>
 
           <div className="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-[#1E242E]">
-            <div className="flex items-center gap-3">
-              <img
-                src={item.profiles?.avatar_url || 'https://api.dicebear.com/7.x/bottts/svg?seed=FideTV'}
-                className="w-10 h-10 rounded-full object-cover border border-[#1E242E] bg-[#171D27]"
-                alt="Author"
-              />
-              <div>
-                <p className="text-sm font-semibold text-[#F5F7FA]">
-                  {item.profiles?.username || 'FideTV News Desk'}
-                </p>
-                <p className="text-xs text-[#9AA3AF]">{formatDateTime(item.created_at)}</p>
-              </div>
-            </div>
+            <p className="text-xs text-[#9AA3AF]">
+              <span className="font-semibold text-[#F5F7FA]">FideTV News</span>
+              {' · '}{formatDateTime(item.created_at)}
+            </p>
 
             <div className="flex items-center gap-2">
               <button
@@ -540,6 +531,19 @@ export default function NewsDetail() {
           )}
 
           <InlineAd slot="" variant="in-article" /><article className="prose prose-invert max-w-none"><ArticleBody content={articleContent} extraImages={extraStoryImages} /></article>
+
+          {(item.source_name || item.source_url) && (
+            <p className="text-xs text-[#9AA3AF] pt-4 border-t border-[#1E242E]">
+              Source:{' '}
+              {item.source_url ? (
+                <a href={item.source_url} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#F5F7FA]">
+                  {item.source_name || 'Original report'}
+                </a>
+              ) : (
+                item.source_name
+              )}
+            </p>
+          )}
 
           {/* Comments */}
           <SectionErrorBoundary sectionName="Article Comments">
