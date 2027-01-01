@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, ChevronUp, Download, Search, Upload, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { SEO } from '@/components/SEO';
 import { ToolsBanner } from '@/components/FeaturedBanners';
 import { ToolArtwork } from '@/components/ToolArtwork';
@@ -753,6 +754,31 @@ export default function Tools() {
           </div>
         </section>
       )}
+
+
+      <section className="py-10 border-b border-[#1E242E]">
+        <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
+          <h2 className="font-display font-semibold text-lg mb-4">Business &amp; everyday</h2>
+          <ul className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              ['cv-builder', 'CV Builder', 'Build a clean CV and download it as PDF.'],
+              ['invoice-maker', 'Invoice & Receipt Maker', 'Invoice or receipt in naira, downloaded as PDF.'],
+              ['whatsapp-link', 'WhatsApp Link & QR Code', 'Tap-to-chat link and QR code for your business number.'],
+              ['passport-photo', 'Passport Photo Resizer', 'Crop to 35 × 45 mm and shrink to the KB limit for forms.'],
+            ].map(([id, name, description]) => (
+              <li key={id}>
+                <Link to={`/tools/${id}`} className="group block w-full h-full overflow-hidden rounded-[4px] border border-[#1E242E] bg-[#12161D] text-left transition-colors hover:border-[#9AA3AF]">
+                  <ToolArtwork id={id} name={name} />
+                  <span className="block px-4 py-4">
+                    <span className="font-medium">{name}</span>
+                    <span className="block text-sm leading-relaxed text-[#9AA3AF] mt-1">{description}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {CATEGORIES.map((category) => {
         const tools = visible.filter((t) => t.category === category);
