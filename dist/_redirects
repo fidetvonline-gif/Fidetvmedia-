@@ -1,9 +1,0 @@
-/feed https://fidetv-test-api.fidetvonline.workers.dev/feed 200
-/feed.xml https://fidetv-test-api.fidetvonline.workers.dev/feed 200
-/rss https://fidetv-test-api.fidetvonline.workers.dev/feed 200
-/favicon.ico /icon.svg 200
-/* /index.html 200
-
-
-
-
