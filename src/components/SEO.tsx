@@ -58,11 +58,11 @@ export const SEO = ({
     ? title.includes('FideTV')
       ? title
       : `${title} | FideTV Media`
-    : 'FideTV Media – Live TV Channels Nigeria, News & Studio Services';
+    : 'FideTV Media | Watch Live TV, News & Studio Services';
   const ogTitle = type === 'article' && title ? title : fullTitle;
   const metaDesc = description
     ? description.substring(0, 160).trim()
-    : 'Watch 9,528 live TV channels in Nigeria, breaking news, video production, live streaming services in Akwa Ibom, and web design by FideTV Media.';
+    : 'Watch live TV in Nigeria, breaking news, video production, live streaming services in Akwa Ibom, and web design by FideTV Media.';
 
   const orgNode = {
     '@type': ['NewsMediaOrganization', 'LocalBusiness'],
@@ -147,7 +147,7 @@ export const SEO = ({
           name: 'FideTV Live Broadcast Network',
           broadcastDisplayName: 'FideTV Live TV',
           description:
-            'Watch 9,528 live Nigerian and international TV channels online across news, Nollywood, sports, music, and gospel.',
+            'Watch live Nigerian and international TV online across news, Nollywood, sports, music, and gospel.',
           broadcastTimezone: 'Africa/Lagos',
           inLanguage: 'en',
           areaServed: ['NG', 'Worldwide'],

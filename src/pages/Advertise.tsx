@@ -113,7 +113,7 @@ export default function Advertise() {
             Advertise across FideTV Live and News
           </h1>
           <p className="text-base text-[#9AA3AF] leading-[1.55] max-w-2xl">
-            Place campaigns across our 9,528-channel broadcast hub, homepage slots, news dispatches, and WhatsApp distribution lists.
+            Place campaigns across our live TV broadcast hub, homepage slots, news dispatches, and WhatsApp distribution lists.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl pt-2">
@@ -127,8 +127,8 @@ export default function Advertise() {
             <div className="flex items-center gap-3 p-4 bg-[#12161D] border border-[#1E242E] rounded-[8px]">
               <Globe className="w-5 h-5 text-[#008751]" />
               <div>
-                <div className="text-[18px] font-display font-semibold text-[#F5F7FA] tabular-nums">9,528</div>
-                <div className="text-xs text-[#9AA3AF]">Broadcast Channels</div>
+                <div className="text-[18px] font-display font-semibold text-[#F5F7FA] tabular-nums">Live TV</div>
+                <div className="text-xs text-[#9AA3AF]">Watch Live TV</div>
               </div>
             </div>
             <div className="flex items-center gap-3 p-4 bg-[#12161D] border border-[#1E242E] rounded-[8px]">

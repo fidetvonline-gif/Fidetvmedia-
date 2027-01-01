@@ -49,7 +49,7 @@ export function LiveScoresBanner({ matchLine }: { matchLine: string }) {
 
 export function FeaturedCards() {
   const entries = [
-    { to: '/tools', title: 'Free File Tools', line: 'Convert, compress and edit — files never leave your phone.', meta: FILE_TYPES, cta: 'Open the tools' },
+    { to: '/tools', title: 'Free File Tools', line: 'Convert, compress and edit, files never leave your phone.', meta: FILE_TYPES, cta: 'Open the tools' },
     { to: '/live-scores', title: 'Live Scores', line: "Today's fixtures, live scores and results in Nigerian time.", meta: SCORE_LEAGUES.join(' · '), cta: "See today's matches" },
     { to: '/how-to', title: 'How-To Guides', line: 'Step-by-step answers for banks, data, JAMB, NIN and everyday problems.', meta: 'Money · Phone · School · Government', cta: 'Read the guides' },
   ];

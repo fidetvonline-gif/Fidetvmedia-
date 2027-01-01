@@ -86,14 +86,14 @@ export function HowToHub() {
           <div className="h-[3px] w-10 bg-[#E10600]" aria-hidden="true" />
           <h1 className="mt-4 font-display text-4xl font-bold leading-none tracking-tight md:text-5xl">How To</h1>
           <p className="mt-3 max-w-[560px] text-base leading-relaxed text-[#9AA3AF]">
-            Step-by-step answers for everyday Nigerian problems — banks, phone and data, school, NIN, business, tech, health, home, travel and jobs. Checked against official sources.
+            Step-by-step answers for everyday Nigerian problems, banks, phone and data, school, NIN, business, tech, health, home, travel and jobs. Checked against official sources.
           </p>
           <label className="mt-6 block max-w-[520px]">
             <span className="sr-only">Search guides</span>
             <input
               value={query}
               onChange={(e) => { setQuery(e.target.value); setShown(30); }}
-              placeholder="Search — try “check balance”, “JAMB”, “NIN”"
+              placeholder="Search, try “check balance”, “JAMB”, “NIN”"
               className="w-full border border-[#1E242E] bg-[#12161D] px-3 py-3 text-base outline-none placeholder:text-[#6B7280] focus:border-[#E10600]"
             />
           </label>
@@ -223,7 +223,7 @@ export function HowToGuidePage() {
         <div className="mt-10 border-l-[3px] border-[#E10600] py-1 pl-4">
           <p className="font-semibold">Stay safe</p>
           <p className="mt-1 text-sm leading-relaxed text-[#9AA3AF]">
-            Never share your PIN, OTP, password or BVN with anyone — no bank, network or government office will ask for them by phone, SMS or social media.
+            Never share your PIN, OTP, password or BVN with anyone, no bank, network or government office will ask for them by phone, SMS or social media.
           </p>
         </div>
 

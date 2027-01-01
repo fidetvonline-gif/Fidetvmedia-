@@ -84,7 +84,7 @@
   }
 }
 
-/* Flat dark surfaces — zero glassmorphism or blur */
+/* Flat dark surfaces, zero glassmorphism or blur */
 .glass {
   background-color: var(--surface);
   border: 1px solid var(--border);

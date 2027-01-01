@@ -14,14 +14,14 @@ const faqs = [
   ['Where can I watch live TV online in Nigeria?', 'Open FideTV Live, choose a category or search for a channel, and press play in your browser. You can also download the FideTV Android app from the download page.'],
   ['Can I watch Nollywood movies on FideTV?', 'FideTV Live includes Nollywood and African movie channels in its live channel directory. What is showing depends on each channel\u2019s live schedule.'],
   ['Do I need to install anything to watch?', 'No. Live TV plays in your browser on phone or computer. The Android app is optional if you prefer watching from an app.'],
-  ['Why is a channel not playing?', 'Live streams can go offline or be restricted in some regions. Try another channel, check your connection, and come back later — availability changes as broadcasters update their streams.'],
+  ['Why is a channel not playing?', 'Live streams can go offline or be restricted in some regions. Try another channel, check your connection, and come back later, availability changes as broadcasters update their streams.'],
 ];
 
 export default function WatchLiveTvNigeria() {
   return (
     <div className="bg-[#0B0E13] text-[#F5F7FA] pb-16">
       <SEO
-        title="Watch Live TV Online in Nigeria — News, Nollywood & Sports"
+        title="Watch Live TV Online in Nigeria, News, Nollywood & Sports"
         description="Watch live TV online in Nigeria on FideTV: Nigerian news, Nollywood movie channels, sports, gospel and music channels playing in your browser."
         url="/watch-live-tv-nigeria"
         schemaType="live"
@@ -32,8 +32,8 @@ export default function WatchLiveTvNigeria() {
           <h1 className="text-[40px] md:text-[56px] font-display font-bold leading-[1.15] max-w-3xl">Watch live TV online in Nigeria.</h1>
           <p className="text-base text-[#9AA3AF] max-w-2xl leading-[1.55]">
             Looking for a place to watch live TV or a movie channel online? FideTV Live brings Nigerian
-            and international channels together in one directory — news, Nollywood movies, sports,
-            gospel and music — playable in your browser.
+            and international channels together in one directory, news, Nollywood movies, sports,
+            gospel and music, playable in your browser.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
             <Link to="/live" className="min-h-[44px] px-6 inline-flex items-center gap-2 bg-[#E10600] text-[#F5F7FA] text-sm font-semibold rounded-[6px]">Watch live now <ArrowRight className="w-4 h-4" /></Link>

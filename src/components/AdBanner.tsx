@@ -180,7 +180,7 @@ export default function AdBanner({ placement, className }: AdBannerProps) {
                 <div className="space-y-1.5">
                   <span className="text-[12px] font-medium text-[#3B82F6]">Live Network</span>
                   <h4 className="text-[18px] font-semibold text-[#F5F7FA] font-display">FideTV Live Streams</h4>
-                  <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">Watch 9,528 channels and regional programming anytime.</p>
+                  <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">Watch live TV and regional programming anytime.</p>
                 </div>
                 <Link to="/live" className="inline-flex items-center justify-center w-full min-h-[44px] bg-[#F5F7FA] hover:bg-white text-[#0B0E13] rounded-[6px] text-[14px] font-semibold transition-colors duration-150">
                   Watch Live
@@ -256,7 +256,7 @@ export default function AdBanner({ placement, className }: AdBannerProps) {
                   </div>
                   <div className="space-y-1">
                     <h4 className="text-[16px] sm:text-[18px] font-display font-semibold text-[#F5F7FA]">Advertise with FideTV Media</h4>
-                    <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">Reach viewers across Akwa Ibom, Nigeria and our 9,528-channel broadcast platform.</p>
+                    <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">Reach viewers across Akwa Ibom, Nigeria and our live TV broadcast platform.</p>
                   </div>
                 </div>
                 <Link to="/advertise" className="inline-flex items-center justify-center min-h-[44px] px-5 bg-[#F5F7FA] hover:bg-white text-[#0B0E13] font-semibold text-[14px] rounded-[6px] transition-colors duration-150 shrink-0 w-full md:w-auto">

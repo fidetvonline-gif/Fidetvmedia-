@@ -107,7 +107,7 @@
     "slug": "reset-app-password-safely-gtbank",
     "title": "How to Reset Your GTBank App Password Safely",
     "category": "Money & Banks",
-    "summary": "Forgot your GTWorld password? Reset it inside the official app — never through a link sent by a stranger.",
+    "summary": "Forgot your GTWorld password? Reset it inside the official app, never through a link sent by a stranger.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -230,7 +230,7 @@
       },
       {
         "heading": "Enter the phone number carefully",
-        "body": "Type the number to be credited and select the correct network. Read the number back digit by digit — airtime sent to a wrong number is hard to reverse."
+        "body": "Type the number to be credited and select the correct network. Read the number back digit by digit, airtime sent to a wrong number is hard to reverse."
       },
       {
         "heading": "Choose the amount and account",
@@ -247,7 +247,7 @@
     "faqs": [
       {
         "q": "Can I buy airtime for another network?",
-        "a": "In most cases yes — select the recipient's network in GTWorld rather than assuming it matches yours."
+        "a": "In most cases yes, select the recipient's network in GTWorld rather than assuming it matches yours."
       },
       {
         "q": "I topped up the wrong number. Can GTBank reverse it?",
@@ -334,7 +334,7 @@
       },
       {
         "heading": "Enter the phone number carefully",
-        "body": "Type the number to be credited and select the correct network. Read the number back digit by digit — airtime sent to a wrong number is hard to reverse."
+        "body": "Type the number to be credited and select the correct network. Read the number back digit by digit, airtime sent to a wrong number is hard to reverse."
       },
       {
         "heading": "Choose the amount and account",
@@ -351,7 +351,7 @@
     "faqs": [
       {
         "q": "Can I buy airtime for another network?",
-        "a": "In most cases yes — select the recipient's network in AccessMore rather than assuming it matches yours."
+        "a": "In most cases yes, select the recipient's network in AccessMore rather than assuming it matches yours."
       },
       {
         "q": "I topped up the wrong number. Can Access Bank reverse it?",
@@ -646,7 +646,7 @@
       },
       {
         "heading": "Look for online, e-commerce or web payments",
-        "body": "Turn that option on if FirstMobile shows it. Some cards also have separate ATM, POS and online controls — change only the one you need."
+        "body": "Turn that option on if FirstMobile shows it. Some cards also have separate ATM, POS and online controls, change only the one you need."
       },
       {
         "heading": "Confirm with your PIN",
@@ -679,7 +679,7 @@
     "slug": "view-card-details-in-firstbank-app",
     "title": "How to View Your FirstBank Card Details in the App",
     "category": "Money & Banks",
-    "summary": "See your FirstBank card number and expiry in FirstMobile when you do not have the physical card with you — and keep those details private.",
+    "summary": "See your FirstBank card number and expiry in FirstMobile when you do not have the physical card with you, and keep those details private.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -746,7 +746,7 @@
     "steps": [
       {
         "heading": "Check whether FirstMobile offers it",
-        "body": "Sign in to FirstMobile and look for cardless withdrawal, paycode or cash-out. If the option is absent, your account or app version may not support it — use your card or a branch instead."
+        "body": "Sign in to FirstMobile and look for cardless withdrawal, paycode or cash-out. If the option is absent, your account or app version may not support it, use your card or a branch instead."
       },
       {
         "heading": "Choose the amount and account",
@@ -783,7 +783,7 @@
     "slug": "view-card-details-in-uba-app",
     "title": "How to View Your UBA Card Details in the App",
     "category": "Money & Banks",
-    "summary": "See your UBA card number and expiry in UBA Mobile Banking when you do not have the physical card with you — and keep those details private.",
+    "summary": "See your UBA card number and expiry in UBA Mobile Banking when you do not have the physical card with you, and keep those details private.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -850,7 +850,7 @@
     "steps": [
       {
         "heading": "Check whether UBA Mobile Banking offers it",
-        "body": "Sign in to UBA Mobile Banking and look for cardless withdrawal, paycode or cash-out. If the option is absent, your account or app version may not support it — use your card or a branch instead."
+        "body": "Sign in to UBA Mobile Banking and look for cardless withdrawal, paycode or cash-out. If the option is absent, your account or app version may not support it, use your card or a branch instead."
       },
       {
         "heading": "Choose the amount and account",
@@ -958,7 +958,7 @@
       },
       {
         "heading": "Contact UBA immediately",
-        "body": "Use UBA Mobile Banking if it offers cheque services, call UBA through its official number, or go to a branch. Speed matters — a stop only works before the cheque is paid."
+        "body": "Use UBA Mobile Banking if it offers cheque services, call UBA through its official number, or go to a branch. Speed matters, a stop only works before the cheque is paid."
       },
       {
         "heading": "Confirm the stop in writing",
@@ -979,7 +979,7 @@
       },
       {
         "q": "How long does a stop last?",
-        "a": "Ask UBA — durations and renewal rules vary, and you may need to renew it."
+        "a": "Ask UBA, durations and renewal rules vary, and you may need to renew it."
       }
     ],
     "related": [
@@ -1062,7 +1062,7 @@
       },
       {
         "heading": "Contact Zenith Bank immediately",
-        "body": "Use the Zenith Bank mobile app if it offers cheque services, call Zenith Bank through its official number, or go to a branch. Speed matters — a stop only works before the cheque is paid."
+        "body": "Use the Zenith Bank mobile app if it offers cheque services, call Zenith Bank through its official number, or go to a branch. Speed matters, a stop only works before the cheque is paid."
       },
       {
         "heading": "Confirm the stop in writing",
@@ -1083,7 +1083,7 @@
       },
       {
         "q": "How long does a stop last?",
-        "a": "Ask Zenith Bank — durations and renewal rules vary, and you may need to renew it."
+        "a": "Ask Zenith Bank, durations and renewal rules vary, and you may need to renew it."
       }
     ],
     "related": [
@@ -1511,7 +1511,7 @@
     "slug": "open-student-or-youth-account-stanbic-ibtc",
     "title": "How to Open a Stanbic IBTC Student or Youth Account",
     "category": "Money & Banks",
-    "summary": "Students and young people can open a Stanbic IBTC youth or student account with ID, BVN and basic details — here is how to prepare.",
+    "summary": "Students and young people can open a Stanbic IBTC youth or student account with ID, BVN and basic details, here is how to prepare.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -1615,7 +1615,7 @@
     "slug": "open-student-or-youth-account-fidelity-bank",
     "title": "How to Open a Fidelity Bank Student or Youth Account",
     "category": "Money & Banks",
-    "summary": "Students and young people can open a Fidelity Bank youth or student account with ID, BVN and basic details — here is how to prepare.",
+    "summary": "Students and young people can open a Fidelity Bank youth or student account with ID, BVN and basic details, here is how to prepare.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -1734,7 +1734,7 @@
     "steps": [
       {
         "heading": "Have your BVN ready, privately",
-        "body": "Your BVN is personal. Enter it only inside the Fidelity Bank mobile app or at a Fidelity Bank branch — never send it by chat to someone offering to link it for you."
+        "body": "Your BVN is personal. Enter it only inside the Fidelity Bank mobile app or at a Fidelity Bank branch, never send it by chat to someone offering to link it for you."
       },
       {
         "heading": "Open profile or verification in the Fidelity Bank mobile app",
@@ -1771,7 +1771,7 @@
     "slug": "confirm-account-name-before-transfer-fidelity-bank-app",
     "title": "How to Confirm the Account Name Before a Fidelity Bank Transfer",
     "category": "Money & Banks",
-    "summary": "Always check the account name the Fidelity Bank mobile app displays before approving a transfer — it is your last chance to catch a wrong number.",
+    "summary": "Always check the account name the Fidelity Bank mobile app displays before approving a transfer, it is your last chance to catch a wrong number.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -1838,7 +1838,7 @@
     "steps": [
       {
         "heading": "Have your BVN ready, privately",
-        "body": "Your BVN is personal. Enter it only inside ALAT by Wema or at a Wema Bank branch — never send it by chat to someone offering to link it for you."
+        "body": "Your BVN is personal. Enter it only inside ALAT by Wema or at a Wema Bank branch, never send it by chat to someone offering to link it for you."
       },
       {
         "heading": "Open profile or verification in ALAT by Wema",
@@ -1875,7 +1875,7 @@
     "slug": "confirm-account-name-before-transfer-wema-bank-app",
     "title": "How to Confirm the Account Name Before a Wema Bank Transfer",
     "category": "Money & Banks",
-    "summary": "Always check the account name ALAT by Wema displays before approving a transfer — it is your last chance to catch a wrong number.",
+    "summary": "Always check the account name ALAT by Wema displays before approving a transfer, it is your last chance to catch a wrong number.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -1967,7 +1967,7 @@
       },
       {
         "q": "Should I change my PIN after getting a new phone?",
-        "a": "Yes — change app password and transaction PIN, and re-enrol biometrics only with your own fingerprint or face."
+        "a": "Yes, change app password and transaction PIN, and re-enrol biometrics only with your own fingerprint or face."
       }
     ],
     "related": [
@@ -2067,7 +2067,7 @@
     "faqs": [
       {
         "q": "Can I buy data for a different network from mine?",
-        "a": "Yes, in most cases — select the recipient's network in ALAT by Wema."
+        "a": "Yes, in most cases, select the recipient's network in ALAT by Wema."
       },
       {
         "q": "Why did my data expire quickly?",
@@ -2171,7 +2171,7 @@
     "faqs": [
       {
         "q": "Can I buy data for a different network from mine?",
-        "a": "Yes, in most cases — select the recipient's network in the Ecobank mobile app."
+        "a": "Yes, in most cases, select the recipient's network in the Ecobank mobile app."
       },
       {
         "q": "Why did my data expire quickly?",
@@ -2499,7 +2499,7 @@
     "slug": "reset-app-password-safely-union-bank",
     "title": "How to Reset Your Union Bank App Password Safely",
     "category": "Money & Banks",
-    "summary": "Forgot your UnionMobile password? Reset it inside the official app — never through a link sent by a stranger.",
+    "summary": "Forgot your UnionMobile password? Reset it inside the official app, never through a link sent by a stranger.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -2603,7 +2603,7 @@
     "slug": "reset-app-password-safely-keystone-bank",
     "title": "How to Reset Your Keystone Bank App Password Safely",
     "category": "Money & Banks",
-    "summary": "Forgot your the Keystone Bank mobile app password? Reset it inside the official app — never through a link sent by a stranger.",
+    "summary": "Forgot your the Keystone Bank mobile app password? Reset it inside the official app, never through a link sent by a stranger.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -2726,7 +2726,7 @@
       },
       {
         "heading": "Enter the phone number carefully",
-        "body": "Type the number to be credited and select the correct network. Read the number back digit by digit — airtime sent to a wrong number is hard to reverse."
+        "body": "Type the number to be credited and select the correct network. Read the number back digit by digit, airtime sent to a wrong number is hard to reverse."
       },
       {
         "heading": "Choose the amount and account",
@@ -2743,7 +2743,7 @@
     "faqs": [
       {
         "q": "Can I buy airtime for another network?",
-        "a": "In most cases yes — select the recipient's network in the Keystone Bank mobile app rather than assuming it matches yours."
+        "a": "In most cases yes, select the recipient's network in the Keystone Bank mobile app rather than assuming it matches yours."
       },
       {
         "q": "I topped up the wrong number. Can Keystone Bank reverse it?",
@@ -3038,7 +3038,7 @@
       },
       {
         "heading": "Look for online, e-commerce or web payments",
-        "body": "Turn that option on if VULTe shows it. Some cards also have separate ATM, POS and online controls — change only the one you need."
+        "body": "Turn that option on if VULTe shows it. Some cards also have separate ATM, POS and online controls, change only the one you need."
       },
       {
         "heading": "Confirm with your PIN",
@@ -3071,7 +3071,7 @@
     "slug": "view-card-details-in-polaris-bank-app",
     "title": "How to View Your Polaris Bank Card Details in the App",
     "category": "Money & Banks",
-    "summary": "See your Polaris Bank card number and expiry in VULTe when you do not have the physical card with you — and keep those details private.",
+    "summary": "See your Polaris Bank card number and expiry in VULTe when you do not have the physical card with you, and keep those details private.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -3142,7 +3142,7 @@
       },
       {
         "heading": "Look for online, e-commerce or web payments",
-        "body": "Turn that option on if the Sterling Bank mobile app shows it. Some cards also have separate ATM, POS and online controls — change only the one you need."
+        "body": "Turn that option on if the Sterling Bank mobile app shows it. Some cards also have separate ATM, POS and online controls, change only the one you need."
       },
       {
         "heading": "Confirm with your PIN",
@@ -3175,7 +3175,7 @@
     "slug": "view-card-details-in-sterling-bank-app",
     "title": "How to View Your Sterling Bank Card Details in the App",
     "category": "Money & Banks",
-    "summary": "See your Sterling Bank card number and expiry in the Sterling Bank mobile app when you do not have the physical card with you — and keep those details private.",
+    "summary": "See your Sterling Bank card number and expiry in the Sterling Bank mobile app when you do not have the physical card with you, and keep those details private.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -3242,7 +3242,7 @@
     "steps": [
       {
         "heading": "Check whether the Sterling Bank mobile app offers it",
-        "body": "Sign in to the Sterling Bank mobile app and look for cardless withdrawal, paycode or cash-out. If the option is absent, your account or app version may not support it — use your card or a branch instead."
+        "body": "Sign in to the Sterling Bank mobile app and look for cardless withdrawal, paycode or cash-out. If the option is absent, your account or app version may not support it, use your card or a branch instead."
       },
       {
         "heading": "Choose the amount and account",
@@ -3350,7 +3350,7 @@
       },
       {
         "heading": "Contact Sterling Bank immediately",
-        "body": "Use the Sterling Bank mobile app if it offers cheque services, call Sterling Bank through its official number, or go to a branch. Speed matters — a stop only works before the cheque is paid."
+        "body": "Use the Sterling Bank mobile app if it offers cheque services, call Sterling Bank through its official number, or go to a branch. Speed matters, a stop only works before the cheque is paid."
       },
       {
         "heading": "Confirm the stop in writing",
@@ -3371,7 +3371,7 @@
       },
       {
         "q": "How long does a stop last?",
-        "a": "Ask Sterling Bank — durations and renewal rules vary, and you may need to renew it."
+        "a": "Ask Sterling Bank, durations and renewal rules vary, and you may need to renew it."
       }
     ],
     "related": [
@@ -3454,7 +3454,7 @@
       },
       {
         "heading": "Contact FCMB immediately",
-        "body": "Use the FCMB mobile app if it offers cheque services, call FCMB through its official number, or go to a branch. Speed matters — a stop only works before the cheque is paid."
+        "body": "Use the FCMB mobile app if it offers cheque services, call FCMB through its official number, or go to a branch. Speed matters, a stop only works before the cheque is paid."
       },
       {
         "heading": "Confirm the stop in writing",
@@ -3475,7 +3475,7 @@
       },
       {
         "q": "How long does a stop last?",
-        "a": "Ask FCMB — durations and renewal rules vary, and you may need to renew it."
+        "a": "Ask FCMB, durations and renewal rules vary, and you may need to renew it."
       }
     ],
     "related": [
@@ -3943,7 +3943,7 @@
       },
       {
         "q": "Should I change my PIN after getting a new phone?",
-        "a": "Yes — change app password and transaction PIN, and re-enrol biometrics only with your own fingerprint or face."
+        "a": "Yes, change app password and transaction PIN, and re-enrol biometrics only with your own fingerprint or face."
       }
     ],
     "related": [
@@ -4043,7 +4043,7 @@
     "faqs": [
       {
         "q": "Can I buy data for a different network from mine?",
-        "a": "Yes, in most cases — select the recipient's network in the OPay app."
+        "a": "Yes, in most cases, select the recipient's network in the OPay app."
       },
       {
         "q": "Why did my data expire quickly?",
@@ -4527,7 +4527,7 @@
     "slug": "reset-app-password-safely-kuda",
     "title": "How to Reset Your Kuda App Password Safely",
     "category": "Money & Banks",
-    "summary": "Forgot your the Kuda app password? Reset it inside the official app — never through a link sent by a stranger.",
+    "summary": "Forgot your the Kuda app password? Reset it inside the official app, never through a link sent by a stranger.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -4650,7 +4650,7 @@
       },
       {
         "heading": "Enter the phone number carefully",
-        "body": "Type the number to be credited and select the correct network. Read the number back digit by digit — airtime sent to a wrong number is hard to reverse."
+        "body": "Type the number to be credited and select the correct network. Read the number back digit by digit, airtime sent to a wrong number is hard to reverse."
       },
       {
         "heading": "Choose the amount and account",
@@ -4667,7 +4667,7 @@
     "faqs": [
       {
         "q": "Can I buy airtime for another network?",
-        "a": "In most cases yes — select the recipient's network in the Kuda app rather than assuming it matches yours."
+        "a": "In most cases yes, select the recipient's network in the Kuda app rather than assuming it matches yours."
       },
       {
         "q": "I topped up the wrong number. Can Kuda reverse it?",
@@ -4754,7 +4754,7 @@
       },
       {
         "heading": "Enter the phone number carefully",
-        "body": "Type the number to be credited and select the correct network. Read the number back digit by digit — airtime sent to a wrong number is hard to reverse."
+        "body": "Type the number to be credited and select the correct network. Read the number back digit by digit, airtime sent to a wrong number is hard to reverse."
       },
       {
         "heading": "Choose the amount and account",
@@ -4771,7 +4771,7 @@
     "faqs": [
       {
         "q": "Can I buy airtime for another network?",
-        "a": "In most cases yes — select the recipient's network in the Moniepoint app rather than assuming it matches yours."
+        "a": "In most cases yes, select the recipient's network in the Moniepoint app rather than assuming it matches yours."
       },
       {
         "q": "I topped up the wrong number. Can Moniepoint reverse it?",
@@ -5066,7 +5066,7 @@
       },
       {
         "heading": "Look for online, e-commerce or web payments",
-        "body": "Turn that option on if the Carbon app shows it. Some cards also have separate ATM, POS and online controls — change only the one you need."
+        "body": "Turn that option on if the Carbon app shows it. Some cards also have separate ATM, POS and online controls, change only the one you need."
       },
       {
         "heading": "Confirm with your PIN",
@@ -5099,7 +5099,7 @@
     "slug": "view-card-details-in-carbon-app",
     "title": "How to View Your Carbon Card Details in the App",
     "category": "Money & Banks",
-    "summary": "See your Carbon card number and expiry in the Carbon app when you do not have the physical card with you — and keep those details private.",
+    "summary": "See your Carbon card number and expiry in the Carbon app when you do not have the physical card with you, and keep those details private.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -5166,7 +5166,7 @@
     "steps": [
       {
         "heading": "Check whether the Carbon app offers it",
-        "body": "Sign in to the Carbon app and look for cardless withdrawal, paycode or cash-out. If the option is absent, your account or app version may not support it — use your card or a branch instead."
+        "body": "Sign in to the Carbon app and look for cardless withdrawal, paycode or cash-out. If the option is absent, your account or app version may not support it, use your card or a branch instead."
       },
       {
         "heading": "Choose the amount and account",
@@ -5203,7 +5203,7 @@
     "slug": "view-card-details-in-fairmoney-app",
     "title": "How to View Your FairMoney Card Details in the App",
     "category": "Money & Banks",
-    "summary": "See your FairMoney card number and expiry in the FairMoney app when you do not have the physical card with you — and keep those details private.",
+    "summary": "See your FairMoney card number and expiry in the FairMoney app when you do not have the physical card with you, and keep those details private.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -5270,7 +5270,7 @@
     "steps": [
       {
         "heading": "Check whether the FairMoney app offers it",
-        "body": "Sign in to the FairMoney app and look for cardless withdrawal, paycode or cash-out. If the option is absent, your account or app version may not support it — use your card or a branch instead."
+        "body": "Sign in to the FairMoney app and look for cardless withdrawal, paycode or cash-out. If the option is absent, your account or app version may not support it, use your card or a branch instead."
       },
       {
         "heading": "Choose the amount and account",
@@ -5894,7 +5894,7 @@
     "steps": [
       {
         "heading": "Have your BVN ready, privately",
-        "body": "Your BVN is personal. Enter it only inside the Cowrywise app or at a Cowrywise branch — never send it by chat to someone offering to link it for you."
+        "body": "Your BVN is personal. Enter it only inside the Cowrywise app or at a Cowrywise branch, never send it by chat to someone offering to link it for you."
       },
       {
         "heading": "Open profile or verification in the Cowrywise app",
@@ -5931,7 +5931,7 @@
     "slug": "confirm-account-name-before-transfer-cowrywise-app",
     "title": "How to Confirm the Account Name Before a Cowrywise Transfer",
     "category": "Money & Banks",
-    "summary": "Always check the account name the Cowrywise app displays before approving a transfer — it is your last chance to catch a wrong number.",
+    "summary": "Always check the account name the Cowrywise app displays before approving a transfer, it is your last chance to catch a wrong number.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -5998,7 +5998,7 @@
     "steps": [
       {
         "heading": "Have your BVN ready, privately",
-        "body": "Your BVN is personal. Enter it only inside the Paga app or at a Paga branch — never send it by chat to someone offering to link it for you."
+        "body": "Your BVN is personal. Enter it only inside the Paga app or at a Paga branch, never send it by chat to someone offering to link it for you."
       },
       {
         "heading": "Open profile or verification in the Paga app",
@@ -6035,7 +6035,7 @@
     "slug": "confirm-account-name-before-transfer-paga-app",
     "title": "How to Confirm the Account Name Before a Paga Transfer",
     "category": "Money & Banks",
-    "summary": "Always check the account name the Paga app displays before approving a transfer — it is your last chance to catch a wrong number.",
+    "summary": "Always check the account name the Paga app displays before approving a transfer, it is your last chance to catch a wrong number.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -6127,7 +6127,7 @@
       },
       {
         "q": "Should I change my PIN after getting a new phone?",
-        "a": "Yes — change app password and transaction PIN, and re-enrol biometrics only with your own fingerprint or face."
+        "a": "Yes, change app password and transaction PIN, and re-enrol biometrics only with your own fingerprint or face."
       }
     ],
     "related": [
@@ -6227,7 +6227,7 @@
     "faqs": [
       {
         "q": "Can I buy data for a different network from mine?",
-        "a": "Yes, in most cases — select the recipient's network in the Paga app."
+        "a": "Yes, in most cases, select the recipient's network in the Paga app."
       },
       {
         "q": "Why did my data expire quickly?",
@@ -6331,7 +6331,7 @@
     "faqs": [
       {
         "q": "Can I buy data for a different network from mine?",
-        "a": "Yes, in most cases — select the recipient's network in the Chipper Cash app."
+        "a": "Yes, in most cases, select the recipient's network in the Chipper Cash app."
       },
       {
         "q": "Why did my data expire quickly?",

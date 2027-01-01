@@ -30,7 +30,7 @@ export default function WebsiteDesignNigeria() {
     <div className="bg-[#0B0E13] text-[#F5F7FA] pb-16">
       <SEO
         title="Website Design & Development in Nigeria"
-        description="Build a fast, mobile-friendly website in Nigeria with FideTV Media — business websites, web apps and redesigns from Akwa Ibom, serving clients nationwide."
+        description="Build a fast, mobile-friendly website in Nigeria with FideTV Media, business websites, web apps and redesigns from Akwa Ibom, serving clients nationwide."
         url="/website-design-nigeria"
         schemaType="services"
       />
@@ -41,7 +41,7 @@ export default function WebsiteDesignNigeria() {
           <p className="text-base text-[#9AA3AF] max-w-2xl leading-[1.55]">
             Looking for where to build a website for your business, school, church or media brand?
             FideTV Media builds fast, mobile-friendly websites and web applications from Akwa Ibom for
-            clients across Nigeria — designed around your customers, not just how it looks.
+            clients across Nigeria, designed around your customers, not just how it looks.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
             <Link to="/booking" className="min-h-[44px] px-6 inline-flex items-center gap-2 bg-[#F5F7FA] text-[#0B0E13] text-sm font-semibold rounded-[6px]">Start a website project <ArrowRight className="w-4 h-4" /></Link>

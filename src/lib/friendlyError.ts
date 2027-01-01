@@ -55,7 +55,7 @@ const TECHNICAL_PATTERNS = [
 const CONTEXT_FALLBACKS: Record<FriendlyErrorContext, string> = {
   channels: "We couldn't load live channels right now. Tap retry to check again.",
   player: "This channel isn't playing right now. Try reconnecting or pick another station.",
-  news: "We couldn't refresh the latest stories right now. Showing saved articles — tap retry in a moment.",
+  news: "We couldn't refresh the latest stories right now. Showing saved articles, tap retry in a moment.",
   fidesave: "That video couldn't be saved right now. Check the link and try again.",
   downloader: "We couldn't fetch that link right now. Check your search or try again shortly.",
   auth: "We couldn't sign you in right now. Please check your details and try again.",

@@ -35,8 +35,8 @@ export default function MovieActor() {
   return (
     <div className="bg-[#0B0E13] text-[#F5F7FA] pb-20">
       <SEO
-        title={`${actorName} Latest Movies — Watch ${displayName} Full Movies Online`}
-        description={`Watch the latest ${actorName} movies from ${displayName} free on FideTV Movies — full films playing instantly inside FideTV through YouTube's official player. New uploads appear automatically.`}
+        title={`${actorName} Latest Movies, Watch ${displayName} Full Movies Online`}
+        description={`Watch the latest ${actorName} movies from ${displayName} free on FideTV Movies, full films playing instantly inside FideTV through YouTube's official player. New uploads appear automatically.`}
         url={`/movies/actor/${slug}`}
         image={mine[0]?.thumbnail}
         type="video.movie"
@@ -51,7 +51,7 @@ export default function MovieActor() {
           </h1>
           <p className="text-base text-[#9AA3AF] max-w-2xl leading-[1.55]">
             Full movies from {displayName}, playing instantly inside FideTV. When {actorName} uploads
-            a new film on YouTube, it appears here automatically — bookmark this page and share it.
+            a new film on YouTube, it appears here automatically, bookmark this page and share it.
           </p>
           {mine[0] && <MovieShare movie={mine[0]} />}
         </div>

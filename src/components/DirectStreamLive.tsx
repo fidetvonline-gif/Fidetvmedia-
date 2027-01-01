@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 // Pinned "FideTV is LIVE" direct-stream player for the TOP of /live.
 // Polls /api/direct-stream every 30s; completely hidden when not live.
-// Playback: HLS (.m3u8, native Safari + hls.js elsewhere — same pattern as
+// Playback: HLS (.m3u8, native Safari + hls.js elsewhere, same pattern as
 // the channel player in Live.tsx) or official YouTube/Facebook embed.
-// Visitors never see technical errors — only calm wording.
+// Visitors never see technical errors, only calm wording.
 type LiveState = { live: boolean; type?: 'hls' | 'youtube' | 'facebook'; title?: string; playbackUrl?: string | null; embedUrl?: string | null; url?: string };
 
 export default function DirectStreamLive() {
@@ -40,10 +40,10 @@ export default function DirectStreamLive() {
       if (H.isSupported()) {
         hls = new H();
         hls.loadSource(hlsUrl); hls.attachMedia(v);
-        hls.on(H.Events.ERROR, (_e: any, d: any) => { if (d.fatal) setNote('The live stream is reconnecting — please stay with us.'); });
+        hls.on(H.Events.ERROR, (_e: any, d: any) => { if (d.fatal) setNote('The live stream is reconnecting, please stay with us.'); });
         v.play().catch(() => {});
-      } else setNote('The live stream is reconnecting — please stay with us.');
-    }).catch(() => setNote('The live stream is reconnecting — please stay with us.'));
+      } else setNote('The live stream is reconnecting, please stay with us.');
+    }).catch(() => setNote('The live stream is reconnecting, please stay with us.'));
     return () => { cancelled = true; hls?.destroy(); };
   }, [hlsUrl]);
 
@@ -61,7 +61,7 @@ export default function DirectStreamLive() {
         : <iframe title={title} src={state.embedUrl || ''} style={{ width: '100%', aspectRatio: '16/9', border: 0, display: 'block', background: '#000' }} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen scrolling="no" />}
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', padding: 14, alignItems: 'center' }}>
         {state.url && state.type !== 'hls' && <a href={state.url} target="_blank" rel="noreferrer" style={{ background: '#1e293b', color: '#fff', padding: '10px 16px', borderRadius: 999, fontWeight: 800, textDecoration: 'none' }}>Open original</a>}
-        <a href={`https://wa.me/?text=${encodeURIComponent('FideTV is LIVE now — watch here: https://fidetv.online/live')}`} target="_blank" rel="noreferrer" style={{ background: '#16a34a', color: '#fff', padding: '10px 16px', borderRadius: 999, fontWeight: 800, textDecoration: 'none' }}>WhatsApp Share</a>
+        <a href={`https://wa.me/?text=${encodeURIComponent('FideTV is LIVE now, watch here: https://fidetv.online/live')}`} target="_blank" rel="noreferrer" style={{ background: '#16a34a', color: '#fff', padding: '10px 16px', borderRadius: 999, fontWeight: 800, textDecoration: 'none' }}>WhatsApp Share</a>
         <span style={{ color: '#94a3b8', fontSize: 13 }}>{note || 'Our main live stream is pinned here. Other channels are below.'}</span>
       </div>
     </section>

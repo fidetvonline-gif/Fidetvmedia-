@@ -104,9 +104,9 @@ export default function About() {
             <div className="grid grid-cols-2 gap-6 pt-6 border-t border-[#1E242E]">
               <div>
                 <p className="text-[28px] md:text-[40px] font-display font-semibold text-[#F5F7FA] tabular-nums">
-                  9,528
+                  Live TV
                 </p>
-                <p className="text-xs text-[#9AA3AF] mt-1">Active Live Channels</p>
+                <p className="text-xs text-[#9AA3AF] mt-1">Watch Live TV</p>
               </div>
               <div>
                 <p className="text-[28px] md:text-[40px] font-display font-semibold text-[#F5F7FA] tabular-nums">

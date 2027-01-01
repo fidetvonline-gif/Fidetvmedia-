@@ -1,4 +1,4 @@
-// FideTV Admin Command Center — tabs: Overview/Content/Live/Movies/News/Pages/System.
+// FideTV Admin Command Center, tabs: Overview/Content/Live/Movies/News/Pages/System.
 // PIN gate (hashed, device-local) + real stats from /api/admin + local audit log.
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {supabase} from '@/lib/supabase';
@@ -28,7 +28,7 @@ function BlogComposer(){
   im.onerror=()=>rej(new Error('This image format cannot be read here (HEIC?). Convert to JPG/PNG and try again.'));im.src=url});
  const uploadBlob=async(blob:Blob,name:string)=>{
   const {data:{session}}=await supabase.auth.getSession();
-  if(!session)throw new Error('not signed in — sign in at /auth first, then upload again');
+  if(!session)throw new Error('not signed in, sign in at /auth first, then upload again');
   const path='blog/'+Date.now()+'-'+name.replace(/[^a-z0-9.]+/gi,'-').replace(/\.[^.]+$/,'')+'.jpg';
   let lastErr:any=null;
   for(const bucket of ['event-thumbnails','blog-images','news-images']){
@@ -42,7 +42,7 @@ function BlogComposer(){
   setImgName(f.name);setBusy(true);setMsg('Preparing featured image…');
   try{const {blob,dataUrl}=await compress(f);setImg(dataUrl); // preview immediately
    try{const url=await uploadBlob(blob,f.name);setImg(url);setMsg('Featured image uploaded ✓')}
-   catch(e:any){setMsg('Preview ready ✓ — cloud upload failed: '+(e?.message||e)+'. Image is kept in the draft on this device; tap Retry upload after signing in.')}
+   catch(e:any){setMsg('Preview ready ✓, cloud upload failed: '+(e?.message||e)+'. Image is kept in the draft on this device; tap Retry upload after signing in.')}
   }catch(e:any){setMsg(e?.message||'Could not read that image.')}
   finally{setBusy(false);if(fileRef.current)fileRef.current.value=''}};
  const retry=async()=>{if(!img.startsWith('data:')){setMsg('Featured image already uploaded ✓');return}
@@ -51,8 +51,8 @@ function BlogComposer(){
  const saveDraft=()=>{try{const draft={title,body,image:img,savedAt:new Date().toISOString()};
   const all=JSON.parse(localStorage.getItem('fidetv-blog-drafts')||'[]');all.unshift(draft);
   localStorage.setItem('fidetv-blog-drafts',JSON.stringify(all.slice(0,20)));
-  audit('Blog draft saved: '+title);setMsg('Draft saved ✓ with featured image — copy caption or download, then post to FideTv Blog.')}
-  catch{setMsg('Draft too large for this device — upload the image to cloud first (Retry upload), then save.')}};
+  audit('Blog draft saved: '+title);setMsg('Draft saved ✓ with featured image, copy caption or download, then post to FideTv Blog.')}
+  catch{setMsg('Draft too large for this device, upload the image to cloud first (Retry upload), then save.')}};
  const caption=`🔥 Just in from FideTv Blog!\n📰 ${title}\n${body}\n👉 Read more on FideTV: https://fidetv.online/news\nFollow @FIDE TV for more updates.\n#FideTV #News`;
  const download=()=>{const html=`<!doctype html><title>${title}</title><h1>${title}</h1>${img?`<img src="${img}" style="max-width:100%">`:''}<p>${body.replace(/\n/g,'<br>')}</p>`;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=(title||'fidetv-blog').replace(/[^a-z0-9]+/gi,'-')+'.html';a.click()};
@@ -61,7 +61,7 @@ function BlogComposer(){
   <input style={inp} value={title} onChange={e=>setTitle(e.target.value)} placeholder="Headline"/>
   <textarea style={{...inp,minHeight:150}} value={body} onChange={e=>setBody(e.target.value)} placeholder="Write the full story… (paste a YouTube or MP4 link on its own line and it will play inside the article)"/>
   <label style={{display:'block',border:'2px dashed #334155',borderRadius:14,padding:18,textAlign:'center',cursor:'pointer',marginBottom:12,color:'#e2e8f0',fontWeight:700}}>
-   {busy?'Uploading featured image…':img?'✅ Featured image set — tap to change':'📷 Tap to upload Featured Image'}
+   {busy?'Uploading featured image…':img?'✅ Featured image set, tap to change':'📷 Tap to upload Featured Image'}
    <input ref={fileRef} type="file" accept="image/*,.heic,.heif" onChange={e=>pick(e.target.files?.[0])} style={{display:'none'}}/>
   </label>
   {img&&<img src={img} alt="Featured image preview" style={{width:'100%',maxHeight:340,objectFit:'cover',borderRadius:14,marginBottom:12}}/>}
@@ -84,7 +84,7 @@ export default function AdminCommandCenter(){
  const [ok,setOk]=useState(sessionStorage.getItem('fidetv-admin-ok')==='1'),[pin,setPin]=useState(''),[msg,setMsg]=useState(''),
  [d,setD]=useState<any>(null),[err,setErr]=useState(''),[tab,setTab]=useState<string>('overview'),[loading,setLoading]=useState(false);
  const hasPin=!!localStorage.getItem('fidetv-admin-pin-hash');
- const load=useCallback(async()=>{setLoading(true);try{const r=await fetch('/api/admin',{cache:'no-store'});if(!r.ok)throw new Error('admin api '+r.status);setD(await r.json());setErr('')}catch{setErr('Admin stats could not load — check System tab / APIs.')}setLoading(false)},[]);
+ const load=useCallback(async()=>{setLoading(true);try{const r=await fetch('/api/admin',{cache:'no-store'});if(!r.ok)throw new Error('admin api '+r.status);setD(await r.json());setErr('')}catch{setErr('Admin stats could not load, check System tab / APIs.')}setLoading(false)},[]);
  useEffect(()=>{if(ok)load()},[ok,load]);
  const submit=async()=>{if(pin.length<4){setMsg('PIN must be at least 4 digits.');return}const h=await sha(pin);
   if(!hasPin){localStorage.setItem('fidetv-admin-pin-hash',h);sessionStorage.setItem('fidetv-admin-ok','1');setOk(true);audit('PIN created + unlocked')}
@@ -134,9 +134,9 @@ export default function AdminCommandCenter(){
 
   {tab==='system'&&<><div style={C.card}><h3>🩺 Endpoint health checks</h3>
     {(d?.checks||[]).map((c:any)=><p key={c.path} style={{display:'flex',justifyContent:'space-between'}}><code>{c.path}</code><span>{c.ok?'✅':'❌'} {c.status} · {c.ms}ms</span></p>)}
-    <p style={C.muted}>{d?.system?.runtime}. Server PIN protection: {d?.system?.pinProtected?'on (ADMIN_PIN set)':'off — set ADMIN_PIN in Cloudflare env'}.</p></div>
+    <p style={C.muted}>{d?.system?.runtime}. Server PIN protection: {d?.system?.pinProtected?'on (ADMIN_PIN set)':'off, set ADMIN_PIN in Cloudflare env'}.</p></div>
    <div style={C.card}><h3>🧾 Audit log (this device)</h3>
-    {auditLog.slice(0,15).map((a:any,i:number)=><p key={i} style={C.muted}>{new Date(a.at).toLocaleString()} — {a.action}</p>)}
+    {auditLog.slice(0,15).map((a:any,i:number)=><p key={i} style={C.muted}>{new Date(a.at).toLocaleString()}, {a.action}</p>)}
     <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
      <button style={C.chip} onClick={()=>{localStorage.removeItem('fidetv-admin-audit');audit('Audit cleared');load()}}>Clear audit log</button>
      <button style={C.chip} onClick={()=>{localStorage.removeItem('fidetv-admin-pin-hash');sessionStorage.removeItem('fidetv-admin-ok');setOk(false)}}>Reset PIN on this device</button></div>

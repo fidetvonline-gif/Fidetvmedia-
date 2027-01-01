@@ -24,7 +24,7 @@ export default function PushOptIn() {
     const vapid = (import.meta as any).env?.VITE_VAPID_PUBLIC_KEY as string | undefined;
     if (!vapid) {
       try { localStorage.setItem('fidetv-push-interest', '1'); } catch { /* ignore */ }
-      setNote('You’re on the list — movie alerts switch on as soon as push sending is connected.');
+      setNote('You’re on the list, movie alerts switch on as soon as push sending is connected.');
       return;
     }
     try {
@@ -37,7 +37,7 @@ export default function PushOptIn() {
         method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify(sub),
       });
-      setNote('Movie alerts on — we’ll ping you when a new full movie drops.');
+      setNote('Movie alerts on, we’ll ping you when a new full movie drops.');
     } catch {
       setNote('Permission granted, but subscription could not finish on this device yet.');
     }
@@ -55,7 +55,7 @@ export default function PushOptIn() {
           {note || (state === 'granted'
             ? 'Alerts are allowed on this device.'
             : state === 'denied'
-              ? 'Notifications are blocked in your browser settings — allow them for fidetv.online to get movie alerts.'
+              ? 'Notifications are blocked in your browser settings, allow them for fidetv.online to get movie alerts.'
               : 'Get an alert when a new Nollywood full movie drops on FideTV.')}
         </p>
       </div>

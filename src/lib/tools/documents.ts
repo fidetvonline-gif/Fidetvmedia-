@@ -173,7 +173,7 @@ export const spreadsheetConvert: ToolHandler = async (files, opts, progress) => 
     return [{
       blob: new Blob([bytes as BlobPart], { type: 'application/pdf' }),
       name: `${name}.pdf`,
-      note: 'Simple table layout. Very wide sheets may wrap awkwardly — CSV keeps the data exact.',
+      note: 'Simple table layout. Very wide sheets may wrap awkwardly, CSV keeps the data exact.',
     }];
   }
 
@@ -244,7 +244,7 @@ export const pptxConvert: ToolHandler = async (files, opts, progress) => {
     const zip = await JSZip.loadAsync(await file.arrayBuffer());
     const mediaPaths = Object.keys(zip.files).filter((p) => /^ppt\/media\/.+\.(png|jpe?g|gif|webp|bmp)$/i.test(p));
     if (!mediaPaths.length) {
-      throw new Error('This presentation has no embedded pictures to extract. Slide rendering is not available in the browser — use the text or PDF option instead.');
+      throw new Error('This presentation has no embedded pictures to extract. Slide rendering is not available in the browser, use the text or PDF option instead.');
     }
     const items = [];
     for (const path of mediaPaths) {

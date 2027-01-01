@@ -5,7 +5,7 @@ import { parseYouTubeId, type VideoDownload } from '@/lib/downloads';
 const BUCKET = 'fidetv-downloads'; // public bucket, authenticated INSERT (see supabase/video_downloads.sql)
 
 /** Admin → Downloads tab: upload Fidelis's ORIGINAL MP4, map it to the
- *  YouTube video id. Visitors then download the original — never ripped. */
+ *  YouTube video id. Visitors then download the original, never ripped. */
 export default function AdminDownloads() {
   const [yt, setYt] = useState(''); const [title, setTitle] = useState('');
   const [file, setFile] = useState<File | null>(null);
@@ -27,7 +27,7 @@ export default function AdminDownloads() {
     setBusy(true); setMsg('Uploading original…');
     try {
       const { data: { session } } = await supabase.auth.getSession();
-      if (!session) throw new Error('Sign in at /auth first — Admin PIN alone cannot upload.');
+      if (!session) throw new Error('Sign in at /auth first, Admin PIN alone cannot upload.');
       const path = `${id}/${Date.now()}-${file.name.replace(/[^\w.\-]+/g, '_')}`;
       const { error: upErr } = await supabase.storage.from(BUCKET)
         .upload(path, file, { contentType: file.type || 'video/mp4', cacheControl: '31536000', upsert: false });
@@ -38,7 +38,7 @@ export default function AdminDownloads() {
         download_url, file_name: file.name, file_size: file.size,
       }, { onConflict: 'youtube_video_id' });
       if (error) throw new Error(error.message);
-      setMsg('Done — Download button is now live for this video.'); setYt(''); setTitle(''); setFile(null); load();
+      setMsg('Done, Download button is now live for this video.'); setYt(''); setTitle(''); setFile(null); load();
     } catch (e: any) { setMsg(e.message || 'Upload failed.'); }
     setBusy(false);
   }
@@ -50,7 +50,7 @@ export default function AdminDownloads() {
   return (
     <div className="space-y-4">
       <h3 className="text-lg font-semibold">Video Downloads (original files)</h3>
-      <p className="text-sm opacity-80">Upload your original MP4 and paste its YouTube link. Visitors download your original file — FideTV never rips YouTube.</p>
+      <p className="text-sm opacity-80">Upload your original MP4 and paste its YouTube link. Visitors download your original file, FideTV never rips YouTube.</p>
       <input value={yt} onChange={e => setYt(e.target.value)} placeholder="YouTube link or video ID" className="w-full rounded border bg-transparent p-2" />
       <input value={title} onChange={e => setTitle(e.target.value)} placeholder="Title (optional)" className="w-full rounded border bg-transparent p-2" />
       <input type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" onChange={e => setFile(e.target.files?.[0] || null)} />

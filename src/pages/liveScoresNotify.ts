@@ -3,7 +3,7 @@
 // Honest limits: there is no push server, so device notifications are
 // shown by the page/service worker while FideTV is open in the browser
 // (including a background tab). If the tab/app is fully closed, no
-// notification can arrive — that would need a Web Push server with
+// notification can arrive, that would need a Web Push server with
 // VAPID keys and stored subscriptions. We never claim otherwise.
 
 export type FollowMatch = {

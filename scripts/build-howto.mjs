@@ -13,6 +13,17 @@ export function shardFor(slug) {
   return h % 128;
 }
 
+// Fidelis: no em dashes in visible copy. Clean guide text at build time
+// so future batches stay clean even if a source file slips one in.
+const noEmDash = (v) => {
+  if (typeof v === 'string') return v.replace(/ — /g, ', ').replace(/—/g, ', ');
+  if (Array.isArray(v)) return v.map(noEmDash);
+  if (v && typeof v === 'object') {
+    return Object.fromEntries(Object.entries(v).map(([k, val]) => [k, noEmDash(val)]));
+  }
+  return v;
+};
+
 const base = [];
 const batchDir = path.join(root, 'scripts/howto-batches');
 const batches = fs.existsSync(batchDir)
@@ -22,7 +33,7 @@ let guides = [...base];
 for (const f of batches) {
   const arr = JSON.parse(fs.readFileSync(path.join(batchDir, f), 'utf8'));
   console.log(`[howto] ${f}: ${arr.length} guides`);
-  guides.push(...arr);
+  guides.push(...arr.map(noEmDash));
 }
 
 // Validate + dedupe (first wins)

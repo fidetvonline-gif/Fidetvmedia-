@@ -2134,7 +2134,7 @@ Keep the tone inspiring, strategic, and professional.`;
                             value={aiAssistantPrompt}
                             onChange={(e) => setAiAssistantPrompt(e.target.value)}
                             onKeyDown={(e) => { if (e.key === 'Enter') askAiAssistant(); }}
-                            placeholder="Ask Co-Pilot: e.g., suggest 3 documentary ideas..."
+                            placeholder="Ask Co-Pilot: e.g. suggest 3 documentary ideas..."
                             className="flex-grow bg-white/5 border border-white/5 rounded-xl px-3 py-2 text-[11px] text-white outline-none focus:border-indigo-500/50"
                           />
                           <button
@@ -2403,7 +2403,7 @@ Keep the tone inspiring, strategic, and professional.`;
                     required
                     value={newRoomTitle}
                     onChange={(e) => setNewRoomTitle(e.target.value)}
-                    placeholder="e.g., FideTV Editorial Segment Planning"
+                    placeholder="e.g. FideTV Editorial Segment Planning"
                     className="w-full px-4 py-3 bg-white/5 border border-white/5 rounded-2xl text-sm focus:border-primary/50 text-white outline-none transition-colors"
                   />
                 </div>

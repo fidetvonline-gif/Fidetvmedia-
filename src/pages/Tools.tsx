@@ -233,7 +233,7 @@ const TOOLS: ToolDef[] = [
     description: 'Extract slide text, make a text PDF, or pull out embedded pictures.',
     keywords: 'pptx powerpoint slides to text pdf images', accept: '.pptx,.ppt',
     fileHint: 'Choose a .pptx file',
-    note: 'Old .ppt files are not supported. Save as .pptx first. This reads slide wording and embedded pictures — it cannot render slides exactly as PowerPoint does.',
+    note: 'Old .ppt files are not supported. Save as .pptx first. This reads slide wording and embedded pictures, it cannot render slides exactly as PowerPoint does.',
     options: [
       { key: 'output', label: 'Convert to', type: 'select', defaultValue: 'text', choices: [
         { value: 'text', label: 'Plain text' }, { value: 'pdf', label: 'PDF (text-based)' },
@@ -352,7 +352,7 @@ const TOOLS: ToolDef[] = [
     description: 'Convert video to MP4 or WebM, with optional width.',
     keywords: 'mp4 webm mov mkv avi video convert', accept: 'video/*,.mkv,.avi,.mov,.webm,.mp4',
     fileHint: 'Choose a video file',
-    note: 'Runs on your device. The media engine (about 30 MB) downloads once, the first time you use an audio/video tool. Large videos take time and memory — keep this tab open.',
+    note: 'Runs on your device. The media engine (about 30 MB) downloads once, the first time you use an audio/video tool. Large videos take time and memory, keep this tab open.',
     options: [
       { key: 'format', label: 'Convert to', type: 'select', defaultValue: 'mp4', choices: [
         { value: 'mp4', label: 'MP4' }, { value: 'webm', label: 'WebM' },
@@ -367,7 +367,7 @@ const TOOLS: ToolDef[] = [
     description: 'Make a video smaller for sharing: width, quality and audio bitrate.',
     keywords: 'reduce shrink video size whatsapp share', accept: 'video/*,.mkv,.avi,.mov,.webm,.mp4',
     fileHint: 'Choose a video file',
-    note: 'Runs on your device. The media engine (about 30 MB) downloads once, the first time you use an audio/video tool. Large videos take time — keep this tab open.',
+    note: 'Runs on your device. The media engine (about 30 MB) downloads once, the first time you use an audio/video tool. Large videos take time, keep this tab open.',
     options: [
       { key: 'width', label: 'Max width in px', type: 'number', defaultValue: '854', help: '854 is about 480p, 1280 is 720p' },
       { key: 'quality', label: 'Quality (18 best – 40 smallest)', type: 'number', defaultValue: '28' },
@@ -562,7 +562,7 @@ export default function Tools() {
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search tools — try “merge”, “heic”, “mp3”…"
+                placeholder="Search tools, try “merge”, “heic”, “mp3”…"
                 className="w-full bg-transparent py-3 text-base outline-none placeholder:text-[#6B7280]"
               />
               {query && (
@@ -817,7 +817,7 @@ export default function Tools() {
         <div className="max-w-[900px] mx-auto px-4 sm:px-6">
           <h2 className="font-display font-semibold text-lg mb-3">Good to know</h2>
           <div className="text-sm text-[#9AA3AF] leading-relaxed space-y-2 max-w-[680px]">
-            <p>Everything runs in your browser, so your files stay on your device. The only download is the tool code itself — and, for audio/video, a media engine fetched once.</p>
+            <p>Everything runs in your browser, so your files stay on your device. The only download is the tool code itself, and, for audio/video, a media engine fetched once.</p>
             <p>Old .doc and .ppt files cannot be opened here; save them as .docx or .pptx first. Scanned PDFs have no selectable text, so text and Word extraction will come up empty for them.</p>
             <p>Very large files are limited by your device memory. If a conversion fails, try a smaller file or a lower quality setting.</p>
           </div>

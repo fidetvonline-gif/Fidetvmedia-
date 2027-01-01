@@ -75,7 +75,7 @@ class NewsSyncService {
       content: '',
       category: record.category || 'News',
       tags: Array.from(new Set(record.tags || ['Broadcasting', 'News'])),
-      // Only the story's own media — never a stock stand-in picture.
+      // Only the story's own media, never a stock stand-in picture.
       image_url: storyCover(record),
       image_urls: storyImages(record),
       video_url: record.video_url || undefined,

@@ -4,7 +4,7 @@ import { resolveDownload, saveFile, type VideoDownload } from '@/lib/downloads';
 
 /** Drop into Movies cards / watch page / playlist player:
  *  <DownloadButton youtubeVideoId={movie.youtube_video_id} />
- *  Renders nothing until an original file is mapped — no dead buttons. */
+ *  Renders nothing until an original file is mapped, no dead buttons. */
 export default function DownloadButton({ youtubeVideoId, className = '' }: { youtubeVideoId?: string; className?: string }) {
   const [d, setD] = useState<VideoDownload | null>(null);
   const [busy, setBusy] = useState(false);

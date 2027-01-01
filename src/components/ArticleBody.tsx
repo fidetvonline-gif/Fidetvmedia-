@@ -4,7 +4,7 @@ import { splitArticleMedia } from '@/lib/articleMedia';
 const frame: React.CSSProperties = { width: '100%', aspectRatio: '16/9', border: 0, borderRadius: 10, background: '#000', display: 'block', margin: '20px 0' };
 const imgStyle: React.CSSProperties = { width: '100%', borderRadius: 10, margin: '16px 0', display: 'block' };
 
-// A picture that fails to load is removed quietly — visitors never see
+// A picture that fails to load is removed quietly, visitors never see
 // a broken-image icon or a technical error.
 function hideBroken(e: React.SyntheticEvent<HTMLImageElement>) {
   e.currentTarget.style.display = 'none';

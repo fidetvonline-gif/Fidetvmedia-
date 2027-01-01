@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * InlineAd — in-flow, responsive ad slot for FideTV.
+ * InlineAd, in-flow, responsive ad slot for FideTV.
  *
  * Why this exists (2026-12-28): ads were covering the site menu. That
  * behaviour comes from fixed/overlay placements (AdSense Auto Ads
  * "anchor" and "vignette" formats, or a hand-rolled `position: fixed`
- * slot) — never from an in-flow unit. This component is the replacement:
+ * slot), never from an in-flow unit. This component is the replacement:
  *
  *  - IN FLOW ONLY. It renders in normal document flow (`position: static`
  *    wrapper, no fixed/sticky/absolute, no negative margins). It takes up
@@ -27,17 +27,17 @@ import { useEffect, useRef } from 'react';
  *    the account is approved. Enabling = pass `enabled` or set
  *    `VITE_ADS_ENABLED=true`, plus a real client + slot ID.
  *
- * IMPORTANT — this component alone does not remove an overlay that is
+ * IMPORTANT, this component alone does not remove an overlay that is
  * already live. If ads are covering the menu today, they are almost
  * certainly AdSense Auto Ads anchor/vignette formats served by the
  * AdSense script in the page <head>. Those must be switched OFF in the
  * AdSense console (Ads → By site → fidetv.online → Auto ads settings:
  * turn off Anchor ads and Vignette ads; Side rail too if enabled).
- * Do NOT try to hide Google's anchor iframe with CSS — manipulating ad
+ * Do NOT try to hide Google's anchor iframe with CSS, manipulating ad
  * rendering that way risks a policy strike. Manual in-flow units like
  * this one are the compliant replacement.
  *
- * Usage (news article — see NEWS-ARTICLE-INLINE-PLACEMENT.md):
+ * Usage (news article, see NEWS-ARTICLE-INLINE-PLACEMENT.md):
  *   <InlineAd slot="1234567890" variant="in-article" />
  *   <InlineAd slot="0987654321" />               // responsive display
  *   <InlineAd slot="x" preview />                // layout placeholder, no ad call
@@ -54,7 +54,7 @@ export type InlineAdProps = {
   slot: string;
   /**
    * AdSense publisher client ID, e.g. "ca-pub-XXXXXXXXXXXXXXXX".
-   * Defaults to VITE_ADSENSE_CLIENT. No ID is hard-coded here on purpose —
+   * Defaults to VITE_ADSENSE_CLIENT. No ID is hard-coded here on purpose,
    * never invent one.
    */
   client?: string;
@@ -66,7 +66,7 @@ export type InlineAdProps = {
   /** Render a labelled placeholder box instead of calling AdSense.
    *  For checking placement/spacing before ads are approved/enabled. */
   preview?: boolean;
-  /** Extra classes for spacing in the host layout (margins only —
+  /** Extra classes for spacing in the host layout (margins only,
    *  never fixed/absolute/sticky positioning). */
   className?: string;
   /** Reserved height (px) before fill, to prevent layout shift. */
@@ -112,7 +112,7 @@ export default function InlineAd({
     }
   }, [canServe, preview]);
 
-  // Held / not configured: render nothing at all — no empty gap in the article.
+  // Held / not configured: render nothing at all, no empty gap in the article.
   if (!preview && !canServe) return null;
 
   return (
@@ -160,7 +160,7 @@ export default function InlineAd({
             padding: '1rem',
           }}
         >
-          Ad space ({variant}) — in-flow, scrolls with the page
+          Ad space ({variant}), in-flow, scrolls with the page
         </div>
       ) : (
         <ins

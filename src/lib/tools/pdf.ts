@@ -204,7 +204,7 @@ export const pdfCompress: ToolHandler = async (files, opts, progress) => {
     attempts += 1;
     quality = Math.max(0.25, quality - 0.15);
     scale = Math.max(0.8, scale * 0.8);
-    progress(`Still above ${targetKb} KB — trying a stronger setting…`);
+    progress(`Still above ${targetKb} KB, trying a stronger setting…`);
     bytes = await build(quality, scale);
   }
   const note = targetKb > 0 && bytes.length > targetKb * 1024
@@ -257,7 +257,7 @@ export const pdfToText: ToolHandler = async (files, _opts, progress) => {
   const file = needFile(files, 'a PDF');
   const text = await extractPdfText(file, progress);
   if (!text.trim()) {
-    throw new Error('No selectable text was found. This looks like a scanned PDF — the text is inside images, so there is nothing to extract here.');
+    throw new Error('No selectable text was found. This looks like a scanned PDF, the text is inside images, so there is nothing to extract here.');
   }
   return [{ blob: textBlob(text), name: `${baseName(file.name)}.txt` }];
 };

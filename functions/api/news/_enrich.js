@@ -5,7 +5,7 @@
 // stand-in picture instead of the story's own media. This proxy fills
 // the gap at read time from the story's own source page: its
 // og:image / twitter:image and og:video, which are the publisher's
-// chosen featured media for that exact story. Nothing is invented —
+// chosen featured media for that exact story. Nothing is invented,
 // if the source page has none, the story simply has no picture.
 
 export const WORKER_API = 'https://fidetv-test-api.fidetvonline.workers.dev';

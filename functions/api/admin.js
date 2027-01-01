@@ -1,4 +1,4 @@
-// GET /api/admin — FideTV admin aggregate: real stats + endpoint health checks.
+// GET /api/admin, FideTV admin aggregate: real stats + endpoint health checks.
 // If ADMIN_PIN env set, require header x-admin-pin. No secrets returned.
 const CHECKS = ['/api/health','/api/movies','/api/news?limit=5','/api/channels?featured=1','/api/youtube/content','/feed','/sitemap.xml','/robots.txt'];
 function countBy(arr,key){const o={};for(const x of arr||[]){const k=x?.[key]||'Other';o[k]=(o[k]||0)+1}return o}

@@ -14,7 +14,7 @@ import {
 // Live football scores. Data comes from /api/live-scores (a Cloudflare
 // Pages Function proxying ESPN, cached 25s). One batch request loads
 // every league for the chosen date; scores then update on their own
-// every 30 seconds — no refresh button, no page reload. Tapping a
+// every 30 seconds, no refresh button, no page reload. Tapping a
 // match opens its detail (scorers, cards, substitutions, stats,
 // lineups) from the same feed, and choosing a league shows its table.
 //
@@ -371,7 +371,7 @@ function MatchDetailPanel({ match }: { match: Match }) {
                 <span className="w-12 shrink-0 tabular-nums text-[#9AA3AF]">{event.clock || ''}</span>
                 <span className={event.scoringPlay ? 'font-semibold text-[#F5F7FA]' : 'text-[#F5F7FA]'}>
                   {event.type}
-                  {event.players.length > 0 ? ` — ${event.players.join(', ')}` : ''}
+                  {event.players.length > 0 ? `, ${event.players.join(', ')}` : ''}
                   {event.team ? <span className="text-[#9AA3AF]"> ({event.team})</span> : null}
                 </span>
               </li>
@@ -831,7 +831,7 @@ export default function LiveScores() {
     [visible],
   );
 
-  // Banner line: a real match from the same feed — live first, then
+  // Banner line: a real match from the same feed, live first, then
   // tonight's next kickoff, then today's. Never invented.
   const bannerLine = useMemo(() => {
     const teams = (match: Match) =>
@@ -866,7 +866,7 @@ export default function LiveScores() {
       return `Today: ${teams(upcoming[0])} · ${upcoming[0].label} · ${formatKickoff(upcoming[0].date)} Nigeria time`;
     }
     if (loading) return 'Loading today’s matches…';
-    return 'No matches scheduled today in the leagues we cover — check Results for the latest scores.';
+    return 'No matches scheduled today in the leagues we cover, check Results for the latest scores.';
   }, [matches, loading, today]);
 
   // Truthful structured data: today's real fixtures/live matches only.
@@ -1088,7 +1088,7 @@ export default function LiveScores() {
             <p className="text-sm font-semibold text-[#F5F7FA]">Pin a match, get alerts on this device</p>
             <p className="text-sm text-[#9AA3AF] mt-1">
               Tap 📍 to pin a match to the top, 🔕 to set a reminder. You get a pop-up here and a
-              notification on this device at kickoff, for goals, half-time and full-time — while
+              notification on this device at kickoff, for goals, half-time and full-time, while
               FideTV is open in your browser. If you close the tab completely, alerts cannot
               arrive until you open FideTV again.
             </p>
@@ -1162,7 +1162,7 @@ export default function LiveScores() {
                   ? 'Try All leagues, or another date.'
                   : tab === 'live'
                     ? 'Check Today for upcoming kickoffs, or Results for finished matches.'
-                    : 'Try another date — fixtures and results are available 30 days each way.'}
+                    : 'Try another date, fixtures and results are available 30 days each way.'}
               </p>
             </div>
           ) : (
@@ -1263,7 +1263,7 @@ export default function LiveScores() {
           <div className="mt-12 border-t border-[#1E242E] pt-6 text-sm text-[#9AA3AF] space-y-2">
             <p>
               Live scores, fixtures and results for the Premier League, La Liga, Serie A,
-              Bundesliga, Ligue 1, Champions League, Europa League, FA Cup, AFCON and the NPFL —
+              Bundesliga, Ligue 1, Champions League, Europa League, FA Cup, AFCON and the NPFL,
               plus 20 more competitions. Kickoff times are in Nigerian time, and scores update
               automatically every 30 seconds. Tap any match for scorers, cards, lineups and stats.
             </p>

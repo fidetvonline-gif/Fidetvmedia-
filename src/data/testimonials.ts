@@ -4,7 +4,7 @@
 // professionals (verified loading + visually checked 2026-12-28), replacing
 // the previous Unsplash portraits of white people that did not match these
 // Nigerian client names. They are stock portraits, not photos of the named
-// clients — swap in real client photos (with their permission) when available.
+// clients, swap in real client photos (with their permission) when available.
 //
 // crop=top keeps faces in frame in the square avatar; w/h=150 serves a
 // retina-sharp file for the 40px display size.
