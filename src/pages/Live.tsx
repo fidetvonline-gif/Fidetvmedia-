@@ -5,11 +5,12 @@ import FEATURED_FALLBACK from '@/data/featured-live-channels.json';
 type Channel={id:string;name:string;category?:string;country?:string;url:string;logo?:string;cover?:string;stream_type?:string;featured?:boolean;official?:string};
 const S:any={page:{background:'#070b14',color:'#fff',minHeight:'100vh',fontFamily:'system-ui'},wrap:{maxWidth:1280,margin:'0 auto',padding:'18px 14px 56px'},card:{background:'#101827',border:'1px solid #22304a',borderRadius:16,padding:14,textAlign:'left',color:'#fff',cursor:'pointer',width:'100%'},chip:{background:'#1e293b',color:'#fff',border:'1px solid #334155',padding:'8px 14px',borderRadius:999,cursor:'pointer',fontWeight:700,whiteSpace:'nowrap'},btn:{background:'#e11d48',color:'#fff',border:0,padding:'10px 16px',borderRadius:999,fontWeight:800,cursor:'pointer',textDecoration:'none',display:'inline-block'}};
 export default function Live(){
- const [featured,setFeatured]=useState<Channel[]>([]),[all,setAll]=useState<Channel[]>([]),[cur,setCur]=useState<Channel|null>(null),[q,setQ]=useState(''),[cat,setCat]=useState('Featured'),[err,setErr]=useState(''),[note,setNote]=useState(''),[favs,setFavs]=useState<string[]>(()=>{try{return JSON.parse(localStorage.getItem('fidetv-live-favs')||'[]')}catch{return[]}});
+ const initialCat=(()=>{try{const c=new URLSearchParams(window.location.search).get('category');return c?c[0].toUpperCase()+c.slice(1).toLowerCase():'Featured'}catch{return 'Featured'}})();
+ const [featured,setFeatured]=useState<Channel[]>([]),[all,setAll]=useState<Channel[]>([]),[cur,setCur]=useState<Channel|null>(null),[q,setQ]=useState(''),[cat,setCat]=useState(initialCat),[err,setErr]=useState(''),[note,setNote]=useState(''),[favs,setFavs]=useState<string[]>(()=>{try{return JSON.parse(localStorage.getItem('fidetv-live-favs')||'[]')}catch{return[]}});
  const videoRef=useRef<HTMLVideoElement>(null);
  useEffect(()=>{(async()=>{try{
    const bust='&_='+Date.now();const [f,a]=await Promise.all([fetch('/api/channels?featured=1'+bust,{cache:'no-store'}).then(r=>r.json()).catch(()=>({})),fetch('/api/channels?limit=10000'+bust,{cache:'no-store'}).then(r=>r.json()).catch(()=>({}))]);
-   const fc=(f.channels?.length?f.channels:FEATURED_FALLBACK) as Channel[];const rest=(a.channels||[]).filter((c:Channel)=>!fc.some(x=>x.id===c.id));setFeatured(fc);setAll([...fc,...rest]);setCur(fc[0]||null);
+   const fc=(f.channels?.length?f.channels:FEATURED_FALLBACK) as Channel[];const rest=(a.channels||[]).filter((c:Channel)=>!fc.some(x=>x.id===c.id));setFeatured(fc);setAll([...fc,...rest]);const pool=[...fc,...rest];const wanted=initialCat==='Featured'?fc[0]:pool.filter(c=>(c.category||'Live')===initialCat).sort((x,y)=>Number(y.id==='ng-sportytv')-Number(x.id==='ng-sportytv')||Number(!!y.featured)-Number(!!x.featured))[0];setCur(wanted||fc[0]||null);
  }catch{setErr('Live channels could not load. Please refresh.')}})()},[]);
  useEffect(()=>{ // HLS playback (native Safari + hls.js elsewhere)
    const v=videoRef.current;if(!v||!cur||cur.stream_type==='youtube')return;setNote('');
@@ -49,7 +50,7 @@ export default function Live(){
         {cur.official&&<a style={S.chip} target="_blank" rel="noreferrer" href={cur.official}>Official site</a>}
       </div></div></section>}
   <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search channels…" style={{width:'100%',boxSizing:'border-box',margin:'22px 0 12px',padding:'14px 16px',borderRadius:999,border:'1px solid #334155',background:'#0f172a',color:'#fff',fontSize:16}}/>
-  <div style={{display:'flex',gap:8,overflowX:'auto',paddingBottom:10}}>{cats.map(c=><button key={c} onClick={()=>{setCat(c);setQ('')}} style={{...S.chip,background:cat===c&&!q?'#e11d48':'#1e293b'}}>{c}</button>)}</div>
+  <div style={{display:'flex',gap:8,overflowX:'auto',paddingBottom:10}}>{cats.map(c=><button key={c} onClick={()=>{setCat(c);setQ('');try{const u=new URL(window.location.href);if(c==='Featured')u.searchParams.delete('category');else u.searchParams.set('category',c);window.history.replaceState(null,'',u)}catch{}}} style={{...S.chip,background:cat===c&&!q?'#e11d48':'#1e293b'}}>{c}</button>)}</div>
   {cat==='Featured'&&!q?Object.entries(grouped).map(([g,cs])=><section key={g}><h2 style={{marginTop:28}}>{g}</h2>
     <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(210px,1fr))',gap:14}}>{cs.map(Card)}</div></section>)
    :<><h2 style={{marginTop:24}}>{q?`Results for “${q}”`:cat}</h2>
