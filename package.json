@@ -53,7 +53,7 @@
     "motion": "^12.23.24",
     "multer": "^2.1.1",
     "pdf-lib": "^1.17.1",
-    "pdfjs-dist": "^6.5.438",
+    "pdfjs-dist": "^4.10.38",
     "pptxgenjs": "^4.0.1",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
