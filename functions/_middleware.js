@@ -8,6 +8,13 @@
 const ORIGIN = 'https://fidetv.online';
 const NOINDEX_PREFIXES = ['/admin', '/auth'];
 const KNOWN = /^\/(live|live-scores|tools|apps|news|movies|services|broadcast-hub|advertise|about|contact|policies|content|fidesave|fidespace|booking|downloader|download|partner|watch-live-tv-nigeria|website-design-nigeria)(\/.*)?$/;
+// Per-route social share images. Crawlers read the static shell, so the
+// og:image swap for these two routes has to happen here, not only in
+// the React SEO component.
+const OG_IMAGES = {
+  '/tools': ORIGIN + '/og-tools.png',
+  '/live-scores': ORIGIN + '/og-live-scores.png',
+};
 
 export function canonicalFor(pathname) {
   let p = pathname || '/';
@@ -29,10 +36,19 @@ export async function onRequest(context) {
   const canonical = canonicalFor(url.pathname);
   const noindex = NOINDEX_PREFIXES.some((p) => url.pathname.startsWith(p)) ||
     (url.pathname !== '/' && !KNOWN.test(url.pathname));
-  return new HTMLRewriter()
+  const ogImage = OG_IMAGES[url.pathname.replace(/\/+$/, '')];
+  let rewriter = new HTMLRewriter()
     .on('link[rel="canonical"]', { element(el) { el.setAttribute('href', canonical); } })
     .on('meta[property="og:url"]', { element(el) { el.setAttribute('content', canonical); } })
-    .on('meta[name="twitter:url"]', { element(el) { el.setAttribute('content', canonical); } })
+    .on('meta[name="twitter:url"]', { element(el) { el.setAttribute('content', canonical); } });
+  if (ogImage) {
+    rewriter = rewriter
+      .on('meta[property="og:image"]', { element(el) { el.setAttribute('content', ogImage); } })
+      .on('meta[name="twitter:image"]', { element(el) { el.setAttribute('content', ogImage); } })
+      .on('meta[property="og:image:width"]', { element(el) { el.setAttribute('content', '1200'); } })
+      .on('meta[property="og:image:height"]', { element(el) { el.setAttribute('content', '630'); } });
+  }
+  return rewriter
     .on('head', { element(el) { if (noindex) el.append('<meta name="robots" content="noindex">', { html: true }); } })
     .transform(res);
 }

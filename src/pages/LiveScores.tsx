@@ -1,30 +1,47 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { SEO } from '@/components/SEO';
+import { LiveScoresBanner } from '@/components/FeaturedBanners';
 
 // Live football scores. Data comes from /api/live-scores (a Cloudflare
-// Pages Function proxying ESPN, cached 45s). When that function is not
-// available — e.g. plain `vite dev` locally, where the route returns the
-// SPA shell — the page falls back to fetching ESPN directly and parsing
-// the raw scoreboard shape.
+// Pages Function proxying ESPN, cached 25s). One batch request loads
+// every league for the chosen date; scores then update on their own
+// every 30 seconds — no refresh button, no page reload. Tapping a
+// match opens its detail (scorers, cards, substitutions, stats,
+// lineups) from the same feed, and choosing a league shows its table.
 //
-// Today and yesterday (Africa/Lagos) are both loaded so the tabs are
-// honest: Live = in progress now, Today = kicking off today in Lagos,
-// Results = finished matches from today and yesterday.
+// All league slugs were verified against the live ESPN API on
+// 2027-01-01. Competitions out of season honestly show no matches.
 
 type Team = {
+  id: string | null;
   name: string;
   shortName: string | null;
   abbreviation: string | null;
   logo: string | null;
   score: string | null;
   winner: boolean;
+  form: string | null;
+};
+
+type MatchDetailLine = {
+  type: string;
+  clock: string | null;
+  teamId: string | null;
+  player: string | null;
+  penalty: boolean;
+  ownGoal: boolean;
+  redCard: boolean;
+  yellowCard: boolean;
+  scoringPlay: boolean;
 };
 
 type Match = {
   id: string;
   league: string;
   leagueName: string;
+  label: string;
   date: string | null;
   state: 'pre' | 'in' | 'post';
   statusName: string | null;
@@ -35,23 +52,127 @@ type Match = {
   home: Team | null;
   away: Team | null;
   venue: string | null;
+  venueCity: string | null;
+  attendance: number | null;
+  details: MatchDetailLine[];
 };
 
-type Tab = 'live' | 'today' | 'results';
+type DetailEvent = {
+  type: string;
+  clock: string | null;
+  team: string | null;
+  text: string | null;
+  players: string[];
+  scoringPlay: boolean;
+};
 
-const LEAGUES: { slug: string; label: string }[] = [
-  { slug: 'eng.1', label: 'Premier League' },
-  { slug: 'esp.1', label: 'La Liga' },
-  { slug: 'ita.1', label: 'Serie A' },
-  { slug: 'ger.1', label: 'Bundesliga' },
-  { slug: 'fra.1', label: 'Ligue 1' },
-  { slug: 'uefa.champions', label: 'Champions League' },
-  { slug: 'caf.nations', label: 'AFCON' },
-  { slug: 'nga.1', label: 'NPFL (Nigeria)' },
+type MatchDetail = {
+  id: string;
+  state: string;
+  venue: string | null;
+  venueCity: string | null;
+  attendance: number | null;
+  events: DetailEvent[];
+  stats: { label: string; home: string | null; away: string | null }[];
+  lineups: {
+    homeAway: string | null;
+    team: string | null;
+    formation: string | null;
+    starters: { name: string | null; jersey: string | null; position: string | null }[];
+    substitutes: { name: string | null; jersey: string | null; position: string | null }[];
+  }[];
+};
+
+type StandingRow = {
+  position: number;
+  team: string;
+  shortName: string | null;
+  logo: string | null;
+  played: string | null;
+  won: string | null;
+  drawn: string | null;
+  lost: string | null;
+  goalsFor: string | null;
+  goalsAgainst: string | null;
+  goalDifference: string | null;
+  points: string | null;
+  note: string | null;
+};
+
+type StandingGroup = { name: string; season: string | null; rows: StandingRow[] };
+
+type Tab = 'live' | 'fixtures' | 'results';
+
+const LEAGUE_GROUPS: { name: string; leagues: { slug: string; label: string }[] }[] = [
+  {
+    name: 'Top leagues',
+    leagues: [
+      { slug: 'eng.1', label: 'Premier League' },
+      { slug: 'esp.1', label: 'La Liga' },
+      { slug: 'ita.1', label: 'Serie A' },
+      { slug: 'ger.1', label: 'Bundesliga' },
+      { slug: 'fra.1', label: 'Ligue 1' },
+      { slug: 'ned.1', label: 'Eredivisie' },
+      { slug: 'por.1', label: 'Primeira Liga' },
+      { slug: 'sco.1', label: 'Scottish Premiership' },
+      { slug: 'tur.1', label: 'Turkish Süper Lig' },
+      { slug: 'bel.1', label: 'Belgian Pro League' },
+      { slug: 'eng.2', label: 'Championship' },
+    ],
+  },
+  {
+    name: 'Europe and cups',
+    leagues: [
+      { slug: 'uefa.champions', label: 'Champions League' },
+      { slug: 'uefa.europa', label: 'Europa League' },
+      { slug: 'uefa.europa.conf', label: 'Conference League' },
+      { slug: 'eng.fa', label: 'FA Cup' },
+      { slug: 'eng.league_cup', label: 'Carabao Cup' },
+      { slug: 'esp.copa_del_rey', label: 'Copa del Rey' },
+      { slug: 'ita.coppa_italia', label: 'Coppa Italia' },
+      { slug: 'ger.dfb_pokal', label: 'DFB-Pokal' },
+      { slug: 'fra.coupe_de_france', label: 'Coupe de France' },
+    ],
+  },
+  {
+    name: 'Nigeria and Africa',
+    leagues: [
+      { slug: 'nga.1', label: 'NPFL (Nigeria)' },
+      { slug: 'caf.nations', label: 'AFCON' },
+      { slug: 'caf.champions', label: 'CAF Champions League' },
+      { slug: 'caf.confed', label: 'CAF Confederation Cup' },
+      { slug: 'rsa.1', label: 'South African Premiership' },
+      { slug: 'gha.1', label: 'Ghana Premier League' },
+    ],
+  },
+  {
+    name: 'Rest of the world',
+    leagues: [
+      { slug: 'usa.1', label: 'MLS' },
+      { slug: 'mex.1', label: 'Liga MX' },
+      { slug: 'bra.1', label: 'Brazilian Serie A' },
+      { slug: 'arg.1', label: 'Argentine Primera' },
+    ],
+  },
+  {
+    name: 'International',
+    leagues: [
+      { slug: 'fifa.world', label: 'World Cup' },
+      { slug: 'uefa.euro', label: 'European Championship' },
+    ],
+  },
+];
+
+const LEAGUES = LEAGUE_GROUPS.flatMap((g) => g.leagues);
+// Core leagues also load the previous day, so a match that kicked off
+// late at night in Nigeria is still on the Live tab after midnight.
+const CORE_LEAGUES = [
+  'eng.1', 'esp.1', 'ita.1', 'ger.1', 'fra.1',
+  'uefa.champions', 'uefa.europa', 'nga.1', 'caf.nations',
 ];
 
 const TIME_ZONE = 'Africa/Lagos';
-const REFRESH_MS = 60_000;
+const REFRESH_MS = 30_000;
 
 /** YYYYMMDD for a Lagos calendar day, offset from today. */
 function lagosDateParam(offsetDays: number): string {
@@ -65,6 +186,18 @@ function lagosDateParam(offsetDays: number): string {
   const date = new Date(Date.UTC(get('year'), get('month') - 1, get('day') + offsetDays));
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${date.getUTCFullYear()}${pad(date.getUTCMonth() + 1)}${pad(date.getUTCDate())}`;
+}
+
+function shiftDateParam(digits: string, days: number): string {
+  const date = new Date(
+    Date.UTC(Number(digits.slice(0, 4)), Number(digits.slice(4, 6)) - 1, Number(digits.slice(6, 8)) + days),
+  );
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${date.getUTCFullYear()}${pad(date.getUTCMonth() + 1)}${pad(date.getUTCDate())}`;
+}
+
+function dateParamToInput(digits: string): string {
+  return `${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6, 8)}`;
 }
 
 /** Lagos calendar day (YYYYMMDD) an ISO kickoff falls on. */
@@ -94,86 +227,18 @@ function formatKickoff(iso: string | null): string {
   }).format(date);
 }
 
-function formatDayAndKickoff(iso: string | null): string {
-  if (!iso) return '';
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return '';
-  const day = new Intl.DateTimeFormat('en-NG', {
-    timeZone: TIME_ZONE,
+function formatDayLabel(digits: string): string {
+  const date = new Date(Date.UTC(Number(digits.slice(0, 4)), Number(digits.slice(4, 6)) - 1, Number(digits.slice(6, 8))));
+  return new Intl.DateTimeFormat('en-NG', {
+    timeZone: 'UTC',
     weekday: 'short',
     day: 'numeric',
     month: 'short',
+    year: 'numeric',
   }).format(date);
-  return `${day}, ${formatKickoff(iso)}`;
 }
 
-// --- Raw ESPN fallback parsing (mirrors functions/api/live-scores.js) ---
-
-function parseRawTeam(competitor: any, state: string): Team | null {
-  if (!competitor) return null;
-  return {
-    name: competitor.team?.displayName || competitor.team?.name || 'To be confirmed',
-    shortName: competitor.team?.shortDisplayName || null,
-    abbreviation: competitor.team?.abbreviation || null,
-    logo: competitor.team?.logo || null,
-    score: state === 'pre' ? null : competitor.score ?? null,
-    winner: competitor.winner === true,
-  };
-}
-
-function parseRawScoreboard(data: any, league: string): Match[] {
-  const leagueName = data?.leagues?.[0]?.name || league;
-  const events = Array.isArray(data?.events) ? data.events : [];
-  return events.map((event: any) => {
-    const competition = event.competitions?.[0] || {};
-    const competitors = competition.competitors || [];
-    const state = event.status?.type?.state || 'pre';
-    return {
-      id: String(event.id),
-      league,
-      leagueName,
-      date: event.date || null,
-      state,
-      statusName: event.status?.type?.name || null,
-      statusDetail: event.status?.type?.shortDetail || null,
-      statusDescription: event.status?.type?.description || null,
-      clock: event.status?.displayClock || null,
-      period: event.status?.period ?? null,
-      home: parseRawTeam(
-        competitors.find((c: any) => c.homeAway === 'home') || competitors[0],
-        state,
-      ),
-      away: parseRawTeam(
-        competitors.find((c: any) => c.homeAway === 'away') || competitors[1],
-        state,
-      ),
-      venue: competition.venue?.fullName || null,
-    } as Match;
-  });
-}
-
-async function fetchLeagueDay(league: string, dateParam: string): Promise<Match[]> {
-  try {
-    const res = await fetch(`/api/live-scores?league=${league}&date=${dateParam}`, {
-      headers: { accept: 'application/json' },
-    });
-    if (!res.ok) throw new Error('proxy unavailable');
-    const data = await res.json(); // throws when local dev returns the SPA shell
-    if (!Array.isArray(data?.matches)) throw new Error('unexpected response');
-    return data.matches as Match[];
-  } catch {
-    const res = await fetch(
-      `https://site.api.espn.com/apis/site/v2/sports/soccer/${league}/scoreboard?dates=${dateParam}`,
-      { headers: { accept: 'application/json' } },
-    );
-    if (!res.ok) throw new Error('scores unavailable');
-    return parseRawScoreboard(await res.json(), league);
-  }
-}
-
-// --- Presentation helpers ---
-
-function statusText(match: Match, tab: Tab): { text: string; live: boolean } {
+function statusText(match: Match, selectedDate: string): { text: string; live: boolean } {
   if (match.state === 'in') {
     const detail = match.statusDetail || '';
     if (/half/i.test(detail) || detail === 'HT') return { text: 'HT', live: true };
@@ -185,136 +250,309 @@ function statusText(match: Match, tab: Tab): { text: string; live: boolean } {
   if (match.statusName && /POSTPONED|CANCELED|CANCELLED/.test(match.statusName)) {
     return { text: match.statusDescription || match.statusDetail || 'Postponed', live: false };
   }
-  // In Results a not-yet-started match should not appear; everywhere else
-  // show the Lagos kickoff, with the day when it is not today.
-  const today = lagosDateParam(0);
   const day = lagosDay(match.date);
-  return {
-    text: day === today || tab === 'today' ? formatKickoff(match.date) : formatDayAndKickoff(match.date),
-    live: false,
-  };
+  if (day && day !== selectedDate) {
+    return {
+      text: `${formatDayLabel(day).replace(/ \d{4}$/, '')}, ${formatKickoff(match.date)}`,
+      live: false,
+    };
+  }
+  return { text: formatKickoff(match.date), live: false };
 }
 
-function TeamRow({ team, state }: { team: Team | null; state: Match['state'] }) {
+function scorersFor(match: Match, team: Team | null): string {
+  if (!team?.id) return '';
+  return match.details
+    .filter((d) => d.scoringPlay && String(d.teamId) === String(team.id) && d.player)
+    .map((d) => `${d.player} ${d.clock || ''}${d.penalty ? ' (pen)' : ''}${d.ownGoal ? ' (og)' : ''}`.trim())
+    .join(' · ');
+}
+
+function TeamRow({ match, team }: { match: Match; team: Team | null }) {
   if (!team) return null;
-  const dimmed = state === 'post' && !team.winner;
+  const dimmed = match.state === 'post' && !team.winner;
+  const scorers = scorersFor(match, team);
   return (
-    <div className="flex items-center gap-2.5 min-w-0 py-1">
-      {team.logo ? (
-        <img
-          src={team.logo}
-          alt=""
-          width={20}
-          height={20}
-          loading="lazy"
-          className="w-5 h-5 shrink-0 object-contain"
-          onError={(e) => {
-            e.currentTarget.style.display = 'none';
-          }}
-        />
-      ) : (
-        <span className="w-5 h-5 shrink-0" aria-hidden="true" />
+    <div className="py-1">
+      <div className="flex items-center gap-2.5 min-w-0">
+        {team.logo ? (
+          <img
+            src={team.logo}
+            alt=""
+            width={20}
+            height={20}
+            loading="lazy"
+            className="w-5 h-5 shrink-0 object-contain"
+            onError={(e) => {
+              e.currentTarget.style.display = 'none';
+            }}
+          />
+        ) : (
+          <span className="w-5 h-5 shrink-0" aria-hidden="true" />
+        )}
+        <span
+          className={`truncate text-sm ${dimmed ? 'text-[#9AA3AF]' : 'text-[#F5F7FA]'} ${
+            team.winner && match.state === 'post' ? 'font-semibold' : 'font-medium'
+          }`}
+        >
+          {team.name}
+        </span>
+        <span
+          className={`ml-auto pl-4 text-sm tabular-nums ${
+            dimmed ? 'text-[#9AA3AF]' : 'text-[#F5F7FA]'
+          } ${match.state === 'pre' ? 'font-normal text-[#9AA3AF]' : 'font-semibold'}`}
+        >
+          {team.score ?? '–'}
+        </span>
+      </div>
+      {scorers && <p className="pl-[30px] text-xs text-[#9AA3AF] mt-0.5">{scorers}</p>}
+    </div>
+  );
+}
+
+function MatchDetailPanel({ match }: { match: Match }) {
+  const [detail, setDetail] = useState<MatchDetail | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    const loadDetail = async () => {
+      try {
+        const res = await fetch(
+          `/api/live-scores?league=${match.league}&event=${match.id}`,
+          { headers: { accept: 'application/json' } },
+        );
+        if (!res.ok) throw new Error('unavailable');
+        const data = await res.json();
+        if (!cancelled) setDetail(data);
+      } catch {
+        if (!cancelled) setFailed(true);
+      }
+    };
+    loadDetail();
+    // A live match detail updates on its own, like the scores list.
+    const timer = match.state === 'in' ? setInterval(loadDetail, REFRESH_MS) : null;
+    return () => {
+      cancelled = true;
+      if (timer) clearInterval(timer);
+    };
+  }, [match.id, match.league, match.state]);
+
+  if (failed) {
+    return <p className="px-4 py-4 text-sm text-[#9AA3AF]">Match details are unavailable right now.</p>;
+  }
+  if (!detail) {
+    return <p className="px-4 py-4 text-sm text-[#9AA3AF]">Loading match details…</p>;
+  }
+
+  const hasLineups = detail.lineups.some((l) => l.starters.length > 0);
+  return (
+    <div className="px-4 py-4 space-y-5 bg-[#12161D]">
+      {(detail.venue || detail.attendance) && (
+        <p className="text-sm text-[#9AA3AF]">
+          {[detail.venue, detail.venueCity].filter(Boolean).join(', ')}
+          {detail.attendance ? ` · Attendance ${detail.attendance.toLocaleString('en-NG')}` : ''}
+        </p>
       )}
-      <span
-        className={`truncate text-sm ${dimmed ? 'text-[#9AA3AF]' : 'text-[#F5F7FA]'} ${
-          team.winner && state === 'post' ? 'font-semibold' : 'font-medium'
-        }`}
-      >
-        {team.name}
-      </span>
-      <span
-        className={`ml-auto pl-4 text-sm tabular-nums ${
-          dimmed ? 'text-[#9AA3AF]' : 'text-[#F5F7FA]'
-        } ${state === 'pre' ? 'font-normal text-[#9AA3AF]' : 'font-semibold'}`}
-      >
-        {team.score ?? '–'}
-      </span>
+
+      {detail.events.length > 0 ? (
+        <div>
+          <h3 className="text-sm font-semibold text-[#F5F7FA] mb-2">Match events</h3>
+          <ul className="space-y-1.5">
+            {detail.events.map((event, i) => (
+              <li key={i} className="flex gap-3 text-sm">
+                <span className="w-12 shrink-0 tabular-nums text-[#9AA3AF]">{event.clock || ''}</span>
+                <span className={event.scoringPlay ? 'font-semibold text-[#F5F7FA]' : 'text-[#F5F7FA]'}>
+                  {event.type}
+                  {event.players.length > 0 ? ` — ${event.players.join(', ')}` : ''}
+                  {event.team ? <span className="text-[#9AA3AF]"> ({event.team})</span> : null}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <p className="text-sm text-[#9AA3AF]">
+          {match.state === 'pre'
+            ? 'Scorers, cards and substitutions will appear here once the match starts.'
+            : 'No match events have been reported for this game yet.'}
+        </p>
+      )}
+
+      {detail.stats.length > 0 && (
+        <div>
+          <h3 className="text-sm font-semibold text-[#F5F7FA] mb-2">Match stats</h3>
+          <table className="w-full text-sm">
+            <tbody>
+              {detail.stats.map((stat) => (
+                <tr key={stat.label} className="border-t border-[#1E242E]">
+                  <td className="py-1.5 pr-3 tabular-nums font-medium">{stat.home ?? '–'}</td>
+                  <td className="py-1.5 text-center text-[#9AA3AF]">{stat.label}</td>
+                  <td className="py-1.5 pl-3 text-right tabular-nums font-medium">{stat.away ?? '–'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {hasLineups ? (
+        <div className="grid gap-6 sm:grid-cols-2">
+          {detail.lineups.map((lineup, i) => (
+            <div key={i}>
+              <h3 className="text-sm font-semibold text-[#F5F7FA]">
+                {lineup.team || 'Team'}
+                {lineup.formation ? <span className="font-normal text-[#9AA3AF]"> · {lineup.formation}</span> : null}
+              </h3>
+              <ul className="mt-2 space-y-1 text-sm text-[#F5F7FA]">
+                {lineup.starters.map((player, j) => (
+                  <li key={j} className="flex gap-2">
+                    <span className="w-7 shrink-0 tabular-nums text-[#9AA3AF]">{player.jersey || ''}</span>
+                    <span>{player.name}</span>
+                    {player.position && <span className="text-[#9AA3AF]">{player.position}</span>}
+                  </li>
+                ))}
+              </ul>
+              {lineup.substitutes.length > 0 && (
+                <>
+                  <p className="mt-3 text-xs font-medium text-[#9AA3AF]">Substitutes</p>
+                  <ul className="mt-1 space-y-1 text-sm text-[#9AA3AF]">
+                    {lineup.substitutes.map((player, j) => (
+                      <li key={j} className="flex gap-2">
+                        <span className="w-7 shrink-0 tabular-nums">{player.jersey || ''}</span>
+                        <span>{player.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="text-sm text-[#9AA3AF]">Lineups have not been announced for this match yet.</p>
+      )}
     </div>
   );
 }
 
 export default function LiveScores() {
+  const today = lagosDateParam(0);
+  const [selectedDate, setSelectedDate] = useState(today);
   const [matches, setMatches] = useState<Match[]>([]);
   const [tab, setTab] = useState<Tab>('live');
   const [leagueFilter, setLeagueFilter] = useState<string>('all');
   const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [partialFailure, setPartialFailure] = useState(false);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+  const [openMatch, setOpenMatch] = useState<string | null>(null);
+  const [standings, setStandings] = useState<StandingGroup[] | null>(null);
+  const [standingsLoading, setStandingsLoading] = useState(false);
   const hasData = useRef(false);
+  const choseTab = useRef(false);
+
+  const isToday = selectedDate === today;
 
   const load = useCallback(async () => {
-    if (hasData.current) setRefreshing(true);
-    const days = [lagosDateParam(-1), lagosDateParam(0)];
-    const requests = LEAGUES.flatMap((league) =>
-      days.map((day) => fetchLeagueDay(league.slug, day)),
-    );
-    const results = await Promise.allSettled(requests);
-    const fulfilled = results.filter(
-      (r): r is PromiseFulfilledResult<Match[]> => r.status === 'fulfilled',
-    );
-
-    if (fulfilled.length === 0) {
-      setError('Scores could not be loaded right now. Please check your connection and try again.');
-      setLoading(false);
-      setRefreshing(false);
-      return;
-    }
-
-    const byKey = new Map<string, Match>();
-    for (const result of fulfilled) {
-      for (const match of result.value) {
-        byKey.set(`${match.league}:${match.id}`, match);
+    const leagues = LEAGUES.map((l) => l.slug).join(',');
+    const alsoPrev = isToday ? `&alsoPrev=${CORE_LEAGUES.join(',')}` : '';
+    try {
+      const res = await fetch(`/api/live-scores?leagues=${leagues}&date=${selectedDate}${alsoPrev}`, {
+        headers: { accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error('unavailable');
+      const data = await res.json();
+      if (!Array.isArray(data?.matches)) throw new Error('unexpected');
+      setMatches(data.matches);
+      setPartialFailure(data.partialFailure === true);
+      setError(null);
+      setLastUpdated(new Date());
+      hasData.current = true;
+    } catch {
+      if (!hasData.current) {
+        setError('Scores could not be loaded right now. This page keeps trying automatically.');
       }
+    } finally {
+      setLoading(false);
     }
-    setMatches([...byKey.values()]);
-    setPartialFailure(fulfilled.length < results.length);
-    setError(null);
-    setLastUpdated(new Date());
-    hasData.current = true;
-    setLoading(false);
-    setRefreshing(false);
-  }, []);
+  }, [selectedDate, isToday]);
 
+  // Scores update on their own: poll every 30 seconds in place (no
+  // page reload, no refresh button), and catch up immediately when
+  // the tab becomes visible again. Past/future dates do not poll.
   useEffect(() => {
+    setLoading(true);
+    hasData.current = false;
     load();
+    if (!isToday) return;
     const timer = setInterval(() => {
       if (!document.hidden) load();
     }, REFRESH_MS);
-    return () => clearInterval(timer);
-  }, [load]);
-
-  const counts = useMemo(() => {
-    const today = lagosDateParam(0);
-    return {
-      live: matches.filter((m) => m.state === 'in').length,
-      today: matches.filter((m) => lagosDay(m.date) === today).length,
-      results: matches.filter((m) => m.state === 'post').length,
+    const onVisible = () => {
+      if (!document.hidden) load();
     };
-  }, [matches]);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [load, isToday]);
 
-  // Land on Today when nothing is live, instead of an empty first screen.
-  const choseTab = useRef(false);
+  // Standings for the chosen league.
+  useEffect(() => {
+    if (leagueFilter === 'all') {
+      setStandings(null);
+      return;
+    }
+    let cancelled = false;
+    setStandingsLoading(true);
+    fetch(`/api/live-scores?league=${leagueFilter}&standings=1`, {
+      headers: { accept: 'application/json' },
+    })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('unavailable'))))
+      .then((data) => {
+        if (!cancelled) setStandings(Array.isArray(data.groups) ? data.groups : []);
+      })
+      .catch(() => {
+        if (!cancelled) setStandings([]);
+      })
+      .finally(() => {
+        if (!cancelled) setStandingsLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [leagueFilter]);
+
+  const counts = useMemo(
+    () => ({
+      live: matches.filter((m) => m.state === 'in').length,
+      fixtures: matches.filter((m) => m.state === 'pre' && lagosDay(m.date) === selectedDate).length,
+      results: matches.filter((m) => m.state === 'post').length,
+    }),
+    [matches, selectedDate],
+  );
+
+  // Land on Fixtures when nothing is live, instead of an empty screen.
   useEffect(() => {
     if (!loading && !choseTab.current) {
       choseTab.current = true;
-      if (counts.live === 0 && counts.today > 0) setTab('today');
-      else if (counts.live === 0 && counts.today === 0 && counts.results > 0) setTab('results');
+      if (counts.live === 0 && counts.fixtures > 0) setTab('fixtures');
+      else if (counts.live === 0 && counts.fixtures === 0 && counts.results > 0) setTab('results');
     }
   }, [loading, counts]);
 
   const visible = useMemo(() => {
-    const today = lagosDateParam(0);
     let list = matches;
     if (tab === 'live') list = list.filter((m) => m.state === 'in');
-    else if (tab === 'today')
-      list = list.filter((m) => lagosDay(m.date) === today);
+    else if (tab === 'fixtures')
+      list = list.filter((m) => m.state === 'pre' && lagosDay(m.date) === selectedDate);
     else list = list.filter((m) => m.state === 'post');
     if (leagueFilter !== 'all') list = list.filter((m) => m.league === leagueFilter);
     const time = (m: Match) => (m.date ? new Date(m.date).getTime() : 0);
     return [...list].sort((a, b) => (tab === 'results' ? time(b) - time(a) : time(a) - time(b)));
-  }, [matches, tab, leagueFilter]);
+  }, [matches, tab, leagueFilter, selectedDate]);
 
   const grouped = useMemo(
     () =>
@@ -325,33 +563,106 @@ export default function LiveScores() {
     [visible],
   );
 
+  // Banner line: a real match from the same feed — live first, then
+  // tonight's next kickoff, then today's. Never invented.
+  const bannerLine = useMemo(() => {
+    const teams = (match: Match) =>
+      `${match.home?.name || 'To be confirmed'} v ${match.away?.name || 'To be confirmed'}`;
+    const live = matches
+      .filter((m) => m.state === 'in')
+      .sort((a, b) => (a.date || '').localeCompare(b.date || ''))[0];
+    if (live) {
+      const score =
+        live.home?.score != null && live.away?.score != null
+          ? ` ${live.home.score}–${live.away.score}`
+          : '';
+      const clock = live.clock ? ` · ${live.clock}` : '';
+      return `Live now: ${teams(live)}${score} · ${live.label}${clock}`;
+    }
+    const upcoming = matches
+      .filter((m) => m.state === 'pre' && lagosDay(m.date) === today && m.date)
+      .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    const lagosHour = (iso: string) =>
+      Number(
+        new Intl.DateTimeFormat('en-GB', {
+          timeZone: TIME_ZONE,
+          hour: '2-digit',
+          hourCycle: 'h23',
+        }).format(new Date(iso)),
+      );
+    const tonight = upcoming.find((m) => lagosHour(m.date as string) >= 17);
+    if (tonight) {
+      return `Tonight: ${teams(tonight)} · ${tonight.label} · ${formatKickoff(tonight.date)} Nigeria time`;
+    }
+    if (upcoming[0]) {
+      return `Today: ${teams(upcoming[0])} · ${upcoming[0].label} · ${formatKickoff(upcoming[0].date)} Nigeria time`;
+    }
+    if (loading) return 'Loading today’s matches…';
+    return 'No matches scheduled today in the leagues we cover — check Results for the latest scores.';
+  }, [matches, loading, today]);
+
+  // Truthful structured data: today's real fixtures/live matches only.
+  const structuredData = useMemo(() => {
+    const events = matches
+      .filter((m) => m.date && lagosDay(m.date) === today && m.home && m.away)
+      .slice(0, 10)
+      .map((m) => ({
+        '@type': 'SportsEvent',
+        name: `${m.home?.name} v ${m.away?.name}`,
+        startDate: m.date,
+        sport: 'Football',
+        ...(m.venue
+          ? { location: { '@type': 'Place', name: m.venue, ...(m.venueCity ? { address: m.venueCity } : {}) } }
+          : {}),
+        homeTeam: { '@type': 'SportsTeam', name: m.home?.name },
+        awayTeam: { '@type': 'SportsTeam', name: m.away?.name },
+        organizer: { '@type': 'Organization', name: m.label },
+      }));
+    if (events.length === 0) return null;
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Football fixtures and live scores today',
+      itemListElement: events.map((event, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: event,
+      })),
+    };
+  }, [matches, today]);
+
   const tabs: { id: Tab; label: string; count: number }[] = [
     { id: 'live', label: 'Live', count: counts.live },
-    { id: 'today', label: 'Today', count: counts.today },
+    { id: 'fixtures', label: isToday ? 'Today' : 'Fixtures', count: counts.fixtures },
     { id: 'results', label: 'Results', count: counts.results },
   ];
 
   const emptyText =
     tab === 'live'
       ? 'No matches are live right now.'
-      : tab === 'today'
-        ? 'No matches are scheduled today in the leagues we cover.'
-        : 'No finished matches to show from today or yesterday.';
+      : tab === 'fixtures'
+        ? `No matches are scheduled on ${formatDayLabel(selectedDate)} in the leagues we cover.`
+        : `No finished matches to show for ${formatDayLabel(selectedDate)}.`;
+
+  const selectedLeagueLabel = LEAGUES.find((l) => l.slug === leagueFilter)?.label;
 
   return (
     <div className="bg-[#0B0E13] text-[#F5F7FA] pb-16">
       <SEO
-        title="Live Football Scores – Premier League, La Liga, AFCON & NPFL"
-        description="Live football scores, today's fixtures and latest results from the Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Champions League, AFCON and the NPFL, in Nigerian time."
+        title="Live Football Scores Today – Premier League, La Liga, Champions League, AFCON & NPFL"
+        description="Live football scores, today's fixtures, results, scorers and league tables: Premier League, La Liga, Serie A, Bundesliga, Champions League, Europa League, FA Cup, AFCON and NPFL, in Nigerian time. Updates automatically."
         url="/live-scores"
+        image="/og-live-scores.png"
       />
+      {structuredData && (
+        <Helmet>
+          <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+        </Helmet>
+      )}
 
-      <section className="py-10 md:py-14 border-b border-[#1E242E]">
+      <section className="py-8 md:py-12 border-b border-[#1E242E]">
         <div className="max-w-[900px] mx-auto px-4 sm:px-6">
-          <h1 className="font-display font-bold text-3xl md:text-4xl">Live Scores</h1>
-          <p className="text-[#9AA3AF] mt-3 max-w-[640px] leading-relaxed">
-            Football scores, fixtures and results in Nigerian time. Scores refresh every minute.
-          </p>
+          <LiveScoresBanner matchLine={bannerLine} />
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
             <Link
               to="/live"
@@ -371,56 +682,101 @@ export default function LiveScores() {
                 : loading
                   ? 'Loading scores…'
                   : 'Not updated yet'}
-              {refreshing ? ' · Refreshing…' : ''}
+              {isToday ? ' · Updates automatically' : ''}
             </p>
-            <button
-              type="button"
-              onClick={load}
-              disabled={loading || refreshing}
-              className="min-h-[44px] px-3 text-sm font-medium text-[#F5F7FA] border border-[#1E242E] hover:border-[#E10600] rounded-[6px] transition-colors disabled:opacity-50"
-            >
-              Refresh
-            </button>
           </div>
         </div>
       </section>
 
       <section className="py-8">
         <div className="max-w-[900px] mx-auto px-4 sm:px-6">
-          <div role="tablist" aria-label="Score views" className="flex gap-6 border-b border-[#1E242E]">
-            {tabs.map((item) => (
+          <div className="flex flex-wrap items-center gap-3">
+            <div role="tablist" aria-label="Score views" className="flex gap-6 border-b border-[#1E242E]">
+              {tabs.map((item) => (
+                <button
+                  key={item.id}
+                  role="tab"
+                  aria-selected={tab === item.id}
+                  onClick={() => setTab(item.id)}
+                  className={`min-h-[44px] -mb-px border-b-2 text-sm font-semibold transition-colors ${
+                    tab === item.id
+                      ? 'border-[#E10600] text-[#F5F7FA]'
+                      : 'border-transparent text-[#9AA3AF] hover:text-[#F5F7FA]'
+                  }`}
+                >
+                  {item.label}
+                  {!loading && <span className="ml-1.5 font-normal text-[#9AA3AF]">{item.count}</span>}
+                </button>
+              ))}
+            </div>
+
+            <div className="ml-auto flex flex-wrap items-center gap-2">
               <button
-                key={item.id}
-                role="tab"
-                aria-selected={tab === item.id}
-                onClick={() => setTab(item.id)}
-                className={`min-h-[44px] -mb-px border-b-2 text-sm font-semibold transition-colors ${
-                  tab === item.id
-                    ? 'border-[#E10600] text-[#F5F7FA]'
-                    : 'border-transparent text-[#9AA3AF] hover:text-[#F5F7FA]'
-                }`}
+                type="button"
+                aria-label="Previous day"
+                onClick={() => setSelectedDate(shiftDateParam(selectedDate, -1))}
+                className="min-h-[44px] min-w-[44px] px-2 text-sm border border-[#1E242E] rounded-[6px] text-[#9AA3AF] hover:text-[#F5F7FA] hover:border-[#9AA3AF] transition-colors"
               >
-                {item.label}
-                {!loading && <span className="ml-1.5 font-normal text-[#9AA3AF]">{item.count}</span>}
+                ←
               </button>
-            ))}
+              <label className="sr-only" htmlFor="scores-date">Choose a date</label>
+              <input
+                id="scores-date"
+                type="date"
+                value={dateParamToInput(selectedDate)}
+                min={dateParamToInput(shiftDateParam(today, -30))}
+                max={dateParamToInput(shiftDateParam(today, 30))}
+                onChange={(e) => {
+                  if (e.target.value) setSelectedDate(e.target.value.replace(/-/g, ''));
+                }}
+                className="min-h-[44px] px-2 text-sm bg-[#12161D] border border-[#1E242E] rounded-[6px] text-[#F5F7FA] [color-scheme:dark]"
+              />
+              <button
+                type="button"
+                aria-label="Next day"
+                onClick={() => setSelectedDate(shiftDateParam(selectedDate, 1))}
+                className="min-h-[44px] min-w-[44px] px-2 text-sm border border-[#1E242E] rounded-[6px] text-[#9AA3AF] hover:text-[#F5F7FA] hover:border-[#9AA3AF] transition-colors"
+              >
+                →
+              </button>
+              {!isToday && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedDate(today)}
+                  className="min-h-[44px] px-3 text-sm font-medium border border-[#1E242E] rounded-[6px] text-[#F5F7FA] hover:border-[#E10600] transition-colors"
+                >
+                  Today
+                </button>
+              )}
+            </div>
           </div>
 
-          <div className="flex flex-wrap gap-2 mt-5" aria-label="Filter by league">
-            {[{ slug: 'all', label: 'All leagues' }, ...LEAGUES].map((league) => (
-              <button
-                key={league.slug}
-                onClick={() => setLeagueFilter(league.slug)}
-                aria-pressed={leagueFilter === league.slug}
-                className={`min-h-[44px] px-3.5 text-sm font-medium rounded-[6px] border transition-colors ${
-                  leagueFilter === league.slug
-                    ? 'bg-[#171D27] border-[#E10600] text-[#F5F7FA]'
-                    : 'border-[#1E242E] text-[#9AA3AF] hover:text-[#F5F7FA] hover:border-[#9AA3AF]'
-                }`}
-              >
-                {league.label}
-              </button>
-            ))}
+          <p className="mt-4 text-sm text-[#9AA3AF]">{formatDayLabel(selectedDate)} · Nigerian time</p>
+
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <label className="text-sm text-[#9AA3AF]" htmlFor="scores-league">
+              League
+            </label>
+            <select
+              id="scores-league"
+              value={leagueFilter}
+              onChange={(e) => setLeagueFilter(e.target.value)}
+              className="min-h-[44px] px-3 text-sm bg-[#12161D] border border-[#1E242E] rounded-[6px] text-[#F5F7FA] max-w-full"
+            >
+              <option value="all">All leagues</option>
+              {LEAGUE_GROUPS.map((group) => (
+                <optgroup key={group.name} label={group.name}>
+                  {group.leagues.map((league) => (
+                    <option key={league.slug} value={league.slug}>
+                      {league.label}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+            {leagueFilter === 'all' && (
+              <p className="text-sm text-[#9AA3AF]">Choose a league to see its table.</p>
+            )}
           </div>
 
           {partialFailure && !error && (
@@ -435,33 +791,17 @@ export default function LiveScores() {
             <div className="mt-10 border border-[#1E242E] rounded-lg px-4 py-6">
               <p className="text-[#F5F7FA] font-medium">Scores are unavailable right now.</p>
               <p className="text-sm text-[#9AA3AF] mt-1">{error}</p>
-              <button
-                type="button"
-                onClick={load}
-                className="mt-4 min-h-[44px] px-4 inline-flex items-center justify-center bg-[#E10600] hover:bg-[#C10500] text-white text-sm font-semibold rounded-[6px] transition-colors"
-              >
-                Try again
-              </button>
             </div>
           ) : grouped.length === 0 ? (
             <div className="mt-10 border border-[#1E242E] rounded-lg px-4 py-6">
               <p className="text-[#F5F7FA] font-medium">{emptyText}</p>
               <p className="text-sm text-[#9AA3AF] mt-1">
                 {leagueFilter !== 'all'
-                  ? 'Try All leagues, or check another view.'
+                  ? 'Try All leagues, or another date.'
                   : tab === 'live'
                     ? 'Check Today for upcoming kickoffs, or Results for finished matches.'
-                    : 'New fixtures will appear here as they are scheduled.'}
+                    : 'Try another date — fixtures and results are available 30 days each way.'}
               </p>
-              {tab === 'live' && (
-                <button
-                  type="button"
-                  onClick={() => setTab('today')}
-                  className="mt-4 min-h-[44px] px-4 inline-flex items-center justify-center border border-[#1E242E] hover:border-[#E10600] text-sm font-semibold rounded-[6px] transition-colors"
-                >
-                  See today&apos;s matches
-                </button>
-              )}
             </div>
           ) : (
             grouped.map((group) => (
@@ -469,34 +809,42 @@ export default function LiveScores() {
                 <h2 className="font-display font-semibold text-base mb-3">{group.label}</h2>
                 <ul className="divide-y divide-[#1E242E] border border-[#1E242E] rounded-lg overflow-hidden">
                   {group.matches.map((match) => {
-                    const status = statusText(match, tab);
+                    const status = statusText(match, selectedDate);
+                    const open = openMatch === `${match.league}:${match.id}`;
                     return (
-                      <li
-                        key={`${match.league}:${match.id}`}
-                        className="grid grid-cols-[76px_1fr] sm:grid-cols-[110px_1fr] gap-3 items-center px-4 py-3 bg-[#0B0E13] hover:bg-[#12161D] transition-colors"
-                      >
-                        <span
-                          className={`text-xs sm:text-sm tabular-nums ${
-                            status.live ? 'text-[#E10600] font-semibold' : 'text-[#9AA3AF]'
-                          }`}
+                      <li key={`${match.league}:${match.id}`} className="bg-[#0B0E13]">
+                        <button
+                          type="button"
+                          aria-expanded={open}
+                          onClick={() => setOpenMatch(open ? null : `${match.league}:${match.id}`)}
+                          className="grid w-full grid-cols-[76px_1fr_auto] sm:grid-cols-[110px_1fr_auto] gap-3 items-center px-4 py-3 text-left hover:bg-[#12161D] transition-colors"
                         >
-                          {status.live && (
-                            <span
-                              className="inline-block w-1.5 h-1.5 rounded-full bg-[#E10600] mr-1.5 align-middle"
-                              aria-hidden="true"
-                            />
-                          )}
-                          {status.text}
-                          {tab === 'results' && (
-                            <span className="block mt-0.5 text-xs text-[#9AA3AF]">
-                              {formatDayAndKickoff(match.date)}
-                            </span>
-                          )}
-                        </span>
-                        <span className="min-w-0">
-                          <TeamRow team={match.home} state={match.state} />
-                          <TeamRow team={match.away} state={match.state} />
-                        </span>
+                          <span
+                            className={`text-xs sm:text-sm tabular-nums ${
+                              status.live ? 'text-[#E10600] font-semibold' : 'text-[#9AA3AF]'
+                            }`}
+                          >
+                            {status.live && (
+                              <span
+                                className="inline-block w-1.5 h-1.5 rounded-full bg-[#E10600] mr-1.5 align-middle"
+                                aria-hidden="true"
+                              />
+                            )}
+                            {status.text}
+                          </span>
+                          <span className="min-w-0">
+                            <TeamRow match={match} team={match.home} />
+                            <TeamRow match={match} team={match.away} />
+                          </span>
+                          <span className="text-xs text-[#9AA3AF]" aria-hidden="true">
+                            {open ? '▲' : '▼'}
+                          </span>
+                        </button>
+                        {open && (
+                          <div className="border-t border-[#1E242E]">
+                            <MatchDetailPanel match={match} />
+                          </div>
+                        )}
                       </li>
                     );
                   })}
@@ -505,9 +853,99 @@ export default function LiveScores() {
             ))
           )}
 
-          <p className="text-xs text-[#9AA3AF] mt-10">
-            Scores from ESPN. Kickoff times are shown in Nigerian time (Africa/Lagos).
-          </p>
+          {leagueFilter !== 'all' && (
+            <section className="mt-12" aria-label={`${selectedLeagueLabel} standings`}>
+              <h2 className="font-display font-semibold text-xl">
+                {selectedLeagueLabel} table
+              </h2>
+              {standingsLoading ? (
+                <p className="text-[#9AA3AF] mt-4">Loading table…</p>
+              ) : !standings || standings.length === 0 ? (
+                <p className="text-sm text-[#9AA3AF] mt-4">
+                  No league table is available for this competition right now.
+                </p>
+              ) : (
+                standings.map((group) => (
+                  <div key={group.name} className="mt-5">
+                    {standings.length > 1 && (
+                      <h3 className="text-sm font-semibold text-[#F5F7FA] mb-2">{group.name}</h3>
+                    )}
+                    <div className="overflow-x-auto border border-[#1E242E] rounded-lg">
+                      <table className="w-full min-w-[560px] text-sm">
+                        <thead>
+                          <tr className="text-left text-xs text-[#9AA3AF] border-b border-[#1E242E]">
+                            <th className="px-3 py-2 font-medium">#</th>
+                            <th className="px-3 py-2 font-medium">Team</th>
+                            <th className="px-2 py-2 font-medium text-right">P</th>
+                            <th className="px-2 py-2 font-medium text-right">W</th>
+                            <th className="px-2 py-2 font-medium text-right">D</th>
+                            <th className="px-2 py-2 font-medium text-right">L</th>
+                            <th className="px-2 py-2 font-medium text-right">GD</th>
+                            <th className="px-3 py-2 font-medium text-right">Pts</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {group.rows.map((row) => (
+                            <tr key={`${row.position}-${row.team}`} className="border-b border-[#1E242E] last:border-0">
+                              <td className="px-3 py-2 tabular-nums text-[#9AA3AF]">{row.position}</td>
+                              <td className="px-3 py-2">
+                                <span className="flex items-center gap-2 min-w-0">
+                                  {row.logo && (
+                                    <img
+                                      src={row.logo}
+                                      alt=""
+                                      width={18}
+                                      height={18}
+                                      loading="lazy"
+                                      className="w-[18px] h-[18px] shrink-0 object-contain"
+                                      onError={(e) => {
+                                        e.currentTarget.style.display = 'none';
+                                      }}
+                                    />
+                                  )}
+                                  <span className="truncate font-medium">{row.team}</span>
+                                </span>
+                              </td>
+                              <td className="px-2 py-2 text-right tabular-nums">{row.played ?? '–'}</td>
+                              <td className="px-2 py-2 text-right tabular-nums">{row.won ?? '–'}</td>
+                              <td className="px-2 py-2 text-right tabular-nums">{row.drawn ?? '–'}</td>
+                              <td className="px-2 py-2 text-right tabular-nums">{row.lost ?? '–'}</td>
+                              <td className="px-2 py-2 text-right tabular-nums">{row.goalDifference ?? '–'}</td>
+                              <td className="px-3 py-2 text-right tabular-nums font-semibold">{row.points ?? '–'}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                ))
+              )}
+            </section>
+          )}
+
+          <div className="mt-12 border-t border-[#1E242E] pt-6 text-sm text-[#9AA3AF] space-y-2">
+            <p>
+              Live scores, fixtures and results for the Premier League, La Liga, Serie A,
+              Bundesliga, Ligue 1, Champions League, Europa League, FA Cup, AFCON and the NPFL —
+              plus 20 more competitions. Kickoff times are in Nigerian time, and scores update
+              automatically every 30 seconds. Tap any match for scorers, cards, lineups and stats.
+            </p>
+            <p>
+              Watching the game?{' '}
+              <Link to="/live" className="text-[#F5F7FA] font-medium hover:underline">
+                Watch live TV on FideTV
+              </Link>{' '}
+              ·{' '}
+              <Link to="/news" className="text-[#F5F7FA] font-medium hover:underline">
+                Latest football news
+              </Link>{' '}
+              ·{' '}
+              <Link to="/tools" className="text-[#F5F7FA] font-medium hover:underline">
+                Free file tools
+              </Link>
+            </p>
+            <p className="text-xs">Scores from ESPN.</p>
+          </div>
         </div>
       </section>
     </div>

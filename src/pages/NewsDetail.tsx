@@ -6,8 +6,9 @@ import { News, Comment } from '@/types';
 import { ArrowLeft, Share2, Heart, MessageCircle, Send } from 'lucide-react';
 import { format, formatDistanceToNow } from 'date-fns';
 import ReactMarkdown from 'react-markdown';
-import { cn, getHighQualityImage } from '@/lib/utils';
-import { getClientContentImage } from '@/lib/imageValidator';
+import { cn } from '@/lib/utils';
+import { storyCover, storyImages, storyVideo } from '@/lib/articleMedia';
+import StoryImage from '@/components/StoryImage';
 import ArticleBody from '@/components/ArticleBody';
 import InlineAd from '@/components/InlineAd';
 import AUTO_BLOGS from '@/data/auto_blogs.json';
@@ -186,9 +187,8 @@ export default function NewsDetail() {
 
       try {
         const endpoints = [
+          `/api/news/posts/${encodeURIComponent(targetSlug)}`,
           `${import.meta.env.VITE_NEWS_API_BASE || ''}/api/news/posts/${encodeURIComponent(targetSlug)}`,
-          `/api/news/${encodeURIComponent(targetSlug)}`,
-          `/api/blog/posts/${encodeURIComponent(targetSlug)}`,
         ];
         for (const ep of endpoints) {
           const apiRes = await fetch(ep);
@@ -247,7 +247,7 @@ export default function NewsDetail() {
             content: dbData.content || dbData.description || dbData.excerpt || '',
             category: dbData.category || 'News',
             tags: dbData.tags || ['Broadcasting', 'News'],
-            image_url: dbData.image_url || getHighQualityImage(undefined, dbData.category, dbData.title),
+            image_url: dbData.image_url || '',
             image_urls: dbData.image_urls || (dbData.image_url ? [dbData.image_url] : []),
             author_id: dbData.author_id || 'fidetv_admin',
             is_published: true,
@@ -293,7 +293,7 @@ export default function NewsDetail() {
         setRelatedNews(cachedList.slice(0, 3));
         return;
       }
-      const res = await fetch(`${import.meta.env.VITE_NEWS_API_BASE || ''}/api/news/posts?limit=4`);
+      const res = await fetch(`/api/news/posts?limit=4`);
       if (res.ok) {
         const payload = await res.json();
         const posts = Array.isArray(payload) ? payload : Array.isArray(payload?.posts) ? payload.posts : [];
@@ -397,19 +397,23 @@ export default function NewsDetail() {
       ? item.content
       : `${item.excerpt || item.description}\n\n---\n\n### Story Overview\n\n${item.description || item.excerpt || 'Official reporting from the FideTV News Desk.'}\n\n---\n\n### Broadcast Desk Notes\n\n* **Category**: ${item.category || 'News'}\n* **Source**: FideTV News Desk`;
 
-  const rawCoverImage = item.image_url || (item as any).cover_image;
-  const normalizedCoverInput =
-    typeof rawCoverImage === 'string' && rawCoverImage.trim().startsWith('/')
-      ? `https://fidetv.online${rawCoverImage.trim()}`
-      : rawCoverImage;
-  const resolvedCoverImage = getHighQualityImage(normalizedCoverInput, item.category, item.title);
+  // Only the story's own media: its featured image, its other images,
+  // and a playable video when the story carries one. No stock stand-in.
+  const resolvedCoverImage = storyCover(item);
+  const extraStoryImages = storyImages(item).filter((u) => u !== resolvedCoverImage);
+  const video = storyVideo(item);
+  const videoInBody =
+    !!video &&
+    (video.type === 'video'
+      ? articleContent.includes(video.src)
+      : articleContent.includes(video.id));
 
   return (
     <div className="min-h-screen bg-[#0B0E13] text-[#F5F7FA] pb-20">
       <SEO
         title={item.title}
         description={item.excerpt || item.description}
-        image={resolvedCoverImage}
+        image={resolvedCoverImage || undefined}
         url={`/news/${item.slug || item.id}`}
         type="article"
         publishedTime={item.created_at}
@@ -482,16 +486,50 @@ export default function NewsDetail() {
             </div>
           </div>
 
-          <div className="w-full aspect-video rounded-[8px] overflow-hidden border border-[#1E242E] bg-[#12161D]">
-            <img
-              src={getHighQualityImage(item.image_url || (item as any).cover_image, item.category, item.title)}
-              className="w-full h-full object-cover"
-              alt={item.title}
-              onError={(e) => {
-                e.currentTarget.src = getClientContentImage(item.title, item.category);
-              }}
-            />
-          </div>
+          {video && !videoInBody ? (
+            <div className="w-full aspect-video rounded-[8px] overflow-hidden border border-[#1E242E] bg-black">
+              {video.type === 'youtube' ? (
+                <iframe
+                  title="Story video"
+                  className="w-full h-full"
+                  loading="lazy"
+                  allowFullScreen
+                  allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+                  src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0`}
+                />
+              ) : video.type === 'embed' ? (
+                <iframe
+                  title="Story video"
+                  className="w-full h-full"
+                  loading="lazy"
+                  allowFullScreen
+                  allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+                  src={video.src}
+                />
+              ) : video.type === 'vimeo' ? (
+                <iframe
+                  title="Story video"
+                  className="w-full h-full"
+                  loading="lazy"
+                  allowFullScreen
+                  src={`https://player.vimeo.com/video/${video.id}`}
+                />
+              ) : (
+                <video
+                  className="w-full h-full"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster={resolvedCoverImage || undefined}
+                  src={video.src}
+                />
+              )}
+            </div>
+          ) : resolvedCoverImage ? (
+            <div className="w-full aspect-video rounded-[8px] overflow-hidden border border-[#1E242E] bg-[#12161D]">
+              <StoryImage item={item} />
+            </div>
+          ) : null}
 
           {(item.excerpt || item.description) && (
             <div className="p-5 rounded-[8px] bg-[#12161D] border border-[#1E242E]">
@@ -501,7 +539,7 @@ export default function NewsDetail() {
             </div>
           )}
 
-          <InlineAd slot="" variant="in-article" /><article className="prose prose-invert max-w-none"><ArticleBody content={articleContent} extraImages={(item.image_urls||[]).filter((u:string)=>u!==item.image_url)} /></article>
+          <InlineAd slot="" variant="in-article" /><article className="prose prose-invert max-w-none"><ArticleBody content={articleContent} extraImages={extraStoryImages} /></article>
 
           {/* Comments */}
           <SectionErrorBoundary sectionName="Article Comments">
@@ -584,14 +622,7 @@ export default function NewsDetail() {
                     className="group flex flex-col rounded-[8px] bg-[#12161D] border border-[#1E242E] hover:border-[#3B82F6] overflow-hidden transition-colors duration-150"
                   >
                     <div className="aspect-video w-full bg-[#171D27] overflow-hidden">
-                      <img
-                        src={getHighQualityImage(rel.image_url, rel.category, rel.title)}
-                        className="w-full h-full object-cover"
-                        alt={rel.title}
-                        onError={(e) => {
-                          e.currentTarget.src = getClientContentImage(rel.title, rel.category);
-                        }}
-                      />
+                      <StoryImage item={rel} />
                     </div>
                     <div className="p-4 space-y-1.5">
                       <p className="text-xs text-[#9AA3AF]">

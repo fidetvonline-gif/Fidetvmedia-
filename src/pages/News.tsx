@@ -12,8 +12,8 @@ import {
 import { Link } from 'react-router-dom';
 import { format } from 'date-fns';
 import AdBanner from '@/components/AdBanner';
-import { cn, getHighQualityImage } from '@/lib/utils';
-import { getClientContentImage } from '@/lib/imageValidator';
+import { cn } from '@/lib/utils';
+import StoryImage from '@/components/StoryImage';
 import { useNewsSync } from '@/hooks/useNewsSync';
 import { newsSyncService } from '@/services/newsSyncService';
 import { SectionErrorBoundary } from '@/components/SectionErrorBoundary';
@@ -210,6 +210,16 @@ export default function News() {
             <p className="text-base text-[#9AA3AF] leading-[1.55]">
               Verified dispatches across Nigeria, global media, technology, and sports.
             </p>
+            <p className="text-sm text-[#9AA3AF]">
+              Following the football?{' '}
+              <Link to="/live-scores" className="font-medium text-[#F5F7FA] hover:underline">
+                Live scores, fixtures and league tables
+              </Link>{' '}
+              ·{' '}
+              <Link to="/tools" className="font-medium text-[#F5F7FA] hover:underline">
+                Free file tools
+              </Link>
+            </p>
           </div>
 
           <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
@@ -351,18 +361,7 @@ export default function News() {
                     to={`/news/${featuredPost.slug || featuredPost.id}`}
                     className="group block relative aspect-video rounded-[8px] overflow-hidden border border-[#1E242E] hover:border-[#3B82F6] bg-[#12161D] transition-colors duration-150 ease-out"
                   >
-                    <img
-                      src={getHighQualityImage(
-                        featuredPost.image_url,
-                        featuredPost.category,
-                        featuredPost.title
-                      )}
-                      className="w-full h-full object-cover"
-                      alt={featuredPost.title}
-                      onError={(e) => {
-                        e.currentTarget.src = getClientContentImage(featuredPost.title, featuredPost.category);
-                      }}
-                    />
+                    <StoryImage item={featuredPost} />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent flex flex-col justify-end p-6 sm:p-10 space-y-3">
                       <div className="flex flex-wrap items-center gap-3">
                         <span className="text-xs font-medium text-[#9AA3AF]">
@@ -384,15 +383,7 @@ export default function News() {
                       className="group flex flex-col rounded-[8px] overflow-hidden border border-[#1E242E] hover:border-[#3B82F6] bg-[#12161D] transition-colors duration-150 ease-out"
                     >
                       <div className="aspect-video w-full bg-[#171D27] overflow-hidden">
-                        <img
-                          src={getHighQualityImage(item.image_url, item.category, item.title)}
-                          className="w-full h-full object-cover"
-                          alt={item.title}
-                          loading="lazy"
-                          onError={(e) => {
-                            e.currentTarget.src = getClientContentImage(item.title, item.category);
-                          }}
-                        />
+                        <StoryImage item={item} />
                       </div>
                       <div className="p-4 space-y-1.5">
                         <p className="text-xs text-[#9AA3AF]">
@@ -418,15 +409,7 @@ export default function News() {
                       className="group flex flex-col rounded-[8px] overflow-hidden border border-[#1E242E] hover:border-[#3B82F6] bg-[#12161D] transition-colors duration-150 ease-out"
                     >
                       <div className="aspect-video w-full bg-[#171D27] overflow-hidden">
-                        <img
-                          src={getHighQualityImage(item.image_url, item.category, item.title)}
-                          className="w-full h-full object-cover"
-                          alt={item.title}
-                          loading="lazy"
-                          onError={(e) => {
-                            e.currentTarget.src = getClientContentImage(item.title, item.category);
-                          }}
-                        />
+                        <StoryImage item={item} />
                       </div>
                       <div className="p-4 space-y-1.5">
                         <p className="text-xs text-[#9AA3AF]">
@@ -452,14 +435,7 @@ export default function News() {
                     className="group flex flex-col rounded-[8px] overflow-hidden border border-[#1E242E] hover:border-[#3B82F6] bg-[#12161D] transition-colors duration-150 ease-out"
                   >
                     <div className="aspect-video w-full bg-[#171D27] overflow-hidden">
-                      <img
-                        src={getHighQualityImage(item.image_url, item.category, item.title)}
-                        className="w-full h-full object-cover"
-                        alt={item.title}
-                        onError={(e) => {
-                          e.currentTarget.src = getClientContentImage(item.title, item.category);
-                        }}
-                      />
+                      <StoryImage item={item} />
                     </div>
                     <div className="p-4 space-y-1.5">
                       <p className="text-xs text-[#9AA3AF]">
@@ -484,14 +460,7 @@ export default function News() {
                     className="group flex flex-col sm:flex-row gap-5 p-4 rounded-[8px] bg-[#12161D] border border-[#1E242E] hover:border-[#3B82F6] transition-colors duration-150 ease-out"
                   >
                     <div className="w-full sm:w-64 aspect-video rounded-[6px] overflow-hidden shrink-0 bg-[#171D27]">
-                      <img
-                        src={getHighQualityImage(item.image_url, item.category, item.title)}
-                        className="w-full h-full object-cover"
-                        alt={item.title}
-                        onError={(e) => {
-                          e.currentTarget.src = getClientContentImage(item.title, item.category);
-                        }}
-                      />
+                      <StoryImage item={item} />
                     </div>
                     <div className="flex flex-col justify-center space-y-2">
                       <p className="text-xs text-[#9AA3AF]">

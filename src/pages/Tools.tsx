@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, ChevronUp, Download, Search, Upload, X } from 'lucide-react';
 import { SEO } from '@/components/SEO';
+import { ToolsBanner } from '@/components/FeaturedBanners';
 import { ToolHandler, ToolResult, formatBytes } from '@/lib/tools/common';
 import {
   imagesToPdf, pdfCompress, pdfDeletePages, pdfMerge, pdfPageCount, pdfPageNumbers,
@@ -547,14 +548,11 @@ export default function Tools() {
         title="Free File Tools – Convert & Compress PDF, Images, Audio, Video"
         description="Free online file converter and compressor by FideTV: merge, split and compress PDF, convert Word, Excel, images, HEIC, JSON, ZIP, MP3 and video. Files are processed in your browser and never uploaded."
         url="/tools"
+        image="/og-tools.png"
       />
-      <section className="py-12 md:py-[72px] border-b border-[#1E242E]">
+      <section className="py-8 md:py-12 border-b border-[#1E242E]">
         <div className="max-w-[900px] mx-auto px-4 sm:px-6">
-          <h1 className="font-display font-bold text-3xl md:text-4xl">File Tools</h1>
-          <p className="text-[#9AA3AF] mt-3 max-w-[640px] leading-relaxed">
-            Convert and compress PDFs, documents, images, data, audio and video.
-            Your files are processed in your browser and are never uploaded to a server.
-          </p>
+          <ToolsBanner />
           <label className="block mt-6 max-w-[520px]">
             <span className="sr-only">Search tools</span>
             <span className="flex items-center gap-2 border border-[#1E242E] rounded-lg bg-[#12161D] px-3 focus-within:border-[#E10600]">

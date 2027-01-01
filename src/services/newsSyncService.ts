@@ -1,6 +1,6 @@
 import { News as NewsType } from '@/types';
 import { safeLocalStorage } from '@/lib/storage';
-import { getHighQualityImage } from '@/lib/utils';
+import { storyCover, storyImages } from '@/lib/articleMedia';
 import AUTO_BLOGS from '@/data/auto_blogs.json';
 
 type NewsChangeListener = (news: NewsType[]) => void;
@@ -75,8 +75,12 @@ class NewsSyncService {
       content: '',
       category: record.category || 'News',
       tags: Array.from(new Set(record.tags || ['Broadcasting', 'News'])),
-      image_url: record.image_url || getHighQualityImage(undefined, record.category, record.title),
-      image_urls: record.image_urls || (record.image_url ? [record.image_url] : []),
+      // Only the story's own media — never a stock stand-in picture.
+      image_url: storyCover(record),
+      image_urls: storyImages(record),
+      video_url: record.video_url || undefined,
+      youtube_id: record.youtube_id || undefined,
+      source_url: record.source_url || undefined,
       author_id: record.author_id || 'fidetv_admin',
       is_published: record.is_published ?? true,
       created_at: record.created_at || record.published_at || new Date().toISOString(),
@@ -120,7 +124,7 @@ class NewsSyncService {
     if (force) qs.set('refresh', 'true');
 
     try {
-      const res = await fetch(`${NEWS_API_BASE}/api/news/posts?${qs.toString()}`, force ? { cache: 'no-store' } : undefined);
+      const res = await fetch(`/api/news/posts?${qs.toString()}`, force ? { cache: 'no-store' } : undefined);
       if (res.ok) {
         const data = await res.json();
         const rawPosts = Array.isArray(data?.posts) ? data.posts : Array.isArray(data) ? data : [];
