@@ -1,31 +1,20 @@
 import { useEffect, useState } from 'react';
-import { Bell, BellRing, Download } from 'lucide-react';
+import { Bell, BellRing } from 'lucide-react';
 
-/** PWA install + push opt-in scaffold. Honest states only:
- *  - Install button appears only when the browser offers beforeinstallprompt.
- *  - Push subscribes only when VITE_VAPID_PUBLIC_KEY is configured; otherwise
+/** Push opt-in only. The single install prompt lives in InstallPrompt.tsx.
+ *  Push subscribes only when VITE_VAPID_PUBLIC_KEY is configured; otherwise
  *    permission is recorded locally and copy says alerts are coming.
  *  Subscriptions POST to /api/push-subscribe (stored in D1 when bound). */
 export default function PushOptIn() {
-  const [installEvent, setInstallEvent] = useState<any>(null);
   const [state, setState] = useState<'idle' | 'granted' | 'denied' | 'unsupported'>('idle');
   const [note, setNote] = useState('');
 
   useEffect(() => {
-    const onPrompt = (e: Event) => { e.preventDefault(); setInstallEvent(e); };
-    window.addEventListener('beforeinstallprompt', onPrompt);
     if (!('Notification' in window)) setState('unsupported');
     else if (Notification.permission === 'granted') setState('granted');
     else if (Notification.permission === 'denied') setState('denied');
-    return () => window.removeEventListener('beforeinstallprompt', onPrompt);
   }, []);
 
-  const install = async () => {
-    if (!installEvent) return;
-    installEvent.prompt();
-    await installEvent.userChoice.catch(() => {});
-    setInstallEvent(null);
-  };
 
   const enablePush = async () => {
     if (!('Notification' in window) || !('serviceWorker' in navigator)) { setState('unsupported'); return; }
@@ -54,7 +43,7 @@ export default function PushOptIn() {
     }
   };
 
-  if (state === 'unsupported' && !installEvent) return null;
+  if (state === 'unsupported') return null;
   return (
     <div className="border border-[#1E242E] rounded-[8px] bg-[#10141B] p-5 flex flex-col sm:flex-row sm:items-center gap-4">
       <div className="flex-1 space-y-1">
@@ -71,11 +60,6 @@ export default function PushOptIn() {
         </p>
       </div>
       <div className="flex gap-2">
-        {installEvent && (
-          <button type="button" onClick={install} className="min-h-[44px] px-4 border border-[#1E242E] rounded-[6px] text-sm font-semibold inline-flex items-center gap-1.5">
-            <Download className="w-4 h-4" /> Install app
-          </button>
-        )}
         {state !== 'granted' && state !== 'unsupported' && (
           <button type="button" onClick={enablePush} className="min-h-[44px] px-4 bg-[#E10600] text-white rounded-[6px] text-sm font-semibold">
             Notify me when alerts launch

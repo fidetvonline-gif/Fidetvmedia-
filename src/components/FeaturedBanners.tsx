@@ -1,137 +1,70 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
-// Featured banners for /tools and /live-scores, plus the matching
-// homepage cards. One visual language across all three places:
-// flat dark surface, one red accent, plain labelled tiles / league
-// names as text. No pill badges, no icon grids, no invented stats.
-
-const FILE_TYPES: { label: string; detail: string }[] = [
-  { label: 'PDF', detail: 'merge · split · compress' },
-  { label: 'Word', detail: 'to and from PDF' },
-  { label: 'Excel', detail: 'sheets and CSV' },
-  { label: 'JPG', detail: 'resize · compress' },
-  { label: 'MP4', detail: 'video and audio' },
-];
+// Section headings for /tools and /live-scores, plus homepage entries.
+// Editorial, flat: no banner card, no tiles, no badges. A red rule,
+// the heading, one plain line, then a ruled text row. (Fidelis,
+// Jan 2027: the boxed banner cards read as AI-generated.)
 
 export const SCORE_LEAGUES = [
-  'Premier League',
-  'La Liga',
-  'Serie A',
-  'Bundesliga',
-  'Ligue 1',
-  'Champions League',
-  'AFCON',
-  'NPFL',
+  'Premier League', 'La Liga', 'Serie A', 'Bundesliga',
+  'Ligue 1', 'Champions League', 'AFCON', 'NPFL',
 ];
 
-function FileTypeTiles({ compact = false }: { compact?: boolean }) {
+const FILE_TYPES = 'PDF · Word · Excel · JPG · MP4 · ZIP';
+
+function Heading({ title, line, meta }: { title: string; line: string; meta: string }) {
   return (
-    <ul
-      aria-label="File types you can work with"
-      className={`grid grid-cols-5 ${compact ? 'gap-1.5' : 'gap-2'}`}
-    >
-      {FILE_TYPES.map((type) => (
-        <li
-          key={type.label}
-          className={`border border-[#1E242E] bg-[#0B0E13] rounded-[6px] text-center ${
-            compact ? 'px-1 py-2.5' : 'px-2 py-4'
-          }`}
-        >
-          <span
-            className={`block font-display font-bold text-[#F5F7FA] ${
-              compact ? 'text-sm' : 'text-base sm:text-lg'
-            }`}
-          >
-            {type.label}
-          </span>
-          {!compact && (
-            <span className="mt-1 hidden text-[11px] leading-snug text-[#9AA3AF] sm:block">
-              {type.detail}
-            </span>
-          )}
-        </li>
-      ))}
-    </ul>
+    <div>
+      <div className="h-[3px] w-10 bg-[#E10600]" aria-hidden="true" />
+      <h1 className="mt-4 font-display text-4xl font-bold leading-none tracking-tight md:text-5xl">{title}</h1>
+      <p className="mt-3 max-w-[560px] text-base leading-relaxed text-[#9AA3AF]">{line}</p>
+      <p className="mt-5 border-t border-[#1E242E] pt-3 text-sm text-[#9AA3AF]">{meta}</p>
+    </div>
   );
 }
 
 export function ToolsBanner() {
   return (
-    <div className="border border-[#1E242E] border-l-4 border-l-[#E10600] bg-[#12161D] rounded-[8px] px-5 py-8 sm:px-8 md:py-10">
-      <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
-        <div>
-          <h1 className="font-display font-bold text-4xl leading-[1.1] md:text-5xl">
-            Free File Tools
-          </h1>
-          <p className="mt-3 max-w-[520px] text-base leading-relaxed text-[#9AA3AF]">
-            Convert, compress and edit — files never leave your phone.
-          </p>
-        </div>
-        <div className="md:w-[340px]">
-          <FileTypeTiles />
-        </div>
-      </div>
-    </div>
+    <Heading
+      title="Free File Tools"
+      line="Convert, compress and edit files in your browser. Nothing is uploaded."
+      meta={FILE_TYPES}
+    />
   );
 }
 
 export function LiveScoresBanner({ matchLine }: { matchLine: string }) {
   return (
-    <div className="border border-[#1E242E] border-l-4 border-l-[#E10600] bg-[#12161D] rounded-[8px] px-5 py-8 sm:px-8 md:py-10">
-      <h1 className="font-display font-bold text-4xl leading-[1.1] md:text-5xl">
-        Live Scores
-      </h1>
-      <p className="mt-3 max-w-[640px] text-base leading-relaxed text-[#9AA3AF]">
-        {SCORE_LEAGUES.join(' · ')}
-      </p>
-      <p className="mt-5 border-t border-[#1E242E] pt-4 text-sm font-medium text-[#F5F7FA]" aria-live="polite">
-        {matchLine}
-      </p>
+    <div>
+      <Heading
+        title="Live Scores"
+        line="Fixtures, live scores and results in Nigerian time."
+        meta={SCORE_LEAGUES.join(' · ')}
+      />
+      <p className="mt-3 text-sm font-medium text-[#F5F7FA]" aria-live="polite">{matchLine}</p>
     </div>
   );
 }
 
 export function FeaturedCards() {
+  const entries = [
+    { to: '/tools', title: 'Free File Tools', line: 'Convert, compress and edit — files never leave your phone.', meta: FILE_TYPES, cta: 'Open the tools' },
+    { to: '/live-scores', title: 'Live Scores', line: "Today's fixtures, live scores and results in Nigerian time.", meta: SCORE_LEAGUES.join(' · '), cta: "See today's matches" },
+  ];
   return (
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-      <Link
-        to="/tools"
-        className="group block border border-[#1E242E] border-l-4 border-l-[#E10600] bg-[#12161D] rounded-[8px] px-5 py-6 transition-colors duration-150 ease-out hover:border-[#9AA3AF] hover:border-l-[#E10600] sm:px-6"
-      >
-        <h3 className="font-display text-[26px] font-bold leading-[1.15] text-[#F5F7FA]">
-          Free File Tools
-        </h3>
-        <p className="mt-2 text-sm leading-relaxed text-[#9AA3AF]">
-          Convert, compress and edit — files never leave your phone.
-        </p>
-        <div className="mt-5">
-          <FileTypeTiles compact />
-        </div>
-        <span className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#F5F7FA]">
-          Open the tools
-          <ArrowRight className="h-4 w-4 transition-transform duration-150 ease-out group-hover:translate-x-0.5" aria-hidden="true" />
-        </span>
-      </Link>
-
-      <Link
-        to="/live-scores"
-        className="group block border border-[#1E242E] border-l-4 border-l-[#E10600] bg-[#12161D] rounded-[8px] px-5 py-6 transition-colors duration-150 ease-out hover:border-[#9AA3AF] hover:border-l-[#E10600] sm:px-6"
-      >
-        <h3 className="font-display text-[26px] font-bold leading-[1.15] text-[#F5F7FA]">
-          Live Scores
-        </h3>
-        <p className="mt-2 text-sm leading-relaxed text-[#9AA3AF]">
-          {SCORE_LEAGUES.join(' · ')}
-        </p>
-        <p className="mt-5 border-t border-[#1E242E] pt-4 text-sm text-[#9AA3AF]">
-          Today&apos;s fixtures, live scores and results in Nigerian time.
-        </p>
-        <span className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#F5F7FA]">
-          See today&apos;s matches
-          <ArrowRight className="h-4 w-4 transition-transform duration-150 ease-out group-hover:translate-x-0.5" aria-hidden="true" />
-        </span>
-      </Link>
+    <div className="grid grid-cols-1 md:grid-cols-2 md:divide-x md:divide-[#1E242E]">
+      {entries.map((e, i) => (
+        <Link key={e.to} to={e.to} className={`group block border-t-[3px] border-t-[#E10600] py-6 ${i === 0 ? 'md:pr-8' : 'mt-8 md:mt-0 md:pl-8'}`}>
+          <h3 className="font-display text-[26px] font-bold leading-tight text-[#F5F7FA]">{e.title}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-[#9AA3AF]">{e.line}</p>
+          <p className="mt-4 text-[13px] text-[#9AA3AF]">{e.meta}</p>
+          <span className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#F5F7FA]">
+            {e.cta}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </span>
+        </Link>
+      ))}
     </div>
   );
 }

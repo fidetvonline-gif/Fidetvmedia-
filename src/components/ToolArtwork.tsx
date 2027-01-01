@@ -9,9 +9,9 @@ const PAPER = '#F5F7FA';
 const MUTED = '#9AA3AF';
 const LINE = '#2A323E';
 const PANEL = '#171D27';
-const BLUE = '#3E7CB1';
-const GREEN = '#2E8B6E';
-const AMBER = '#D99A2B';
+const BLUE = '#5B6675';
+const GREEN = '#6B7684';
+const AMBER = '#E10600';
 
 function Doc({ x, y, w = 74, h = 96, label, color = RED, rotate = 0, lines = 3 }: {
   x: number; y: number; w?: number; h?: number; label: string; color?: string; rotate?: number; lines?: number;
@@ -46,7 +46,7 @@ function Arrow({ x1, y1, x2, y2 }: { x1: number; y1: number; x2: number; y2: num
 function Picture({ x, y, w = 104, h = 82, label }: { x: number; y: number; w?: number; h?: number; label?: string }) {
   return (
     <g>
-      <rect x={x} y={y} width={w} height={h} rx={6} fill="#DCE8F2" />
+      <rect x={x} y={y} width={w} height={h} rx={6} fill="#232B36" />
       <circle cx={x + w * 0.72} cy={y + h * 0.3} r={Math.min(w, h) * 0.13} fill={AMBER} />
       <path d={`M${x} ${y + h} L${x + w * 0.36} ${y + h * 0.42} L${x + w * 0.58} ${y + h * 0.68} L${x + w * 0.76} ${y + h * 0.5} L${x + w} ${y + h} Z`} fill={GREEN} />
       {label && (

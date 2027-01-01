@@ -768,7 +768,7 @@ export default function Tools() {
                       type="button"
                       onClick={() => selectTool(tool)}
                       aria-pressed={selectedId === tool.id}
-                      className={`group block w-full h-full overflow-hidden rounded-lg border text-left transition-colors hover:border-[#9AA3AF] ${selectedId === tool.id ? 'border-[#E10600] bg-[#12161D]' : 'border-[#1E242E] bg-[#12161D]'}`}
+                      className={`group block w-full h-full overflow-hidden rounded-[4px] border text-left transition-colors hover:border-[#9AA3AF] ${selectedId === tool.id ? 'border-[#E10600] bg-[#12161D]' : 'border-[#1E242E] bg-[#12161D]'}`}
                     >
                       <ToolArtwork id={tool.id} name={tool.name} />
                       <span className="block px-4 py-4">
