@@ -342,7 +342,7 @@ export default function AdminAdManagement() {
                          required
                          value={editingAd?.name || ''} 
                          onChange={e => setEditingAd(prev => ({ ...prev, name: e.target.value }))}
-                         placeholder="e.g., Summer Campaign Banner"
+                         placeholder="e.g. Summer Campaign Banner"
                          className="w-full min-h-[44px] bg-[#0B0E13] border border-[#1E242E] rounded-[6px] px-3.5 text-[14px] text-[#F5F7FA] focus:outline-none focus:border-[#3B82F6] transition-colors"
                        />
                     </div>
@@ -365,7 +365,7 @@ export default function AdminAdManagement() {
                        <input 
                          value={editingAd?.ad_unit_id || ''} 
                          onChange={e => setEditingAd(prev => ({ ...prev, ad_unit_id: e.target.value }))}
-                         placeholder="e.g., ca-pub-XXXXXX / banner_home_sidebar"
+                         placeholder="e.g. ca-pub-XXXXXX / banner_home_sidebar"
                          className="w-full min-h-[44px] bg-[#0B0E13] border border-[#1E242E] rounded-[6px] px-3.5 text-[#F5F7FA] focus:outline-none focus:border-[#3B82F6] transition-colors font-mono text-[13px]"
                        />
                     </div>

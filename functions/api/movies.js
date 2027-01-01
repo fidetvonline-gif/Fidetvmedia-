@@ -1,14 +1,14 @@
 // FideTV Movies: latest full movies (plus clearly-labelled trailers) from
 // official Nigerian, Ghanaian and Hollywood YouTube channels, via YouTube's
 // official channel RSS feeds. Nigerian channels are the majority (~70-80%
-// of returned items). Playback is YouTube's official embed player only —
+// of returned items). Playback is YouTube's official embed player only,
 // no downloads, reuploads or scraping. Shorts/reels/clips are excluded:
 // RSS entries linking to /shorts/ are dropped, and a video only counts as a
 // full movie when its title clearly says so (full/latest/Nigerian/Ghanaian
 // movie etc.), which keeps short clips with plain titles out.
 
 const CHANNELS = [
-  // Nigeria — Nollywood producers/actors (majority)
+  // Nigeria, Nollywood producers/actors (majority)
   { id: 'UCjcFNZE51DmSrGYBqixs0Ug', name: 'RuthKadiri247', region: 'Nigeria', category: 'Romance & Family' },
   { id: 'UCThviXLHvH8VwqxQEa4vZaw', name: 'Maurice Sam TV', region: 'Nigeria', category: 'Romance & Family' },
   { id: 'UCHY9J0IWIWht6GqIBiLidBA', name: 'Sonia Uche TV', region: 'Nigeria', category: 'Romance & Family' },
@@ -24,7 +24,7 @@ const CHANNELS = [
   { id: 'UCDHPAuCA5JKzq_ujcy4meXg', name: 'LizzyGold Tv', region: 'Nigeria', category: 'Village & Tradition' },
   { id: 'UCkk5FBtIOj-BX-4hJTNYfhw', name: 'Yul Edochie TV', region: 'Nigeria', category: 'Village & Tradition' },
   { id: 'UCypAoMCRQuNL2RBwy-x4oQg', name: 'Uchenna Mbunabo Tv', region: 'Nigeria', category: 'Romance & Family' },
-  // Ghana — Ghallywood/Kumawood publishers and actors
+  // Ghana, Ghallywood/Kumawood publishers and actors
   { id: 'UCPBoaFy8oIEjEZh9NdMcbfA', name: 'P O B MULTIMEDIA', region: 'Ghana', category: 'Romance & Family' },
   { id: 'UC3cXrVNSJ33zUTX-DyJSDzA', name: "Emelia's Hour", region: 'Ghana', category: 'Romance & Family' },
   { id: 'UCAJyulHJ-tPc-4X2RQCzeDw', name: 'ABC Pictures GH', region: 'Ghana', category: 'Thriller & Suspense' },
@@ -33,7 +33,7 @@ const CHANNELS = [
   { id: 'UCDqAYlDbh1wFBTmdPFAlKqQ', name: 'Kwadwo Nkansah TV', region: 'Ghana', category: 'Comedy' },
   { id: 'UCm9ELQiQzVMSbST-Td2pbpA', name: 'Nana Ama McBrown', region: 'Ghana', category: 'Romance & Family' },
   { id: 'UC1X42nOPh_aoMcaygld4bWQ', name: 'Van Vicker TV', region: 'Ghana', category: 'Romance & Family' },
-  // Hollywood / US studios — mostly official trailers, labelled as such
+  // Hollywood / US studios, mostly official trailers, labelled as such
   { id: 'UCjmJDM5pRKbUlVIzDYYWb6g', name: 'Warner Bros.', region: 'Hollywood', category: 'Thriller & Suspense' },
   { id: 'UCq0OueAsdxH6b8nyAspwViw', name: 'Universal Pictures', region: 'Hollywood', category: 'Thriller & Suspense' },
   { id: 'UCF9imwPMSGz4Vq1NiTWCC7g', name: 'Paramount Pictures', region: 'Hollywood', category: 'Thriller & Suspense' },
@@ -93,12 +93,12 @@ function parseFeed(xml, channel) {
     const videoId = tag(entry, 'yt:videoId');
     const title = tag(entry, 'title');
     if (!/^[A-Za-z0-9_-]{11}$/.test(videoId) || !title) continue;
-    // RSS marks Shorts with a /shorts/ alternate link — never include them.
+    // RSS marks Shorts with a /shorts/ alternate link, never include them.
     if (entry.includes('/shorts/')) continue;
     if (EXCLUDE_RE.test(title)) continue;
     const isTrailer = TRAILER_RE.test(title);
     // Full movies only, unless clearly a trailer (labelled in the UI).
-    // Hollywood studios must say "full movie/film" — a bare "... Movie"
+    // Hollywood studios must say "full movie/film", a bare "... Movie"
     // title there is usually a promo clip, not the film.
     const isFull =
       channel.region === 'Hollywood' ? /full\s+(movie|film)/i.test(title) : FULL_RE.test(title);

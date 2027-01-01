@@ -40,12 +40,12 @@ function formatNewsDateTime(dateValue?: string): string {
 
 
 /* ------------------------------------------------------------------ */
-/* Site-settings images (hero + advertise promo) — no-flash loading    */
+/* Site-settings images (hero + advertise promo), no-flash loading    */
 /*                                                                     */
 /* Flash cause: heroImageUrl started as '' so the first render showed */
 /* the hardcoded default Unsplash picture; when the async Supabase    */
 /* site_settings fetch resolved, setHeroImageUrl swapped in the real  */
-/* hero — a visible default -> real image flash on every load.        */
+/* hero, a visible default -> real image flash on every load.        */
 /*                                                                     */
 /* Fix: never render a placeholder/default that will be swapped.      */
 /*  - The last known URL is cached in localStorage and read           */
@@ -56,11 +56,11 @@ function formatNewsDateTime(dateValue?: string): string {
 /*  - A changed URL is preloaded/decoded off-screen first and only    */
 /*    swapped in once ready; the default is shown only when settings  */
 /*    confirm there is no custom image (or time out, after which a    */
-/*    late response only updates the cache — never a visible swap).   */
+/*    late response only updates the cache, never a visible swap).   */
 /* ------------------------------------------------------------------ */
 const DEFAULT_HERO_IMAGE =
   'https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?q=80&w=1200';
-// Black Nigerian professionals with a laptop (Pexels 30678212) — replaces the
+// Black Nigerian professionals with a laptop (Pexels 30678212), replaces the
 // previous default stock photo of two white men at laptops.
 const DEFAULT_ADVERTISE_IMAGE =
   'https://images.pexels.com/photos/30678212/pexels-photo-30678212.jpeg?auto=compress&cs=tinysrgb&w=1200';
@@ -79,7 +79,7 @@ function cacheImage(key: string, url: string) {
   try {
     if (url) window.localStorage.setItem(key, url);
   } catch {
-    /* storage unavailable (private mode etc.) — image still displays */
+    /* storage unavailable (private mode etc.), image still displays */
   }
 }
 
@@ -114,7 +114,7 @@ export default function Home() {
   const [displayedVideos, setDisplayedVideos] = useState<PortfolioItem[]>([]);
 
   // Synchronous cache read: first paint is already the real image (repeat
-  // visits) or an empty dark frame (first visit) — never the default picture.
+  // visits) or an empty dark frame (first visit), never the default picture.
   const [heroImageUrl, setHeroImageUrl] = useState<string>(() =>
     readCachedImage(HERO_IMAGE_CACHE_KEY)
   );
@@ -252,7 +252,7 @@ export default function Home() {
     };
 
     // If settings hang, show the default after 6s rather than an empty frame
-    // forever — and treat any later response as cache-only so the picture
+    // forever, and treat any later response as cache-only so the picture
     // the visitor is already looking at never swaps under them.
     let timedOut = false;
     const timer = window.setTimeout(() => {
@@ -511,8 +511,8 @@ export default function Home() {
     <div className="bg-[#0B0E13] text-[#F5F7FA]">
       <FideTVFacebookLive variant="banner" />
       <SEO
-        title="FideTV Media – We Build, Broadcast & Grow Brands Online"
-        description="FideTV is an innovative media agency — live TV, news and production, breaking Nigerian news, live streaming services, video production, and web design by FideTV Media."
+        title="FideTV Media | We Build, Broadcast & Grow Brands Online"
+        description="FideTV is an innovative media agency, live TV, news and production, breaking Nigerian news, live streaming services, video production, and web design by FideTV Media."
         url="/"
         schemaType="home"
       />
@@ -570,7 +570,7 @@ export default function Home() {
                 We Build, Broadcast & Grow Brands Online.
               </h1>
               <p className="text-base text-[#9AA3AF] leading-[1.55] max-w-xl">
-                FideTV Media Studio is a digital agency for websites & software, live TV & event streaming, movies & video production, daily news, FideSpace meetings and brand growth — everything your audience needs, in one place.
+                FideTV Media Studio is a digital agency for websites & software, live TV & event streaming, movies & video production, daily news, FideSpace meetings and brand growth, everything your audience needs, in one place.
               </p>
 
               <div className="pt-1 flex flex-wrap items-center gap-3">
@@ -622,7 +622,7 @@ export default function Home() {
             </div>
 
             <div className="lg:col-span-6">
-              {/* Hero picture: show the full image / full length — no crop.
+              {/* Hero picture: show the full image / full length, no crop.
                   The frame centres the picture and lets it keep its natural
                   aspect ratio (object-contain) instead of forcing it into a
                   16:9 aspect-video box with object-cover, which cut off the
@@ -891,7 +891,7 @@ export default function Home() {
       </section>
 
       {/* Featured: Free File Tools + Live Scores + How-To guides.
-          Fidelis (Jan 2): not after the hero — after Movies. */}
+          Fidelis (Jan 2): not after the hero, after Movies. */}
       <section className="border-b border-[#1E242E] py-12 md:py-[72px]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <h2 className="text-[28px] md:text-[40px] font-display font-semibold leading-[1.15] text-[#F5F7FA] mb-8">

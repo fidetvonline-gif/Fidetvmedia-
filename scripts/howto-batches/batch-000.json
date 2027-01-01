@@ -3,7 +3,7 @@
   "slug": "check-gtbank-account-balance",
   "title": "How to Check Your GTBank Account Balance",
   "category": "Money & Banks",
-  "summary": "Check your GTBank balance by USSD with *737*6*1# or in the GTWorld app — no need to visit a branch.",
+  "summary": "Check your GTBank balance by USSD with *737*6*1# or in the GTWorld app, no need to visit a branch.",
   "checked": "1 January 2027",
   "sources": [
    {
@@ -40,7 +40,7 @@
    },
    {
     "q": "Can I check without the app?",
-    "a": "Yes — the USSD code works on any phone, no internet needed."
+    "a": "Yes, the USSD code works on any phone, no internet needed."
    }
   ],
   "related": [
@@ -89,7 +89,7 @@
    },
    {
     "q": "I forgot my USSD PIN. What do I do?",
-    "a": "Use the AccessMore app or contact Access Bank through its official channels — never share your PIN with anyone offering to reset it for you."
+    "a": "Use the AccessMore app or contact Access Bank through its official channels, never share your PIN with anyone offering to reset it for you."
    }
   ],
   "related": [
@@ -165,7 +165,7 @@
    },
    {
     "heading": "Or use the app",
-    "body": "Sign in to UBA Mobile Banking — your balance is on the dashboard."
+    "body": "Sign in to UBA Mobile Banking, your balance is on the dashboard."
    }
   ],
   "notes": [
@@ -250,7 +250,7 @@
   "steps": [
    {
     "heading": "GTBank to GTBank",
-    "body": "Dial *737*1*Amount*AccountNumber# from your registered number. Example format only — put your real amount and the receiver’s account number."
+    "body": "Dial *737*1*Amount*AccountNumber# from your registered number. Example format only, put your real amount and the receiver’s account number."
    },
    {
     "heading": "GTBank to other banks",
@@ -267,7 +267,7 @@
   ],
   "notes": [
    "Create a GTBank 737 PIN with *737*5# if you have none.",
-   "Fees vary — check the confirmation screen; do not rely on a fixed fee from old posts."
+   "Fees vary, check the confirmation screen; do not rely on a fixed fee from old posts."
   ],
   "faqs": [
    {
@@ -323,7 +323,7 @@
    }
   ],
   "notes": [
-   "A hotlisted GTBank Naira Mastercard cannot be unblocked — you will be issued a new card.",
+   "A hotlisted GTBank Naira Mastercard cannot be unblocked, you will be issued a new card.",
    "Never accept help from anyone who asks for your PIN or OTP to “block” your card."
   ],
   "faqs": [
@@ -393,7 +393,7 @@
   "slug": "check-airtel-data-balance",
   "title": "How to Check Airtel Data and Airtime Balance",
   "category": "Phone & Data",
-  "summary": "Airtel data balance: dial *323#. Airtime balance: *310# — free.",
+  "summary": "Airtel data balance: dial *323#. Airtime balance: *310#, free.",
   "checked": "1 January 2027",
   "sources": [
    {
@@ -513,7 +513,7 @@
   ],
   "notes": [
    "Airtel states you need at least 2 months on the network, with regular recharges, to qualify for larger amounts.",
-   "We did not verify a fixed service-fee percentage on official pages — trust the confirmation screen, not posts quoting a percentage."
+   "We did not verify a fixed service-fee percentage on official pages, trust the confirmation screen, not posts quoting a percentage."
   ],
   "faqs": [
    {
@@ -545,7 +545,7 @@
   "steps": [
    {
     "heading": "Go to jamb.gov.ng",
-    "body": "Open the official JAMB website yourself — do not follow result links sent by strangers."
+    "body": "Open the official JAMB website yourself, do not follow result links sent by strangers."
    },
    {
     "heading": "Open E-Facility",
@@ -612,7 +612,7 @@
   "faqs": [
    {
     "q": "I accepted on the school portal only. Is that enough?",
-    "a": "No — JAMB requires formal acceptance on CAPS as well."
+    "a": "No, JAMB requires formal acceptance on CAPS as well."
    },
    {
     "q": "What do I need to print the letter?",
@@ -628,7 +628,7 @@
   "slug": "check-waec-result",
   "title": "How to Check Your WAEC Result",
   "category": "School & JAMB",
-  "summary": "Use WAEC’s official channels — WAEC Nigeria and WAECDirect — and avoid sites selling fake result checkers.",
+  "summary": "Use WAEC’s official channels, WAEC Nigeria and WAECDirect, and avoid sites selling fake result checkers.",
   "checked": "1 January 2027",
   "sources": [
    {
@@ -722,7 +722,7 @@
   "slug": "get-or-retrieve-nin",
   "title": "How to Get Your NIN and Retrieve a Forgotten NIN",
   "category": "Government & NIN",
-  "summary": "Enrolment for NIN is free at NIMC centres. Forgot your NIN? Dial *346# — do not enrol again.",
+  "summary": "Enrolment for NIN is free at NIMC centres. Forgot your NIN? Dial *346#, do not enrol again.",
   "checked": "1 January 2027",
   "sources": [
    {
@@ -749,7 +749,7 @@
    }
   ],
   "notes": [
-   "Your NIN is 11 digits. Do not enrol twice — retrieve the existing one.",
+   "Your NIN is 11 digits. Do not enrol twice, retrieve the existing one.",
    "Never pay anyone who promises a NIN without biometric capture."
   ],
   "faqs": [
@@ -839,7 +839,7 @@
    },
    {
     "heading": "Dial *565*0#",
-    "body": "Your BVN is displayed on screen. Keep it private — treat it like a password."
+    "body": "Your BVN is displayed on screen. Keep it private, treat it like a password."
    },
    {
     "heading": "No BVN yet?",
@@ -877,7 +877,7 @@
     "url": "https://passport.immigration.gov.ng/"
    },
    {
-    "label": "How to apply — NIS",
+    "label": "How to apply, NIS",
     "url": "https://immigration.gov.ng/info-center/how-to-apply-for-standard-passport/"
    }
   ],
@@ -950,7 +950,7 @@
   ],
   "notes": [
    "Part-time graduates register online to print their Exclusion Letter.",
-   "Ignore registration links from social media — use the official NYSC domains above."
+   "Ignore registration links from social media, use the official NYSC domains above."
   ],
   "faqs": [
    {
@@ -959,7 +959,7 @@
    },
    {
     "q": "Can someone register for me?",
-    "a": "No — biometric capture must be done personally."
+    "a": "No, biometric capture must be done personally."
    }
   ],
   "related": [
@@ -1039,7 +1039,7 @@
   "steps": [
    {
     "heading": "Go to the official portal",
-    "body": "Type taxid.nrs.gov.ng or taxid.jrb.gov.ng yourself. Retrieval is free — do not pay an agent."
+    "body": "Type taxid.nrs.gov.ng or taxid.jrb.gov.ng yourself. Retrieval is free, do not pay an agent."
    },
    {
     "heading": "Individuals: use your NIN",
@@ -1165,7 +1165,7 @@
    }
   ],
   "notes": [
-   "A token bought for the wrong meter number cannot be used on yours — always confirm the name before paying."
+   "A token bought for the wrong meter number cannot be used on yours, always confirm the name before paying."
   ],
   "faqs": [
    {
@@ -1217,7 +1217,7 @@
    }
   ],
   "notes": [
-   "Package prices change — confirm the current price in the app or USSD menu before paying; do not rely on old price posts.",
+   "Package prices change, confirm the current price in the app or USSD menu before paying; do not rely on old price posts.",
    "Bank apps also offer Cable TV payment under Bills."
   ],
   "faqs": [
@@ -1237,7 +1237,7 @@
  },
  {
   "slug": "convert-pdf-to-word-free",
-  "title": "How to Convert PDF to Word Free — Safely",
+  "title": "How to Convert PDF to Word Free, Safely",
   "category": "Tech & Tools",
   "summary": "Convert PDF to editable Word with FideTV free tools in your browser, so your file is not uploaded. Plus when to avoid online converters.",
   "checked": "1 January 2027",
@@ -1276,7 +1276,7 @@
   "faqs": [
    {
     "q": "Is PDF to Word conversion really free here?",
-    "a": "Yes — FideTV tools run in your browser at no charge and do not upload your file."
+    "a": "Yes, FideTV tools run in your browser at no charge and do not upload your file."
    },
    {
     "q": "Why did my converted file lose formatting?",
@@ -1291,19 +1291,19 @@
    {
     "src": "/howto-img/convert-pdf-to-word-step1.svg",
     "alt": "Illustration step 1: Open FideTV Tools in FideTV Tools",
-    "caption": "Step 1 — Open FideTV Tools. Illustration of the FideTV tool, not a screenshot.",
+    "caption": "Step 1, Open FideTV Tools. Illustration of the FideTV tool, not a screenshot.",
     "step": 0
    },
    {
     "src": "/howto-img/convert-pdf-to-word-step2.svg",
     "alt": "Illustration step 2: Add your PDF in FideTV Tools",
-    "caption": "Step 2 — Add your PDF. Illustration of the FideTV tool, not a screenshot.",
+    "caption": "Step 2, Add your PDF. Illustration of the FideTV tool, not a screenshot.",
     "step": 1
    },
    {
     "src": "/howto-img/convert-pdf-to-word-step3.svg",
     "alt": "Illustration step 3: Download and check in FideTV Tools",
-    "caption": "Step 3 — Download and check. Illustration of the FideTV tool, not a screenshot.",
+    "caption": "Step 3, Download and check. Illustration of the FideTV tool, not a screenshot.",
     "step": 2
    }
   ]
@@ -1312,7 +1312,7 @@
   "slug": "merge-pdf-files-free",
   "title": "How to Merge PDF Files Free",
   "category": "Tech & Tools",
-  "summary": "Combine two or more PDFs into one with FideTV tools in your browser — reorder pages, download, done. No upload.",
+  "summary": "Combine two or more PDFs into one with FideTV tools in your browser, reorder pages, download, done. No upload.",
   "checked": "1 January 2027",
   "sources": [
    {
@@ -1384,11 +1384,11 @@
    },
    {
     "heading": "Track a fresh cycle",
-    "body": "On iPhone, scroll to Reset Statistics and reset on your plan renewal day — it does not reset automatically. On Android, set your billing cycle dates in the same screen."
+    "body": "On iPhone, scroll to Reset Statistics and reset on your plan renewal day, it does not reset automatically. On Android, set your billing cycle dates in the same screen."
    }
   ],
   "notes": [
-   "Phone figures are estimates. Your network’s balance figure is the one that governs your plan — check it with your network code."
+   "Phone figures are estimates. Your network’s balance figure is the one that governs your plan, check it with your network code."
   ],
   "faqs": [
    {
@@ -3374,11 +3374,11 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Adobe Acrobat — Compress PDFs",
+    "label": "Adobe Acrobat, Compress PDFs",
     "url": "https://www.adobe.com/acrobat/online/compress-pdf.html"
    },
    {
-    "label": "Adobe Help — Optimize PDFs",
+    "label": "Adobe Help, Optimize PDFs",
     "url": "https://helpx.adobe.com/acrobat/desktop/create-documents/optimize-pdfs/reduce-file-size.html"
    }
   ],
@@ -3436,7 +3436,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Adobe Acrobat — JPG to PDF",
+    "label": "Adobe Acrobat, JPG to PDF",
     "url": "https://acrobat.adobe.com/jpg-to-pdf"
    }
   ],
@@ -3491,11 +3491,11 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Adobe Acrobat — Split PDF files",
+    "label": "Adobe Acrobat, Split PDF files",
     "url": "https://www.adobe.com/acrobat/how-to/split-pdf-pages.html?msockid=3b2c30aea69068373c282621a78a69d1"
    },
    {
-    "label": "Adobe Help — Extract pages from PDFs",
+    "label": "Adobe Help, Extract pages from PDFs",
     "url": "https://helpx.adobe.com/acrobat/desktop/edit-documents/organize-pages/extract-pages.html"
    }
   ],
@@ -3549,7 +3549,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Adobe Express Help — Remove background from images",
+    "label": "Adobe Express Help, Remove background from images",
     "url": "https://helpx.adobe.com/express/mobile/image-creation-and-editing/edit-images/remove-background-images.html"
    }
   ],
@@ -3603,11 +3603,11 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "WhatsApp Help Center — How to share your QR code",
+    "label": "WhatsApp Help Center, How to share your QR code",
     "url": "https://faq.whatsapp.com/1097692684282332"
    },
    {
-    "label": "WhatsApp Help Center — Print your WhatsApp Business QR code",
+    "label": "WhatsApp Help Center, Print your WhatsApp Business QR code",
     "url": "https://faq.whatsapp.com/1200511167164090/?helpref=hc_fnav&cms_platform=android"
    }
   ],
@@ -3661,11 +3661,11 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "U.S. Department of State — Passport Photos",
+    "label": "U.S. Department of State, Passport Photos",
     "url": "https://travel.state.gov/en/passports/apply/help/photos.html"
    },
    {
-    "label": "Nigeria Immigration Service — Passport services",
+    "label": "Nigeria Immigration Service, Passport services",
     "url": "https://passport.immigration.gov.ng/"
    }
   ],
@@ -3724,7 +3724,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Google Account Help — How to recover your Google Account or Gmail",
+    "label": "Google Account Help, How to recover your Google Account or Gmail",
     "url": "https://support.google.com/chrome/answer/7682439?hl=en&sjid=13517136999347322908-EU&ai1hc=1"
    }
   ],
@@ -3836,7 +3836,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "World Health Organization — Burns fact sheet",
+    "label": "World Health Organization, Burns fact sheet",
     "url": "https://www.who.int/mediacentre/factsheets/fs365/en/."
    }
   ],
@@ -3891,11 +3891,11 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "American Heart Association — How to Do Hands-Only CPR",
+    "label": "American Heart Association, How to Do Hands-Only CPR",
     "url": "https://www.heart.org/-/media/Files/Nation-of-Lifesavers/How-to-Perform-CPR-Infographic.pdf"
    },
    {
-    "label": "American Heart Association — Hands-Only CPR FAQ",
+    "label": "American Heart Association, Hands-Only CPR FAQ",
     "url": "https://cpr.heart.org:443/-/media/CPR-Files/Courses-and-Kits/Hands-Only-CPR/HandsOnly-CPR-FAQs-ucm_494175.pdf"
    }
   ],
@@ -3953,11 +3953,11 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "World Health Organization — Diagnostic testing for malaria",
+    "label": "World Health Organization, Diagnostic testing for malaria",
     "url": "https://www.who.int/activities/treating-malaria/diagnostic-testing-for-malaria"
    },
    {
-    "label": "World Health Organization — Malaria rapid diagnostic tests",
+    "label": "World Health Organization, Malaria rapid diagnostic tests",
     "url": "https://www.who.int/teams/global-malaria-programme/case-management/diagnosis/rapid-diagnostic-tests"
    }
   ],
@@ -4011,7 +4011,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "CDC — Measuring Your Blood Pressure",
+    "label": "CDC, Measuring Your Blood Pressure",
     "url": "https://tools.cdc.gov/api/v2/resources/media/234070/content.html"
    }
   ],
@@ -4070,7 +4070,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Air Peace — How to Book Your Flight",
+    "label": "Air Peace, How to Book Your Flight",
     "url": "https://flyairpeace.com/blog/how-to-book-your-air-peace-flight-in-3-simple-steps/"
    }
   ],
@@ -4129,11 +4129,11 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Air Peace — How to Book Your Flight",
+    "label": "Air Peace, How to Book Your Flight",
     "url": "https://flyairpeace.com/blog/how-to-book-your-air-peace-flight-in-3-simple-steps/"
    },
    {
-    "label": "Air Peace — Online Extra Baggage and Manage Booking",
+    "label": "Air Peace, Online Extra Baggage and Manage Booking",
     "url": "https://flyairpeace.com/online-extra-baggage/"
    }
   ],
@@ -4187,11 +4187,11 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Nigeria Immigration Service — Passport Application Services",
+    "label": "Nigeria Immigration Service, Passport Application Services",
     "url": "https://passport.immigration.gov.ng/"
    },
    {
-    "label": "Nigeria Immigration Service — Passport Application Tracking",
+    "label": "Nigeria Immigration Service, Passport Application Tracking",
     "url": "https://track.immigration.gov.ng/"
    }
   ],
@@ -4250,15 +4250,15 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "NAICOM — Frequently Asked Questions and Verify an Operator",
+    "label": "NAICOM, Frequently Asked Questions and Verify an Operator",
     "url": "https://naicom.gov.ng/faq-2"
    },
    {
-    "label": "NAICOM — Policy verification portal information",
+    "label": "NAICOM, Policy verification portal information",
     "url": "https://portal.naicom.gov.ng/Public/Public_Introduction.aspx"
    },
    {
-    "label": "EU External Action Service — Schengen travel medical insurance",
+    "label": "EU External Action Service, Schengen travel medical insurance",
     "url": "https://www.eeas.europa.eu/kazakhstan/travel-study_en"
    }
   ],
@@ -7075,7 +7075,7 @@
    },
    {
     "heading": "Apply only through official channels",
-    "body": "Start from GTBank's website, its official mobile app, or a branch — never from a link sent by an unknown person on social media. Fill in your name exactly as it appears on your BVN and identity document to avoid verification delays."
+    "body": "Start from GTBank's website, its official mobile app, or a branch, never from a link sent by an unknown person on social media. Fill in your name exactly as it appears on your BVN and identity document to avoid verification delays."
    },
    {
     "heading": "Complete verification and secure access",
@@ -11043,7 +11043,7 @@
    }
   ],
   "notes": [
-   "Keep the original Word file — a PDF is for sharing and printing, not easy editing."
+   "Keep the original Word file, a PDF is for sharing and printing, not easy editing."
   ],
   "faqs": [
    {
@@ -11149,7 +11149,7 @@
    }
   ],
   "notes": [
-   "Formulas do not travel in a PDF — send the Excel file too if the receiver must edit figures."
+   "Formulas do not travel in a PDF, send the Excel file too if the receiver must edit figures."
   ],
   "faqs": [
    {
@@ -11344,7 +11344,7 @@
   "steps": [
    {
     "heading": "Step 1",
-    "body": "Trim the start and end first — removing seconds saves more size than any setting."
+    "body": "Trim the start and end first, removing seconds saves more size than any setting."
    },
    {
     "heading": "Step 2",
@@ -11417,7 +11417,7 @@
    }
   ],
   "notes": [
-   "Deleting in Drive or Photos can remove synced copies everywhere — check before confirming."
+   "Deleting in Drive or Photos can remove synced copies everywhere, check before confirming."
   ],
   "faqs": [
    {
@@ -11470,7 +11470,7 @@
    }
   ],
   "notes": [
-   "A backup you have not verified is only a hope — spot-check photos and files on another device."
+   "A backup you have not verified is only a hope, spot-check photos and files on another device."
   ],
   "faqs": [
    {
@@ -11532,7 +11532,7 @@
    },
    {
     "q": "Does iCloud sync equal backup?",
-    "a": "Not fully — synced deletions can spread, so a dated backup still matters."
+    "a": "Not fully, synced deletions can spread, so a dated backup still matters."
    }
   ],
   "related": [
@@ -11567,7 +11567,7 @@
    },
    {
     "heading": "Step 3",
-    "body": "Add your most important accounts first — email, banking, social media — and change reused passwords."
+    "body": "Add your most important accounts first, email, banking, social media, and change reused passwords."
    },
    {
     "heading": "Step 4",
@@ -11690,7 +11690,7 @@
    },
    {
     "q": "Should I pay a fee to release a prize or loan?",
-    "a": "That is a classic scam pattern — stop and verify independently."
+    "a": "That is a classic scam pattern, stop and verify independently."
    }
   ],
   "related": [
@@ -11737,7 +11737,7 @@
   ],
   "faqs": [
    {
-    "q": "Restart or reset — what is the difference?",
+    "q": "Restart or reset, what is the difference?",
     "a": "Restart keeps settings; factory reset erases them."
    },
    {
@@ -11821,7 +11821,7 @@
   "steps": [
    {
     "heading": "Step 1",
-    "body": "Place the generator outdoors, far from windows, doors and vents — never inside a room, garage or balcony enclosure."
+    "body": "Place the generator outdoors, far from windows, doors and vents, never inside a room, garage or balcony enclosure."
    },
    {
     "heading": "Step 2",
@@ -11874,7 +11874,7 @@
   "steps": [
    {
     "heading": "Step 1",
-    "body": "List what you must power — lights, fans, TV, fridge — and add up their watts before buying."
+    "body": "List what you must power, lights, fans, TV, fridge, and add up their watts before buying."
    },
    {
     "heading": "Step 2",
@@ -11943,7 +11943,7 @@
    }
   ],
   "notes": [
-   "Do not open or bypass a meter — it is illegal and dangerous; report faults to your DisCo."
+   "Do not open or bypass a meter, it is illegal and dangerous; report faults to your DisCo."
   ],
   "faqs": [
    {
@@ -12257,7 +12257,7 @@
    }
   ],
   "notes": [
-   "Tank cleaning at height is risky — hire a professional if access, ladders or entry are unsafe."
+   "Tank cleaning at height is risky, hire a professional if access, ladders or entry are unsafe."
   ],
   "faqs": [
    {
@@ -12465,7 +12465,7 @@
    }
   ],
   "notes": [
-   "For babies, pregnant people and larger bodies, technique differs — get first-aid training and follow emergency operator guidance."
+   "For babies, pregnant people and larger bodies, technique differs, get first-aid training and follow emergency operator guidance."
   ],
   "faqs": [
    {
@@ -12473,7 +12473,7 @@
     "a": "No, only remove an object you can clearly see and reach."
    },
    {
-    "q": "They recovered — still seek care?",
+    "q": "They recovered, still seek care?",
     "a": "Yes, get checked after choking, especially if thrusts were used or coughing persists."
    }
   ],
@@ -12576,7 +12576,7 @@
   "faqs": [
    {
     "q": "Is feeling low always depression?",
-    "a": "No — only a qualified professional can assess causes and treatment."
+    "a": "No, only a qualified professional can assess causes and treatment."
    },
    {
     "q": "How do I support someone struggling?",
@@ -12632,7 +12632,7 @@
    },
    {
     "q": "Should I change medication based on home readings?",
-    "a": "No — discuss readings with the prescribing clinician first."
+    "a": "No, discuss readings with the prescribing clinician first."
    }
   ],
   "related": [
@@ -12675,7 +12675,7 @@
    }
   ],
   "notes": [
-   "Screening is not a diagnosis by itself — confirmatory testing and clinical review may be needed."
+   "Screening is not a diagnosis by itself, confirmatory testing and clinical review may be needed."
   ],
   "faqs": [
    {
@@ -12838,7 +12838,7 @@
   "faqs": [
    {
     "q": "When does check-in close?",
-    "a": "It varies by airline and route — your booking confirmation states the deadline."
+    "a": "It varies by airline and route, your booking confirmation states the deadline."
    },
    {
     "q": "Can I check in online?",
@@ -13061,7 +13061,7 @@
   "slug": "freeze-gtbank-card-in-app",
   "title": "How to Freeze Your GTBank Card in the App",
   "category": "Money & Banks",
-  "summary": "Temporarily freeze your GTBank debit card in the GTWorld app if it is misplaced, so card payments and ATM withdrawals are paused while you look for it — without permanently cancelling the card.",
+  "summary": "Temporarily freeze your GTBank debit card in the GTWorld app if it is misplaced, so card payments and ATM withdrawals are paused while you look for it, without permanently cancelling the card.",
   "checked": "1 January 2027",
   "sources": [
    {
@@ -13169,7 +13169,7 @@
   "slug": "schedule-recurring-transfer-gtbank-app",
   "title": "How to Schedule a Recurring Transfer on GTBank App",
   "category": "Money & Banks",
-  "summary": "Set up a scheduled or recurring transfer in the GTWorld app so a regular GTBank payment — rent contribution, savings, or a family allowance — goes out on the date you choose without you remembering each time.",
+  "summary": "Set up a scheduled or recurring transfer in the GTWorld app so a regular GTBank payment, rent contribution, savings, or a family allowance, goes out on the date you choose without you remembering each time.",
   "checked": "1 January 2027",
   "sources": [
    {
@@ -13223,7 +13223,7 @@
   "slug": "manage-access-bank-beneficiaries-app",
   "title": "How to Manage Beneficiaries on Access Bank App",
   "category": "Money & Banks",
-  "summary": "Add, edit, or remove saved beneficiaries in the AccessMore app so repeat Access Bank transfers go to verified account details instead of numbers you retype — and mistype — each time.",
+  "summary": "Add, edit, or remove saved beneficiaries in the AccessMore app so repeat Access Bank transfers go to verified account details instead of numbers you retype, and mistype, each time.",
   "checked": "1 January 2027",
   "sources": [
    {
@@ -13264,7 +13264,7 @@
    },
    {
     "q": "Can I delete a beneficiary I added by mistake?",
-    "a": "Yes — open the beneficiaries list in the AccessMore app, select the entry, and remove it. Deleting a saved beneficiary does not affect past transactions."
+    "a": "Yes, open the beneficiaries list in the AccessMore app, select the entry, and remove it. Deleting a saved beneficiary does not affect past transactions."
    }
   ],
   "related": [
@@ -13439,7 +13439,7 @@
   "slug": "transfer-between-firstbank-own-accounts-app",
   "title": "How to Transfer Between Your Own FirstBank Accounts",
   "category": "Money & Banks",
-  "summary": "Move money between your own FirstBank accounts in the FirstMobile app — for example from savings to current — and confirm the right accounts are debited and credited.",
+  "summary": "Move money between your own FirstBank accounts in the FirstMobile app, for example from savings to current, and confirm the right accounts are debited and credited.",
   "checked": "1 January 2027",
   "sources": [
    {
@@ -13530,7 +13530,7 @@
   "faqs": [
    {
     "q": "Will my account number change with a replacement card?",
-    "a": "No — replacing a debit card does not normally change your account number. Only the card details change."
+    "a": "No, replacing a debit card does not normally change your account number. Only the card details change."
    },
    {
     "q": "What if my replacement card does not arrive?",
@@ -13763,7 +13763,7 @@
   "slug": "freeze-zenith-bank-card-in-app",
   "title": "How to Freeze Your Zenith Bank Card in the App",
   "category": "Money & Banks",
-  "summary": "Temporarily freeze your Zenith Bank debit card in the Zenith Bank Mobile App if it is misplaced, so card payments and ATM withdrawals are paused while you look for it — without permanently cancelling the card.",
+  "summary": "Temporarily freeze your Zenith Bank debit card in the Zenith Bank Mobile App if it is misplaced, so card payments and ATM withdrawals are paused while you look for it, without permanently cancelling the card.",
   "checked": "1 January 2027",
   "sources": [
    {
@@ -13817,7 +13817,7 @@
   "slug": "stanbic-ibtc-scheduled-transfer-app",
   "title": "How to Set a Scheduled Transfer on Stanbic IBTC App",
   "category": "Money & Banks",
-  "summary": "Set up a scheduled or recurring transfer in the Stanbic IBTC Mobile App so a regular Stanbic IBTC payment — rent contribution, savings, or a family allowance — goes out on the date you choose without you remembering each time.",
+  "summary": "Set up a scheduled or recurring transfer in the Stanbic IBTC Mobile App so a regular Stanbic IBTC payment, rent contribution, savings, or a family allowance, goes out on the date you choose without you remembering each time.",
   "checked": "1 January 2027",
   "sources": [
    {
@@ -14087,7 +14087,7 @@
   "slug": "freeze-wema-alat-card-in-app",
   "title": "How to Freeze Your Wema ALAT Card in the App",
   "category": "Money & Banks",
-  "summary": "Temporarily freeze your Wema Bank (ALAT) debit card in the ALAT app if it is misplaced, so card payments and ATM withdrawals are paused while you look for it — without permanently cancelling the card.",
+  "summary": "Temporarily freeze your Wema Bank (ALAT) debit card in the ALAT app if it is misplaced, so card payments and ATM withdrawals are paused while you look for it, without permanently cancelling the card.",
   "checked": "1 January 2027",
   "sources": [
    {
@@ -14303,7 +14303,7 @@
   "slug": "schedule-transfer-kuda-app",
   "title": "How to Schedule a Transfer on Kuda App",
   "category": "Money & Banks",
-  "summary": "Set up a scheduled or recurring transfer in the Kuda app so a regular Kuda payment — rent contribution, savings, or a family allowance — goes out on the date you choose without you remembering each time.",
+  "summary": "Set up a scheduled or recurring transfer in the Kuda app so a regular Kuda payment, rent contribution, savings, or a family allowance, goes out on the date you choose without you remembering each time.",
   "checked": "1 January 2027",
   "sources": [
    {
@@ -14411,7 +14411,7 @@
   "slug": "freeze-opay-card-in-app",
   "title": "How to Freeze Your OPay Card in the App",
   "category": "Money & Banks",
-  "summary": "Temporarily freeze your OPay debit card in the OPay app if it is misplaced, so card payments and ATM withdrawals are paused while you look for it — without permanently cancelling the card.",
+  "summary": "Temporarily freeze your OPay debit card in the OPay app if it is misplaced, so card payments and ATM withdrawals are paused while you look for it, without permanently cancelling the card.",
   "checked": "1 January 2027",
   "sources": [
    {
@@ -14627,7 +14627,7 @@
   "slug": "manage-moniepoint-beneficiaries-app",
   "title": "How to Manage Beneficiaries on Moniepoint App",
   "category": "Money & Banks",
-  "summary": "Add, edit, or remove saved beneficiaries in the Moniepoint app so repeat Moniepoint transfers go to verified account details instead of numbers you retype — and mistype — each time.",
+  "summary": "Add, edit, or remove saved beneficiaries in the Moniepoint app so repeat Moniepoint transfers go to verified account details instead of numbers you retype, and mistype, each time.",
   "checked": "1 January 2027",
   "sources": [
    {
@@ -14668,7 +14668,7 @@
    },
    {
     "q": "Can I delete a beneficiary I added by mistake?",
-    "a": "Yes — open the beneficiaries list in the Moniepoint app, select the entry, and remove it. Deleting a saved beneficiary does not affect past transactions."
+    "a": "Yes, open the beneficiaries list in the Moniepoint app, select the entry, and remove it. Deleting a saved beneficiary does not affect past transactions."
    }
   ],
   "related": [
@@ -14704,7 +14704,7 @@
    },
    {
     "heading": "Choose a plan and check validity",
-    "body": "Select the data size and validity period, and read the price and expiry shown on the confirmation screen. Make sure the plan suits the recipient — a short-validity bundle is poor value for someone who uses data slowly."
+    "body": "Select the data size and validity period, and read the price and expiry shown on the confirmation screen. Make sure the plan suits the recipient, a short-validity bundle is poor value for someone who uses data slowly."
    },
    {
     "heading": "Confirm and tell the recipient",
@@ -14821,7 +14821,7 @@
   ],
   "notes": [
    "Some caller tunes are set for a fixed period; deactivation stops renewal, but check the confirmation for when the tune itself ends.",
-   "Review your other subscriptions at the same time — unwanted services often arrive together after a mistaken activation."
+   "Review your other subscriptions at the same time, unwanted services often arrive together after a mistaken activation."
   ],
   "faqs": [
    {
@@ -14974,7 +14974,7 @@
    },
    {
     "heading": "Choose a plan and check validity",
-    "body": "Select the data size and validity period, and read the price and expiry shown on the confirmation screen. Make sure the plan suits the recipient — a short-validity bundle is poor value for someone who uses data slowly."
+    "body": "Select the data size and validity period, and read the price and expiry shown on the confirmation screen. Make sure the plan suits the recipient, a short-validity bundle is poor value for someone who uses data slowly."
    },
    {
     "heading": "Confirm and tell the recipient",
@@ -15145,7 +15145,7 @@
   ],
   "notes": [
    "Some caller tunes are set for a fixed period; deactivation stops renewal, but check the confirmation for when the tune itself ends.",
-   "Review your other subscriptions at the same time — unwanted services often arrive together after a mistaken activation."
+   "Review your other subscriptions at the same time, unwanted services often arrive together after a mistaken activation."
   ],
   "faqs": [
    {
@@ -15244,7 +15244,7 @@
    },
    {
     "heading": "Choose a plan and check validity",
-    "body": "Select the data size and validity period, and read the price and expiry shown on the confirmation screen. Make sure the plan suits the recipient — a short-validity bundle is poor value for someone who uses data slowly."
+    "body": "Select the data size and validity period, and read the price and expiry shown on the confirmation screen. Make sure the plan suits the recipient, a short-validity bundle is poor value for someone who uses data slowly."
    },
    {
     "heading": "Confirm and tell the recipient",
@@ -15415,7 +15415,7 @@
   ],
   "notes": [
    "Some caller tunes are set for a fixed period; deactivation stops renewal, but check the confirmation for when the tune itself ends.",
-   "Review your other subscriptions at the same time — unwanted services often arrive together after a mistaken activation."
+   "Review your other subscriptions at the same time, unwanted services often arrive together after a mistaken activation."
   ],
   "faqs": [
    {
@@ -15568,7 +15568,7 @@
    },
    {
     "heading": "Choose a plan and check validity",
-    "body": "Select the data size and validity period, and read the price and expiry shown on the confirmation screen. Make sure the plan suits the recipient — a short-validity bundle is poor value for someone who uses data slowly."
+    "body": "Select the data size and validity period, and read the price and expiry shown on the confirmation screen. Make sure the plan suits the recipient, a short-validity bundle is poor value for someone who uses data slowly."
    },
    {
     "heading": "Confirm and tell the recipient",
@@ -20826,7 +20826,7 @@
    },
    {
     "heading": "Step 2",
-    "body": "Choose a timer — 24 hours, 7 days or 90 days — or Off to stop messages disappearing."
+    "body": "Choose a timer, 24 hours, 7 days or 90 days, or Off to stop messages disappearing."
    },
    {
     "heading": "Step 3",
@@ -20838,7 +20838,7 @@
    }
   ],
   "notes": [
-   "Disappearing messages can still be screenshot, forwarded or copied before they vanish — do not treat them as secret. In groups, admins may control who can change the timer."
+   "Disappearing messages can still be screenshot, forwarded or copied before they vanish, do not treat them as secret. In groups, admins may control who can change the timer."
   ],
   "faqs": [
    {
@@ -21038,7 +21038,7 @@
    }
   ],
   "notes": [
-   "Never share the login code Telegram sends you — no genuine admin needs it. A recovery email matters if you forget the two-step password."
+   "Never share the login code Telegram sends you, no genuine admin needs it. A recovery email matters if you forget the two-step password."
   ],
   "faqs": [
    {
@@ -21132,7 +21132,7 @@
    },
    {
     "heading": "Step 4",
-    "body": "After sending, use the Undo prompt immediately if you spot a mistake — it only works for a few seconds."
+    "body": "After sending, use the Undo prompt immediately if you spot a mistake, it only works for a few seconds."
    }
   ],
   "notes": [
@@ -21173,7 +21173,7 @@
    },
    {
     "heading": "Step 2",
-    "body": "Set each person to Viewer, Commenter or Editor — give Editor only to people who must change the file."
+    "body": "Set each person to Viewer, Commenter or Editor, give Editor only to people who must change the file."
    },
    {
     "heading": "Step 3",
@@ -21328,7 +21328,7 @@
    },
    {
     "heading": "Step 4",
-    "body": "Set audience (made for kids or not), visibility — private or unlisted first if unsure — then publish and check playback."
+    "body": "Set audience (made for kids or not), visibility, private or unlisted first if unsure, then publish and check playback."
    }
   ],
   "notes": [
@@ -21381,7 +21381,7 @@
    }
   ],
   "notes": [
-   "Restricted Mode is a filter, not a guarantee — no automated system catches everything. It must be set per browser and device."
+   "Restricted Mode is a filter, not a guarantee, no automated system catches everything. It must be set per browser and device."
   ],
   "faqs": [
    {
@@ -21675,7 +21675,7 @@
    }
   ],
   "notes": [
-   "Never post a meeting link publicly — unwanted guests can disrupt the call. Check the time zone carefully when inviting people abroad."
+   "Never post a meeting link publicly, unwanted guests can disrupt the call. Check the time zone carefully when inviting people abroad."
   ],
   "faqs": [
    {
@@ -21724,7 +21724,7 @@
    }
   ],
   "notes": [
-   "Close private chats, email and notifications before sharing — pop-ups can appear to everyone. Recording rules and consent vary; announce it and respect objections."
+   "Close private chats, email and notifications before sharing, pop-ups can appear to everyone. Recording rules and consent vary; announce it and respect objections."
   ],
   "faqs": [
    {
@@ -21773,7 +21773,7 @@
    }
   ],
   "notes": [
-   "Send a clean copy only after accepting or rejecting all changes and removing comments — tracked edits can reveal earlier drafts."
+   "Send a clean copy only after accepting or rejecting all changes and removing comments, tracked edits can reveal earlier drafts."
   ],
   "faqs": [
    {
@@ -21904,7 +21904,7 @@
   "steps": [
    {
     "heading": "Step 1",
-    "body": "Write notes under each slide in the Notes pane — key points, not a script to read word for word."
+    "body": "Write notes under each slide in the Notes pane, key points, not a script to read word for word."
    },
    {
     "heading": "Step 2",
@@ -21973,7 +21973,7 @@
    }
   ],
   "notes": [
-   "A drawn signature image is fine for many everyday forms, but banks, courts and government may require a specific signing method — follow their instructions."
+   "A drawn signature image is fine for many everyday forms, but banks, courts and government may require a specific signing method, follow their instructions."
   ],
   "faqs": [
    {
@@ -22059,7 +22059,7 @@
   "steps": [
    {
     "heading": "Step 1",
-    "body": "Check whether the image needs a transparent background — if it does, keep PNG, as JPG cannot do transparency."
+    "body": "Check whether the image needs a transparent background, if it does, keep PNG, as JPG cannot do transparency."
    },
    {
     "heading": "Step 2",
@@ -22313,14 +22313,14 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
   "steps": [
    {
     "heading": "Step 1",
-    "body": "List what must run during an outage — lights, fans, TV, fridge, router — and note each item's watts from its label."
+    "body": "List what must run during an outage, lights, fans, TV, fridge, router, and note each item's watts from its label."
    },
    {
     "heading": "Step 2",
@@ -22362,7 +22362,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
@@ -22377,7 +22377,7 @@
    },
    {
     "heading": "Step 3",
-    "body": "Work from a safe ladder position or the ground with an extendable soft brush — never walk on panels."
+    "body": "Work from a safe ladder position or the ground with an extendable soft brush, never walk on panels."
    },
    {
     "heading": "Step 4",
@@ -22411,7 +22411,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
@@ -22434,7 +22434,7 @@
    }
   ],
   "notes": [
-   "Battery acid burns skin and eyes — wear gloves and eye protection and wash after handling. Never mix old and new batteries in one bank without installer advice."
+   "Battery acid burns skin and eyes, wear gloves and eye protection and wash after handling. Never mix old and new batteries in one bank without installer advice."
   ],
   "faqs": [
    {
@@ -22456,7 +22456,7 @@
   "slug": "service-generator-change-oil-and-filter",
   "title": "How to Service a Generator: Oil, Filter and Plug",
   "category": "Home & Utilities",
-  "summary": "Basic generator servicing — oil change, air filter and spark plug — so it starts easily and lasts longer.",
+  "summary": "Basic generator servicing, oil change, air filter and spark plug, so it starts easily and lasts longer.",
   "checked": "1 January 2027",
   "sources": [
    {
@@ -22464,7 +22464,7 @@
     "url": "https://www.cpsc.gov/"
    },
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
@@ -22487,7 +22487,7 @@
    }
   ],
   "notes": [
-   "Never run a generator indoors or near windows — carbon monoxide kills silently. Dispose of old oil responsibly, never into drains or soil."
+   "Never run a generator indoors or near windows, carbon monoxide kills silently. Dispose of old oil responsibly, never into drains or soil."
   ],
   "faqs": [
    {
@@ -22509,11 +22509,11 @@
   "slug": "fix-low-water-pressure-at-home",
   "title": "How to Fix Low Water Pressure at Home",
   "category": "Home & Utilities",
-  "summary": "Find why taps run weakly — tank level, blocked filters, partly closed valves or a tired pump — before calling a plumber.",
+  "summary": "Find why taps run weakly, tank level, blocked filters, partly closed valves or a tired pump, before calling a plumber.",
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "U.S. EPA — drinking water",
+    "label": "U.S. EPA, drinking water",
     "url": "https://www.epa.gov/ground-water-and-drinking-water"
    }
   ],
@@ -22562,7 +22562,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "U.S. EPA — drinking water",
+    "label": "U.S. EPA, drinking water",
     "url": "https://www.epa.gov/ground-water-and-drinking-water"
    }
   ],
@@ -22585,7 +22585,7 @@
    }
   ],
   "notes": [
-   "A filter past its life can worsen taste and flow. Filters improve water but do not make heavily contaminated water safe on their own — test borehole water periodically."
+   "A filter past its life can worsen taste and flow. Filters improve water but do not make heavily contaminated water safe on their own, test borehole water periodically."
   ],
   "faqs": [
    {
@@ -22611,11 +22611,11 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    },
    {
-    "label": "FoodSafety.gov — cold food storage",
+    "label": "FoodSafety.gov, cold food storage",
     "url": "https://www.foodsafety.gov/keep-food-safe/cold-food-storage-charts"
    }
   ],
@@ -22638,7 +22638,7 @@
    }
   ],
   "notes": [
-   "Thick ice wastes power and reduces space. Food that fully thawed and warmed should not be refrozen blindly — when in doubt, throw it out."
+   "Thick ice wastes power and reduces space. Food that fully thawed and warmed should not be refrozen blindly, when in doubt, throw it out."
   ],
   "faqs": [
    {
@@ -22713,7 +22713,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    },
    {
@@ -22740,7 +22740,7 @@
    }
   ],
   "notes": [
-   "Dirty filters make the compressor work harder and raise electricity use. Do not run the AC without filters — dust then coats the coil."
+   "Dirty filters make the compressor work harder and raise electricity use. Do not run the AC without filters, dust then coats the coil."
   ],
   "faqs": [
    {
@@ -22815,14 +22815,14 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
   "steps": [
    {
     "heading": "Step 1",
-    "body": "Check the fitting first — screw (E27) or pin (B22) — and the maximum watts your lamp or holder allows."
+    "body": "Check the fitting first, screw (E27) or pin (B22), and the maximum watts your lamp or holder allows."
    },
    {
     "heading": "Step 2",
@@ -22864,7 +22864,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "UK HSE — gas safety at home",
+    "label": "UK HSE, gas safety at home",
     "url": "https://www.hse.gov.uk/gas/domestic/"
    }
   ],
@@ -22913,7 +22913,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "UK HSE — gas safety at home",
+    "label": "UK HSE, gas safety at home",
     "url": "https://www.hse.gov.uk/gas/domestic/"
    }
   ],
@@ -22973,7 +22973,7 @@
    },
    {
     "heading": "Step 2",
-    "body": "Add food and enough liquid, never fill above the marked maximum — less for beans and foaming foods."
+    "body": "Add food and enough liquid, never fill above the marked maximum, less for beans and foaming foods."
    },
    {
     "heading": "Step 3",
@@ -23011,7 +23011,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "U.S. FDA — microwave ovens",
+    "label": "U.S. FDA, microwave ovens",
     "url": "https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-oven-radiation"
    }
   ],
@@ -23039,7 +23039,7 @@
   "faqs": [
    {
     "q": "Can I put metal in a microwave?",
-    "a": "Generally no — metal can spark and damage the oven; use microwave-safe containers."
+    "a": "Generally no, metal can spark and damage the oven; use microwave-safe containers."
    },
    {
     "q": "Why does smell remain?",
@@ -23128,7 +23128,7 @@
    },
    {
     "heading": "Step 2",
-    "body": "Enter the current PIN if asked — change any default PIN immediately to one only adults know."
+    "body": "Enter the current PIN if asked, change any default PIN immediately to one only adults know."
    },
    {
     "heading": "Step 3",
@@ -23149,7 +23149,7 @@
    },
    {
     "q": "Can children guess the default PIN?",
-    "a": "Yes if unchanged — changing it is the most important step."
+    "a": "Yes if unchanged, changing it is the most important step."
    }
   ],
   "related": [
@@ -23166,18 +23166,18 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "UK ICO — domestic CCTV guidance",
+    "label": "UK ICO, domestic CCTV guidance",
     "url": "https://ico.org.uk/for-the-public/domestic-cctv-systems-guidance-for-people-using-cctv/"
    },
    {
-    "label": "Police.uk — protecting your home from crime",
+    "label": "Police.uk, protecting your home from crime",
     "url": "https://www.police.uk/crime-prevention/protecting-home-crime/"
    }
   ],
   "steps": [
    {
     "heading": "Step 1",
-    "body": "Cover entry points first — front door, gate, back door and driveway — at a height that captures faces, not just tops of heads."
+    "body": "Cover entry points first, front door, gate, back door and driveway, at a height that captures faces, not just tops of heads."
    },
    {
     "heading": "Step 2",
@@ -23215,11 +23215,11 @@
   "slug": "use-fire-extinguisher-pass-method",
   "title": "How to Use a Fire Extinguisher: the PASS Method",
   "category": "Home & Utilities",
-  "summary": "Choose the right extinguisher for home fires and use Pull, Aim, Squeeze, Sweep — only on small fires with an escape route.",
+  "summary": "Choose the right extinguisher for home fires and use Pull, Aim, Squeeze, Sweep, only on small fires with an escape route.",
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "NFPA — fire extinguishers",
+    "label": "NFPA, fire extinguishers",
     "url": "https://www.nfpa.org/education-and-research/home-fire-safety/fire-extinguishers"
    }
   ],
@@ -23230,7 +23230,7 @@
    },
    {
     "heading": "Step 2",
-    "body": "Check the extinguisher type suits the fire — never use water on electrical or cooking-oil fires."
+    "body": "Check the extinguisher type suits the fire, never use water on electrical or cooking-oil fires."
    },
    {
     "heading": "Step 3",
@@ -23251,7 +23251,7 @@
    },
    {
     "q": "Can I reuse a partly used extinguisher?",
-    "a": "No — have it recharged or replaced after any use, however brief."
+    "a": "No, have it recharged or replaced after any use, however brief."
    }
   ],
   "related": [
@@ -23268,7 +23268,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Police.uk — protecting your home from crime",
+    "label": "Police.uk, protecting your home from crime",
     "url": "https://www.police.uk/crime-prevention/protecting-home-crime/"
    }
   ],
@@ -33745,7 +33745,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "NIMC — Download your NIN Slip",
+    "label": "NIMC, Download your NIN Slip",
     "url": "https://nimc.gov.ng/nin/download-nin-slip/"
    }
   ],
@@ -39212,7 +39212,7 @@
   "steps": [
    {
     "heading": "Open with service strengths",
-    "body": "Name the channels you have handled — phone, WhatsApp, email, walk-in customers or social media — and the type of business you supported."
+    "body": "Name the channels you have handled, phone, WhatsApp, email, walk-in customers or social media, and the type of business you supported."
    },
    {
     "heading": "Use complaint and resolution examples",
@@ -39661,7 +39661,7 @@
   "slug": "track-job-applications-nigeria",
   "title": "How to Track Your Job Applications in Nigeria",
   "category": "Jobs & CV",
-  "summary": "Keep a simple tracker for every application — company, role, date, CV version, contact and next step — so follow-ups and interviews never catch you unprepared.",
+  "summary": "Keep a simple tracker for every application, company, role, date, CV version, contact and next step, so follow-ups and interviews never catch you unprepared.",
   "checked": "1 January 2027",
   "sources": [
    {
@@ -39850,7 +39850,7 @@
   "steps": [
    {
     "heading": "Understand what assessors score",
-    "body": "They watch communication, teamwork, analysis, leadership and time management — not only who talks most. Quiet, structured contribution often scores higher than domination."
+    "body": "They watch communication, teamwork, analysis, leadership and time management, not only who talks most. Quiet, structured contribution often scores higher than domination."
    },
    {
     "heading": "Practise common exercise types",
@@ -41111,7 +41111,7 @@
   "slug": "learn-digital-marketing-skills-nigeria",
   "title": "How to Learn Digital Marketing Skills in Nigeria",
   "category": "Jobs & CV",
-  "summary": "Build job-ready digital marketing skills — content, social media, search, email and ads basics — through practice on real Nigerian businesses and measurable results.",
+  "summary": "Build job-ready digital marketing skills, content, social media, search, email and ads basics, through practice on real Nigerian businesses and measurable results.",
   "checked": "1 January 2027",
   "sources": [
    {
@@ -41192,7 +41192,7 @@
    },
    {
     "heading": "Practise research cheaply",
-    "body": "Interview five potential users, map their journey and note pain points before designing. Nigerian context — data costs, low-end phones, trust — matters in your decisions."
+    "body": "Interview five potential users, map their journey and note pain points before designing. Nigerian context, data costs, low-end phones, trust, matters in your decisions."
    },
    {
     "heading": "Build case studies, not only screens",
@@ -44487,7 +44487,7 @@
     "url": "https://nerc.gov.ng"
    },
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
@@ -44510,7 +44510,7 @@
    }
   ],
   "notes": [
-   "Never touch a fallen cable or try to repair a pole, transformer, or service line yourself — keep people away and report it as an emergency.",
+   "Never touch a fallen cable or try to repair a pole, transformer, or service line yourself, keep people away and report it as an emergency.",
    "Do not pay cash to anyone who claims they can restore supply faster outside official DisCo channels."
   ],
   "faqs": [
@@ -44541,7 +44541,7 @@
     "url": "https://nerc.gov.ng"
    },
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
@@ -44565,7 +44565,7 @@
   ],
   "notes": [
    "Meter programmes and prices change; rely on your DisCo's current published process, not social-media adverts.",
-   "Never bypass a meter or connect directly to the line — it is unsafe and can lead to disconnection and penalties."
+   "Never bypass a meter or connect directly to the line, it is unsafe and can lead to disconnection and penalties."
   ],
   "faqs": [
    {
@@ -44595,7 +44595,7 @@
     "url": "https://nerc.gov.ng"
    },
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
@@ -44649,7 +44649,7 @@
     "url": "https://nerc.gov.ng"
    },
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
@@ -44668,7 +44668,7 @@
    },
    {
     "heading": "Place and test it properly",
-    "body": "Keep stabilizers ventilated, off the floor where water can reach, and plugged directly into a sound wall socket — not daisy-chained through weak extensions. Test with one appliance at a time."
+    "body": "Keep stabilizers ventilated, off the floor where water can reach, and plugged directly into a sound wall socket, not daisy-chained through weak extensions. Test with one appliance at a time."
    }
   ],
   "notes": [
@@ -44703,14 +44703,14 @@
     "url": "https://nerc.gov.ng"
    },
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
   "steps": [
    {
     "heading": "Know your switch positions",
-    "body": "Have an electrician label the positions clearly — for example NEPA, OFF, and GEN — and confirm which circuits the generator side feeds. Heavy loads like ACs and water heaters should usually stay off the generator side."
+    "body": "Have an electrician label the positions clearly, for example NEPA, OFF, and GEN, and confirm which circuits the generator side feeds. Heavy loads like ACs and water heaters should usually stay off the generator side."
    },
    {
     "heading": "Turn off heavy loads first",
@@ -44726,7 +44726,7 @@
    }
   ],
   "notes": [
-   "Never connect a generator to house wiring with a male-to-male plug or without a proper changeover — it can electrocute line workers and destroy appliances.",
+   "Never connect a generator to house wiring with a male-to-male plug or without a proper changeover, it can electrocute line workers and destroy appliances.",
    "If the handle sparks, feels loose, or gets hot, stop using it and call an electrician."
   ],
   "faqs": [
@@ -44757,14 +44757,14 @@
     "url": "https://nerc.gov.ng"
    },
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
   "steps": [
    {
     "heading": "List the loads you will actually run",
-    "body": "Write down lights, fans, TV, fridge, freezer, pumping machine, and any AC you plan to run together, with watts from each label. Be honest — most homes do not run everything at once."
+    "body": "Write down lights, fans, TV, fridge, freezer, pumping machine, and any AC you plan to run together, with watts from each label. Be honest, most homes do not run everything at once."
    },
    {
     "heading": "Add start-up surge for motors",
@@ -44811,14 +44811,14 @@
     "url": "https://nerc.gov.ng"
    },
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
   "steps": [
    {
     "heading": "Separate essential from heavy loads",
-    "body": "Decide what must run — lights, fans, TV, fridge — and what can wait, like the washing machine, iron, or pumping machine. Run heavy items one at a time, ideally when the generator is already on."
+    "body": "Decide what must run, lights, fans, TV, fridge, and what can wait, like the washing machine, iron, or pumping machine. Run heavy items one at a time, ideally when the generator is already on."
    },
    {
     "heading": "Sequence motor start-ups",
@@ -44865,7 +44865,7 @@
     "url": "https://nerc.gov.ng"
    },
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
@@ -44880,7 +44880,7 @@
    },
    {
     "heading": "Check charging options",
-    "body": "Confirm how it recharges — NEPA, generator, car, or solar panel — and how long a full charge takes. In areas with short supply windows, fast AC charging matters."
+    "body": "Confirm how it recharges, NEPA, generator, car, or solar panel, and how long a full charge takes. In areas with short supply windows, fast AC charging matters."
    },
    {
     "heading": "Verify warranty and battery type",
@@ -44919,7 +44919,7 @@
     "url": "https://nerc.gov.ng"
    },
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
@@ -44938,7 +44938,7 @@
    },
    {
     "heading": "Set mode and clean the panel",
-    "body": "Choose motion-sensor or dusk-to-dawn mode for each spot, test after dark, and wipe dust off panels regularly — harmattan dust quietly cuts charging."
+    "body": "Choose motion-sensor or dusk-to-dawn mode for each spot, test after dark, and wipe dust off panels regularly, harmattan dust quietly cuts charging."
    }
   ],
   "notes": [
@@ -44973,7 +44973,7 @@
     "url": "https://nerc.gov.ng"
    },
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
@@ -44992,7 +44992,7 @@
    },
    {
     "heading": "Call an electrician if it trips again",
-    "body": "Repeated tripping, buzzing, burning smell, or scorch marks mean a wiring or appliance fault. Leave that circuit off and get a qualified electrician — do not keep forcing the breaker."
+    "body": "Repeated tripping, buzzing, burning smell, or scorch marks mean a wiring or appliance fault. Leave that circuit off and get a qualified electrician, do not keep forcing the breaker."
    }
   ],
   "notes": [
@@ -45027,7 +45027,7 @@
     "url": "https://nerc.gov.ng"
    },
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
@@ -45038,7 +45038,7 @@
    },
    {
     "heading": "Reduce the load first",
-    "body": "Switch off or unplug heavy appliances on that circuit — iron, kettle, AC, water heater — so the breaker is not reset straight into the same overload."
+    "body": "Switch off or unplug heavy appliances on that circuit, iron, kettle, AC, water heater, so the breaker is not reset straight into the same overload."
    },
    {
     "heading": "Reset firmly off, then on",
@@ -45060,7 +45060,7 @@
    },
    {
     "q": "Can I fit a bigger breaker so it stops tripping?",
-    "a": "No — the breaker protects the cable size. Upsizing without rewiring risks overheating and fire."
+    "a": "No, the breaker protects the cable size. Upsizing without rewiring risks overheating and fire."
    }
   ],
   "related": [
@@ -45081,7 +45081,7 @@
     "url": "https://nerc.gov.ng"
    },
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
@@ -45131,7 +45131,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "World Health Organization — Drinking-water",
+    "label": "World Health Organization, Drinking-water",
     "url": "https://www.who.int/news-room/fact-sheets/detail/drinking-water"
    },
    {
@@ -45185,7 +45185,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "World Health Organization — Drinking-water",
+    "label": "World Health Organization, Drinking-water",
     "url": "https://www.who.int/news-room/fact-sheets/detail/drinking-water"
    },
    {
@@ -45239,7 +45239,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "World Health Organization — Drinking-water",
+    "label": "World Health Organization, Drinking-water",
     "url": "https://www.who.int/news-room/fact-sheets/detail/drinking-water"
    },
    {
@@ -45293,7 +45293,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "World Health Organization — Drinking-water",
+    "label": "World Health Organization, Drinking-water",
     "url": "https://www.who.int/news-room/fact-sheets/detail/drinking-water"
    },
    {
@@ -45304,7 +45304,7 @@
   "steps": [
    {
     "heading": "Plan water and safety first",
-    "body": "Store enough water for the day, switch off the pump, and tell household members not to use taps during cleaning. Never enter a deep underground tank alone — fumes and low oxygen can kill; use a professional team for entry work."
+    "body": "Store enough water for the day, switch off the pump, and tell household members not to use taps during cleaning. Never enter a deep underground tank alone, fumes and low oxygen can kill; use a professional team for entry work."
    },
    {
     "heading": "Drain and remove sediment",
@@ -45347,7 +45347,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "World Health Organization — Drinking-water",
+    "label": "World Health Organization, Drinking-water",
     "url": "https://www.who.int/news-room/fact-sheets/detail/drinking-water"
    },
    {
@@ -45401,7 +45401,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "World Health Organization — Drinking-water",
+    "label": "World Health Organization, Drinking-water",
     "url": "https://www.who.int/news-room/fact-sheets/detail/drinking-water"
    },
    {
@@ -45433,7 +45433,7 @@
   ],
   "faqs": [
    {
-    "q": "My tap is a mixer — same process?",
+    "q": "My tap is a mixer, same process?",
     "a": "Mixers usually use a cartridge rather than a washer. Match the cartridge model and turn off both hot and cold supplies."
    },
    {
@@ -45455,7 +45455,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "World Health Organization — Drinking-water",
+    "label": "World Health Organization, Drinking-water",
     "url": "https://www.who.int/news-room/fact-sheets/detail/drinking-water"
    },
    {
@@ -45509,7 +45509,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "World Health Organization — Drinking-water",
+    "label": "World Health Organization, Drinking-water",
     "url": "https://www.who.int/news-room/fact-sheets/detail/drinking-water"
    },
    {
@@ -45546,7 +45546,7 @@
    },
    {
     "q": "Is a bigger tank the answer?",
-    "a": "No — overflow is a control problem, not capacity. Fix the float or valve first."
+    "a": "No, overflow is a control problem, not capacity. Fix the float or valve first."
    }
   ],
   "related": [
@@ -45563,7 +45563,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "World Health Organization — Drinking-water",
+    "label": "World Health Organization, Drinking-water",
     "url": "https://www.who.int/news-room/fact-sheets/detail/drinking-water"
    },
    {
@@ -45617,7 +45617,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "World Health Organization — Drinking-water",
+    "label": "World Health Organization, Drinking-water",
     "url": "https://www.who.int/news-room/fact-sheets/detail/drinking-water"
    },
    {
@@ -45640,7 +45640,7 @@
    },
    {
     "heading": "Narrow down the area",
-    "body": "Close isolation valves section by section — bathrooms, kitchen, outside taps — and repeat the test to find which section loses water, then inspect or call a plumber."
+    "body": "Close isolation valves section by section, bathrooms, kitchen, outside taps, and repeat the test to find which section loses water, then inspect or call a plumber."
    }
   ],
   "notes": [
@@ -45654,7 +45654,7 @@
    },
    {
     "q": "Can a leak damage the building?",
-    "a": "Yes — long-running leaks weaken plaster, floors, and foundations, so fix confirmed leaks promptly."
+    "a": "Yes, long-running leaks weaken plaster, floors, and foundations, so fix confirmed leaks promptly."
    }
   ],
   "related": [
@@ -45675,7 +45675,7 @@
     "url": "https://son.gov.ng"
    },
    {
-    "label": "U.S. Department of Agriculture — Food Safety",
+    "label": "U.S. Department of Agriculture, Food Safety",
     "url": "https://www.fsis.usda.gov/food-safety"
    }
   ],
@@ -45708,7 +45708,7 @@
    },
    {
     "q": "Can I use any regulator on any cylinder?",
-    "a": "No — the fitting must match the valve type exactly. Ask the gas plant to confirm."
+    "a": "No, the fitting must match the valve type exactly. Ask the gas plant to confirm."
    }
   ],
   "related": [
@@ -45729,7 +45729,7 @@
     "url": "https://son.gov.ng"
    },
    {
-    "label": "U.S. Department of Agriculture — Food Safety",
+    "label": "U.S. Department of Agriculture, Food Safety",
     "url": "https://www.fsis.usda.gov/food-safety"
    }
   ],
@@ -45744,7 +45744,7 @@
    },
    {
     "heading": "Confirm a steady blue flame",
-    "body": "The flame should be mostly blue and even around the burner. Yellow, lifting, or popping flames suggest blocked ports or wrong air mix — turn off and clean or service the burner."
+    "body": "The flame should be mostly blue and even around the burner. Yellow, lifting, or popping flames suggest blocked ports or wrong air mix, turn off and clean or service the burner."
    },
    {
     "heading": "Turn off in the right order",
@@ -45783,7 +45783,7 @@
     "url": "https://son.gov.ng"
    },
    {
-    "label": "U.S. Department of Agriculture — Food Safety",
+    "label": "U.S. Department of Agriculture, Food Safety",
     "url": "https://www.fsis.usda.gov/food-safety"
    }
   ],
@@ -45798,7 +45798,7 @@
    },
    {
     "heading": "Light and manage the fire",
-    "body": "Light with a small amount of starter, let flames settle to glowing coals before cooking, and keep water or sand nearby for emergencies — not for routine dousing of hot oil."
+    "body": "Light with a small amount of starter, let flames settle to glowing coals before cooking, and keep water or sand nearby for emergencies, not for routine dousing of hot oil."
    },
    {
     "heading": "Cool and dispose of ash safely",
@@ -45837,14 +45837,14 @@
     "url": "https://son.gov.ng"
    },
    {
-    "label": "U.S. Department of Agriculture — Food Safety",
+    "label": "U.S. Department of Agriculture, Food Safety",
     "url": "https://www.fsis.usda.gov/food-safety"
    }
   ],
   "steps": [
    {
     "heading": "Check the wattage first",
-    "body": "Read the hot plate label — many draw 1,000 to 2,000 watts. Confirm your inverter's continuous rating and battery capacity can carry that plus other loads."
+    "body": "Read the hot plate label, many draw 1,000 to 2,000 watts. Confirm your inverter's continuous rating and battery capacity can carry that plus other loads."
    },
    {
     "heading": "Turn off other heavy loads",
@@ -45891,7 +45891,7 @@
     "url": "https://son.gov.ng"
    },
    {
-    "label": "U.S. Department of Agriculture — Food Safety",
+    "label": "U.S. Department of Agriculture, Food Safety",
     "url": "https://www.fsis.usda.gov/food-safety"
    }
   ],
@@ -45914,7 +45914,7 @@
    }
   ],
   "notes": [
-   "Do not blend hot liquids in a sealed jar unless the manual allows it — pressure can blow the lid off.",
+   "Do not blend hot liquids in a sealed jar unless the manual allows it, pressure can blow the lid off.",
    "Replace cracked jars and worn blade seals before they leak onto the motor."
   ],
   "faqs": [
@@ -45945,7 +45945,7 @@
     "url": "https://son.gov.ng"
    },
    {
-    "label": "U.S. Department of Agriculture — Food Safety",
+    "label": "U.S. Department of Agriculture, Food Safety",
     "url": "https://www.fsis.usda.gov/food-safety"
    }
   ],
@@ -45999,7 +45999,7 @@
     "url": "https://son.gov.ng"
    },
    {
-    "label": "U.S. Department of Agriculture — Food Safety",
+    "label": "U.S. Department of Agriculture, Food Safety",
     "url": "https://www.fsis.usda.gov/food-safety"
    }
   ],
@@ -46053,7 +46053,7 @@
     "url": "https://son.gov.ng"
    },
    {
-    "label": "U.S. Department of Agriculture — Food Safety",
+    "label": "U.S. Department of Agriculture, Food Safety",
     "url": "https://www.fsis.usda.gov/food-safety"
    }
   ],
@@ -46072,7 +46072,7 @@
    },
    {
     "heading": "Store on a block, strip, or sheath",
-    "body": "Keep knives in a block, magnetic strip out of children's reach, or individual sheaths — never loose in a drawer with other utensils."
+    "body": "Keep knives in a block, magnetic strip out of children's reach, or individual sheaths, never loose in a drawer with other utensils."
    }
   ],
   "notes": [
@@ -46114,7 +46114,7 @@
   "steps": [
    {
     "heading": "Ventilate and protect yourself",
-    "body": "Open windows or run the extractor, wear gloves, and never mix bleach with other cleaners or acids — the fumes are dangerous."
+    "body": "Open windows or run the extractor, wear gloves, and never mix bleach with other cleaners or acids, the fumes are dangerous."
    },
    {
     "heading": "Scrub tiles and grout",
@@ -46131,7 +46131,7 @@
   ],
   "notes": [
    "Test cleaners on a hidden tile first; strong acids can damage some stone and grout.",
-   "Persistent mould behind tiles may mean a hidden leak — fix the water source, not just the surface."
+   "Persistent mould behind tiles may mean a hidden leak, fix the water source, not just the surface."
   ],
   "faqs": [
    {
@@ -46230,7 +46230,7 @@
    },
    {
     "heading": "Soak and wash",
-    "body": "Soak in detergent solution for the time the product directs, then wash as normal and inspect before drying — repeat treatment if the stain remains."
+    "body": "Soak in detergent solution for the time the product directs, then wash as normal and inspect before drying, repeat treatment if the stain remains."
    },
    {
     "heading": "Dry only when clean",
@@ -46276,7 +46276,7 @@
   "steps": [
    {
     "heading": "Switch off and cover the area",
-    "body": "Turn the fan off at the switch, let it stop fully, and cover beds or tables below with an old sheet. Use a stable ladder or stool — never stand on a chair with wheels."
+    "body": "Turn the fan off at the switch, let it stop fully, and cover beds or tables below with an old sheet. Use a stable ladder or stool, never stand on a chair with wheels."
    },
    {
     "heading": "Use the pillowcase method",
@@ -46302,7 +46302,7 @@
    },
    {
     "q": "Can I clean while the fan runs slowly?",
-    "a": "No — always switch off and let it stop to avoid injury."
+    "a": "No, always switch off and let it stop to avoid injury."
    }
   ],
   "related": [
@@ -46400,7 +46400,7 @@
    }
   ],
   "notes": [
-   "A fan that hums but will not start may have a weak capacitor or seized bearing — unplug and have it repaired.",
+   "A fan that hums but will not start may have a weak capacitor or seized bearing, unplug and have it repaired.",
    "Keep cords away from water and repair frayed cables before use."
   ],
   "faqs": [
@@ -46539,7 +46539,7 @@
     "url": "https://son.gov.ng"
    },
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
@@ -46593,7 +46593,7 @@
     "url": "https://son.gov.ng"
    },
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
@@ -46647,7 +46647,7 @@
     "url": "https://son.gov.ng"
    },
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
@@ -46671,7 +46671,7 @@
   ],
   "notes": [
    "Front-loaders with electronic boards are sensitive to unstable generator output; check the manual.",
-   "Do not overload the drum — it strains the motor and leaves clothes poorly rinsed."
+   "Do not overload the drum, it strains the motor and leaves clothes poorly rinsed."
   ],
   "faqs": [
    {
@@ -46701,7 +46701,7 @@
     "url": "https://son.gov.ng"
    },
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
@@ -46755,7 +46755,7 @@
     "url": "https://son.gov.ng"
    },
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
@@ -46809,7 +46809,7 @@
     "url": "https://son.gov.ng"
    },
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
@@ -46863,7 +46863,7 @@
     "url": "https://son.gov.ng"
    },
    {
-    "label": "U.S. Department of Energy — Energy Saver",
+    "label": "U.S. Department of Energy, Energy Saver",
     "url": "https://www.energy.gov/energysaver/energy-saver"
    }
   ],
@@ -46936,7 +46936,7 @@
    },
    {
     "heading": "Create a safe play area",
-    "body": "Provide a clean play corner with age-appropriate toys, keep floors free of coins, batteries, and plastic bags, and supervise — childproofing reduces risk but does not replace watching."
+    "body": "Provide a clean play corner with age-appropriate toys, keep floors free of coins, batteries, and plastic bags, and supervise, childproofing reduces risk but does not replace watching."
    }
   ],
   "notes": [
@@ -47090,7 +47090,7 @@
    },
    {
     "heading": "Inspect the body",
-    "body": "Reject cylinders with deep rust, bulges, serious dents, fire damage, or a bent or leaking valve. Surface paint scratches are different from structural damage — ask staff to assess."
+    "body": "Reject cylinders with deep rust, bulges, serious dents, fire damage, or a bent or leaking valve. Surface paint scratches are different from structural damage, ask staff to assess."
    },
    {
     "heading": "Check valve and cap",
@@ -47140,7 +47140,7 @@
   "steps": [
    {
     "heading": "Use proper fuel containers",
-    "body": "Store petrol and diesel only in approved, labelled, tightly capped containers designed for fuel — never drink bottles or open buckets."
+    "body": "Store petrol and diesel only in approved, labelled, tightly capped containers designed for fuel, never drink bottles or open buckets."
    },
    {
     "heading": "Choose a cool, ventilated spot",
@@ -49871,7 +49871,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "GOV.UK — Standard Visitor visa",
+    "label": "GOV.UK, Standard Visitor visa",
     "url": "https://www.gov.uk/standard-visitor"
    }
   ],
@@ -49921,7 +49921,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "US Department of State — Visitor Visa",
+    "label": "US Department of State, Visitor Visa",
     "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html"
    },
    {
@@ -49976,7 +49976,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "European Commission — Schengen Visa Policy",
+    "label": "European Commission, Schengen Visa Policy",
     "url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en"
    }
   ],
@@ -50027,7 +50027,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Immigration, Refugees and Citizenship Canada — Visit Canada",
+    "label": "Immigration, Refugees and Citizenship Canada, Visit Canada",
     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html"
    }
   ],
@@ -50289,7 +50289,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Indian Visa Online — Government of India",
+    "label": "Indian Visa Online, Government of India",
     "url": "https://indianvisaonline.gov.in/"
    }
   ],
@@ -50389,11 +50389,11 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Hayya — State of Qatar",
+    "label": "Hayya, State of Qatar",
     "url": "https://hayya.qa/"
    },
    {
-    "label": "Visit Qatar — Official Tourism",
+    "label": "Visit Qatar, Official Tourism",
     "url": "https://visitqatar.com/"
    }
   ],
@@ -50443,11 +50443,11 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Saudi Ministry of Foreign Affairs — Visa Services",
+    "label": "Saudi Ministry of Foreign Affairs, Visa Services",
     "url": "https://visa.mofa.gov.sa/"
    },
    {
-    "label": "Visit Saudi — Official Tourism",
+    "label": "Visit Saudi, Official Tourism",
     "url": "https://www.visitsaudi.com/en"
    }
   ],
@@ -50497,7 +50497,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Australian Department of Home Affairs — Visitor Visa",
+    "label": "Australian Department of Home Affairs, Visitor Visa",
     "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600"
    }
   ],
@@ -50547,7 +50547,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Irish Immigration Service — Coming to Visit Ireland",
+    "label": "Irish Immigration Service, Coming to Visit Ireland",
     "url": "https://www.irishimmigration.ie/coming-to-visit-ireland/"
    }
   ],
@@ -50597,7 +50597,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Ministry of Foreign Affairs of Japan — Visa Information",
+    "label": "Ministry of Foreign Affairs of Japan, Visa Information",
     "url": "https://www.mofa.go.jp/j_info/visit/visa/index.html"
    },
    {
@@ -50755,7 +50755,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Ethiopia e-Visa — Immigration and Citizenship Service",
+    "label": "Ethiopia e-Visa, Immigration and Citizenship Service",
     "url": "https://www.evisa.gov.et/"
    }
   ],
@@ -50855,7 +50855,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Tanzania Immigration Services — e-Visa",
+    "label": "Tanzania Immigration Services, e-Visa",
     "url": "https://visa.immigration.go.tz/"
    }
   ],
@@ -50905,7 +50905,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Uganda Directorate of Citizenship and Immigration Control — e-Visa",
+    "label": "Uganda Directorate of Citizenship and Immigration Control, e-Visa",
     "url": "https://visas.immigration.go.ug/"
    }
   ],
@@ -50956,7 +50956,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Malaysia Immigration Department — eVISA",
+    "label": "Malaysia Immigration Department, eVISA",
     "url": "https://malaysiavisa.imi.gov.my/"
    }
   ],
@@ -51110,7 +51110,7 @@
   "checked": "1 January 2027",
   "sources": [
    {
-    "label": "Immigration New Zealand — Visitor Visa",
+    "label": "Immigration New Zealand, Visitor Visa",
     "url": "https://www.immigration.govt.nz/"
    }
   ],

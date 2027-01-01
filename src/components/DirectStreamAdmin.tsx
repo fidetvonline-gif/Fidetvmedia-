@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 // then pin the public playback link (YouTube/Facebook live URL or https
 // .m3u8) so it shows pinned at the top of /live for every visitor.
 // fidetv.online itself has NO RTMP ingest (Pages/D1 can't; Cloudflare
-// Stream is paid) — the FideTV key here is for a future provider.
+// Stream is paid), the FideTV key here is for a future provider.
 type Ingest = { providerConnected: boolean; note: string; youtube: any; facebook: any; custom: any };
 type Status = { hasKey?: boolean; maskedKey?: string | null; live?: boolean; type?: string | null; title?: string | null; playbackUrl?: string | null; until?: number | null; ingest?: Ingest };
 
@@ -30,7 +30,7 @@ export default function DirectStreamAdmin() {
       const d = await r.json();
       if (!d.ok) { setMsg(d.error || 'Could not save'); return null; }
       return d;
-    } catch { setMsg('Network error — try again.'); return null; }
+    } catch { setMsg('Network error, try again.'); return null; }
   };
   const loadStatus = async () => { const d = await post('status'); if (d) { setStatus(d); setMsg(''); } };
   useEffect(() => () => clearTimeout(hideTimer.current), []);
@@ -43,12 +43,12 @@ export default function DirectStreamAdmin() {
   const generate = async () => {
     if (status?.hasKey && !window.confirm('Rotate the FideTV stream key? The old key will stop being the stored key.')) return;
     const d = await post('generate');
-    if (d) { setStatus(d); showKeyBriefly(d.streamKey); setMsg(d.rotated ? 'New key generated — copy it now, it re-masks in 30 seconds.' : 'Key generated — copy it now, it re-masks in 30 seconds.'); }
+    if (d) { setStatus(d); showKeyBriefly(d.streamKey); setMsg(d.rotated ? 'New key generated, copy it now, it re-masks in 30 seconds.' : 'Key generated, copy it now, it re-masks in 30 seconds.'); }
   };
   const reveal = async () => { const d = await post('reveal'); if (d) { showKeyBriefly(d.streamKey); setMsg('Key shown for 30 seconds. Never share it publicly.'); } };
   const copy = async (label: string, text?: string) => {
     if (!text) { setMsg(`Reveal the key first, then copy.`); return; }
-    setMsg(await copyText(text) ? `${label} copied.` : `Copy failed — select and copy manually.`);
+    setMsg(await copyText(text) ? `${label} copied.` : `Copy failed, select and copy manually.`);
   };
   const pinLive = async () => {
     const d = await post('set-playback', { url, title, hours });
@@ -78,7 +78,7 @@ export default function DirectStreamAdmin() {
     <section style={{ background: '#101827', border: '1px solid #7f1d1d', borderRadius: 16, padding: 18, marginBottom: 18 }}>
       <h3 style={{ marginTop: 0 }}>🎥 OBS Direct Stream → FideTV /live</h3>
       <p style={{ color: '#fbbf24' }}>
-        Honest setup: fidetv.online cannot receive RTMP directly (Cloudflare Pages/D1 has no RTMP ingest, and Cloudflare Stream is paid — no payment route used).
+        Honest setup: fidetv.online cannot receive RTMP directly (Cloudflare Pages/D1 has no RTMP ingest, and Cloudflare Stream is paid, no payment route used).
         Free today: OBS streams to <b>YouTube or Facebook</b> with their server + key, then you pin the public live link (or an https .m3u8) below and it plays pinned at the top of <b>/live</b>.
       </p>
       <input style={inp} type="password" value={pin} onChange={e => setPin(e.target.value)} placeholder="Admin PIN (same as ADMIN_PIN in Cloudflare)" />
@@ -88,10 +88,10 @@ export default function DirectStreamAdmin() {
 
       {status && <>
         <p style={{ color: status.live ? '#fda4af' : '#94a3b8', fontWeight: 700 }}>
-          {status.live ? `● LIVE pinned on /live (${status.type}) — ${status.title || ''}` : 'Not pinned live right now.'}
+          {status.live ? `● LIVE pinned on /live (${status.type}), ${status.title || ''}` : 'Not pinned live right now.'}
         </p>
 
-        <h4>FideTV stream key {ing?.providerConnected ? '(custom provider connected)' : '(future provider — not for OBS yet)'}</h4>
+        <h4>FideTV stream key {ing?.providerConnected ? '(custom provider connected)' : '(future provider, not for OBS yet)'}</h4>
         <span style={code}>{revealed || status.maskedKey || 'No key yet'}</span>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
           <button style={ghost} onClick={generate}>{status.hasKey ? 'Rotate key' : 'Generate key'}</button>
@@ -99,7 +99,7 @@ export default function DirectStreamAdmin() {
           <button style={ghost} onClick={() => copy('Stream key', revealed)}>Copy key</button>
           {revealed && <button style={ghost} onClick={() => setRevealed('')}>Hide now</button>}
         </div>
-        {!ing?.providerConnected && <p style={{ color: '#94a3b8' }}>Do not paste this key into OBS expecting fidetv.online ingest — no provider is connected yet. Use the YouTube/Facebook key in OBS below. Never paste a YouTube/Facebook key into this site.</p>}
+        {!ing?.providerConnected && <p style={{ color: '#94a3b8' }}>Do not paste this key into OBS expecting fidetv.online ingest, no provider is connected yet. Use the YouTube/Facebook key in OBS below. Never paste a YouTube/Facebook key into this site.</p>}
 
         <h4>OBS settings (free ingest)</h4>
         {ing && obsBlock(ing.youtube.label, ing.youtube.server, ing.youtube.keyFrom, [
@@ -120,7 +120,7 @@ export default function DirectStreamAdmin() {
         ])}
 
         <h4>Pin playback on /live</h4>
-        <input style={inp} value={url} onChange={e => setUrl(e.target.value)} placeholder="Public playback link — YouTube live link, Facebook live link, or https://…/stream.m3u8" />
+        <input style={inp} value={url} onChange={e => setUrl(e.target.value)} placeholder="Public playback link, YouTube live link, Facebook live link, or https://…/stream.m3u8" />
         <input style={inp} value={title} onChange={e => setTitle(e.target.value)} placeholder="Live title" />
         <label style={{ color: '#cbd5e1', display: 'block', marginBottom: 10 }}>Show for{' '}
           <select value={hours} onChange={e => setHours(Number(e.target.value))} style={{ padding: 8, borderRadius: 8 }}>

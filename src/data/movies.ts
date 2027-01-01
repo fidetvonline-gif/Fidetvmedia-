@@ -32,7 +32,7 @@ export const FALLBACK_MOVIES: Movie[] = [
   },
   {
     id: 'zBKQo1_eT78',
-    title: 'The Rising — Sonia Uche, Teniola Aladese, Bryan Okwara',
+    title: 'The Rising, Sonia Uche, Teniola Aladese, Bryan Okwara',
     channel: 'Sonia Uche TV',
     region: 'Nigeria',
     kind: 'full',
@@ -45,7 +45,7 @@ export const FALLBACK_MOVIES: Movie[] = [
   },
   {
     id: 'IxWjMw6ClJQ',
-    title: 'No Way Out — Maurice Sam, Onyii Alex',
+    title: 'No Way Out, Maurice Sam, Onyii Alex',
     channel: 'Maurice Sam TV',
     region: 'Nigeria',
     kind: 'full',
@@ -133,7 +133,7 @@ export function moviePageUrl(movie: Movie): string {
 }
 export function shareLinks(movie: Movie) {
   const url = moviePageUrl(movie);
-  const text = `🎬 ${movie.title} — watch free on FideTV Movies`;
+  const text = `🎬 ${movie.title}, watch free on FideTV Movies`;
   return {
     url,
     text,

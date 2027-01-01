@@ -48,7 +48,7 @@
       },
       {
         "q": "Can a receipt be verified from the reference alone?",
-        "a": "Yes — give the reference to GTBank through official support or a branch and ask them to confirm the status of that transaction."
+        "a": "Yes, give the reference to GTBank through official support or a branch and ask them to confirm the status of that transaction."
       }
     ],
     "related": [
@@ -101,7 +101,7 @@
       },
       {
         "q": "Does my next of kin need an account with Access Bank?",
-        "a": "Usually not, but confirm with Access Bank — some banks ask for the person's identification details only."
+        "a": "Usually not, but confirm with Access Bank, some banks ask for the person's identification details only."
       }
     ],
     "related": [
@@ -128,7 +128,7 @@
     "steps": [
       {
         "heading": "Confirm the exact requirement",
-        "body": "Ask the embassy, employer or organisation what the letter must confirm — account age, conduct, balance range or all three — and whether it must be addressed to them by name."
+        "body": "Ask the embassy, employer or organisation what the letter must confirm, account age, conduct, balance range or all three, and whether it must be addressed to them by name."
       },
       {
         "heading": "Apply through official channels",
@@ -189,7 +189,7 @@
       },
       {
         "heading": "List every unauthorised transaction",
-        "body": "Screenshot or write down each debit with its date, amount and reference from your UBA history. Include small test debits — fraudsters often start small."
+        "body": "Screenshot or write down each debit with its date, amount and reference from your UBA history. Include small test debits, fraudsters often start small."
       },
       {
         "heading": "Report through official channels",
@@ -201,7 +201,7 @@
       }
     ],
     "notes": [
-      "Never share your PIN, password or one-time code with anyone claiming to be reversing the debit — that is how second debits happen.",
+      "Never share your PIN, password or one-time code with anyone claiming to be reversing the debit, that is how second debits happen.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -211,7 +211,7 @@
       },
       {
         "q": "Should I also report to the police?",
-        "a": "For large amounts, yes — a police report supports your bank dispute and any later claim."
+        "a": "For large amounts, yes, a police report supports your bank dispute and any later claim."
       }
     ],
     "related": [
@@ -352,7 +352,7 @@
       },
       {
         "heading": "Upgrade your verification",
-        "body": "Higher limits normally need stronger identity checks — BVN, NIN, valid ID and proof of address. Complete whatever Wema Bank shows as outstanding for the next tier."
+        "body": "Higher limits normally need stronger identity checks, BVN, NIN, valid ID and proof of address. Complete whatever Wema Bank shows as outstanding for the next tier."
       },
       {
         "heading": "Request the increase",
@@ -368,7 +368,7 @@
       }
     ],
     "notes": [
-      "Keep limits as low as your routine allows and raise them only when needed — limits are a safety net if your phone is stolen.",
+      "Keep limits as low as your routine allows and raise them only when needed, limits are a safety net if your phone is stolen.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -427,7 +427,7 @@
     "faqs": [
       {
         "q": "Does a card limit affect transfers from the app?",
-        "a": "Usually not — card limits and transfer limits are separate. Confirm in your Stanbic IBTC settings which limit you are changing."
+        "a": "Usually not, card limits and transfer limits are separate. Confirm in your Stanbic IBTC settings which limit you are changing."
       },
       {
         "q": "What if a payment is declined because of my limit?",
@@ -488,7 +488,7 @@
       },
       {
         "q": "Will my account number change?",
-        "a": "No — only the card number changes. Transfers to your account number keep working."
+        "a": "No, only the card number changes. Transfers to your account number keep working."
       }
     ],
     "related": [
@@ -531,7 +531,7 @@
       }
     ],
     "notes": [
-      "Never update bank contact details through a link in an unsolicited message — always start from the Union Bank app or official website yourself.",
+      "Never update bank contact details through a link in an unsolicited message, always start from the Union Bank app or official website yourself.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -594,7 +594,7 @@
     "faqs": [
       {
         "q": "Can I use my office address instead?",
-        "a": "Ask Keystone Bank — some banks accept a correspondence address separate from your residential address."
+        "a": "Ask Keystone Bank, some banks accept a correspondence address separate from your residential address."
       },
       {
         "q": "Does moving state affect my account?",
@@ -641,7 +641,7 @@
       }
     ],
     "notes": [
-      "If an organisation insists on a stamped statement, a branch-printed copy may be required — confirm before paying for anything.",
+      "If an organisation insists on a stamped statement, a branch-printed copy may be required, confirm before paying for anything.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -761,7 +761,7 @@
       },
       {
         "q": "Deleting a beneficiary affects past transfers?",
-        "a": "No — it only removes the saved shortcut. Your transaction history stays intact."
+        "a": "No, it only removes the saved shortcut. Your transaction history stays intact."
       }
     ],
     "related": [
@@ -818,7 +818,7 @@
       },
       {
         "q": "Can I get alerts on two phones?",
-        "a": "Ask Providus Bank — alerts normally go to the registered number, and sharing them widely weakens security."
+        "a": "Ask Providus Bank, alerts normally go to the registered number, and sharing them widely weakens security."
       }
     ],
     "related": [
@@ -867,7 +867,7 @@
     "faqs": [
       {
         "q": "Does freezing stop transfers from my account?",
-        "a": "No — freezing affects card payments only. App and USSD transfers from the account still work."
+        "a": "No, freezing affects card payments only. App and USSD transfers from the account still work."
       },
       {
         "q": "Can I freeze only online payments?",
@@ -1016,7 +1016,7 @@
       },
       {
         "heading": "Confirm the customer name",
-        "body": "Check the name the app displays matches the subscription owner. If it shows a stranger's name, do not pay — recheck the number."
+        "body": "Check the name the app displays matches the subscription owner. If it shows a stranger's name, do not pay, recheck the number."
       },
       {
         "heading": "Keep proof until channels return",
@@ -1081,7 +1081,7 @@
       }
     ],
     "notes": [
-      "Compare bundle validity, not just size — a large bundle that expires quickly can be worse value than a smaller, longer one.",
+      "Compare bundle validity, not just size, a large bundle that expires quickly can be worse value than a smaller, longer one.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -1091,7 +1091,7 @@
       },
       {
         "q": "Can I buy data for a number on another network?",
-        "a": "Yes — select that number's actual network in the app, not your own."
+        "a": "Yes, select that number's actual network in the app, not your own."
       }
     ],
     "related": [
@@ -1191,7 +1191,7 @@
       }
     ],
     "notes": [
-      "Cancelling a standing order does not cancel any contract you signed with the beneficiary — settle that separately.",
+      "Cancelling a standing order does not cancel any contract you signed with the beneficiary, settle that separately.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -1297,7 +1297,7 @@
       },
       {
         "heading": "Adjust how you bank",
-        "body": "If a charge is driven by how you transact — for example card or transfer habits — change the habit or account type rather than paying it every month."
+        "body": "If a charge is driven by how you transact, for example card or transfer habits, change the habit or account type rather than paying it every month."
       }
     ],
     "notes": [
@@ -1395,7 +1395,7 @@
     "steps": [
       {
         "heading": "Check eligibility",
-        "body": "Confirm on the official PalmPay website who qualifies — age range, school type and whether a student ID or admission letter is required."
+        "body": "Confirm on the official PalmPay website who qualifies, age range, school type and whether a student ID or admission letter is required."
       },
       {
         "heading": "Prepare your documents",
@@ -1417,7 +1417,7 @@
     "faqs": [
       {
         "q": "Can parents send upkeep to a student account?",
-        "a": "Yes — share the account number and bank name, and ask the sender to confirm your name displays before sending."
+        "a": "Yes, share the account number and bank name, and ask the sender to confirm your name displays before sending."
       },
       {
         "q": "What if I am under eighteen?",
@@ -1468,7 +1468,7 @@
       }
     ],
     "notes": [
-      "Your PIN should be known only to you — bank staff will never need it to issue or activate a card.",
+      "Your PIN should be known only to you, bank staff will never need it to issue or activate a card.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -1478,7 +1478,7 @@
       },
       {
         "q": "Can I request a card for someone else's account?",
-        "a": "No — cards are issued to the account holder, who must complete activation."
+        "a": "No, cards are issued to the account holder, who must complete activation."
       }
     ],
     "related": [
@@ -1527,7 +1527,7 @@
     "faqs": [
       {
         "q": "Activation failed. What should I do?",
-        "a": "Retry once through the official channel, then contact Moniepoint support with the card's last digits — never the full number and PIN together."
+        "a": "Retry once through the official channel, then contact Moniepoint support with the card's last digits, never the full number and PIN together."
       },
       {
         "q": "Can I keep my old PIN?",
@@ -1562,7 +1562,7 @@
       },
       {
         "heading": "Upgrade your verification",
-        "body": "Higher limits normally need stronger identity checks — BVN, NIN, valid ID and proof of address. Complete whatever Fidelity Bank shows as outstanding for the next tier."
+        "body": "Higher limits normally need stronger identity checks, BVN, NIN, valid ID and proof of address. Complete whatever Fidelity Bank shows as outstanding for the next tier."
       },
       {
         "heading": "Request the increase",
@@ -1578,7 +1578,7 @@
       }
     ],
     "notes": [
-      "Keep limits as low as your routine allows and raise them only when needed — limits are a safety net if your phone is stolen.",
+      "Keep limits as low as your routine allows and raise them only when needed, limits are a safety net if your phone is stolen.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -1637,7 +1637,7 @@
     "faqs": [
       {
         "q": "Does a card limit affect transfers from the app?",
-        "a": "Usually not — card limits and transfer limits are separate. Confirm in your Wema Bank settings which limit you are changing."
+        "a": "Usually not, card limits and transfer limits are separate. Confirm in your Wema Bank settings which limit you are changing."
       },
       {
         "q": "What if a payment is declined because of my limit?",
@@ -1698,7 +1698,7 @@
       },
       {
         "q": "Will my account number change?",
-        "a": "No — only the card number changes. Transfers to your account number keep working."
+        "a": "No, only the card number changes. Transfers to your account number keep working."
       }
     ],
     "related": [
@@ -1741,7 +1741,7 @@
       }
     ],
     "notes": [
-      "Never update bank contact details through a link in an unsolicited message — always start from the Ecobank Nigeria app or official website yourself.",
+      "Never update bank contact details through a link in an unsolicited message, always start from the Ecobank Nigeria app or official website yourself.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -1804,7 +1804,7 @@
     "faqs": [
       {
         "q": "Can I use my office address instead?",
-        "a": "Ask Union Bank — some banks accept a correspondence address separate from your residential address."
+        "a": "Ask Union Bank, some banks accept a correspondence address separate from your residential address."
       },
       {
         "q": "Does moving state affect my account?",
@@ -1851,7 +1851,7 @@
       }
     ],
     "notes": [
-      "If an organisation insists on a stamped statement, a branch-printed copy may be required — confirm before paying for anything.",
+      "If an organisation insists on a stamped statement, a branch-printed copy may be required, confirm before paying for anything.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -1971,7 +1971,7 @@
       },
       {
         "q": "Deleting a beneficiary affects past transfers?",
-        "a": "No — it only removes the saved shortcut. Your transaction history stays intact."
+        "a": "No, it only removes the saved shortcut. Your transaction history stays intact."
       }
     ],
     "related": [
@@ -2028,7 +2028,7 @@
       },
       {
         "q": "Can I get alerts on two phones?",
-        "a": "Ask FCMB — alerts normally go to the registered number, and sharing them widely weakens security."
+        "a": "Ask FCMB, alerts normally go to the registered number, and sharing them widely weakens security."
       }
     ],
     "related": [
@@ -2077,7 +2077,7 @@
     "faqs": [
       {
         "q": "Does freezing stop transfers from my account?",
-        "a": "No — freezing affects card payments only. App and USSD transfers from the account still work."
+        "a": "No, freezing affects card payments only. App and USSD transfers from the account still work."
       },
       {
         "q": "Can I freeze only online payments?",
@@ -2226,7 +2226,7 @@
       },
       {
         "heading": "Confirm the customer name",
-        "body": "Check the name the app displays matches the subscription owner. If it shows a stranger's name, do not pay — recheck the number."
+        "body": "Check the name the app displays matches the subscription owner. If it shows a stranger's name, do not pay, recheck the number."
       },
       {
         "heading": "Keep proof until channels return",
@@ -2291,7 +2291,7 @@
       }
     ],
     "notes": [
-      "Compare bundle validity, not just size — a large bundle that expires quickly can be worse value than a smaller, longer one.",
+      "Compare bundle validity, not just size, a large bundle that expires quickly can be worse value than a smaller, longer one.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -2301,7 +2301,7 @@
       },
       {
         "q": "Can I buy data for a number on another network?",
-        "a": "Yes — select that number's actual network in the app, not your own."
+        "a": "Yes, select that number's actual network in the app, not your own."
       }
     ],
     "related": [
@@ -2401,7 +2401,7 @@
       }
     ],
     "notes": [
-      "Cancelling a standing order does not cancel any contract you signed with the beneficiary — settle that separately.",
+      "Cancelling a standing order does not cancel any contract you signed with the beneficiary, settle that separately.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -2507,7 +2507,7 @@
       },
       {
         "heading": "Adjust how you bank",
-        "body": "If a charge is driven by how you transact — for example card or transfer habits — change the habit or account type rather than paying it every month."
+        "body": "If a charge is driven by how you transact, for example card or transfer habits, change the habit or account type rather than paying it every month."
       }
     ],
     "notes": [
@@ -2605,7 +2605,7 @@
     "steps": [
       {
         "heading": "Check eligibility",
-        "body": "Confirm on the official OPay website who qualifies — age range, school type and whether a student ID or admission letter is required."
+        "body": "Confirm on the official OPay website who qualifies, age range, school type and whether a student ID or admission letter is required."
       },
       {
         "heading": "Prepare your documents",
@@ -2627,7 +2627,7 @@
     "faqs": [
       {
         "q": "Can parents send upkeep to a student account?",
-        "a": "Yes — share the account number and bank name, and ask the sender to confirm your name displays before sending."
+        "a": "Yes, share the account number and bank name, and ask the sender to confirm your name displays before sending."
       },
       {
         "q": "What if I am under eighteen?",
@@ -2678,7 +2678,7 @@
       }
     ],
     "notes": [
-      "Your PIN should be known only to you — bank staff will never need it to issue or activate a card.",
+      "Your PIN should be known only to you, bank staff will never need it to issue or activate a card.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -2688,7 +2688,7 @@
       },
       {
         "q": "Can I request a card for someone else's account?",
-        "a": "No — cards are issued to the account holder, who must complete activation."
+        "a": "No, cards are issued to the account holder, who must complete activation."
       }
     ],
     "related": [
@@ -2737,7 +2737,7 @@
     "faqs": [
       {
         "q": "Activation failed. What should I do?",
-        "a": "Retry once through the official channel, then contact Kuda support with the card's last digits — never the full number and PIN together."
+        "a": "Retry once through the official channel, then contact Kuda support with the card's last digits, never the full number and PIN together."
       },
       {
         "q": "Can I keep my old PIN?",
@@ -2798,7 +2798,7 @@
       },
       {
         "q": "Can a receipt be verified from the reference alone?",
-        "a": "Yes — give the reference to Moniepoint through official support or a branch and ask them to confirm the status of that transaction."
+        "a": "Yes, give the reference to Moniepoint through official support or a branch and ask them to confirm the status of that transaction."
       }
     ],
     "related": [
@@ -2851,7 +2851,7 @@
       },
       {
         "q": "Does my next of kin need an account with GTBank?",
-        "a": "Usually not, but confirm with GTBank — some banks ask for the person's identification details only."
+        "a": "Usually not, but confirm with GTBank, some banks ask for the person's identification details only."
       }
     ],
     "related": [
@@ -2878,7 +2878,7 @@
     "steps": [
       {
         "heading": "Confirm the exact requirement",
-        "body": "Ask the embassy, employer or organisation what the letter must confirm — account age, conduct, balance range or all three — and whether it must be addressed to them by name."
+        "body": "Ask the embassy, employer or organisation what the letter must confirm, account age, conduct, balance range or all three, and whether it must be addressed to them by name."
       },
       {
         "heading": "Apply through official channels",
@@ -2939,7 +2939,7 @@
       },
       {
         "heading": "List every unauthorised transaction",
-        "body": "Screenshot or write down each debit with its date, amount and reference from your FirstBank history. Include small test debits — fraudsters often start small."
+        "body": "Screenshot or write down each debit with its date, amount and reference from your FirstBank history. Include small test debits, fraudsters often start small."
       },
       {
         "heading": "Report through official channels",
@@ -2951,7 +2951,7 @@
       }
     ],
     "notes": [
-      "Never share your PIN, password or one-time code with anyone claiming to be reversing the debit — that is how second debits happen.",
+      "Never share your PIN, password or one-time code with anyone claiming to be reversing the debit, that is how second debits happen.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -2961,7 +2961,7 @@
       },
       {
         "q": "Should I also report to the police?",
-        "a": "For large amounts, yes — a police report supports your bank dispute and any later claim."
+        "a": "For large amounts, yes, a police report supports your bank dispute and any later claim."
       }
     ],
     "related": [
@@ -3181,7 +3181,7 @@
       },
       {
         "q": "Deleting a beneficiary affects past transfers?",
-        "a": "No — it only removes the saved shortcut. Your transaction history stays intact."
+        "a": "No, it only removes the saved shortcut. Your transaction history stays intact."
       }
     ],
     "related": [
@@ -3238,7 +3238,7 @@
       },
       {
         "q": "Can I get alerts on two phones?",
-        "a": "Ask Sterling Bank — alerts normally go to the registered number, and sharing them widely weakens security."
+        "a": "Ask Sterling Bank, alerts normally go to the registered number, and sharing them widely weakens security."
       }
     ],
     "related": [
@@ -3287,7 +3287,7 @@
     "faqs": [
       {
         "q": "Does freezing stop transfers from my account?",
-        "a": "No — freezing affects card payments only. App and USSD transfers from the account still work."
+        "a": "No, freezing affects card payments only. App and USSD transfers from the account still work."
       },
       {
         "q": "Can I freeze only online payments?",
@@ -3436,7 +3436,7 @@
       },
       {
         "heading": "Confirm the customer name",
-        "body": "Check the name the app displays matches the subscription owner. If it shows a stranger's name, do not pay — recheck the number."
+        "body": "Check the name the app displays matches the subscription owner. If it shows a stranger's name, do not pay, recheck the number."
       },
       {
         "heading": "Keep proof until channels return",
@@ -3501,7 +3501,7 @@
       }
     ],
     "notes": [
-      "Compare bundle validity, not just size — a large bundle that expires quickly can be worse value than a smaller, longer one.",
+      "Compare bundle validity, not just size, a large bundle that expires quickly can be worse value than a smaller, longer one.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -3511,7 +3511,7 @@
       },
       {
         "q": "Can I buy data for a number on another network?",
-        "a": "Yes — select that number's actual network in the app, not your own."
+        "a": "Yes, select that number's actual network in the app, not your own."
       }
     ],
     "related": [
@@ -3611,7 +3611,7 @@
       }
     ],
     "notes": [
-      "Cancelling a standing order does not cancel any contract you signed with the beneficiary — settle that separately.",
+      "Cancelling a standing order does not cancel any contract you signed with the beneficiary, settle that separately.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -3717,7 +3717,7 @@
       },
       {
         "heading": "Adjust how you bank",
-        "body": "If a charge is driven by how you transact — for example card or transfer habits — change the habit or account type rather than paying it every month."
+        "body": "If a charge is driven by how you transact, for example card or transfer habits, change the habit or account type rather than paying it every month."
       }
     ],
     "notes": [
@@ -3815,7 +3815,7 @@
     "steps": [
       {
         "heading": "Check eligibility",
-        "body": "Confirm on the official Standard Chartered Nigeria website who qualifies — age range, school type and whether a student ID or admission letter is required."
+        "body": "Confirm on the official Standard Chartered Nigeria website who qualifies, age range, school type and whether a student ID or admission letter is required."
       },
       {
         "heading": "Prepare your documents",
@@ -3837,7 +3837,7 @@
     "faqs": [
       {
         "q": "Can parents send upkeep to a student account?",
-        "a": "Yes — share the account number and bank name, and ask the sender to confirm your name displays before sending."
+        "a": "Yes, share the account number and bank name, and ask the sender to confirm your name displays before sending."
       },
       {
         "q": "What if I am under eighteen?",
@@ -3888,7 +3888,7 @@
       }
     ],
     "notes": [
-      "Your PIN should be known only to you — bank staff will never need it to issue or activate a card.",
+      "Your PIN should be known only to you, bank staff will never need it to issue or activate a card.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -3898,7 +3898,7 @@
       },
       {
         "q": "Can I request a card for someone else's account?",
-        "a": "No — cards are issued to the account holder, who must complete activation."
+        "a": "No, cards are issued to the account holder, who must complete activation."
       }
     ],
     "related": [
@@ -3947,7 +3947,7 @@
     "faqs": [
       {
         "q": "Activation failed. What should I do?",
-        "a": "Retry once through the official channel, then contact PalmPay support with the card's last digits — never the full number and PIN together."
+        "a": "Retry once through the official channel, then contact PalmPay support with the card's last digits, never the full number and PIN together."
       },
       {
         "q": "Can I keep my old PIN?",
@@ -4008,7 +4008,7 @@
       },
       {
         "q": "Can a receipt be verified from the reference alone?",
-        "a": "Yes — give the reference to Kuda through official support or a branch and ask them to confirm the status of that transaction."
+        "a": "Yes, give the reference to Kuda through official support or a branch and ask them to confirm the status of that transaction."
       }
     ],
     "related": [
@@ -4061,7 +4061,7 @@
       },
       {
         "q": "Does my next of kin need an account with Moniepoint?",
-        "a": "Usually not, but confirm with Moniepoint — some banks ask for the person's identification details only."
+        "a": "Usually not, but confirm with Moniepoint, some banks ask for the person's identification details only."
       }
     ],
     "related": [
@@ -4088,7 +4088,7 @@
     "steps": [
       {
         "heading": "Confirm the exact requirement",
-        "body": "Ask the embassy, employer or organisation what the letter must confirm — account age, conduct, balance range or all three — and whether it must be addressed to them by name."
+        "body": "Ask the embassy, employer or organisation what the letter must confirm, account age, conduct, balance range or all three, and whether it must be addressed to them by name."
       },
       {
         "heading": "Apply through official channels",
@@ -4149,7 +4149,7 @@
       },
       {
         "heading": "List every unauthorised transaction",
-        "body": "Screenshot or write down each debit with its date, amount and reference from your Access Bank history. Include small test debits — fraudsters often start small."
+        "body": "Screenshot or write down each debit with its date, amount and reference from your Access Bank history. Include small test debits, fraudsters often start small."
       },
       {
         "heading": "Report through official channels",
@@ -4161,7 +4161,7 @@
       }
     ],
     "notes": [
-      "Never share your PIN, password or one-time code with anyone claiming to be reversing the debit — that is how second debits happen.",
+      "Never share your PIN, password or one-time code with anyone claiming to be reversing the debit, that is how second debits happen.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -4171,7 +4171,7 @@
       },
       {
         "q": "Should I also report to the police?",
-        "a": "For large amounts, yes — a police report supports your bank dispute and any later claim."
+        "a": "For large amounts, yes, a police report supports your bank dispute and any later claim."
       }
     ],
     "related": [
@@ -4312,7 +4312,7 @@
       },
       {
         "heading": "Upgrade your verification",
-        "body": "Higher limits normally need stronger identity checks — BVN, NIN, valid ID and proof of address. Complete whatever Zenith Bank shows as outstanding for the next tier."
+        "body": "Higher limits normally need stronger identity checks, BVN, NIN, valid ID and proof of address. Complete whatever Zenith Bank shows as outstanding for the next tier."
       },
       {
         "heading": "Request the increase",
@@ -4328,7 +4328,7 @@
       }
     ],
     "notes": [
-      "Keep limits as low as your routine allows and raise them only when needed — limits are a safety net if your phone is stolen.",
+      "Keep limits as low as your routine allows and raise them only when needed, limits are a safety net if your phone is stolen.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -4387,7 +4387,7 @@
     "faqs": [
       {
         "q": "Does a card limit affect transfers from the app?",
-        "a": "Usually not — card limits and transfer limits are separate. Confirm in your Fidelity Bank settings which limit you are changing."
+        "a": "Usually not, card limits and transfer limits are separate. Confirm in your Fidelity Bank settings which limit you are changing."
       },
       {
         "q": "What if a payment is declined because of my limit?",
@@ -4448,7 +4448,7 @@
       },
       {
         "q": "Will my account number change?",
-        "a": "No — only the card number changes. Transfers to your account number keep working."
+        "a": "No, only the card number changes. Transfers to your account number keep working."
       }
     ],
     "related": [
@@ -4491,7 +4491,7 @@
       }
     ],
     "notes": [
-      "Never update bank contact details through a link in an unsolicited message — always start from the Stanbic IBTC app or official website yourself.",
+      "Never update bank contact details through a link in an unsolicited message, always start from the Stanbic IBTC app or official website yourself.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -4554,7 +4554,7 @@
     "faqs": [
       {
         "q": "Can I use my office address instead?",
-        "a": "Ask Ecobank Nigeria — some banks accept a correspondence address separate from your residential address."
+        "a": "Ask Ecobank Nigeria, some banks accept a correspondence address separate from your residential address."
       },
       {
         "q": "Does moving state affect my account?",
@@ -4601,7 +4601,7 @@
       }
     ],
     "notes": [
-      "If an organisation insists on a stamped statement, a branch-printed copy may be required — confirm before paying for anything.",
+      "If an organisation insists on a stamped statement, a branch-printed copy may be required, confirm before paying for anything.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -4646,7 +4646,7 @@
       },
       {
         "heading": "Confirm the customer name",
-        "body": "Check the name the app displays matches the subscription owner. If it shows a stranger's name, do not pay — recheck the number."
+        "body": "Check the name the app displays matches the subscription owner. If it shows a stranger's name, do not pay, recheck the number."
       },
       {
         "heading": "Keep proof until channels return",
@@ -4711,7 +4711,7 @@
       }
     ],
     "notes": [
-      "Compare bundle validity, not just size — a large bundle that expires quickly can be worse value than a smaller, longer one.",
+      "Compare bundle validity, not just size, a large bundle that expires quickly can be worse value than a smaller, longer one.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -4721,7 +4721,7 @@
       },
       {
         "q": "Can I buy data for a number on another network?",
-        "a": "Yes — select that number's actual network in the app, not your own."
+        "a": "Yes, select that number's actual network in the app, not your own."
       }
     ],
     "related": [
@@ -4821,7 +4821,7 @@
       }
     ],
     "notes": [
-      "Cancelling a standing order does not cancel any contract you signed with the beneficiary — settle that separately.",
+      "Cancelling a standing order does not cancel any contract you signed with the beneficiary, settle that separately.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -4927,7 +4927,7 @@
       },
       {
         "heading": "Adjust how you bank",
-        "body": "If a charge is driven by how you transact — for example card or transfer habits — change the habit or account type rather than paying it every month."
+        "body": "If a charge is driven by how you transact, for example card or transfer habits, change the habit or account type rather than paying it every month."
       }
     ],
     "notes": [
@@ -5025,7 +5025,7 @@
     "steps": [
       {
         "heading": "Check eligibility",
-        "body": "Confirm on the official Lotus Bank website who qualifies — age range, school type and whether a student ID or admission letter is required."
+        "body": "Confirm on the official Lotus Bank website who qualifies, age range, school type and whether a student ID or admission letter is required."
       },
       {
         "heading": "Prepare your documents",
@@ -5047,7 +5047,7 @@
     "faqs": [
       {
         "q": "Can parents send upkeep to a student account?",
-        "a": "Yes — share the account number and bank name, and ask the sender to confirm your name displays before sending."
+        "a": "Yes, share the account number and bank name, and ask the sender to confirm your name displays before sending."
       },
       {
         "q": "What if I am under eighteen?",
@@ -5098,7 +5098,7 @@
       }
     ],
     "notes": [
-      "Your PIN should be known only to you — bank staff will never need it to issue or activate a card.",
+      "Your PIN should be known only to you, bank staff will never need it to issue or activate a card.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -5108,7 +5108,7 @@
       },
       {
         "q": "Can I request a card for someone else's account?",
-        "a": "No — cards are issued to the account holder, who must complete activation."
+        "a": "No, cards are issued to the account holder, who must complete activation."
       }
     ],
     "related": [
@@ -5157,7 +5157,7 @@
     "faqs": [
       {
         "q": "Activation failed. What should I do?",
-        "a": "Retry once through the official channel, then contact OPay support with the card's last digits — never the full number and PIN together."
+        "a": "Retry once through the official channel, then contact OPay support with the card's last digits, never the full number and PIN together."
       },
       {
         "q": "Can I keep my old PIN?",
@@ -5218,7 +5218,7 @@
       },
       {
         "q": "Can a receipt be verified from the reference alone?",
-        "a": "Yes — give the reference to PalmPay through official support or a branch and ask them to confirm the status of that transaction."
+        "a": "Yes, give the reference to PalmPay through official support or a branch and ask them to confirm the status of that transaction."
       }
     ],
     "related": [
@@ -5271,7 +5271,7 @@
       },
       {
         "q": "Does my next of kin need an account with Kuda?",
-        "a": "Usually not, but confirm with Kuda — some banks ask for the person's identification details only."
+        "a": "Usually not, but confirm with Kuda, some banks ask for the person's identification details only."
       }
     ],
     "related": [
@@ -5298,7 +5298,7 @@
     "steps": [
       {
         "heading": "Confirm the exact requirement",
-        "body": "Ask the embassy, employer or organisation what the letter must confirm — account age, conduct, balance range or all three — and whether it must be addressed to them by name."
+        "body": "Ask the embassy, employer or organisation what the letter must confirm, account age, conduct, balance range or all three, and whether it must be addressed to them by name."
       },
       {
         "heading": "Apply through official channels",
@@ -5359,7 +5359,7 @@
       },
       {
         "heading": "List every unauthorised transaction",
-        "body": "Screenshot or write down each debit with its date, amount and reference from your GTBank history. Include small test debits — fraudsters often start small."
+        "body": "Screenshot or write down each debit with its date, amount and reference from your GTBank history. Include small test debits, fraudsters often start small."
       },
       {
         "heading": "Report through official channels",
@@ -5371,7 +5371,7 @@
       }
     ],
     "notes": [
-      "Never share your PIN, password or one-time code with anyone claiming to be reversing the debit — that is how second debits happen.",
+      "Never share your PIN, password or one-time code with anyone claiming to be reversing the debit, that is how second debits happen.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -5381,7 +5381,7 @@
       },
       {
         "q": "Should I also report to the police?",
-        "a": "For large amounts, yes — a police report supports your bank dispute and any later claim."
+        "a": "For large amounts, yes, a police report supports your bank dispute and any later claim."
       }
     ],
     "related": [
@@ -5522,7 +5522,7 @@
       },
       {
         "heading": "Upgrade your verification",
-        "body": "Higher limits normally need stronger identity checks — BVN, NIN, valid ID and proof of address. Complete whatever UBA shows as outstanding for the next tier."
+        "body": "Higher limits normally need stronger identity checks, BVN, NIN, valid ID and proof of address. Complete whatever UBA shows as outstanding for the next tier."
       },
       {
         "heading": "Request the increase",
@@ -5538,7 +5538,7 @@
       }
     ],
     "notes": [
-      "Keep limits as low as your routine allows and raise them only when needed — limits are a safety net if your phone is stolen.",
+      "Keep limits as low as your routine allows and raise them only when needed, limits are a safety net if your phone is stolen.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -5597,7 +5597,7 @@
     "faqs": [
       {
         "q": "Does a card limit affect transfers from the app?",
-        "a": "Usually not — card limits and transfer limits are separate. Confirm in your Zenith Bank settings which limit you are changing."
+        "a": "Usually not, card limits and transfer limits are separate. Confirm in your Zenith Bank settings which limit you are changing."
       },
       {
         "q": "What if a payment is declined because of my limit?",
@@ -5658,7 +5658,7 @@
       },
       {
         "q": "Will my account number change?",
-        "a": "No — only the card number changes. Transfers to your account number keep working."
+        "a": "No, only the card number changes. Transfers to your account number keep working."
       }
     ],
     "related": [
@@ -5701,7 +5701,7 @@
       }
     ],
     "notes": [
-      "Never update bank contact details through a link in an unsolicited message — always start from the Wema Bank app or official website yourself.",
+      "Never update bank contact details through a link in an unsolicited message, always start from the Wema Bank app or official website yourself.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -5764,7 +5764,7 @@
     "faqs": [
       {
         "q": "Can I use my office address instead?",
-        "a": "Ask Stanbic IBTC — some banks accept a correspondence address separate from your residential address."
+        "a": "Ask Stanbic IBTC, some banks accept a correspondence address separate from your residential address."
       },
       {
         "q": "Does moving state affect my account?",
@@ -5811,7 +5811,7 @@
       }
     ],
     "notes": [
-      "If an organisation insists on a stamped statement, a branch-printed copy may be required — confirm before paying for anything.",
+      "If an organisation insists on a stamped statement, a branch-printed copy may be required, confirm before paying for anything.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -5931,7 +5931,7 @@
       },
       {
         "q": "Deleting a beneficiary affects past transfers?",
-        "a": "No — it only removes the saved shortcut. Your transaction history stays intact."
+        "a": "No, it only removes the saved shortcut. Your transaction history stays intact."
       }
     ],
     "related": [
@@ -5988,7 +5988,7 @@
       },
       {
         "q": "Can I get alerts on two phones?",
-        "a": "Ask Polaris Bank — alerts normally go to the registered number, and sharing them widely weakens security."
+        "a": "Ask Polaris Bank, alerts normally go to the registered number, and sharing them widely weakens security."
       }
     ],
     "related": [
@@ -6037,7 +6037,7 @@
     "faqs": [
       {
         "q": "Does freezing stop transfers from my account?",
-        "a": "No — freezing affects card payments only. App and USSD transfers from the account still work."
+        "a": "No, freezing affects card payments only. App and USSD transfers from the account still work."
       },
       {
         "q": "Can I freeze only online payments?",
@@ -6235,7 +6235,7 @@
     "steps": [
       {
         "heading": "Check eligibility",
-        "body": "Confirm on the official TAJBank website who qualifies — age range, school type and whether a student ID or admission letter is required."
+        "body": "Confirm on the official TAJBank website who qualifies, age range, school type and whether a student ID or admission letter is required."
       },
       {
         "heading": "Prepare your documents",
@@ -6257,7 +6257,7 @@
     "faqs": [
       {
         "q": "Can parents send upkeep to a student account?",
-        "a": "Yes — share the account number and bank name, and ask the sender to confirm your name displays before sending."
+        "a": "Yes, share the account number and bank name, and ask the sender to confirm your name displays before sending."
       },
       {
         "q": "What if I am under eighteen?",
@@ -6308,7 +6308,7 @@
       }
     ],
     "notes": [
-      "Your PIN should be known only to you — bank staff will never need it to issue or activate a card.",
+      "Your PIN should be known only to you, bank staff will never need it to issue or activate a card.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -6318,7 +6318,7 @@
       },
       {
         "q": "Can I request a card for someone else's account?",
-        "a": "No — cards are issued to the account holder, who must complete activation."
+        "a": "No, cards are issued to the account holder, who must complete activation."
       }
     ],
     "related": [
@@ -6367,7 +6367,7 @@
     "faqs": [
       {
         "q": "Activation failed. What should I do?",
-        "a": "Retry once through the official channel, then contact Standard Chartered Nigeria support with the card's last digits — never the full number and PIN together."
+        "a": "Retry once through the official channel, then contact Standard Chartered Nigeria support with the card's last digits, never the full number and PIN together."
       },
       {
         "q": "Can I keep my old PIN?",
@@ -6428,7 +6428,7 @@
       },
       {
         "q": "Can a receipt be verified from the reference alone?",
-        "a": "Yes — give the reference to OPay through official support or a branch and ask them to confirm the status of that transaction."
+        "a": "Yes, give the reference to OPay through official support or a branch and ask them to confirm the status of that transaction."
       }
     ],
     "related": [
@@ -6481,7 +6481,7 @@
       },
       {
         "q": "Does my next of kin need an account with PalmPay?",
-        "a": "Usually not, but confirm with PalmPay — some banks ask for the person's identification details only."
+        "a": "Usually not, but confirm with PalmPay, some banks ask for the person's identification details only."
       }
     ],
     "related": [
@@ -6508,7 +6508,7 @@
     "steps": [
       {
         "heading": "Confirm the exact requirement",
-        "body": "Ask the embassy, employer or organisation what the letter must confirm — account age, conduct, balance range or all three — and whether it must be addressed to them by name."
+        "body": "Ask the embassy, employer or organisation what the letter must confirm, account age, conduct, balance range or all three, and whether it must be addressed to them by name."
       },
       {
         "heading": "Apply through official channels",
@@ -6569,7 +6569,7 @@
       },
       {
         "heading": "List every unauthorised transaction",
-        "body": "Screenshot or write down each debit with its date, amount and reference from your Moniepoint history. Include small test debits — fraudsters often start small."
+        "body": "Screenshot or write down each debit with its date, amount and reference from your Moniepoint history. Include small test debits, fraudsters often start small."
       },
       {
         "heading": "Report through official channels",
@@ -6581,7 +6581,7 @@
       }
     ],
     "notes": [
-      "Never share your PIN, password or one-time code with anyone claiming to be reversing the debit — that is how second debits happen.",
+      "Never share your PIN, password or one-time code with anyone claiming to be reversing the debit, that is how second debits happen.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -6591,7 +6591,7 @@
       },
       {
         "q": "Should I also report to the police?",
-        "a": "For large amounts, yes — a police report supports your bank dispute and any later claim."
+        "a": "For large amounts, yes, a police report supports your bank dispute and any later claim."
       }
     ],
     "related": [
@@ -6732,7 +6732,7 @@
       },
       {
         "heading": "Upgrade your verification",
-        "body": "Higher limits normally need stronger identity checks — BVN, NIN, valid ID and proof of address. Complete whatever FirstBank shows as outstanding for the next tier."
+        "body": "Higher limits normally need stronger identity checks, BVN, NIN, valid ID and proof of address. Complete whatever FirstBank shows as outstanding for the next tier."
       },
       {
         "heading": "Request the increase",
@@ -6748,7 +6748,7 @@
       }
     ],
     "notes": [
-      "Keep limits as low as your routine allows and raise them only when needed — limits are a safety net if your phone is stolen.",
+      "Keep limits as low as your routine allows and raise them only when needed, limits are a safety net if your phone is stolen.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -6807,7 +6807,7 @@
     "faqs": [
       {
         "q": "Does a card limit affect transfers from the app?",
-        "a": "Usually not — card limits and transfer limits are separate. Confirm in your UBA settings which limit you are changing."
+        "a": "Usually not, card limits and transfer limits are separate. Confirm in your UBA settings which limit you are changing."
       },
       {
         "q": "What if a payment is declined because of my limit?",
@@ -6868,7 +6868,7 @@
       },
       {
         "q": "Will my account number change?",
-        "a": "No — only the card number changes. Transfers to your account number keep working."
+        "a": "No, only the card number changes. Transfers to your account number keep working."
       }
     ],
     "related": [
@@ -6911,7 +6911,7 @@
       }
     ],
     "notes": [
-      "Never update bank contact details through a link in an unsolicited message — always start from the Fidelity Bank app or official website yourself.",
+      "Never update bank contact details through a link in an unsolicited message, always start from the Fidelity Bank app or official website yourself.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -6974,7 +6974,7 @@
     "faqs": [
       {
         "q": "Can I use my office address instead?",
-        "a": "Ask Wema Bank — some banks accept a correspondence address separate from your residential address."
+        "a": "Ask Wema Bank, some banks accept a correspondence address separate from your residential address."
       },
       {
         "q": "Does moving state affect my account?",
@@ -7021,7 +7021,7 @@
       }
     ],
     "notes": [
-      "If an organisation insists on a stamped statement, a branch-printed copy may be required — confirm before paying for anything.",
+      "If an organisation insists on a stamped statement, a branch-printed copy may be required, confirm before paying for anything.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -7141,7 +7141,7 @@
       },
       {
         "q": "Deleting a beneficiary affects past transfers?",
-        "a": "No — it only removes the saved shortcut. Your transaction history stays intact."
+        "a": "No, it only removes the saved shortcut. Your transaction history stays intact."
       }
     ],
     "related": [
@@ -7198,7 +7198,7 @@
       },
       {
         "q": "Can I get alerts on two phones?",
-        "a": "Ask Keystone Bank — alerts normally go to the registered number, and sharing them widely weakens security."
+        "a": "Ask Keystone Bank, alerts normally go to the registered number, and sharing them widely weakens security."
       }
     ],
     "related": [
@@ -7247,7 +7247,7 @@
     "faqs": [
       {
         "q": "Does freezing stop transfers from my account?",
-        "a": "No — freezing affects card payments only. App and USSD transfers from the account still work."
+        "a": "No, freezing affects card payments only. App and USSD transfers from the account still work."
       },
       {
         "q": "Can I freeze only online payments?",
@@ -7396,7 +7396,7 @@
       },
       {
         "heading": "Confirm the customer name",
-        "body": "Check the name the app displays matches the subscription owner. If it shows a stranger's name, do not pay — recheck the number."
+        "body": "Check the name the app displays matches the subscription owner. If it shows a stranger's name, do not pay, recheck the number."
       },
       {
         "heading": "Keep proof until channels return",
@@ -7461,7 +7461,7 @@
       }
     ],
     "notes": [
-      "Compare bundle validity, not just size — a large bundle that expires quickly can be worse value than a smaller, longer one.",
+      "Compare bundle validity, not just size, a large bundle that expires quickly can be worse value than a smaller, longer one.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -7471,7 +7471,7 @@
       },
       {
         "q": "Can I buy data for a number on another network?",
-        "a": "Yes — select that number's actual network in the app, not your own."
+        "a": "Yes, select that number's actual network in the app, not your own."
       }
     ],
     "related": [
@@ -7571,7 +7571,7 @@
       }
     ],
     "notes": [
-      "Cancelling a standing order does not cancel any contract you signed with the beneficiary — settle that separately.",
+      "Cancelling a standing order does not cancel any contract you signed with the beneficiary, settle that separately.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -7677,7 +7677,7 @@
       },
       {
         "heading": "Adjust how you bank",
-        "body": "If a charge is driven by how you transact — for example card or transfer habits — change the habit or account type rather than paying it every month."
+        "body": "If a charge is driven by how you transact, for example card or transfer habits, change the habit or account type rather than paying it every month."
       }
     ],
     "notes": [
@@ -7718,7 +7718,7 @@
     "steps": [
       {
         "heading": "Confirm the exact requirement",
-        "body": "Ask the embassy, employer or organisation what the letter must confirm — account age, conduct, balance range or all three — and whether it must be addressed to them by name."
+        "body": "Ask the embassy, employer or organisation what the letter must confirm, account age, conduct, balance range or all three, and whether it must be addressed to them by name."
       },
       {
         "heading": "Apply through official channels",
@@ -7779,7 +7779,7 @@
       },
       {
         "heading": "List every unauthorised transaction",
-        "body": "Screenshot or write down each debit with its date, amount and reference from your Kuda history. Include small test debits — fraudsters often start small."
+        "body": "Screenshot or write down each debit with its date, amount and reference from your Kuda history. Include small test debits, fraudsters often start small."
       },
       {
         "heading": "Report through official channels",
@@ -7791,7 +7791,7 @@
       }
     ],
     "notes": [
-      "Never share your PIN, password or one-time code with anyone claiming to be reversing the debit — that is how second debits happen.",
+      "Never share your PIN, password or one-time code with anyone claiming to be reversing the debit, that is how second debits happen.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -7801,7 +7801,7 @@
       },
       {
         "q": "Should I also report to the police?",
-        "a": "For large amounts, yes — a police report supports your bank dispute and any later claim."
+        "a": "For large amounts, yes, a police report supports your bank dispute and any later claim."
       }
     ],
     "related": [
@@ -7942,7 +7942,7 @@
       },
       {
         "heading": "Upgrade your verification",
-        "body": "Higher limits normally need stronger identity checks — BVN, NIN, valid ID and proof of address. Complete whatever Access Bank shows as outstanding for the next tier."
+        "body": "Higher limits normally need stronger identity checks, BVN, NIN, valid ID and proof of address. Complete whatever Access Bank shows as outstanding for the next tier."
       },
       {
         "heading": "Request the increase",
@@ -7958,7 +7958,7 @@
       }
     ],
     "notes": [
-      "Keep limits as low as your routine allows and raise them only when needed — limits are a safety net if your phone is stolen.",
+      "Keep limits as low as your routine allows and raise them only when needed, limits are a safety net if your phone is stolen.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -8017,7 +8017,7 @@
     "faqs": [
       {
         "q": "Does a card limit affect transfers from the app?",
-        "a": "Usually not — card limits and transfer limits are separate. Confirm in your FirstBank settings which limit you are changing."
+        "a": "Usually not, card limits and transfer limits are separate. Confirm in your FirstBank settings which limit you are changing."
       },
       {
         "q": "What if a payment is declined because of my limit?",
@@ -8078,7 +8078,7 @@
       },
       {
         "q": "Will my account number change?",
-        "a": "No — only the card number changes. Transfers to your account number keep working."
+        "a": "No, only the card number changes. Transfers to your account number keep working."
       }
     ],
     "related": [
@@ -8121,7 +8121,7 @@
       }
     ],
     "notes": [
-      "Never update bank contact details through a link in an unsolicited message — always start from the Zenith Bank app or official website yourself.",
+      "Never update bank contact details through a link in an unsolicited message, always start from the Zenith Bank app or official website yourself.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -8184,7 +8184,7 @@
     "faqs": [
       {
         "q": "Can I use my office address instead?",
-        "a": "Ask Fidelity Bank — some banks accept a correspondence address separate from your residential address."
+        "a": "Ask Fidelity Bank, some banks accept a correspondence address separate from your residential address."
       },
       {
         "q": "Does moving state affect my account?",
@@ -8231,7 +8231,7 @@
       }
     ],
     "notes": [
-      "If an organisation insists on a stamped statement, a branch-printed copy may be required — confirm before paying for anything.",
+      "If an organisation insists on a stamped statement, a branch-printed copy may be required, confirm before paying for anything.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -8351,7 +8351,7 @@
       },
       {
         "q": "Deleting a beneficiary affects past transfers?",
-        "a": "No — it only removes the saved shortcut. Your transaction history stays intact."
+        "a": "No, it only removes the saved shortcut. Your transaction history stays intact."
       }
     ],
     "related": [
@@ -8408,7 +8408,7 @@
       },
       {
         "q": "Can I get alerts on two phones?",
-        "a": "Ask Union Bank — alerts normally go to the registered number, and sharing them widely weakens security."
+        "a": "Ask Union Bank, alerts normally go to the registered number, and sharing them widely weakens security."
       }
     ],
     "related": [
@@ -8457,7 +8457,7 @@
     "faqs": [
       {
         "q": "Does freezing stop transfers from my account?",
-        "a": "No — freezing affects card payments only. App and USSD transfers from the account still work."
+        "a": "No, freezing affects card payments only. App and USSD transfers from the account still work."
       },
       {
         "q": "Can I freeze only online payments?",
@@ -8606,7 +8606,7 @@
       },
       {
         "heading": "Confirm the customer name",
-        "body": "Check the name the app displays matches the subscription owner. If it shows a stranger's name, do not pay — recheck the number."
+        "body": "Check the name the app displays matches the subscription owner. If it shows a stranger's name, do not pay, recheck the number."
       },
       {
         "heading": "Keep proof until channels return",
@@ -8671,7 +8671,7 @@
       }
     ],
     "notes": [
-      "Compare bundle validity, not just size — a large bundle that expires quickly can be worse value than a smaller, longer one.",
+      "Compare bundle validity, not just size, a large bundle that expires quickly can be worse value than a smaller, longer one.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -8681,7 +8681,7 @@
       },
       {
         "q": "Can I buy data for a number on another network?",
-        "a": "Yes — select that number's actual network in the app, not your own."
+        "a": "Yes, select that number's actual network in the app, not your own."
       }
     ],
     "related": [
@@ -8781,7 +8781,7 @@
       }
     ],
     "notes": [
-      "Cancelling a standing order does not cancel any contract you signed with the beneficiary — settle that separately.",
+      "Cancelling a standing order does not cancel any contract you signed with the beneficiary, settle that separately.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -8887,7 +8887,7 @@
       },
       {
         "heading": "Adjust how you bank",
-        "body": "If a charge is driven by how you transact — for example card or transfer habits — change the habit or account type rather than paying it every month."
+        "body": "If a charge is driven by how you transact, for example card or transfer habits, change the habit or account type rather than paying it every month."
       }
     ],
     "notes": [
@@ -8985,7 +8985,7 @@
     "steps": [
       {
         "heading": "Check eligibility",
-        "body": "Confirm on the official SunTrust Bank website who qualifies — age range, school type and whether a student ID or admission letter is required."
+        "body": "Confirm on the official SunTrust Bank website who qualifies, age range, school type and whether a student ID or admission letter is required."
       },
       {
         "heading": "Prepare your documents",
@@ -9007,7 +9007,7 @@
     "faqs": [
       {
         "q": "Can parents send upkeep to a student account?",
-        "a": "Yes — share the account number and bank name, and ask the sender to confirm your name displays before sending."
+        "a": "Yes, share the account number and bank name, and ask the sender to confirm your name displays before sending."
       },
       {
         "q": "What if I am under eighteen?",
@@ -9058,7 +9058,7 @@
       }
     ],
     "notes": [
-      "Your PIN should be known only to you — bank staff will never need it to issue or activate a card.",
+      "Your PIN should be known only to you, bank staff will never need it to issue or activate a card.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -9068,7 +9068,7 @@
       },
       {
         "q": "Can I request a card for someone else's account?",
-        "a": "No — cards are issued to the account holder, who must complete activation."
+        "a": "No, cards are issued to the account holder, who must complete activation."
       }
     ],
     "related": [
@@ -9117,7 +9117,7 @@
     "faqs": [
       {
         "q": "Activation failed. What should I do?",
-        "a": "Retry once through the official channel, then contact Lotus Bank support with the card's last digits — never the full number and PIN together."
+        "a": "Retry once through the official channel, then contact Lotus Bank support with the card's last digits, never the full number and PIN together."
       },
       {
         "q": "Can I keep my old PIN?",
@@ -9178,7 +9178,7 @@
       },
       {
         "q": "Can a receipt be verified from the reference alone?",
-        "a": "Yes — give the reference to Standard Chartered Nigeria through official support or a branch and ask them to confirm the status of that transaction."
+        "a": "Yes, give the reference to Standard Chartered Nigeria through official support or a branch and ask them to confirm the status of that transaction."
       }
     ],
     "related": [
@@ -9231,7 +9231,7 @@
       },
       {
         "q": "Does my next of kin need an account with OPay?",
-        "a": "Usually not, but confirm with OPay — some banks ask for the person's identification details only."
+        "a": "Usually not, but confirm with OPay, some banks ask for the person's identification details only."
       }
     ],
     "related": [
@@ -9288,7 +9288,7 @@
       },
       {
         "q": "Will my account number change?",
-        "a": "No — only the card number changes. Transfers to your account number keep working."
+        "a": "No, only the card number changes. Transfers to your account number keep working."
       }
     ],
     "related": [
@@ -9331,7 +9331,7 @@
       }
     ],
     "notes": [
-      "Never update bank contact details through a link in an unsolicited message — always start from the UBA app or official website yourself.",
+      "Never update bank contact details through a link in an unsolicited message, always start from the UBA app or official website yourself.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -9394,7 +9394,7 @@
     "faqs": [
       {
         "q": "Can I use my office address instead?",
-        "a": "Ask Zenith Bank — some banks accept a correspondence address separate from your residential address."
+        "a": "Ask Zenith Bank, some banks accept a correspondence address separate from your residential address."
       },
       {
         "q": "Does moving state affect my account?",
@@ -9441,7 +9441,7 @@
       }
     ],
     "notes": [
-      "If an organisation insists on a stamped statement, a branch-printed copy may be required — confirm before paying for anything.",
+      "If an organisation insists on a stamped statement, a branch-printed copy may be required, confirm before paying for anything.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -9561,7 +9561,7 @@
       },
       {
         "q": "Deleting a beneficiary affects past transfers?",
-        "a": "No — it only removes the saved shortcut. Your transaction history stays intact."
+        "a": "No, it only removes the saved shortcut. Your transaction history stays intact."
       }
     ],
     "related": [
@@ -9618,7 +9618,7 @@
       },
       {
         "q": "Can I get alerts on two phones?",
-        "a": "Ask Ecobank Nigeria — alerts normally go to the registered number, and sharing them widely weakens security."
+        "a": "Ask Ecobank Nigeria, alerts normally go to the registered number, and sharing them widely weakens security."
       }
     ],
     "related": [
@@ -9667,7 +9667,7 @@
     "faqs": [
       {
         "q": "Does freezing stop transfers from my account?",
-        "a": "No — freezing affects card payments only. App and USSD transfers from the account still work."
+        "a": "No, freezing affects card payments only. App and USSD transfers from the account still work."
       },
       {
         "q": "Can I freeze only online payments?",
@@ -9816,7 +9816,7 @@
       },
       {
         "heading": "Confirm the customer name",
-        "body": "Check the name the app displays matches the subscription owner. If it shows a stranger's name, do not pay — recheck the number."
+        "body": "Check the name the app displays matches the subscription owner. If it shows a stranger's name, do not pay, recheck the number."
       },
       {
         "heading": "Keep proof until channels return",
@@ -9881,7 +9881,7 @@
       }
     ],
     "notes": [
-      "Compare bundle validity, not just size — a large bundle that expires quickly can be worse value than a smaller, longer one.",
+      "Compare bundle validity, not just size, a large bundle that expires quickly can be worse value than a smaller, longer one.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -9891,7 +9891,7 @@
       },
       {
         "q": "Can I buy data for a number on another network?",
-        "a": "Yes — select that number's actual network in the app, not your own."
+        "a": "Yes, select that number's actual network in the app, not your own."
       }
     ],
     "related": [
@@ -9991,7 +9991,7 @@
       }
     ],
     "notes": [
-      "Cancelling a standing order does not cancel any contract you signed with the beneficiary — settle that separately.",
+      "Cancelling a standing order does not cancel any contract you signed with the beneficiary, settle that separately.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -10097,7 +10097,7 @@
       },
       {
         "heading": "Adjust how you bank",
-        "body": "If a charge is driven by how you transact — for example card or transfer habits — change the habit or account type rather than paying it every month."
+        "body": "If a charge is driven by how you transact, for example card or transfer habits, change the habit or account type rather than paying it every month."
       }
     ],
     "notes": [
@@ -10195,7 +10195,7 @@
     "steps": [
       {
         "heading": "Check eligibility",
-        "body": "Confirm on the official Optimus Bank website who qualifies — age range, school type and whether a student ID or admission letter is required."
+        "body": "Confirm on the official Optimus Bank website who qualifies, age range, school type and whether a student ID or admission letter is required."
       },
       {
         "heading": "Prepare your documents",
@@ -10217,7 +10217,7 @@
     "faqs": [
       {
         "q": "Can parents send upkeep to a student account?",
-        "a": "Yes — share the account number and bank name, and ask the sender to confirm your name displays before sending."
+        "a": "Yes, share the account number and bank name, and ask the sender to confirm your name displays before sending."
       },
       {
         "q": "What if I am under eighteen?",
@@ -10274,7 +10274,7 @@
     "faqs": [
       {
         "q": "Activation failed. What should I do?",
-        "a": "Retry once through the official channel, then contact TAJBank support with the card's last digits — never the full number and PIN together."
+        "a": "Retry once through the official channel, then contact TAJBank support with the card's last digits, never the full number and PIN together."
       },
       {
         "q": "Can I keep my old PIN?",
@@ -10331,7 +10331,7 @@
       },
       {
         "q": "Can a receipt be verified from the reference alone?",
-        "a": "Yes — give the reference to Lotus Bank through official support or a branch and ask them to confirm the status of that transaction."
+        "a": "Yes, give the reference to Lotus Bank through official support or a branch and ask them to confirm the status of that transaction."
       }
     ],
     "related": [
@@ -10388,7 +10388,7 @@
       },
       {
         "q": "Does my next of kin need an account with Standard Chartered Nigeria?",
-        "a": "Usually not, but confirm with Standard Chartered Nigeria — some banks ask for the person's identification details only."
+        "a": "Usually not, but confirm with Standard Chartered Nigeria, some banks ask for the person's identification details only."
       }
     ],
     "related": [
@@ -10415,7 +10415,7 @@
     "steps": [
       {
         "heading": "Confirm the exact requirement",
-        "body": "Ask the embassy, employer or organisation what the letter must confirm — account age, conduct, balance range or all three — and whether it must be addressed to them by name."
+        "body": "Ask the embassy, employer or organisation what the letter must confirm, account age, conduct, balance range or all three, and whether it must be addressed to them by name."
       },
       {
         "heading": "Apply through official channels",
@@ -10472,7 +10472,7 @@
       },
       {
         "heading": "List every unauthorised transaction",
-        "body": "Screenshot or write down each debit with its date, amount and reference from your PalmPay history. Include small test debits — fraudsters often start small."
+        "body": "Screenshot or write down each debit with its date, amount and reference from your PalmPay history. Include small test debits, fraudsters often start small."
       },
       {
         "heading": "Report through official channels",
@@ -10488,7 +10488,7 @@
       }
     ],
     "notes": [
-      "Never share your PIN, password or one-time code with anyone claiming to be reversing the debit — that is how second debits happen.",
+      "Never share your PIN, password or one-time code with anyone claiming to be reversing the debit, that is how second debits happen.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -10498,7 +10498,7 @@
       },
       {
         "q": "Should I also report to the police?",
-        "a": "For large amounts, yes — a police report supports your bank dispute and any later claim."
+        "a": "For large amounts, yes, a police report supports your bank dispute and any later claim."
       }
     ],
     "related": [
@@ -10639,7 +10639,7 @@
       },
       {
         "heading": "Upgrade your verification",
-        "body": "Higher limits normally need stronger identity checks — BVN, NIN, valid ID and proof of address. Complete whatever GTBank shows as outstanding for the next tier."
+        "body": "Higher limits normally need stronger identity checks, BVN, NIN, valid ID and proof of address. Complete whatever GTBank shows as outstanding for the next tier."
       },
       {
         "heading": "Request the increase",
@@ -10651,7 +10651,7 @@
       }
     ],
     "notes": [
-      "Keep limits as low as your routine allows and raise them only when needed — limits are a safety net if your phone is stolen.",
+      "Keep limits as low as your routine allows and raise them only when needed, limits are a safety net if your phone is stolen.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -10714,7 +10714,7 @@
     "faqs": [
       {
         "q": "Does a card limit affect transfers from the app?",
-        "a": "Usually not — card limits and transfer limits are separate. Confirm in your Access Bank settings which limit you are changing."
+        "a": "Usually not, card limits and transfer limits are separate. Confirm in your Access Bank settings which limit you are changing."
       },
       {
         "q": "What if a payment is declined because of my limit?",
@@ -10771,7 +10771,7 @@
       },
       {
         "q": "Can I get alerts on two phones?",
-        "a": "Ask Stanbic IBTC — alerts normally go to the registered number, and sharing them widely weakens security."
+        "a": "Ask Stanbic IBTC, alerts normally go to the registered number, and sharing them widely weakens security."
       }
     ],
     "related": [
@@ -10824,7 +10824,7 @@
     "faqs": [
       {
         "q": "Does freezing stop transfers from my account?",
-        "a": "No — freezing affects card payments only. App and USSD transfers from the account still work."
+        "a": "No, freezing affects card payments only. App and USSD transfers from the account still work."
       },
       {
         "q": "Can I freeze only online payments?",
@@ -10973,7 +10973,7 @@
       },
       {
         "heading": "Confirm the customer name",
-        "body": "Check the name the app displays matches the subscription owner. If it shows a stranger's name, do not pay — recheck the number."
+        "body": "Check the name the app displays matches the subscription owner. If it shows a stranger's name, do not pay, recheck the number."
       },
       {
         "heading": "Keep proof until channels return",
@@ -11038,7 +11038,7 @@
       }
     ],
     "notes": [
-      "Compare bundle validity, not just size — a large bundle that expires quickly can be worse value than a smaller, longer one.",
+      "Compare bundle validity, not just size, a large bundle that expires quickly can be worse value than a smaller, longer one.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -11048,7 +11048,7 @@
       },
       {
         "q": "Can I buy data for a number on another network?",
-        "a": "Yes — select that number's actual network in the app, not your own."
+        "a": "Yes, select that number's actual network in the app, not your own."
       }
     ],
     "related": [
@@ -11148,7 +11148,7 @@
       }
     ],
     "notes": [
-      "Cancelling a standing order does not cancel any contract you signed with the beneficiary — settle that separately.",
+      "Cancelling a standing order does not cancel any contract you signed with the beneficiary, settle that separately.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -11250,7 +11250,7 @@
       },
       {
         "heading": "Adjust how you bank",
-        "body": "If a charge is driven by how you transact — for example card or transfer habits — change the habit or account type rather than paying it every month."
+        "body": "If a charge is driven by how you transact, for example card or transfer habits, change the habit or account type rather than paying it every month."
       },
       {
         "heading": "Keep proof and follow up",
@@ -11348,7 +11348,7 @@
     "steps": [
       {
         "heading": "Check eligibility",
-        "body": "Confirm on the official PremiumTrust Bank website who qualifies — age range, school type and whether a student ID or admission letter is required."
+        "body": "Confirm on the official PremiumTrust Bank website who qualifies, age range, school type and whether a student ID or admission letter is required."
       },
       {
         "heading": "Prepare your documents",
@@ -11374,7 +11374,7 @@
     "faqs": [
       {
         "q": "Can parents send upkeep to a student account?",
-        "a": "Yes — share the account number and bank name, and ask the sender to confirm your name displays before sending."
+        "a": "Yes, share the account number and bank name, and ask the sender to confirm your name displays before sending."
       },
       {
         "q": "What if I am under eighteen?",
@@ -11421,7 +11421,7 @@
       }
     ],
     "notes": [
-      "Your PIN should be known only to you — bank staff will never need it to issue or activate a card.",
+      "Your PIN should be known only to you, bank staff will never need it to issue or activate a card.",
       "This guide states no fees or codes because they change; confirm any charge on the official channel before you agree to it, and never share your PIN, password or one-time code."
     ],
     "faqs": [
@@ -11431,7 +11431,7 @@
       },
       {
         "q": "Can I request a card for someone else's account?",
-        "a": "No — cards are issued to the account holder, who must complete activation."
+        "a": "No, cards are issued to the account holder, who must complete activation."
       }
     ],
     "related": [
@@ -11484,7 +11484,7 @@
     "faqs": [
       {
         "q": "Activation failed. What should I do?",
-        "a": "Retry once through the official channel, then contact SunTrust Bank support with the card's last digits — never the full number and PIN together."
+        "a": "Retry once through the official channel, then contact SunTrust Bank support with the card's last digits, never the full number and PIN together."
       },
       {
         "q": "Can I keep my old PIN?",
@@ -11500,7 +11500,7 @@
     "slug": "choose-mtn-data-plan-for-students",
     "title": "How to Choose an MTN Data Plan for Students",
     "category": "Phone & Data",
-    "summary": "Pick an MTN data plan that fits classes, research, messaging and submitting assignments by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick an MTN data plan that fits classes, research, messaging and submitting assignments by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -11557,7 +11557,7 @@
     "slug": "choose-airtel-data-plan-for-remote-work",
     "title": "How to Choose an Airtel Data Plan for Remote Work",
     "category": "Phone & Data",
-    "summary": "Pick an Airtel data plan that fits video calls, file uploads and staying reachable through the workday by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick an Airtel data plan that fits video calls, file uploads and staying reachable through the workday by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -11614,7 +11614,7 @@
     "slug": "choose-glo-data-plan-for-streaming-video",
     "title": "How to Choose a Glo Data Plan for Streaming Video",
     "category": "Phone & Data",
-    "summary": "Pick a Glo data plan that fits films, series and live matches without constant buffering by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick a Glo data plan that fits films, series and live matches without constant buffering by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -11671,7 +11671,7 @@
     "slug": "choose-9mobile-data-plan-for-online-classes",
     "title": "How to Choose a 9mobile Data Plan for Online Classes",
     "category": "Phone & Data",
-    "summary": "Pick a 9mobile data plan that fits live lessons, recorded lectures and downloading course materials by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick a 9mobile data plan that fits live lessons, recorded lectures and downloading course materials by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -11728,7 +11728,7 @@
     "slug": "choose-airtel-data-plan-for-streaming-video",
     "title": "How to Choose an Airtel Data Plan for Streaming Video",
     "category": "Phone & Data",
-    "summary": "Pick an Airtel data plan that fits films, series and live matches without constant buffering by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick an Airtel data plan that fits films, series and live matches without constant buffering by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -11785,7 +11785,7 @@
     "slug": "choose-glo-data-plan-for-online-classes",
     "title": "How to Choose a Glo Data Plan for Online Classes",
     "category": "Phone & Data",
-    "summary": "Pick a Glo data plan that fits live lessons, recorded lectures and downloading course materials by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick a Glo data plan that fits live lessons, recorded lectures and downloading course materials by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -11842,7 +11842,7 @@
     "slug": "choose-9mobile-data-plan-for-gaming",
     "title": "How to Choose a 9mobile Data Plan for Gaming",
     "category": "Phone & Data",
-    "summary": "Pick a 9mobile data plan that fits online games where delay matters as much as download size by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick a 9mobile data plan that fits online games where delay matters as much as download size by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -11899,7 +11899,7 @@
     "slug": "choose-mtn-data-plan-for-remote-work",
     "title": "How to Choose an MTN Data Plan for Remote Work",
     "category": "Phone & Data",
-    "summary": "Pick an MTN data plan that fits video calls, file uploads and staying reachable through the workday by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick an MTN data plan that fits video calls, file uploads and staying reachable through the workday by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -11956,7 +11956,7 @@
     "slug": "choose-glo-data-plan-for-gaming",
     "title": "How to Choose a Glo Data Plan for Gaming",
     "category": "Phone & Data",
-    "summary": "Pick a Glo data plan that fits online games where delay matters as much as download size by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick a Glo data plan that fits online games where delay matters as much as download size by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -12013,7 +12013,7 @@
     "slug": "choose-9mobile-data-plan-for-pos-and-small-business",
     "title": "How to Choose a 9mobile Data Plan for POS and Small Business",
     "category": "Phone & Data",
-    "summary": "Pick a 9mobile data plan that fits card payments, transfers and customer messaging all day by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick a 9mobile data plan that fits card payments, transfers and customer messaging all day by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -12070,7 +12070,7 @@
     "slug": "choose-mtn-data-plan-for-streaming-video",
     "title": "How to Choose an MTN Data Plan for Streaming Video",
     "category": "Phone & Data",
-    "summary": "Pick an MTN data plan that fits films, series and live matches without constant buffering by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick an MTN data plan that fits films, series and live matches without constant buffering by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -12127,7 +12127,7 @@
     "slug": "choose-airtel-data-plan-for-online-classes",
     "title": "How to Choose an Airtel Data Plan for Online Classes",
     "category": "Phone & Data",
-    "summary": "Pick an Airtel data plan that fits live lessons, recorded lectures and downloading course materials by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick an Airtel data plan that fits live lessons, recorded lectures and downloading course materials by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -12184,7 +12184,7 @@
     "slug": "choose-9mobile-data-plan-for-family-sharing",
     "title": "How to Choose a 9mobile Data Plan for Family Sharing",
     "category": "Phone & Data",
-    "summary": "Pick a 9mobile data plan that fits several people drawing from one data purchase by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick a 9mobile data plan that fits several people drawing from one data purchase by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -12241,7 +12241,7 @@
     "slug": "choose-mtn-data-plan-for-online-classes",
     "title": "How to Choose an MTN Data Plan for Online Classes",
     "category": "Phone & Data",
-    "summary": "Pick an MTN data plan that fits live lessons, recorded lectures and downloading course materials by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick an MTN data plan that fits live lessons, recorded lectures and downloading course materials by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -12298,7 +12298,7 @@
     "slug": "choose-airtel-data-plan-for-gaming",
     "title": "How to Choose an Airtel Data Plan for Gaming",
     "category": "Phone & Data",
-    "summary": "Pick an Airtel data plan that fits online games where delay matters as much as download size by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick an Airtel data plan that fits online games where delay matters as much as download size by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -12355,7 +12355,7 @@
     "slug": "choose-glo-data-plan-for-pos-and-small-business",
     "title": "How to Choose a Glo Data Plan for POS and Small Business",
     "category": "Phone & Data",
-    "summary": "Pick a Glo data plan that fits card payments, transfers and customer messaging all day by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick a Glo data plan that fits card payments, transfers and customer messaging all day by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -12412,7 +12412,7 @@
     "slug": "choose-mtn-data-plan-for-gaming",
     "title": "How to Choose an MTN Data Plan for Gaming",
     "category": "Phone & Data",
-    "summary": "Pick an MTN data plan that fits online games where delay matters as much as download size by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick an MTN data plan that fits online games where delay matters as much as download size by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -12469,7 +12469,7 @@
     "slug": "choose-airtel-data-plan-for-pos-and-small-business",
     "title": "How to Choose an Airtel Data Plan for POS and Small Business",
     "category": "Phone & Data",
-    "summary": "Pick an Airtel data plan that fits card payments, transfers and customer messaging all day by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick an Airtel data plan that fits card payments, transfers and customer messaging all day by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -12526,7 +12526,7 @@
     "slug": "choose-glo-data-plan-for-family-sharing",
     "title": "How to Choose a Glo Data Plan for Family Sharing",
     "category": "Phone & Data",
-    "summary": "Pick a Glo data plan that fits several people drawing from one data purchase by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick a Glo data plan that fits several people drawing from one data purchase by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -12583,7 +12583,7 @@
     "slug": "choose-9mobile-data-plan-for-travel-within-nigeria",
     "title": "How to Choose a 9mobile Data Plan for Travel Within Nigeria",
     "category": "Phone & Data",
-    "summary": "Pick a 9mobile data plan that fits maps, bookings and messaging while moving between towns by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick a 9mobile data plan that fits maps, bookings and messaging while moving between towns by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -12640,7 +12640,7 @@
     "slug": "choose-airtel-data-plan-for-family-sharing",
     "title": "How to Choose an Airtel Data Plan for Family Sharing",
     "category": "Phone & Data",
-    "summary": "Pick an Airtel data plan that fits several people drawing from one data purchase by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick an Airtel data plan that fits several people drawing from one data purchase by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -12697,7 +12697,7 @@
     "slug": "choose-glo-data-plan-for-travel-within-nigeria",
     "title": "How to Choose a Glo Data Plan for Travel Within Nigeria",
     "category": "Phone & Data",
-    "summary": "Pick a Glo data plan that fits maps, bookings and messaging while moving between towns by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick a Glo data plan that fits maps, bookings and messaging while moving between towns by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -12754,7 +12754,7 @@
     "slug": "choose-9mobile-data-plan-for-heavy-downloads",
     "title": "How to Choose a 9mobile Data Plan for Heavy Downloads",
     "category": "Phone & Data",
-    "summary": "Pick a 9mobile data plan that fits large files, software updates and cloud backups by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick a 9mobile data plan that fits large files, software updates and cloud backups by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -12811,7 +12811,7 @@
     "slug": "choose-mtn-data-plan-for-pos-and-small-business",
     "title": "How to Choose an MTN Data Plan for POS and Small Business",
     "category": "Phone & Data",
-    "summary": "Pick an MTN data plan that fits card payments, transfers and customer messaging all day by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick an MTN data plan that fits card payments, transfers and customer messaging all day by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -12868,7 +12868,7 @@
     "slug": "choose-glo-data-plan-for-heavy-downloads",
     "title": "How to Choose a Glo Data Plan for Heavy Downloads",
     "category": "Phone & Data",
-    "summary": "Pick a Glo data plan that fits large files, software updates and cloud backups by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick a Glo data plan that fits large files, software updates and cloud backups by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -12925,7 +12925,7 @@
     "slug": "choose-9mobile-data-plan-for-light-messaging-and-calls",
     "title": "How to Choose a 9mobile Data Plan for Light Messaging and Calls",
     "category": "Phone & Data",
-    "summary": "Pick a 9mobile data plan that fits chat, voice notes and occasional browsing on a small budget by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick a 9mobile data plan that fits chat, voice notes and occasional browsing on a small budget by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -12982,7 +12982,7 @@
     "slug": "choose-mtn-data-plan-for-family-sharing",
     "title": "How to Choose an MTN Data Plan for Family Sharing",
     "category": "Phone & Data",
-    "summary": "Pick an MTN data plan that fits several people drawing from one data purchase by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick an MTN data plan that fits several people drawing from one data purchase by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -13039,7 +13039,7 @@
     "slug": "choose-airtel-data-plan-for-travel-within-nigeria",
     "title": "How to Choose an Airtel Data Plan for Travel Within Nigeria",
     "category": "Phone & Data",
-    "summary": "Pick an Airtel data plan that fits maps, bookings and messaging while moving between towns by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick an Airtel data plan that fits maps, bookings and messaging while moving between towns by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -13153,7 +13153,7 @@
     "slug": "choose-mtn-data-plan-for-travel-within-nigeria",
     "title": "How to Choose an MTN Data Plan for Travel Within Nigeria",
     "category": "Phone & Data",
-    "summary": "Pick an MTN data plan that fits maps, bookings and messaging while moving between towns by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick an MTN data plan that fits maps, bookings and messaging while moving between towns by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -13210,7 +13210,7 @@
     "slug": "choose-airtel-data-plan-for-heavy-downloads",
     "title": "How to Choose an Airtel Data Plan for Heavy Downloads",
     "category": "Phone & Data",
-    "summary": "Pick an Airtel data plan that fits large files, software updates and cloud backups by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick an Airtel data plan that fits large files, software updates and cloud backups by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -13267,7 +13267,7 @@
     "slug": "choose-glo-data-plan-for-light-messaging-and-calls",
     "title": "How to Choose a Glo Data Plan for Light Messaging and Calls",
     "category": "Phone & Data",
-    "summary": "Pick a Glo data plan that fits chat, voice notes and occasional browsing on a small budget by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick a Glo data plan that fits chat, voice notes and occasional browsing on a small budget by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -13324,7 +13324,7 @@
     "slug": "choose-mtn-data-plan-for-heavy-downloads",
     "title": "How to Choose an MTN Data Plan for Heavy Downloads",
     "category": "Phone & Data",
-    "summary": "Pick an MTN data plan that fits large files, software updates and cloud backups by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick an MTN data plan that fits large files, software updates and cloud backups by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -13381,7 +13381,7 @@
     "slug": "choose-airtel-data-plan-for-light-messaging-and-calls",
     "title": "How to Choose an Airtel Data Plan for Light Messaging and Calls",
     "category": "Phone & Data",
-    "summary": "Pick an Airtel data plan that fits chat, voice notes and occasional browsing on a small budget by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick an Airtel data plan that fits chat, voice notes and occasional browsing on a small budget by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -13522,7 +13522,7 @@
       },
       {
         "heading": "Plan around expiry",
-        "body": "Use restricted bonus first where possible — for example night-time downloads if it is night data — before it expires unused."
+        "body": "Use restricted bonus first where possible, for example night-time downloads if it is night data, before it expires unused."
       }
     ],
     "notes": [
@@ -13632,7 +13632,7 @@
       },
       {
         "heading": "Plan around expiry",
-        "body": "Use restricted bonus first where possible — for example night-time downloads if it is night data — before it expires unused."
+        "body": "Use restricted bonus first where possible, for example night-time downloads if it is night data, before it expires unused."
       }
     ],
     "notes": [
@@ -13677,7 +13677,7 @@
       },
       {
         "heading": "Choose a suitable plan",
-        "body": "Pick a 9mobile plan whose validity and volume match shared use — several devices consume data far faster than one phone. Confirm whether the plan allows router use in its terms."
+        "body": "Pick a 9mobile plan whose validity and volume match shared use, several devices consume data far faster than one phone. Confirm whether the plan allows router use in its terms."
       },
       {
         "heading": "Set up the device securely",
@@ -13715,7 +13715,7 @@
     "slug": "choose-mtn-data-plan-for-light-messaging-and-calls",
     "title": "How to Choose an MTN Data Plan for Light Messaging and Calls",
     "category": "Phone & Data",
-    "summary": "Pick an MTN data plan that fits chat, voice notes and occasional browsing on a small budget by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick an MTN data plan that fits chat, voice notes and occasional browsing on a small budget by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -13791,7 +13791,7 @@
       },
       {
         "heading": "Choose a suitable plan",
-        "body": "Pick a Glo plan whose validity and volume match shared use — several devices consume data far faster than one phone. Confirm whether the plan allows router use in its terms."
+        "body": "Pick a Glo plan whose validity and volume match shared use, several devices consume data far faster than one phone. Confirm whether the plan allows router use in its terms."
       },
       {
         "heading": "Set up the device securely",
@@ -13860,7 +13860,7 @@
       }
     ],
     "notes": [
-      "Never share your 9mobile app login to share data — use the network's sharing feature or a hotspot password instead.",
+      "Never share your 9mobile app login to share data, use the network's sharing feature or a hotspot password instead.",
       "This guide states no prices or codes because plans change often; confirm current terms on the official channel before buying, and never share your PIN or one-time code."
     ],
     "faqs": [
@@ -13966,7 +13966,7 @@
       },
       {
         "heading": "Plan around expiry",
-        "body": "Use restricted bonus first where possible — for example night-time downloads if it is night data — before it expires unused."
+        "body": "Use restricted bonus first where possible, for example night-time downloads if it is night data, before it expires unused."
       }
     ],
     "notes": [
@@ -14037,7 +14037,7 @@
       },
       {
         "q": "Does a bigger plan improve speed?",
-        "a": "No — plan size affects how much data you have, not signal quality. Fix coverage first."
+        "a": "No, plan size affects how much data you have, not signal quality. Fix coverage first."
       }
     ],
     "related": [
@@ -14076,7 +14076,7 @@
       },
       {
         "heading": "Plan around expiry",
-        "body": "Use restricted bonus first where possible — for example night-time downloads if it is night data — before it expires unused."
+        "body": "Use restricted bonus first where possible, for example night-time downloads if it is night data, before it expires unused."
       }
     ],
     "notes": [
@@ -14121,7 +14121,7 @@
       },
       {
         "heading": "Choose a suitable plan",
-        "body": "Pick an Airtel plan whose validity and volume match shared use — several devices consume data far faster than one phone. Confirm whether the plan allows router use in its terms."
+        "body": "Pick an Airtel plan whose validity and volume match shared use, several devices consume data far faster than one phone. Confirm whether the plan allows router use in its terms."
       },
       {
         "heading": "Set up the device securely",
@@ -14190,7 +14190,7 @@
       }
     ],
     "notes": [
-      "Never share your Glo app login to share data — use the network's sharing feature or a hotspot password instead.",
+      "Never share your Glo app login to share data, use the network's sharing feature or a hotspot password instead.",
       "This guide states no prices or codes because plans change often; confirm current terms on the official channel before buying, and never share your PIN or one-time code."
     ],
     "faqs": [
@@ -14231,7 +14231,7 @@
       },
       {
         "heading": "Choose a suitable plan",
-        "body": "Pick an MTN plan whose validity and volume match shared use — several devices consume data far faster than one phone. Confirm whether the plan allows router use in its terms."
+        "body": "Pick an MTN plan whose validity and volume match shared use, several devices consume data far faster than one phone. Confirm whether the plan allows router use in its terms."
       },
       {
         "heading": "Set up the device securely",
@@ -14300,7 +14300,7 @@
       }
     ],
     "notes": [
-      "Never share your Airtel app login to share data — use the network's sharing feature or a hotspot password instead.",
+      "Never share your Airtel app login to share data, use the network's sharing feature or a hotspot password instead.",
       "This guide states no prices or codes because plans change often; confirm current terms on the official channel before buying, and never share your PIN or one-time code."
     ],
     "faqs": [
@@ -14367,7 +14367,7 @@
       },
       {
         "q": "Does a bigger plan improve speed?",
-        "a": "No — plan size affects how much data you have, not signal quality. Fix coverage first."
+        "a": "No, plan size affects how much data you have, not signal quality. Fix coverage first."
       }
     ],
     "related": [
@@ -14477,7 +14477,7 @@
       },
       {
         "q": "Does a bigger plan improve speed?",
-        "a": "No — plan size affects how much data you have, not signal quality. Fix coverage first."
+        "a": "No, plan size affects how much data you have, not signal quality. Fix coverage first."
       }
     ],
     "related": [
@@ -14561,7 +14561,7 @@
       },
       {
         "heading": "Gather the details",
-        "body": "Note your area, when the problem started, and exactly what fails — calls, data, or both. Specific reports get routed faster than 'network is bad'."
+        "body": "Note your area, when the problem started, and exactly what fails, calls, data, or both. Specific reports get routed faster than 'network is bad'."
       },
       {
         "heading": "Report through official channels",
@@ -14577,7 +14577,7 @@
       }
     ],
     "notes": [
-      "Never pay anyone who claims they can 'restore' your line faster for a fee — outage fixes come from 9mobile itself.",
+      "Never pay anyone who claims they can 'restore' your line faster for a fee, outage fixes come from 9mobile itself.",
       "This guide states no prices or codes because plans change often; confirm current terms on the official channel before buying, and never share your PIN or one-time code."
     ],
     "faqs": [
@@ -14630,7 +14630,7 @@
       }
     ],
     "notes": [
-      "Never share your MTN app login to share data — use the network's sharing feature or a hotspot password instead.",
+      "Never share your MTN app login to share data, use the network's sharing feature or a hotspot password instead.",
       "This guide states no prices or codes because plans change often; confirm current terms on the official channel before buying, and never share your PIN or one-time code."
     ],
     "faqs": [
@@ -14671,7 +14671,7 @@
       },
       {
         "heading": "Gather the details",
-        "body": "Note your area, when the problem started, and exactly what fails — calls, data, or both. Specific reports get routed faster than 'network is bad'."
+        "body": "Note your area, when the problem started, and exactly what fails, calls, data, or both. Specific reports get routed faster than 'network is bad'."
       },
       {
         "heading": "Report through official channels",
@@ -14687,7 +14687,7 @@
       }
     ],
     "notes": [
-      "Never pay anyone who claims they can 'restore' your line faster for a fee — outage fixes come from Glo itself.",
+      "Never pay anyone who claims they can 'restore' your line faster for a fee, outage fixes come from Glo itself.",
       "This guide states no prices or codes because plans change often; confirm current terms on the official channel before buying, and never share your PIN or one-time code."
     ],
     "faqs": [
@@ -14709,7 +14709,7 @@
     "slug": "test-9mobile-internet-speed",
     "title": "How to Test Your 9mobile Internet Speed Properly",
     "category": "Phone & Data",
-    "summary": "Measure 9mobile speed fairly — at the right times and places — so you can judge plans and complaints with evidence.",
+    "summary": "Measure 9mobile speed fairly, at the right times and places, so you can judge plans and complaints with evidence.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -14807,7 +14807,7 @@
       },
       {
         "q": "Does a bigger plan improve speed?",
-        "a": "No — plan size affects how much data you have, not signal quality. Fix coverage first."
+        "a": "No, plan size affects how much data you have, not signal quality. Fix coverage first."
       }
     ],
     "related": [
@@ -14917,7 +14917,7 @@
       },
       {
         "q": "Does turning off mobile data for an app stop it on Wi-Fi?",
-        "a": "No — the restriction applies to mobile data. The app still works normally on Wi-Fi."
+        "a": "No, the restriction applies to mobile data. The app still works normally on Wi-Fi."
       }
     ],
     "related": [
@@ -15001,7 +15001,7 @@
       },
       {
         "heading": "Gather the details",
-        "body": "Note your area, when the problem started, and exactly what fails — calls, data, or both. Specific reports get routed faster than 'network is bad'."
+        "body": "Note your area, when the problem started, and exactly what fails, calls, data, or both. Specific reports get routed faster than 'network is bad'."
       },
       {
         "heading": "Report through official channels",
@@ -15017,7 +15017,7 @@
       }
     ],
     "notes": [
-      "Never pay anyone who claims they can 'restore' your line faster for a fee — outage fixes come from Airtel itself.",
+      "Never pay anyone who claims they can 'restore' your line faster for a fee, outage fixes come from Airtel itself.",
       "This guide states no prices or codes because plans change often; confirm current terms on the official channel before buying, and never share your PIN or one-time code."
     ],
     "faqs": [
@@ -15039,7 +15039,7 @@
     "slug": "test-glo-internet-speed",
     "title": "How to Test Your Glo Internet Speed Properly",
     "category": "Phone & Data",
-    "summary": "Measure Glo speed fairly — at the right times and places — so you can judge plans and complaints with evidence.",
+    "summary": "Measure Glo speed fairly, at the right times and places, so you can judge plans and complaints with evidence.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -15111,7 +15111,7 @@
       },
       {
         "heading": "Gather the details",
-        "body": "Note your area, when the problem started, and exactly what fails — calls, data, or both. Specific reports get routed faster than 'network is bad'."
+        "body": "Note your area, when the problem started, and exactly what fails, calls, data, or both. Specific reports get routed faster than 'network is bad'."
       },
       {
         "heading": "Report through official channels",
@@ -15127,7 +15127,7 @@
       }
     ],
     "notes": [
-      "Never pay anyone who claims they can 'restore' your line faster for a fee — outage fixes come from MTN itself.",
+      "Never pay anyone who claims they can 'restore' your line faster for a fee, outage fixes come from MTN itself.",
       "This guide states no prices or codes because plans change often; confirm current terms on the official channel before buying, and never share your PIN or one-time code."
     ],
     "faqs": [
@@ -15149,7 +15149,7 @@
     "slug": "test-airtel-internet-speed",
     "title": "How to Test Your Airtel Internet Speed Properly",
     "category": "Phone & Data",
-    "summary": "Measure Airtel speed fairly — at the right times and places — so you can judge plans and complaints with evidence.",
+    "summary": "Measure Airtel speed fairly, at the right times and places, so you can judge plans and complaints with evidence.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -15247,7 +15247,7 @@
       },
       {
         "q": "Does turning off mobile data for an app stop it on Wi-Fi?",
-        "a": "No — the restriction applies to mobile data. The app still works normally on Wi-Fi."
+        "a": "No, the restriction applies to mobile data. The app still works normally on Wi-Fi."
       }
     ],
     "related": [
@@ -15357,7 +15357,7 @@
       },
       {
         "q": "Does turning off mobile data for an app stop it on Wi-Fi?",
-        "a": "No — the restriction applies to mobile data. The app still works normally on Wi-Fi."
+        "a": "No, the restriction applies to mobile data. The app still works normally on Wi-Fi."
       }
     ],
     "related": [
@@ -15479,7 +15479,7 @@
     "slug": "test-mtn-internet-speed",
     "title": "How to Test Your MTN Internet Speed Properly",
     "category": "Phone & Data",
-    "summary": "Measure MTN speed fairly — at the right times and places — so you can judge plans and complaints with evidence.",
+    "summary": "Measure MTN speed fairly, at the right times and places, so you can judge plans and complaints with evidence.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -15616,7 +15616,7 @@
       },
       {
         "heading": "Act on the top consumers",
-        "body": "Lower video quality, restrict background data or move downloads to Wi-Fi for the top three apps — that usually solves most data complaints."
+        "body": "Lower video quality, restrict background data or move downloads to Wi-Fi for the top three apps, that usually solves most data complaints."
       }
     ],
     "notes": [
@@ -15687,7 +15687,7 @@
       },
       {
         "q": "Does turning off mobile data for an app stop it on Wi-Fi?",
-        "a": "No — the restriction applies to mobile data. The app still works normally on Wi-Fi."
+        "a": "No, the restriction applies to mobile data. The app still works normally on Wi-Fi."
       }
     ],
     "related": [
@@ -15793,7 +15793,7 @@
     "faqs": [
       {
         "q": "I was debited but not credited. Who refunds me?",
-        "a": "The seller — your bank, app or vendor — owns the failed transaction. 9mobile can confirm non-delivery, but the refund comes from where you paid."
+        "a": "The seller, your bank, app or vendor, owns the failed transaction. 9mobile can confirm non-delivery, but the refund comes from where you paid."
       },
       {
         "q": "How long should I wait before complaining?",
@@ -15946,7 +15946,7 @@
       },
       {
         "heading": "Act on the top consumers",
-        "body": "Lower video quality, restrict background data or move downloads to Wi-Fi for the top three apps — that usually solves most data complaints."
+        "body": "Lower video quality, restrict background data or move downloads to Wi-Fi for the top three apps, that usually solves most data complaints."
       }
     ],
     "notes": [
@@ -16056,7 +16056,7 @@
       },
       {
         "heading": "Act on the top consumers",
-        "body": "Lower video quality, restrict background data or move downloads to Wi-Fi for the top three apps — that usually solves most data complaints."
+        "body": "Lower video quality, restrict background data or move downloads to Wi-Fi for the top three apps, that usually solves most data complaints."
       }
     ],
     "notes": [
@@ -16123,7 +16123,7 @@
     "faqs": [
       {
         "q": "I was debited but not credited. Who refunds me?",
-        "a": "The seller — your bank, app or vendor — owns the failed transaction. Glo can confirm non-delivery, but the refund comes from where you paid."
+        "a": "The seller, your bank, app or vendor, owns the failed transaction. Glo can confirm non-delivery, but the refund comes from where you paid."
       },
       {
         "q": "How long should I wait before complaining?",
@@ -16233,7 +16233,7 @@
     "faqs": [
       {
         "q": "I was debited but not credited. Who refunds me?",
-        "a": "The seller — your bank, app or vendor — owns the failed transaction. Airtel can confirm non-delivery, but the refund comes from where you paid."
+        "a": "The seller, your bank, app or vendor, owns the failed transaction. Airtel can confirm non-delivery, but the refund comes from where you paid."
       },
       {
         "q": "How long should I wait before complaining?",
@@ -16386,7 +16386,7 @@
       },
       {
         "heading": "Act on the top consumers",
-        "body": "Lower video quality, restrict background data or move downloads to Wi-Fi for the top three apps — that usually solves most data complaints."
+        "body": "Lower video quality, restrict background data or move downloads to Wi-Fi for the top three apps, that usually solves most data complaints."
       }
     ],
     "notes": [
@@ -16563,7 +16563,7 @@
     "faqs": [
       {
         "q": "I was debited but not credited. Who refunds me?",
-        "a": "The seller — your bank, app or vendor — owns the failed transaction. MTN can confirm non-delivery, but the refund comes from where you paid."
+        "a": "The seller, your bank, app or vendor, owns the failed transaction. MTN can confirm non-delivery, but the refund comes from where you paid."
       },
       {
         "q": "How long should I wait before complaining?",
@@ -17182,7 +17182,7 @@
     "slug": "choose-9mobile-data-plan-for-students",
     "title": "How to Choose a 9mobile Data Plan for Students",
     "category": "Phone & Data",
-    "summary": "Pick a 9mobile data plan that fits classes, research, messaging and submitting assignments by comparing validity, volume and auto-renewal terms on official channels — without relying on advertised prices from resellers.",
+    "summary": "Pick a 9mobile data plan that fits classes, research, messaging and submitting assignments by comparing validity, volume and auto-renewal terms on official channels, without relying on advertised prices from resellers.",
     "checked": "1 January 2027",
     "sources": [
       {
@@ -17372,7 +17372,7 @@
       },
       {
         "heading": "Plan a backup",
-        "body": "Decide your fallback for outage days — a mobile data line or nearby workspace — before a deadline forces the question."
+        "body": "Decide your fallback for outage days, a mobile data line or nearby workspace, before a deadline forces the question."
       },
       {
         "heading": "Review after the first month",
@@ -17557,7 +17557,7 @@
       },
       {
         "q": "Will a bigger plan fix weak rooms?",
-        "a": "No — plan size changes allowance and headline speed, not how far Wi-Fi reaches through walls."
+        "a": "No, plan size changes allowance and headline speed, not how far Wi-Fi reaches through walls."
       }
     ],
     "related": [
@@ -17606,7 +17606,7 @@
     "faqs": [
       {
         "q": "How long should I wait before reporting?",
-        "a": "Report once basic checks fail — early reports help Tizeti identify area faults."
+        "a": "Report once basic checks fail, early reports help Tizeti identify area faults."
       },
       {
         "q": "Can I get a refund for outage days?",
@@ -17820,7 +17820,7 @@
       }
     ],
     "notes": [
-      "Cancelling stops the service, not necessarily every charge — final bills for the notice period may still be legitimate.",
+      "Cancelling stops the service, not necessarily every charge, final bills for the notice period may still be legitimate.",
       "This guide states no prices or codes because plans change often; confirm current terms on the official channel before buying, and never share your PIN or one-time code."
     ],
     "faqs": [
@@ -18097,7 +18097,7 @@
       }
     ],
     "notes": [
-      "Cancelling stops the service, not necessarily every charge — final bills for the notice period may still be legitimate.",
+      "Cancelling stops the service, not necessarily every charge, final bills for the notice period may still be legitimate.",
       "This guide states no prices or codes because plans change often; confirm current terms on the official channel before buying, and never share your PIN or one-time code."
     ],
     "faqs": [
@@ -18252,7 +18252,7 @@
       },
       {
         "heading": "Plan a backup",
-        "body": "Decide your fallback for outage days — a mobile data line or nearby workspace — before a deadline forces the question."
+        "body": "Decide your fallback for outage days, a mobile data line or nearby workspace, before a deadline forces the question."
       },
       {
         "heading": "Review after the first month",
@@ -18437,7 +18437,7 @@
       },
       {
         "q": "Will a bigger plan fix weak rooms?",
-        "a": "No — plan size changes allowance and headline speed, not how far Wi-Fi reaches through walls."
+        "a": "No, plan size changes allowance and headline speed, not how far Wi-Fi reaches through walls."
       }
     ],
     "related": [
@@ -18486,7 +18486,7 @@
     "faqs": [
       {
         "q": "How long should I wait before reporting?",
-        "a": "Report once basic checks fail — early reports help Starlink identify area faults."
+        "a": "Report once basic checks fail, early reports help Starlink identify area faults."
       },
       {
         "q": "Can I get a refund for outage days?",
@@ -18710,7 +18710,7 @@
       },
       {
         "q": "Will a bigger plan fix weak rooms?",
-        "a": "No — plan size changes allowance and headline speed, not how far Wi-Fi reaches through walls."
+        "a": "No, plan size changes allowance and headline speed, not how far Wi-Fi reaches through walls."
       }
     ],
     "related": [
@@ -18763,7 +18763,7 @@
     "faqs": [
       {
         "q": "How long should I wait before reporting?",
-        "a": "Report once basic checks fail — early reports help FibreOne identify area faults."
+        "a": "Report once basic checks fail, early reports help FibreOne identify area faults."
       },
       {
         "q": "Can I get a refund for outage days?",
@@ -18977,7 +18977,7 @@
       }
     ],
     "notes": [
-      "Cancelling stops the service, not necessarily every charge — final bills for the notice period may still be legitimate.",
+      "Cancelling stops the service, not necessarily every charge, final bills for the notice period may still be legitimate.",
       "This guide states no prices or codes because plans change often; confirm current terms on the official channel before buying, and never share your PIN or one-time code."
     ],
     "faqs": [
@@ -19250,7 +19250,7 @@
       }
     ],
     "notes": [
-      "Cancelling stops the service, not necessarily every charge — final bills for the notice period may still be legitimate.",
+      "Cancelling stops the service, not necessarily every charge, final bills for the notice period may still be legitimate.",
       "This guide states no prices or codes because plans change often; confirm current terms on the official channel before buying, and never share your PIN or one-time code."
     ],
     "faqs": [
@@ -19590,7 +19590,7 @@
       },
       {
         "q": "Will a bigger plan fix weak rooms?",
-        "a": "No — plan size changes allowance and headline speed, not how far Wi-Fi reaches through walls."
+        "a": "No, plan size changes allowance and headline speed, not how far Wi-Fi reaches through walls."
       }
     ],
     "related": [
@@ -19643,7 +19643,7 @@
     "faqs": [
       {
         "q": "How long should I wait before reporting?",
-        "a": "Report once basic checks fail — early reports help ipNX identify area faults."
+        "a": "Report once basic checks fail, early reports help ipNX identify area faults."
       },
       {
         "q": "Can I get a refund for outage days?",
@@ -19867,7 +19867,7 @@
       },
       {
         "q": "Will a bigger plan fix weak rooms?",
-        "a": "No — plan size changes allowance and headline speed, not how far Wi-Fi reaches through walls."
+        "a": "No, plan size changes allowance and headline speed, not how far Wi-Fi reaches through walls."
       }
     ],
     "related": [
@@ -19916,7 +19916,7 @@
     "faqs": [
       {
         "q": "How long should I wait before reporting?",
-        "a": "Report once basic checks fail — early reports help Smile Nigeria identify area faults."
+        "a": "Report once basic checks fail, early reports help Smile Nigeria identify area faults."
       },
       {
         "q": "Can I get a refund for outage days?",
@@ -20130,7 +20130,7 @@
       }
     ],
     "notes": [
-      "Cancelling stops the service, not necessarily every charge — final bills for the notice period may still be legitimate.",
+      "Cancelling stops the service, not necessarily every charge, final bills for the notice period may still be legitimate.",
       "This guide states no prices or codes because plans change often; confirm current terms on the official channel before buying, and never share your PIN or one-time code."
     ],
     "faqs": [
@@ -20407,7 +20407,7 @@
       }
     ],
     "notes": [
-      "Cancelling stops the service, not necessarily every charge — final bills for the notice period may still be legitimate.",
+      "Cancelling stops the service, not necessarily every charge, final bills for the notice period may still be legitimate.",
       "This guide states no prices or codes because plans change often; confirm current terms on the official channel before buying, and never share your PIN or one-time code."
     ],
     "faqs": [
@@ -20725,7 +20725,7 @@
       },
       {
         "heading": "Plan a backup",
-        "body": "Decide your fallback for outage days — a mobile data line or nearby workspace — before a deadline forces the question."
+        "body": "Decide your fallback for outage days, a mobile data line or nearby workspace, before a deadline forces the question."
       },
       {
         "heading": "Review after the first month",
@@ -20796,7 +20796,7 @@
     "faqs": [
       {
         "q": "How long should I wait before reporting?",
-        "a": "Report once basic checks fail — early reports help Spectranet identify area faults."
+        "a": "Report once basic checks fail, early reports help Spectranet identify area faults."
       },
       {
         "q": "Can I get a refund for outage days?",
@@ -21002,7 +21002,7 @@
       },
       {
         "heading": "Plan a backup",
-        "body": "Decide your fallback for outage days — a mobile data line or nearby workspace — before a deadline forces the question."
+        "body": "Decide your fallback for outage days, a mobile data line or nearby workspace, before a deadline forces the question."
       },
       {
         "heading": "Review after the first month",
@@ -21287,7 +21287,7 @@
       }
     ],
     "notes": [
-      "Cancelling stops the service, not necessarily every charge — final bills for the notice period may still be legitimate.",
+      "Cancelling stops the service, not necessarily every charge, final bills for the notice period may still be legitimate.",
       "This guide states no prices or codes because plans change often; confirm current terms on the official channel before buying, and never share your PIN or one-time code."
     ],
     "faqs": [
@@ -21560,7 +21560,7 @@
       }
     ],
     "notes": [
-      "Cancelling stops the service, not necessarily every charge — final bills for the notice period may still be legitimate.",
+      "Cancelling stops the service, not necessarily every charge, final bills for the notice period may still be legitimate.",
       "This guide states no prices or codes because plans change often; confirm current terms on the official channel before buying, and never share your PIN or one-time code."
     ],
     "faqs": [
@@ -21882,7 +21882,7 @@
       },
       {
         "heading": "Plan a backup",
-        "body": "Decide your fallback for outage days — a mobile data line or nearby workspace — before a deadline forces the question."
+        "body": "Decide your fallback for outage days, a mobile data line or nearby workspace, before a deadline forces the question."
       },
       {
         "heading": "Review after the first month",
@@ -22155,7 +22155,7 @@
       },
       {
         "heading": "Plan a backup",
-        "body": "Decide your fallback for outage days — a mobile data line or nearby workspace — before a deadline forces the question."
+        "body": "Decide your fallback for outage days, a mobile data line or nearby workspace, before a deadline forces the question."
       },
       {
         "heading": "Review after the first month",
@@ -22340,7 +22340,7 @@
       },
       {
         "q": "Will a bigger plan fix weak rooms?",
-        "a": "No — plan size changes allowance and headline speed, not how far Wi-Fi reaches through walls."
+        "a": "No, plan size changes allowance and headline speed, not how far Wi-Fi reaches through walls."
       }
     ],
     "related": [
@@ -22440,7 +22440,7 @@
       }
     ],
     "notes": [
-      "Cancelling stops the service, not necessarily every charge — final bills for the notice period may still be legitimate.",
+      "Cancelling stops the service, not necessarily every charge, final bills for the notice period may still be legitimate.",
       "This guide states no prices or codes because plans change often; confirm current terms on the official channel before buying, and never share your PIN or one-time code."
     ],
     "faqs": [
@@ -23035,7 +23035,7 @@
       },
       {
         "heading": "Confirm the right department",
-        "body": "Secretariats house many departments. Ask which office handles your need — records, works, health, education or revenue — and its opening days before you go."
+        "body": "Secretariats house many departments. Ask which office handles your need, records, works, health, education or revenue, and its opening days before you go."
       },
       {
         "heading": "Prepare documents and copies",
@@ -23436,7 +23436,7 @@
     "faqs": [
       {
         "q": "Can I verify a shortlist I saw online?",
-        "a": "Yes — genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
+        "a": "Yes, genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
       },
       {
         "q": "What personal documents are safe to submit?",
@@ -23528,7 +23528,7 @@
       },
       {
         "heading": "Confirm costs and commitments",
-        "body": "Ask what the programme covers — training, starter tools, certification — and whether any official charge applies, payable only through approved channels."
+        "body": "Ask what the programme covers, training, starter tools, certification, and whether any official charge applies, payable only through approved channels."
       },
       {
         "heading": "Apply through the official route",
@@ -24025,7 +24025,7 @@
       },
       {
         "heading": "Confirm the right department",
-        "body": "Secretariats house many departments. Ask which office handles your need — records, works, health, education or revenue — and its opening days before you go."
+        "body": "Secretariats house many departments. Ask which office handles your need, records, works, health, education or revenue, and its opening days before you go."
       },
       {
         "heading": "Prepare documents and copies",
@@ -24426,7 +24426,7 @@
     "faqs": [
       {
         "q": "Can I verify a shortlist I saw online?",
-        "a": "Yes — genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
+        "a": "Yes, genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
       },
       {
         "q": "What personal documents are safe to submit?",
@@ -24518,7 +24518,7 @@
       },
       {
         "heading": "Confirm costs and commitments",
-        "body": "Ask what the programme covers — training, starter tools, certification — and whether any official charge applies, payable only through approved channels."
+        "body": "Ask what the programme covers, training, starter tools, certification, and whether any official charge applies, payable only through approved channels."
       },
       {
         "heading": "Apply through the official route",
@@ -25015,7 +25015,7 @@
       },
       {
         "heading": "Confirm the right department",
-        "body": "Secretariats house many departments. Ask which office handles your need — records, works, health, education or revenue — and its opening days before you go."
+        "body": "Secretariats house many departments. Ask which office handles your need, records, works, health, education or revenue, and its opening days before you go."
       },
       {
         "heading": "Prepare documents and copies",
@@ -25143,7 +25143,7 @@
     "faqs": [
       {
         "q": "Can I verify a shortlist I saw online?",
-        "a": "Yes — genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
+        "a": "Yes, genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
       },
       {
         "q": "What personal documents are safe to submit?",
@@ -25231,7 +25231,7 @@
       },
       {
         "heading": "Confirm costs and commitments",
-        "body": "Ask what the programme covers — training, starter tools, certification — and whether any official charge applies, payable only through approved channels."
+        "body": "Ask what the programme covers, training, starter tools, certification, and whether any official charge applies, payable only through approved channels."
       },
       {
         "heading": "Apply through the official route",
@@ -25732,7 +25732,7 @@
       },
       {
         "heading": "Confirm the right department",
-        "body": "Secretariats house many departments. Ask which office handles your need — records, works, health, education or revenue — and its opening days before you go."
+        "body": "Secretariats house many departments. Ask which office handles your need, records, works, health, education or revenue, and its opening days before you go."
       },
       {
         "heading": "Prepare documents and copies",
@@ -26133,7 +26133,7 @@
     "faqs": [
       {
         "q": "Can I verify a shortlist I saw online?",
-        "a": "Yes — genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
+        "a": "Yes, genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
       },
       {
         "q": "What personal documents are safe to submit?",
@@ -26221,7 +26221,7 @@
       },
       {
         "heading": "Confirm costs and commitments",
-        "body": "Ask what the programme covers — training, starter tools, certification — and whether any official charge applies, payable only through approved channels."
+        "body": "Ask what the programme covers, training, starter tools, certification, and whether any official charge applies, payable only through approved channels."
       },
       {
         "heading": "Apply through the official route",
@@ -26722,7 +26722,7 @@
       },
       {
         "heading": "Confirm the right department",
-        "body": "Secretariats house many departments. Ask which office handles your need — records, works, health, education or revenue — and its opening days before you go."
+        "body": "Secretariats house many departments. Ask which office handles your need, records, works, health, education or revenue, and its opening days before you go."
       },
       {
         "heading": "Prepare documents and copies",
@@ -27435,7 +27435,7 @@
       },
       {
         "heading": "Confirm the right department",
-        "body": "Secretariats house many departments. Ask which office handles your need — records, works, health, education or revenue — and its opening days before you go."
+        "body": "Secretariats house many departments. Ask which office handles your need, records, works, health, education or revenue, and its opening days before you go."
       },
       {
         "heading": "Prepare documents and copies",
@@ -27836,7 +27836,7 @@
     "faqs": [
       {
         "q": "Can I verify a shortlist I saw online?",
-        "a": "Yes — genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
+        "a": "Yes, genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
       },
       {
         "q": "What personal documents are safe to submit?",
@@ -27928,7 +27928,7 @@
       },
       {
         "heading": "Confirm costs and commitments",
-        "body": "Ask what the programme covers — training, starter tools, certification — and whether any official charge applies, payable only through approved channels."
+        "body": "Ask what the programme covers, training, starter tools, certification, and whether any official charge applies, payable only through approved channels."
       },
       {
         "heading": "Apply through the official route",
@@ -28425,7 +28425,7 @@
       },
       {
         "heading": "Confirm the right department",
-        "body": "Secretariats house many departments. Ask which office handles your need — records, works, health, education or revenue — and its opening days before you go."
+        "body": "Secretariats house many departments. Ask which office handles your need, records, works, health, education or revenue, and its opening days before you go."
       },
       {
         "heading": "Prepare documents and copies",
@@ -28883,7 +28883,7 @@
     "faqs": [
       {
         "q": "Can I verify a shortlist I saw online?",
-        "a": "Yes — genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
+        "a": "Yes, genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
       },
       {
         "q": "What personal documents are safe to submit?",
@@ -28971,7 +28971,7 @@
       },
       {
         "heading": "Confirm costs and commitments",
-        "body": "Ask what the programme covers — training, starter tools, certification — and whether any official charge applies, payable only through approved channels."
+        "body": "Ask what the programme covers, training, starter tools, certification, and whether any official charge applies, payable only through approved channels."
       },
       {
         "heading": "Apply through the official route",
@@ -29142,7 +29142,7 @@
       },
       {
         "heading": "Confirm the right department",
-        "body": "Secretariats house many departments. Ask which office handles your need — records, works, health, education or revenue — and its opening days before you go."
+        "body": "Secretariats house many departments. Ask which office handles your need, records, works, health, education or revenue, and its opening days before you go."
       },
       {
         "heading": "Prepare documents and copies",
@@ -29543,7 +29543,7 @@
     "faqs": [
       {
         "q": "Can I verify a shortlist I saw online?",
-        "a": "Yes — genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
+        "a": "Yes, genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
       },
       {
         "q": "What personal documents are safe to submit?",
@@ -29631,7 +29631,7 @@
       },
       {
         "heading": "Confirm costs and commitments",
-        "body": "Ask what the programme covers — training, starter tools, certification — and whether any official charge applies, payable only through approved channels."
+        "body": "Ask what the programme covers, training, starter tools, certification, and whether any official charge applies, payable only through approved channels."
       },
       {
         "heading": "Apply through the official route",
@@ -30132,7 +30132,7 @@
       },
       {
         "heading": "Confirm the right department",
-        "body": "Secretariats house many departments. Ask which office handles your need — records, works, health, education or revenue — and its opening days before you go."
+        "body": "Secretariats house many departments. Ask which office handles your need, records, works, health, education or revenue, and its opening days before you go."
       },
       {
         "heading": "Prepare documents and copies",
@@ -30586,7 +30586,7 @@
     "faqs": [
       {
         "q": "Can I verify a shortlist I saw online?",
-        "a": "Yes — genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
+        "a": "Yes, genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
       },
       {
         "q": "What personal documents are safe to submit?",
@@ -30678,7 +30678,7 @@
       },
       {
         "heading": "Confirm costs and commitments",
-        "body": "Ask what the programme covers — training, starter tools, certification — and whether any official charge applies, payable only through approved channels."
+        "body": "Ask what the programme covers, training, starter tools, certification, and whether any official charge applies, payable only through approved channels."
       },
       {
         "heading": "Apply through the official route",
@@ -31246,7 +31246,7 @@
     "faqs": [
       {
         "q": "Can I verify a shortlist I saw online?",
-        "a": "Yes — genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
+        "a": "Yes, genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
       },
       {
         "q": "What personal documents are safe to submit?",
@@ -31338,7 +31338,7 @@
       },
       {
         "heading": "Confirm costs and commitments",
-        "body": "Ask what the programme covers — training, starter tools, certification — and whether any official charge applies, payable only through approved channels."
+        "body": "Ask what the programme covers, training, starter tools, certification, and whether any official charge applies, payable only through approved channels."
       },
       {
         "heading": "Apply through the official route",
@@ -31835,7 +31835,7 @@
       },
       {
         "heading": "Confirm the right department",
-        "body": "Secretariats house many departments. Ask which office handles your need — records, works, health, education or revenue — and its opening days before you go."
+        "body": "Secretariats house many departments. Ask which office handles your need, records, works, health, education or revenue, and its opening days before you go."
       },
       {
         "heading": "Prepare documents and copies",
@@ -32293,7 +32293,7 @@
     "faqs": [
       {
         "q": "Can I verify a shortlist I saw online?",
-        "a": "Yes — genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
+        "a": "Yes, genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
       },
       {
         "q": "What personal documents are safe to submit?",
@@ -32381,7 +32381,7 @@
       },
       {
         "heading": "Confirm costs and commitments",
-        "body": "Ask what the programme covers — training, starter tools, certification — and whether any official charge applies, payable only through approved channels."
+        "body": "Ask what the programme covers, training, starter tools, certification, and whether any official charge applies, payable only through approved channels."
       },
       {
         "heading": "Apply through the official route",
@@ -32882,7 +32882,7 @@
       },
       {
         "heading": "Confirm the right department",
-        "body": "Secretariats house many departments. Ask which office handles your need — records, works, health, education or revenue — and its opening days before you go."
+        "body": "Secretariats house many departments. Ask which office handles your need, records, works, health, education or revenue, and its opening days before you go."
       },
       {
         "heading": "Prepare documents and copies",
@@ -33542,7 +33542,7 @@
       },
       {
         "heading": "Confirm the right department",
-        "body": "Secretariats house many departments. Ask which office handles your need — records, works, health, education or revenue — and its opening days before you go."
+        "body": "Secretariats house many departments. Ask which office handles your need, records, works, health, education or revenue, and its opening days before you go."
       },
       {
         "heading": "Prepare documents and copies",
@@ -33996,7 +33996,7 @@
     "faqs": [
       {
         "q": "Can I verify a shortlist I saw online?",
-        "a": "Yes — genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
+        "a": "Yes, genuine shortlists are published through official channels. If it exists only as a forwarded image, treat it as unverified."
       },
       {
         "q": "What personal documents are safe to submit?",
@@ -34088,7 +34088,7 @@
       },
       {
         "heading": "Confirm costs and commitments",
-        "body": "Ask what the programme covers — training, starter tools, certification — and whether any official charge applies, payable only through approved channels."
+        "body": "Ask what the programme covers, training, starter tools, certification, and whether any official charge applies, payable only through approved channels."
       },
       {
         "heading": "Apply through the official route",

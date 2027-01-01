@@ -17,13 +17,13 @@ const BroadcastHub: React.FC = () => {
           </h1>
 
           <p className="max-w-2xl text-[#9AA3AF] text-[16px] leading-[1.55]">
-            Direct ingestion of global HLS and broadcast feeds. Search, filter, and watch 9,528 channels from one hub.
+            Direct ingestion of global HLS and broadcast feeds. Search, filter, and watch live TV from one hub.
           </p>
 
           <div className="flex flex-wrap items-center gap-6 pt-2 text-[14px] text-[#9AA3AF]">
             <div className="flex items-center gap-2">
               <Radio className="w-4 h-4 text-[#3B82F6]" />
-              <span className="tabular-nums font-medium text-[#F5F7FA]">9,528 Channels</span>
+              <span className="tabular-nums font-medium text-[#F5F7FA]">Watch Live TV</span>
             </div>
             <div className="flex items-center gap-2">
               <Zap className="w-4 h-4 text-[#3B82F6]" />

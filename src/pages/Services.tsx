@@ -26,13 +26,13 @@ const groups: Group[] = [
       { name: 'Landing Page', price: '120,000', summary: 'One focused page for a product, event or campaign.', timeline: '3–5 days', features: ['Mobile-first design', 'WhatsApp call-to-action', 'Basic SEO setup', 'Contact / lead form', '1 revision round'] },
       { name: 'Business Website', price: '250,000', summary: 'A complete online presence for your company or brand.', timeline: '1–2 weeks', featured: true, features: ['3–5 pages', 'Contact & booking forms', 'Google-ready SEO structure', 'WhatsApp integration', '30-day support after launch'] },
       { name: 'E-commerce Store', price: '450,000', summary: 'Sell products online with payments and WhatsApp orders.', timeline: '2–3 weeks', features: ['Product catalogue', 'Online payments', 'WhatsApp ordering', 'Order notifications', 'Store training session'] },
-      { name: 'Custom Web App / Portal', price: '800,000', summary: 'Logins, dashboards and databases — scoped to your workflow.', timeline: 'Quoted per scope', features: ['User accounts & roles', 'Admin dashboard', 'Database design', 'API integrations', 'Testing & deployment'] },
+      { name: 'Custom Web App / Portal', price: '800,000', summary: 'Logins, dashboards and databases, scoped to your workflow.', timeline: 'Quoted per scope', features: ['User accounts & roles', 'Admin dashboard', 'Database design', 'API integrations', 'Testing & deployment'] },
       { name: 'Website Care & Hosting', price: '30,000', unit: '/month', summary: 'We keep your site updated, backed up and online.', timeline: 'Monthly plan', features: ['Updates & backups', 'Small content edits', 'Uptime checks', 'Security monitoring', 'Priority support'] },
     ],
   },
   {
     id: 'broadcast', index: '02', title: 'Livestream & Broadcast',
-    intro: 'Professional live production for events, churches and brands — in Akwa Ibom and beyond.',
+    intro: 'Professional live production for events, churches and brands, in Akwa Ibom and beyond.',
     items: [
       { name: 'Basic Livestream', price: '150,000', unit: '/event', summary: 'Clean single-camera HD stream for smaller events.', timeline: 'Up to 3 hours', features: ['1 camera, HD quality', 'Facebook / YouTube streaming', 'Clean audio feed', 'Stream title & description'] },
       { name: 'Standard Livestream', price: '300,000', unit: '/event', summary: 'Two cameras with graphics for a polished broadcast feel.', timeline: 'Up to 5 hours', featured: true, features: ['2 cameras, live switching', 'Graphics & lower-thirds', 'Facebook / YouTube streaming', 'Recording of the stream'] },
@@ -42,11 +42,11 @@ const groups: Group[] = [
   },
   {
     id: 'video', index: '03', title: 'Video & Content',
-    intro: 'Video that holds attention — edited, captioned and ready for every platform.',
+    intro: 'Video that holds attention, edited, captioned and ready for every platform.',
     items: [
       { name: 'Short Video / Reel Edit', price: '30,000', summary: 'Scroll-stopping short-form edits with captions.', timeline: '2–3 days', features: ['Captions & subtitles', 'Brand styling', 'Vertical + horizontal versions', 'Hook-first pacing'] },
       { name: 'Event Coverage', price: '250,000', summary: 'Photo and video coverage with a highlight film.', timeline: 'Delivery in 1 week', featured: true, features: ['Highlight film', 'Edited photo set', 'Same-week delivery', 'Social-ready clips'] },
-      { name: 'Commercial / Promo Video', price: '250,000', summary: 'A promo that sells — from script support to final edit.', timeline: '1–2 weeks', features: ['Script support', 'Shoot & edit', '2 revision rounds', 'Platform-ready exports'] },
+      { name: 'Commercial / Promo Video', price: '250,000', summary: 'A promo that sells, from script support to final edit.', timeline: '1–2 weeks', features: ['Script support', 'Shoot & edit', '2 revision rounds', 'Platform-ready exports'] },
       { name: 'Podcast / Studio Show', price: '100,000', unit: '/episode', summary: 'Record, edit and publish a professional show.', timeline: 'Per episode', features: ['Studio recording', 'Full edit & cleanup', 'Publish-ready files', 'Short clips for socials'] },
     ],
   },
@@ -57,7 +57,7 @@ const groups: Group[] = [
       { name: 'Social Media Management', price: '80,000', unit: '/month', summary: 'Steady, professional posting without the stress.', timeline: 'Monthly plan', features: ['12 posts monthly', 'Captions & scheduling', 'Monthly performance report', 'Content calendar'] },
       { name: 'Growth Social Package', price: '150,000', unit: '/month', summary: 'More content, reels and active community management.', timeline: 'Monthly plan', featured: true, features: ['20 posts + reels', 'Community replies', 'Growth strategy', 'Monthly performance report'] },
       { name: 'Logo Design', price: '80,000', summary: 'A clean, memorable mark for your brand.', timeline: '5–7 days', features: ['Multiple concepts', 'Revision rounds', 'Full file pack (print + digital)', 'Colour & mono versions'] },
-      { name: 'Brand Identity', price: '250,000', summary: 'Logo, colours, fonts and templates — a complete system.', timeline: '2 weeks', features: ['Logo suite', 'Colour & font system', 'Social templates', 'Mini brand guide'] },
+      { name: 'Brand Identity', price: '250,000', summary: 'Logo, colours, fonts and templates, a complete system.', timeline: '2 weeks', features: ['Logo suite', 'Colour & font system', 'Social templates', 'Mini brand guide'] },
       { name: 'Flyer / Graphics', price: '15,000', unit: '/design', summary: 'Sharp designs for print and digital.', timeline: '1–2 days', features: ['Print + digital files', 'On-brand layout', 'Fast turnaround'] },
     ],
   },
@@ -74,13 +74,13 @@ export default function Services() {
       {/* Header + showreel */}
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-red-500">FideTV Media Studio — Services</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-red-500">FideTV Media Studio, Services</p>
           <h1 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-tight md:text-6xl">
             We Build, Broadcast<br />&amp; Grow Brands Online.
           </h1>
           <p className="mt-6 max-w-md text-base leading-relaxed text-zinc-400">
             Transparent starting prices in naira. Your final quote is confirmed before work
-            begins — 50% deposit to start, balance on delivery. Based in Akwa Ibom,
+            begins, 50% deposit to start, balance on delivery. Based in Akwa Ibom,
             serving clients across Nigeria and the diaspora.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -104,7 +104,7 @@ export default function Services() {
               </button>
             </div>
           </div>
-          <p className="mt-3 text-xs tracking-wide text-zinc-500">Media &amp; broadcast production — plays automatically, muted. Unmute for sound, Expand for fullscreen.</p>
+          <p className="mt-3 text-xs tracking-wide text-zinc-500">Media &amp; broadcast production, plays automatically, muted. Unmute for sound, Expand for fullscreen.</p>
         </div>
       </div>
 
@@ -189,7 +189,7 @@ export default function Services() {
       <section className="mt-24 rounded-3xl border border-white/10 bg-white/[0.02] px-6 py-14 text-center">
         <h2 className="text-3xl font-semibold tracking-tight">Not sure which package fits?</h2>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-zinc-400">
-          Tell us your goal and budget. We will recommend honestly — no pressure, no inflated quote.
+          Tell us your goal and budget. We will recommend honestly, no pressure, no inflated quote.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <a href={WA + encodeURIComponent('Hello FideTV, I need advice on your services.')} target="_blank" rel="noreferrer"

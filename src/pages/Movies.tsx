@@ -154,8 +154,8 @@ export default function Movies() {
   return (
     <div className="bg-[#0B0E13] text-[#F5F7FA] pb-20">
       <SEO
-        title="Watch Nollywood Movies Online — Latest Nigerian Full Movies"
-        description="Watch the latest Nollywood full movies on FideTV Movies, playing instantly inside FideTV from official YouTube channels — RuthKadiri247, Uche Montana TV, Maurice Sam TV, Sonia Uche TV and more, plus Ghana and Hollywood trailers."
+        title="Watch Nollywood Movies Online, Latest Nigerian Full Movies"
+        description="Watch the latest Nollywood full movies on FideTV Movies, playing instantly inside FideTV from official YouTube channels, RuthKadiri247, Uche Montana TV, Maurice Sam TV, Sonia Uche TV and more, plus Ghana and Hollywood trailers."
         url="/movies"
         type="video.movie"
       />
@@ -168,7 +168,7 @@ export default function Movies() {
             Watch Nollywood movies, right here.
           </h1>
           <p className="text-base text-[#9AA3AF] max-w-2xl leading-[1.55]">
-            Tap any movie and it plays immediately inside FideTV — full Nigerian movies from
+            Tap any movie and it plays immediately inside FideTV, full Nigerian movies from
             official channels like RuthKadiri247, Uche Montana TV, Maurice Sam TV and Sonia Uche
             TV, plus Ghana movies and Hollywood trailers. New uploads appear here automatically.
           </p>
@@ -316,7 +316,7 @@ export default function Movies() {
                 <div className="mb-8 space-y-6">
                   <MovieShare movie={featured} />
                   <div className="border border-[#1E242E] rounded-[8px] bg-[#10141B] p-5">
-                    <h2 className="text-[20px] font-display font-semibold mb-4 flex items-center gap-2"><Flame className="w-5 h-5 text-[#E10600]" /> Trending chart — most watched</h2>
+                    <h2 className="text-[20px] font-display font-semibold mb-4 flex items-center gap-2"><Flame className="w-5 h-5 text-[#E10600]" /> Trending chart, most watched</h2>
                     <ol className="space-y-2.5">
                       {trending.map((m, i) => (
                         <li key={m.id}>

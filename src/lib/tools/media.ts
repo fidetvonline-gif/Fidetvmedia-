@@ -6,7 +6,7 @@ import {
 } from './common';
 
 // Matches the @ffmpeg/ffmpeg version in package.json. The core is loaded
-// from jsDelivr on first use only — it is not part of the site bundle.
+// from jsDelivr on first use only, it is not part of the site bundle.
 const CORE_BASE = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.13.0/dist/esm';
 const MAX_BYTES = 500 * 1024 * 1024;
 
@@ -43,7 +43,7 @@ async function runFfmpeg(
   progress: (m: string) => void,
 ): Promise<{ blob: Blob; name: string }> {
   if (file.size > MAX_BYTES) {
-    throw new Error('That file is over 500 MB. Browser conversion would likely run out of memory — trim it or use a desktop app for files this large.');
+    throw new Error('That file is over 500 MB. Browser conversion would likely run out of memory, trim it or use a desktop app for files this large.');
   }
   const ffmpeg = await loadFfmpeg(progress);
   // @ts-ignore - dynamic import, types optional
@@ -129,7 +129,7 @@ export const videoCompress: ToolHandler = async (files, opts, progress) => {
     ...result,
     name: `${baseName(file.name)}-compressed.mp4`,
     note: result.blob.size >= file.size
-      ? 'The result is not smaller than the original — it was already well compressed. Try a smaller width or lower quality.'
+      ? 'The result is not smaller than the original, it was already well compressed. Try a smaller width or lower quality.'
       : 'Compressed on this device. Nothing was uploaded.',
   }];
 };

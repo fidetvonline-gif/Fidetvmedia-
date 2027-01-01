@@ -1,2 +1,2 @@
 import { Link } from 'react-router-dom';
-export default function NotFound(){return(<main style={{minHeight:'60vh',display:'grid',placeItems:'center',padding:24,textAlign:'center'}}><div><h1>404 — Page not found</h1><p>That page moved or never existed.</p><p><Link to="/">Home</Link> · <Link to="/movies">Movies</Link> · <Link to="/live">Live TV</Link> · <Link to="/news">News</Link></p></div></main>);}
+export default function NotFound(){return(<main style={{minHeight:'60vh',display:'grid',placeItems:'center',padding:24,textAlign:'center'}}><div><h1>404, Page not found</h1><p>That page moved or never existed.</p><p><Link to="/">Home</Link> · <Link to="/movies">Movies</Link> · <Link to="/live">Live TV</Link> · <Link to="/news">News</Link></p></div></main>);}

@@ -115,7 +115,7 @@ export const ChannelIngestionManager = () => {
       localStorage.removeItem('fidetv_channels_time_v4');
       localStorage.removeItem('fidetv_channels_cache_v3');
       localStorage.removeItem('fidetv_channels_time_v3');
-      setM3uSyncResult(`${data.message}${data.dbNote ? ` — ${data.dbNote}` : ''}`);
+      setM3uSyncResult(`${data.message}${data.dbNote ? `, ${data.dbNote}` : ''}`);
     } catch (err: any) {
       setM3uSyncResult(`Error: ${err.message || 'Failed to update playlist'}`);
     } finally {

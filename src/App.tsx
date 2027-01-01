@@ -212,7 +212,7 @@ export default function App() {
         <ReloadPrompt />
         <InstallPrompt />
         <MessageNotifier /><MiniPlayer />
-        {/* Monetag pop-up ads disabled 2027-01-01 at Fidelis's direction — do not re-enable without his approval. */}
+        {/* Monetag pop-up ads disabled 2027-01-01 at Fidelis's direction, do not re-enable without his approval. */}
       </Router>
     </MotionConfig>
   );

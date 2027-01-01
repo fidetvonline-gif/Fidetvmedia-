@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-// Pinned "FideTV is LIVE" — hidden unless FIDE TV Page is live.
+// Pinned "FideTV is LIVE", hidden unless FIDE TV Page is live.
 // Sources, in order: /api/facebook-live (manual D1 toggle -> env -> Graph API),
 // then this-device localStorage preview set from Admin.
 type LiveState = { live: boolean; title?: string; url?: string; embedUrl?: string; source?: string };
@@ -35,7 +35,7 @@ export default function FideTVFacebookLive({ variant = 'pinned' }: { variant?: '
   if (variant === 'banner') return (
     <a href="/live" style={{ display: 'flex', gap: 12, alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', background: 'linear-gradient(90deg,#7f1d1d,#e11d48)', color: '#fff', padding: '12px 16px', textDecoration: 'none', fontWeight: 800, textAlign: 'center' }}>
       <span style={{ background: '#fff', color: '#e11d48', borderRadius: 999, padding: '2px 10px', fontSize: 12, letterSpacing: 1 }}>● LIVE NOW</span>
-      <span>FideTV is live on Facebook — {title}</span>
+      <span>FideTV is live on Facebook, {title}</span>
       <span style={{ background: '#fff', color: '#111', borderRadius: 999, padding: '6px 14px' }}>▶ Watch on FideTV</span>
     </a>
   );
@@ -49,7 +49,7 @@ export default function FideTVFacebookLive({ variant = 'pinned' }: { variant?: '
       <iframe title={title} src={state.embedUrl || embed(state.url)} style={{ width: '100%', aspectRatio: '16/9', border: 0, display: 'block', background: '#000' }} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen scrolling="no" />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', padding: 14 }}>
         <a href={state.url} target="_blank" rel="noreferrer" style={{ background: '#1877f2', color: '#fff', padding: '10px 16px', borderRadius: 999, fontWeight: 800, textDecoration: 'none' }}>Open on Facebook</a>
-        <a href={`https://wa.me/?text=${encodeURIComponent('FideTV is LIVE now — watch here: https://fidetv.online/live')}`} target="_blank" rel="noreferrer" style={{ background: '#16a34a', color: '#fff', padding: '10px 16px', borderRadius: 999, fontWeight: 800, textDecoration: 'none' }}>WhatsApp Share</a>
+        <a href={`https://wa.me/?text=${encodeURIComponent('FideTV is LIVE now, watch here: https://fidetv.online/live')}`} target="_blank" rel="noreferrer" style={{ background: '#16a34a', color: '#fff', padding: '10px 16px', borderRadius: 999, fontWeight: 800, textDecoration: 'none' }}>WhatsApp Share</a>
         <span style={{ color: '#94a3b8', alignSelf: 'center', fontSize: 13 }}>Our main live stream is pinned here. Other channels are below.</span>
       </div>
     </section>

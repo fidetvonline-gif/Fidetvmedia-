@@ -13,7 +13,7 @@ export default function FacebookLiveAdminToggle() {
       const d = await r.json();
       setMsg(d.ok ? (action === 'clear' ? 'Live section hidden for everyone.' : '🔴 Live section is ON for all visitors (4 hours).') : (d.error || 'Could not save'));
       refresh();
-    } catch { setMsg('Network error — try again.'); }
+    } catch { setMsg('Network error, try again.'); }
   };
   const localPreview = () => {
     if (!url) { setMsg('Paste the Facebook live link first.'); return; }
@@ -28,9 +28,9 @@ export default function FacebookLiveAdminToggle() {
       <h3 style={{ marginTop: 0 }}>🔴 FideTV Facebook Live → Website</h3>
       <p style={{ color: '#cbd5e1' }}>When FIDE TV goes live on Facebook, paste the live video link here. It pins at the top of <b>/live</b> and shows a banner on the homepage. Hidden automatically when off/expired.</p>
       <p style={{ color: status?.live ? '#fda4af' : '#94a3b8', fontWeight: 700 }}>
-        {status ? (status.live ? `● LIVE now on site (${status.source}) — ${status.title || ''}` : `Not live on site. Automatic detection: ${status.autoConfigured ? 'ON (Page token set)' : 'OFF — set FB_PAGE_ACCESS_TOKEN in Cloudflare, or use this manual toggle'}`) : 'Checking status…'}
+        {status ? (status.live ? `● LIVE now on site (${status.source}), ${status.title || ''}` : `Not live on site. Automatic detection: ${status.autoConfigured ? 'ON (Page token set)' : 'OFF, set FB_PAGE_ACCESS_TOKEN in Cloudflare, or use this manual toggle'}`) : 'Checking status…'}
       </p>
-      <input style={inp} value={url} onChange={e => setUrl(e.target.value)} placeholder="Facebook live link — e.g. https://www.facebook.com/FideTV/videos/…" />
+      <input style={inp} value={url} onChange={e => setUrl(e.target.value)} placeholder="Facebook live link, e.g. https://www.facebook.com/FideTV/videos/…" />
       <input style={inp} value={title} onChange={e => setTitle(e.target.value)} placeholder="Live title" />
       <input style={inp} type="password" value={pin} onChange={e => setPin(e.target.value)} placeholder="Admin PIN (same as ADMIN_PIN in Cloudflare)" />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>

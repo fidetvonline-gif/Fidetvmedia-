@@ -56,7 +56,7 @@ function asRows(data: unknown): Row[] {
     return data.map((value) => ({ value }));
   }
   if (data && typeof data === 'object') {
-    // Common XML shape: { root: { item: [...] } } — unwrap one level.
+    // Common XML shape: { root: { item: [...] } }, unwrap one level.
     const values = Object.values(data as Row);
     if (values.length === 1 && Array.isArray(values[0])) return asRows(values[0]);
     return [data as Row];
@@ -153,7 +153,7 @@ export const zipExtract: ToolHandler = async (files, _opts, progress) => {
   const entries = Object.values(zip.files).filter((entry: any) => !entry.dir);
   if (!entries.length) throw new Error('That ZIP file is empty.');
   if (entries.length > 200) {
-    throw new Error(`That ZIP has ${entries.length} files. Extracting more than 200 at once would flood your downloads — split it into smaller archives first.`);
+    throw new Error(`That ZIP has ${entries.length} files. Extracting more than 200 at once would flood your downloads, split it into smaller archives first.`);
   }
   const results = [];
   for (let i = 0; i < entries.length; i += 1) {

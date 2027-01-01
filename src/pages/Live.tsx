@@ -35,7 +35,7 @@ export default function Live(){
    if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=cur.url;v.play().catch(()=>{});return}
    let hls:any,cancelled=false;
    // @ts-ignore optional dependency already bundled for streaming
-   import('hls.js').then(m=>{if(cancelled)return;const H=m.default;if(H.isSupported()){hls=new H();hls.loadSource(cur.url);hls.attachMedia(v);hls.on(H.Events.ERROR,(_e:any,d:any)=>{if(d.fatal)setNote('This channel is resting right now — try another channel below.')});v.play().catch(()=>{})}else setNote('This channel is resting right now — try another channel below.')}).catch(()=>setNote('This channel is resting right now — try another channel below.'));
+   import('hls.js').then(m=>{if(cancelled)return;const H=m.default;if(H.isSupported()){hls=new H();hls.loadSource(cur.url);hls.attachMedia(v);hls.on(H.Events.ERROR,(_e:any,d:any)=>{if(d.fatal)setNote('This channel is resting right now, try another channel below.')});v.play().catch(()=>{})}else setNote('This channel is resting right now, try another channel below.')}).catch(()=>setNote('This channel is resting right now, try another channel below.'));
    return ()=>{cancelled=true;hls?.destroy()};
  },[cur]);
  const cats=useMemo(()=>['Featured','Sports','Favourites',...Array.from(new Set([...featured,...all].map(c=>c.category||'Live'))).filter(c=>c!=='Sports').slice(0,40)], [featured,all]);
@@ -54,7 +54,7 @@ export default function Live(){
  return <main style={S.page}><div style={S.wrap}>
   <p style={{color:'#fb7185',fontWeight:900,letterSpacing:2}}>● FIDETV LIVE TV</p>
   <h1 style={{fontSize:'clamp(32px,6vw,56px)',margin:'6px 0'}}>Watch Live TV</h1>
-  <p style={{color:'#cbd5e1'}}>Nigerian news, Ghana, international news, sports, gospel, music & more — official live channels first. {all.length?`${all.length.toLocaleString()} channels`:''}</p>
+  <p style={{color:'#cbd5e1'}}>Nigerian news, Ghana, international news, sports, gospel, music & more, official live channels first. {all.length?`${all.length.toLocaleString()} channels`:''}</p>
   {err&&<p style={{color:'#fda4af'}}>{err}</p>}<DirectStreamLive/><FideTVFacebookLive/>
   {cur&&<section style={{background:'#000',borderRadius:20,overflow:'hidden',border:'1px solid #22304a'}}>
     {cur.stream_type==='youtube'
@@ -63,7 +63,7 @@ export default function Live(){
     <div style={{padding:16,display:'flex',gap:10,flexWrap:'wrap',alignItems:'center',justifyContent:'space-between'}}>
       <div style={{display:'flex',gap:12,alignItems:'center'}}>{(cur.logo||cur.cover)&&<img src={cur.logo||cur.cover} alt='' style={{width:52,height:52,borderRadius:12,objectFit:'cover'}}/>}<div><h2 style={{margin:0}}>{cur.name}</h2><p style={{color:'#94a3b8',margin:'4px 0 0'}}>{cur.category||'Live'}{cur.country?` · ${cur.country}`:''}{cur.stream_type==='youtube'?' · Official live broadcast':''}</p>{note&&<p style={{color:'#fbbf24'}}>{note}</p>}{pipNote&&<p style={{color:'#fbbf24'}}>{pipNote}</p>}</div></div>
       <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
-        <button style={{...S.chip,borderRadius:6}} onClick={popOut}>Pop out — stays on screen</button>
+        <button style={{...S.chip,borderRadius:6}} onClick={popOut}>Pop out, stays on screen</button>
         <button style={S.chip} onClick={()=>toggleFav(cur.id)}>{favs.includes(cur.id)?'❤️ Favourite':'🤍 Favourite'}</button>
         <a style={S.btn} target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent('Watch '+cur.name+' live on FideTV https://fidetv.online/live')}`}>WhatsApp Share</a>
         {cur.official&&<a style={S.chip} target="_blank" rel="noreferrer" href={cur.official}>Official site</a>}
@@ -74,6 +74,6 @@ export default function Live(){
     <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(210px,1fr))',gap:14}}>{cs.map(Card)}</div></section>)
    :<><h2 style={{marginTop:24}}>{q?`Results for “${q}”`:cat}</h2>
     {list.length?<div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(210px,1fr))',gap:14}}>{list.map(Card)}</div>
-    :<p style={{color:'#94a3b8'}}>No channels here yet — try search or another category.</p>}</>}
+    :<p style={{color:'#94a3b8'}}>No channels here yet, try search or another category.</p>}</>}
  </div></main>;
 }

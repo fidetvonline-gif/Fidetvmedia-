@@ -36,7 +36,7 @@ export default function Fidesave() {
             </h1>
           </div>
           <p className="text-[16px] text-[#9AA3AF] leading-[1.55]">
-            Paste a link — preview and play it here, and download direct media files you own or are licensed to save.
+            Paste a link, preview and play it here, and download direct media files you own or are licensed to save.
           </p>
         </div>
 

@@ -288,7 +288,7 @@ export default function FideSpace() {
       setCameraId(deviceId);
       const label = cameras.find(c => c.deviceId === deviceId)?.label || s.getVideoTracks()[0]?.label || 'selected camera';
       setStatus(sharingRef.current
-        ? `Camera switched to ${label} — it will show when you stop sharing your screen.`
+        ? `Camera switched to ${label}, it will show when you stop sharing your screen.`
         : `Camera switched to ${label}.`);
       setErr('');
     } catch (e: any) {
@@ -338,10 +338,10 @@ export default function FideSpace() {
   };
   const addSource = () => {
     const url = sourceUrl.trim();
-    if (!url) { setErr('Paste a source link first — a YouTube/Vimeo link, a direct video file, or any https page.'); return; }
+    if (!url) { setErr('Paste a source link first, a YouTube/Vimeo link, a direct video file, or any https page.'); return; }
     let parsed: URL;
     try { parsed = new URL(url); } catch { setErr('That link does not look complete. Paste the full https link and try again.'); return; }
-    if (parsed.protocol !== 'https:') { setErr('For safety, sources must start with https:// — paste a secure link and try again.'); return; }
+    if (parsed.protocol !== 'https:') { setErr('For safety, sources must start with https://, paste a secure link and try again.'); return; }
     const src: Source = {
       id: Math.random().toString(36).slice(2, 10),
       url,
@@ -491,7 +491,7 @@ export default function FideSpace() {
           const q=new URLSearchParams(location.search);const wp=q.get('source');
           if(wp && !sourcesRef.current.some(x=>x.url===wp)){const src={id:Math.random().toString(36).slice(2,10),url:wp,title:q.get('title')||'Watch Party',addedBy:name.trim()||'Guest'};addSourceLocal(src);send('source',{source:src});setPinnedKey('source-'+src.id);}
         } else if (s === 'CHANNEL_ERROR' || s === 'TIMED_OUT' || s === 'CLOSED') {
-          setStatus('Connection problem — retrying…');
+          setStatus('Connection problem, retrying…');
         }
       });
     }
@@ -606,7 +606,7 @@ export default function FideSpace() {
   const boardPos=(e:any)=>{const r=boardRef.current!.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return {x:(t.clientX-r.left)/r.width,y:(t.clientY-r.top)/r.height};};
   const toggleWaiting=()=>{const v=!waitingRoom;setWaitingRoom(v);waitingRef.current=v;send('waiting-room',{on:v});};
   const admit=(id:string)=>{waitingIdsRef.current.delete(id);setWaiting(prev=>prev.filter(w=>w.id!==id));send('admit',{to:id});const w=waiting.find(x=>x.id===id);makePc(id,w?.name||'Guest');};
-  const toggleCaptions=()=>{if(captionsOn){const r=recogRef.current;recogRef.current=null;r?.stop();setCaptionsOn(false);setCaption('');return;}const SR=(window as any).SpeechRecognition||(window as any).webkitSpeechRecognition;if(!SR){setErr('Live captions need Chrome/Edge speech recognition on this device.');return;}const r=new SR();r.continuous=true;r.interimResults=true;r.onresult=(ev:any)=>{const res=ev.results[ev.results.length-1];const txt=res[0].transcript;setCaption((name||'You')+': '+txt);if(res.isFinal)send('caption',{text:txt});};r.onerror=()=>setErr('Captions stopped — check mic permission.');r.onend=()=>{if(recogRef.current===r){try{r.start();}catch{}}};r.start();recogRef.current=r;setCaptionsOn(true);};
+  const toggleCaptions=()=>{if(captionsOn){const r=recogRef.current;recogRef.current=null;r?.stop();setCaptionsOn(false);setCaption('');return;}const SR=(window as any).SpeechRecognition||(window as any).webkitSpeechRecognition;if(!SR){setErr('Live captions need Chrome/Edge speech recognition on this device.');return;}const r=new SR();r.continuous=true;r.interimResults=true;r.onresult=(ev:any)=>{const res=ev.results[ev.results.length-1];const txt=res[0].transcript;setCaption((name||'You')+': '+txt);if(res.isFinal)send('caption',{text:txt});};r.onerror=()=>setErr('Captions stopped, check mic permission.');r.onend=()=>{if(recogRef.current===r){try{r.start();}catch{}}};r.start();recogRef.current=r;setCaptionsOn(true);};
   const toggleNoise=async()=>{const v=!noiseSupp;setNoiseSupp(v);const t=streamRef.current?.getAudioTracks()[0] as any;try{await t?.applyConstraints({noiseSuppression:v,echoCancellation:true,autoGainControl:true});}catch{setErr('Noise suppression setting not supported on this mic/browser.');}};
   const toggleRecord=async()=>{if(recording){recorderRef.current?.stop();setRecording(false);return;}if(!confirm('Record your own camera/screen locally? Only record with everyone\'s consent. File downloads to your device.'))return;try{const stream=screenRef.current||streamRef.current||await navigator.mediaDevices.getUserMedia({video:true,audio:true});const rec=new MediaRecorder(stream as MediaStream);recChunksRef.current=[];rec.ondataavailable=(e:any)=>e.data.size&&recChunksRef.current.push(e.data);rec.onstop=()=>{const blob=new Blob(recChunksRef.current,{type:rec.mimeType||'video/webm'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fidespace-recording.webm';a.click();};rec.start();recorderRef.current=rec;setRecording(true);}catch{setErr('Recording not available in this browser.');}};
   const breakoutLink=(n:number)=>location.origin+'/fidespace/'+room+'-breakout-'+n;
@@ -614,7 +614,7 @@ export default function FideSpace() {
   const copyText=async(t:string)=>{try{await navigator.clipboard.writeText(t);setCopied(true);setTimeout(()=>setCopied(false),2000);}catch{setErr('Copy failed: '+t);}};
   const copyInvite = async () => {
     try { await navigator.clipboard.writeText(invite); setCopied(true); setTimeout(()=>setCopied(false),2000); }
-    catch { setErr('Copy failed — select the invite link above and copy it manually.'); }
+    catch { setErr('Copy failed, select the invite link above and copy it manually.'); }
   };
 
   const toggleFullscreen = async () => {
@@ -712,7 +712,7 @@ export default function FideSpace() {
   const stageTile = tiles.find(t => t.key === stageKey) || tiles[0];
   const filmTiles = tiles.filter(t => t.key !== stageKey);
 
-  // FideSpace design tokens — Option 2 (Fidelis, 2026-12-29):
+  // FideSpace design tokens, Option 2 (Fidelis, 2026-12-29):
   // charcoal dark + red, lobby and room. Flat, no gradients.
   // Red = primary action / Leave / mic-or-camera-off / open panel.
   const btn = { flex: 'none', whiteSpace: 'nowrap', minHeight: 44, padding: '9px 14px', borderRadius: 10, border: '1px solid #34353F', background: '#22232A', color: '#F5F5F7', cursor: 'pointer', fontWeight: 600, fontSize: 14, lineHeight: 1.25 } as React.CSSProperties;
@@ -756,7 +756,7 @@ export default function FideSpace() {
             <div style={{ position: 'absolute', inset: 0, background: '#22232A', color: '#F5F5F7', borderRadius: 12, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, textAlign: 'center', padding: 16, boxSizing: 'border-box' }}>
               <div style={{ width: big ? 84 : 44, height: big ? 84 : 44, borderRadius: '50%', background: '#E01E3C', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: big ? 34 : 18, fontWeight: 800 }}>{(name.trim()[0] || 'F').toUpperCase()}</div>
               <div style={{ fontWeight: 700, fontSize: big ? 20 : 13 }}>{name} (you)</div>
-              {big && <div style={{ opacity: 0.85, fontSize: 15 }}>{alone ? 'Share the invite link above — guests will appear here.' : 'Your camera is off.'}</div>}
+              {big && <div style={{ opacity: 0.85, fontSize: 15 }}>{alone ? 'Share the invite link above, guests will appear here.' : 'Your camera is off.'}</div>}
             </div>
           )}
         </div>
@@ -823,7 +823,7 @@ export default function FideSpace() {
         <div style={{ maxWidth: 560, margin: '0 auto' }}>
           <p style={{ margin: '0 0 6px', fontSize: 13, fontWeight: 700, letterSpacing: 1.2, textTransform: 'uppercase', color: '#FF5C73' }}>FideTV</p>
           <h1 style={{ fontSize: 'clamp(30px,6vw,38px)', lineHeight: 1.15, margin: '0 0 10px', fontWeight: 700 }}>FideSpace meetings</h1>
-          <p style={{ margin: 0, color: '#A7A7B3', fontSize: 16, lineHeight: 1.55 }}>Free video meetings in your browser. No account, no install — just your name.</p>
+          <p style={{ margin: 0, color: '#A7A7B3', fontSize: 16, lineHeight: 1.55 }}>Free video meetings in your browser. No account, no install, just your name.</p>
         </div>
       </>)}
       {err && <p style={{ color: '#FF7A90' }} role="alert">{err}</p>}
@@ -887,7 +887,7 @@ export default function FideSpace() {
           {showSourcePanel && (
             <div style={{ display: 'grid', gap: 8, padding: 18, border: '1px solid #2E2F38', borderRadius: 16, background: '#22232A', color: '#F5F5F7', lineHeight: 1.55 }}>
               <strong>Add a source for everyone in this room</strong>
-              <span style={{ opacity: 0.85, fontSize: 14 }}>Paste a YouTube or Vimeo link, a direct video file (.mp4/.webm), or any https page — it appears as a tile for all participants.</span>
+              <span style={{ opacity: 0.85, fontSize: 14 }}>Paste a YouTube or Vimeo link, a direct video file (.mp4/.webm), or any https page, it appears as a tile for all participants.</span>
               <input aria-label="Source link" placeholder="https://…" value={sourceUrl} onChange={e => setSourceUrl(e.target.value)} style={{ ...inputStyle, padding: 11 }} />
               <input aria-label="Source title" placeholder="Title (optional)" value={sourceTitle} onChange={e => setSourceTitle(e.target.value)} style={{ ...inputStyle, padding: 11 }} />
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -900,10 +900,10 @@ export default function FideSpace() {
           {inWaiting&&<div style={{padding:16,borderRadius:16,background:'#3A2A12',color:'#FEDF89',lineHeight:1.55,marginTop:10}}>You are in the waiting room. The host will admit you soon.</div>}
           {caption&&<div style={{padding:'10px 14px',borderRadius:12,background:'rgba(11,11,15,.92)',color:'#fff',lineHeight:1.45,marginTop:10,fontSize:18}}>{caption}</div>}
           {panel==='poll'&&<div style={{padding:14,minHeight:'100%',boxSizing:'border-box',borderRadius:16,background:'#17181D',color:'#F5F5F7',border:'1px solid #2E2F38',lineHeight:1.55,marginTop:10}}><strong>Poll</strong>{poll?<div><p>{poll.q} <span style={{opacity:.7}}>by {poll.by}</span></p>{poll.opts.map((o:string,i:number)=><div key={i} style={{display:'flex',gap:8,alignItems:'center',margin:'6px 0'}}><button style={myVote===i?activeBtn:btn} onClick={()=>vote(i)}>{o}</button><span>{poll.votes[i]} vote{poll.votes[i]===1?'':'s'}</span><div style={{flex:1,height:8,background:'#22232A',borderRadius:99}}><div style={{height:8,borderRadius:99,background:'#E01E3C',width:(poll.votes.reduce((a:number,b:number)=>a+b,0)?(poll.votes[i]/poll.votes.reduce((a:number,b:number)=>a+b,0)*100):0)+'%'}}/></div></div>)}</div>:<p style={{opacity:.8}}>No poll yet.</p>}<input aria-label="Poll question" placeholder="Poll question" value={pollQ} onChange={e=>setPollQ(e.target.value)} style={{...inputStyle,display:'block',width:'100%',boxSizing:'border-box',margin:'8px 0'}}/><input aria-label="Poll options" placeholder="Options, comma separated" value={pollOpts} onChange={e=>setPollOpts(e.target.value)} style={{...inputStyle,display:'block',width:'100%',boxSizing:'border-box',margin:'8px 0'}}/><button style={btn} onClick={createPoll}>Launch poll</button></div>}
-          {panel==='board'&&<div style={{padding:14,minHeight:'100%',boxSizing:'border-box',borderRadius:16,background:'#17181D',color:'#F5F5F7',border:'1px solid #2E2F38',lineHeight:1.55,marginTop:10}}><strong>Whiteboard</strong> <span style={{color:'#A7A7B3'}}>— everyone sees what you draw</span><canvas ref={boardRef} width={900} height={420} style={{width:'100%',height:280,background:'#fff',borderRadius:12,touchAction:'none',display:'block',marginTop:8}} onMouseDown={e=>{drawingRef.current=true;lastPtRef.current=boardPos(e);}} onMouseMove={e=>{if(!drawingRef.current)return;const pt=boardPos(e);drawStroke(lastPtRef.current.x,lastPtRef.current.y,pt.x,pt.y);lastPtRef.current=pt;}} onMouseUp={()=>drawingRef.current=false} onTouchStart={e=>{drawingRef.current=true;lastPtRef.current=boardPos(e);}} onTouchMove={e=>{if(!drawingRef.current)return;const pt=boardPos(e);drawStroke(lastPtRef.current.x,lastPtRef.current.y,pt.x,pt.y);lastPtRef.current=pt;}} onTouchEnd={()=>drawingRef.current=false}/><button style={btn} onClick={()=>{const c=boardRef.current;if(c)c.getContext('2d')?.clearRect(0,0,c.width,c.height);send('board-clear',{});}}>Clear board</button></div>}
+          {panel==='board'&&<div style={{padding:14,minHeight:'100%',boxSizing:'border-box',borderRadius:16,background:'#17181D',color:'#F5F5F7',border:'1px solid #2E2F38',lineHeight:1.55,marginTop:10}}><strong>Whiteboard</strong> <span style={{color:'#A7A7B3'}}>, everyone sees what you draw</span><canvas ref={boardRef} width={900} height={420} style={{width:'100%',height:280,background:'#fff',borderRadius:12,touchAction:'none',display:'block',marginTop:8}} onMouseDown={e=>{drawingRef.current=true;lastPtRef.current=boardPos(e);}} onMouseMove={e=>{if(!drawingRef.current)return;const pt=boardPos(e);drawStroke(lastPtRef.current.x,lastPtRef.current.y,pt.x,pt.y);lastPtRef.current=pt;}} onMouseUp={()=>drawingRef.current=false} onTouchStart={e=>{drawingRef.current=true;lastPtRef.current=boardPos(e);}} onTouchMove={e=>{if(!drawingRef.current)return;const pt=boardPos(e);drawStroke(lastPtRef.current.x,lastPtRef.current.y,pt.x,pt.y);lastPtRef.current=pt;}} onTouchEnd={()=>drawingRef.current=false}/><button style={btn} onClick={()=>{const c=boardRef.current;if(c)c.getContext('2d')?.clearRect(0,0,c.width,c.height);send('board-clear',{});}}>Clear board</button></div>}
           {panel==='host'&&<div style={{padding:14,minHeight:'100%',boxSizing:'border-box',borderRadius:16,background:'#17181D',color:'#F5F5F7',border:'1px solid #2E2F38',lineHeight:1.55,marginTop:10,display:'flex',flexWrap:'wrap',gap:8}}><strong style={{width:'100%'}}>Host & settings {isHost?'(you are host)':'(host controls work best for room creator)'}</strong>{isHost&&<><button style={waitingRoom?activeBtn:btn} onClick={toggleWaiting}>Waiting room {waitingRoom?'on ✓':'off'}</button><button style={btn} onClick={()=>send('mute-all',{})}>Mute all (request)</button></>}<button style={captionsOn?activeBtn:btn} onClick={toggleCaptions}>Captions {captionsOn?'on ✓':'off'}</button><button style={blurBg?activeBtn:btn} onClick={()=>setBlurBg(v=>!v)}>Background blur {blurBg?'on ✓':'off'} (local preview)</button><button style={noiseSupp?activeBtn:btn} onClick={toggleNoise}>Noise suppression {noiseSupp?'on ✓':'off'}</button><button style={recording?activeBtn:btn} onClick={toggleRecord}>{recording?'Stop recording':'Record locally'}</button>{waiting.map(w=><span key={w.id} style={{display:'flex',gap:6,alignItems:'center'}}>{w.name} is waiting<button style={smallBtn} onClick={()=>admit(w.id)}>Admit</button></span>)}</div>}
           {panel==='breakout'&&<div style={{padding:14,minHeight:'100%',boxSizing:'border-box',borderRadius:16,background:'#17181D',color:'#F5F5F7',border:'1px solid #2E2F38',lineHeight:1.55,marginTop:10}}><strong>Breakout rooms</strong><p style={{opacity:.8}}>Open a sub-room, share its link, return here anytime.</p>{[1,2,3,4].map(n=><div key={n} style={{display:'flex',gap:8,margin:'6px 0',flexWrap:'wrap'}}><span style={{flex:'1 1 100%',overflowWrap:'anywhere',color:'#C9C9D4'}}>Room {n}<br/><span style={{color:'#A7A7B3',fontSize:13}}>{breakoutLink(n)}</span></span><button style={smallBtn} onClick={()=>copyText(breakoutLink(n))}>Copy</button><a style={{...smallBtn,textDecoration:'none'}} href={breakoutLink(n)} target="_blank" rel="noreferrer">Open</a></div>)}</div>}
-          {panel==='schedule'&&<div style={{padding:14,minHeight:'100%',boxSizing:'border-box',borderRadius:16,background:'#17181D',color:'#F5F5F7',border:'1px solid #2E2F38',lineHeight:1.55,marginTop:10}}><strong>Schedule meeting</strong><input aria-label="Meeting title" value={schedTitle} onChange={e=>setSchedTitle(e.target.value)} style={{...inputStyle,display:'block',width:'100%',boxSizing:'border-box',margin:'8px 0'}}/><input aria-label="Meeting time" type="datetime-local" value={schedWhen} onChange={e=>setSchedWhen(e.target.value)} style={{...inputStyle,display:'block',width:'100%',boxSizing:'border-box',margin:'8px 0'}}/><button style={btn} onClick={()=>copyText(schedTitle+(schedWhen?' — '+new Date(schedWhen).toLocaleString():'')+'\nJoin: '+scheduleLink())}>Copy scheduled meeting invite</button></div>}</div>}
+          {panel==='schedule'&&<div style={{padding:14,minHeight:'100%',boxSizing:'border-box',borderRadius:16,background:'#17181D',color:'#F5F5F7',border:'1px solid #2E2F38',lineHeight:1.55,marginTop:10}}><strong>Schedule meeting</strong><input aria-label="Meeting title" value={schedTitle} onChange={e=>setSchedTitle(e.target.value)} style={{...inputStyle,display:'block',width:'100%',boxSizing:'border-box',margin:'8px 0'}}/><input aria-label="Meeting time" type="datetime-local" value={schedWhen} onChange={e=>setSchedWhen(e.target.value)} style={{...inputStyle,display:'block',width:'100%',boxSizing:'border-box',margin:'8px 0'}}/><button style={btn} onClick={()=>copyText(schedTitle+(schedWhen?', '+new Date(schedWhen).toLocaleString():'')+'\nJoin: '+scheduleLink())}>Copy scheduled meeting invite</button></div>}</div>}
           <div className="fs-toolbar" style={{ display: 'flex', flexWrap: 'nowrap', overflowX: 'auto', gap: 6, marginTop: 12, padding: 8, flex: 'none', background: '#22232A', border: '1px solid #2E2F38', borderRadius: 14, position: 'sticky', bottom: 8, zIndex: 10 }}>
             <button style={muted ? offBtn : btn} onClick={() => toggle('audio')} aria-pressed={!muted}>{muted ? 'Unmute' : 'Mute'}</button>
             <button style={camOff ? offBtn : btn} onClick={() => toggle('video')} aria-pressed={!camOff}>{camOff ? 'Camera on' : 'Camera off'}</button>

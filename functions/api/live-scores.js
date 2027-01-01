@@ -1,4 +1,4 @@
-// GET /api/live-scores — football scores proxied from ESPN's public
+// GET /api/live-scores, football scores proxied from ESPN's public
 // soccer API, normalised to a small payload. Modes:
 //   ?league=eng.1[&date=YYYYMMDD]        one league scoreboard
 //   ?leagues=eng.1,esp.1&date=YYYYMMDD   batch scoreboard (one client

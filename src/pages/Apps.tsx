@@ -6,7 +6,7 @@ import { SEO } from '@/components/SEO';
 type AppItem = { name: string; purpose: string; url: string; label: string; note?: string; internal?: boolean };
 const groups: { title: string; apps: AppItem[] }[] = [
   { title: 'FideTV products', apps: [
-    { name: 'FideTV', purpose: 'Live TV, news, movies, FideSpace meetings and studio services — all in one place.', url: '/', label: 'fidetv.online', internal: true },
+    { name: 'FideTV', purpose: 'Live TV, news, movies, FideSpace meetings and studio services, all in one place.', url: '/', label: 'fidetv.online', internal: true },
   ]},
   { title: 'Tools and platforms', apps: [
     { name: 'Attendix', purpose: 'Biometric attendance for institutions, companies and parastatals.', url: 'https://attendixv2.fidetv.online', label: 'attendixv2.fidetv.online' },
@@ -24,7 +24,7 @@ export default function Apps() {
       <section className="py-12 md:py-[72px] border-b border-[#1E242E]">
         <div className="max-w-[900px] mx-auto px-4 sm:px-6">
           <h1 className="font-display font-bold text-3xl md:text-4xl">Our Apps</h1>
-          <p className="text-[#9AA3AF] mt-3 max-w-[640px] leading-relaxed">Our own products, built by FideTV — every application below lives on fidetv.online. Work we build for clients carries the client's own domain and is not listed here.</p>
+          <p className="text-[#9AA3AF] mt-3 max-w-[640px] leading-relaxed">Our own products, built by FideTV, every application below lives on fidetv.online. Work we build for clients carries the client's own domain and is not listed here.</p>
         </div>
       </section>
       {groups.map((group) => (

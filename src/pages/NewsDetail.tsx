@@ -27,7 +27,7 @@ const STATIC_RELEASE_POST: News = {
   content: `FideTV Media Hub has completed a major infrastructure and broadcast catalog release from our studio in Akwa Ibom, Nigeria.
 
 ### Live Broadcast Catalog
-FideTV provides access to 9,528 active broadcast streams spanning Nigerian television, African news, sports, music, and international networks on the **Live** section.
+FideTV provides access to live broadcast streams spanning Nigerian television, African news, sports, music, and international networks on the **Live** section.
 
 ### Mobile Experience
 Navigation and article grids have been restructured for mobile viewports with 44px touch targets and direct access to live channels and breaking news.`,

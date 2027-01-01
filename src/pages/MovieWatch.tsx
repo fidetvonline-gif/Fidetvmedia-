@@ -75,7 +75,7 @@ export default function MovieWatch() {
   return (
     <div className="bg-[#0B0E13] text-[#F5F7FA] pb-20">
       <SEO
-        title={`${movie.title} — Watch on FideTV Movies`}
+        title={`${movie.title}, Watch on FideTV Movies`}
         description={`Watch ${movie.title} from ${movie.channel} on FideTV Movies through YouTube's official player.`}
         url={`/movies/watch/${movieSlug(movie)}`}
         image={movie.thumbnail}
@@ -86,7 +86,7 @@ export default function MovieWatch() {
           <Link to="/movies" className="inline-flex items-center gap-2 text-sm text-[#9AA3AF] hover:text-white min-h-[44px]">
             <ArrowLeft className="w-4 h-4" /> All movies
           </Link>
-          {/* Plays immediately on arrival — no second click-to-play. */}
+          {/* Plays immediately on arrival, no second click-to-play. */}
           <MoviePlaylistPlayer queue={queueFrom(movies, movie)} autoPlay />
           <div className="space-y-2">
             <h1 className="text-[28px] md:text-[38px] font-display font-bold leading-tight">{movie.title}</h1>
@@ -110,7 +110,7 @@ export default function MovieWatch() {
               Open on YouTube <ExternalLink className="w-4 h-4" />
             </a>
             <div className="pt-2 space-y-3">
-              <p className="text-sm font-semibold">Share this movie — or start a Watch Party with friends:</p>
+              <p className="text-sm font-semibold">Share this movie, or start a Watch Party with friends:</p>
               <DownloadButton youtubeVideoId={movie.id} /><MovieShare movie={movie} />
               <Link to={`/movies/actor/${channelSlug(movie.channel)}`} className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#3B82F6]">
                 More movies from {movie.channel} →

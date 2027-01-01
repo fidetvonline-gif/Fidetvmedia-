@@ -1,5 +1,5 @@
 // Push subscription scaffold. Stores subscriptions in D1 when env.DB is bound.
-// Sending requires VAPID keys + a sender job (see APPLY.md) — nothing is faked:
+// Sending requires VAPID keys + a sender job (see APPLY.md), nothing is faked:
 // without DB this returns stored:false and the UI says alerts are coming.
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json' } });

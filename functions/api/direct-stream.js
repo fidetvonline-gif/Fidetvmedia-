@@ -1,5 +1,5 @@
 // Cloudflare Pages Function: /api/direct-stream
-// OBS direct stream for FideTV — HONEST free architecture:
+// OBS direct stream for FideTV, HONEST free architecture:
 //
 // Cloudflare Pages/D1/Workers CANNOT accept RTMP ingest (no long-lived
 // RTMP server, no transcoding), and Cloudflare Stream is a PAID product.
@@ -13,7 +13,7 @@
 // FUTURE self-hosted/provider ingest (set env STREAM_INGEST_URL +
 // STREAM_PLAYBACK_HLS when one exists, e.g. own SRS/nginx-rtmp server).
 // Until then it must NOT be pasted into OBS expecting fidetv.online ingest.
-// YouTube/Facebook stream keys are NEVER sent to or stored by this API —
+// YouTube/Facebook stream keys are NEVER sent to or stored by this API,
 // they go from YouTube Studio / Facebook Live Producer straight into OBS.
 //
 // Public GET: pinned playback state only (never key/ingest).
@@ -69,7 +69,7 @@ export function ingestInstructions(env = {}) {
     providerConnected: !!custom,
     note: custom
       ? 'Custom RTMP provider configured via STREAM_INGEST_URL: use that server + your FideTV key in OBS, then pin the provider HLS (.m3u8) playback URL below.'
-      : 'No RTMP provider is connected to fidetv.online (Pages/D1 cannot ingest RTMP; Cloudflare Stream is paid). Free today: stream from OBS to YouTube or Facebook with THEIR server+key, then pin the public live/playback link here. The FideTV key is for a future provider — do not use it in OBS yet.',
+      : 'No RTMP provider is connected to fidetv.online (Pages/D1 cannot ingest RTMP; Cloudflare Stream is paid). Free today: stream from OBS to YouTube or Facebook with THEIR server+key, then pin the public live/playback link here. The FideTV key is for a future provider, do not use it in OBS yet.',
     youtube: INGEST.youtube,
     facebook: INGEST.facebook,
     custom: custom ? { label: 'Custom provider (STREAM_INGEST_URL)', server: custom, playbackHls: env.STREAM_PLAYBACK_HLS || null } : null,
@@ -130,7 +130,7 @@ export async function onRequestPost({ request, env }) {
       return json({ ...adminStatus(await readState(env)), streamKey: key, rotated: !!row?.stream_key });
     }
     case 'reveal': { // PIN-gated full key for copy; never on GET/status
-      if (!row?.stream_key) return json({ ok: false, error: 'No key yet — generate one first.' }, 404);
+      if (!row?.stream_key) return json({ ok: false, error: 'No key yet, generate one first.' }, 404);
       return json({ ok: true, streamKey: row.stream_key, maskedKey: maskKey(row.stream_key), ingest: ingestInstructions(env) });
     }
     case 'set-playback': {

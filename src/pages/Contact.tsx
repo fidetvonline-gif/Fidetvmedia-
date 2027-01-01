@@ -9,7 +9,7 @@ export default function Contact() {
     const fd = new FormData(e.currentTarget);
     const name = String(fd.get('name') || ''); const email = String(fd.get('email') || '');
     const type = String(fd.get('type') || 'General'); const brief = String(fd.get('brief') || '');
-    const subject = encodeURIComponent(`FideTV inquiry: ${type} — ${name}`);
+    const subject = encodeURIComponent(`FideTV inquiry: ${type}, ${name}`);
     const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nInquiry: ${type}\n\n${brief}`);
     window.location.href = `mailto:fidetvonline@gmail.com?subject=${subject}&body=${body}`;
   };

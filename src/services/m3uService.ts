@@ -30,7 +30,7 @@ export class M3UService {
       return tvgCountry.trim().toUpperCase();
     }
     if (tvgId) {
-      // e.g., "ChannelName.us@SD", "ChannelsTV.ng@HD", "BBCNews.uk"
+      // e.g. "ChannelName.us@SD", "ChannelsTV.ng@HD", "BBCNews.uk"
       const match = tvgId.match(/\.([a-z]{2})(?:@|$)/i);
       if (match && match[1]) {
         const code = match[1].toUpperCase();

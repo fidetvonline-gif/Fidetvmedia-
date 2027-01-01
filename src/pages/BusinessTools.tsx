@@ -45,7 +45,7 @@ function Shell({ title, desc, url, children }: { title: string; desc: string; ur
           <p className="text-sm text-[#9AA3AF]"><Link className="underline" to="/tools">Free File Tools</Link></p>
           <div className="w-10 h-[3px] bg-[#E10600] mt-4" />
           <h1 className="font-display font-bold text-3xl md:text-4xl mt-4">{title}</h1>
-          <p className="text-[#9AA3AF] mt-2 max-w-[620px]">{desc} Everything runs in your browser — nothing you type or upload is sent to us.</p>
+          <p className="text-[#9AA3AF] mt-2 max-w-[620px]">{desc} Everything runs in your browser, nothing you type or upload is sent to us.</p>
         </div>
       </section>
       <section className="max-w-[900px] mx-auto px-4 sm:px-6 py-8">{children}</section>
@@ -68,7 +68,7 @@ function CvBuilder() {
           <label key={k}><span className={label}>{l}</span><input className={input} value={f[k]} onChange={set(k)} /></label>
         ))}
       </div>
-      {([['summary', 'Summary — 2 or 3 lines about you'], ['experience', 'Experience — one job per line: Role, Company, Years, what you did'], ['education', 'Education — one per line'], ['skills', 'Skills — separated by commas']] as const).map(([k, l]) => (
+      {([['summary', 'Summary, 2 or 3 lines about you'], ['experience', 'Experience, one job per line: Role, Company, Years, what you did'], ['education', 'Education, one per line'], ['skills', 'Skills, separated by commas']] as const).map(([k, l]) => (
         <label key={k} className="block mt-4"><span className={label}>{l}</span>
           <textarea className={input} rows={k === 'summary' ? 3 : 5} value={f[k]} onChange={set(k)} /></label>
       ))}
@@ -87,7 +87,7 @@ function Invoice() {
   const make = () => textPdf(`${f.kind} ${f.number}`, [
     f.business, '', `Billed to: ${f.customer}`, `Date: ${new Date().toLocaleDateString('en-NG')}`, '',
     '## Items',
-    ...items.filter((i) => i.name).map((i) => `${i.name}  x${i.qty}  —  ${naira((Number(i.qty) || 0) * (Number(i.price) || 0))}`),
+    ...items.filter((i) => i.name).map((i) => `${i.name}  x${i.qty} ,  ${naira((Number(i.qty) || 0) * (Number(i.price) || 0))}`),
     '', `## Total: ${naira(total)}`, '', f.notes,
   ], `${f.kind.toLowerCase()}-${f.number}.pdf`);
   return (
@@ -205,7 +205,7 @@ function PassportPhoto() {
       <label className="block mt-6 max-w-[260px]"><span className={label}>Maximum size in KB (0 = best quality)</span>
         <input className={input} inputMode="numeric" value={sizeKb} onChange={(e) => setSizeKb(e.target.value)} /></label>
       <button type="button" className={`${btn} mt-6`} disabled={!preview} onClick={save}>Download passport photo</button>
-      <p className="text-sm text-[#9AA3AF] mt-3">Use a plain background and face the camera. This tool crops and resizes only — it does not change your background, and forms may still reject photos that break their rules.</p>
+      <p className="text-sm text-[#9AA3AF] mt-3">Use a plain background and face the camera. This tool crops and resizes only, it does not change your background, and forms may still reject photos that break their rules.</p>
     </Shell>
   );
 }

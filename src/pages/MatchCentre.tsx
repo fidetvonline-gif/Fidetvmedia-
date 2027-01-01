@@ -126,7 +126,7 @@ export default function MatchCentre() {
               </div>
               {m.state === 'pre' && (
                 <div className="mt-3">
-                  <p className="text-sm text-[#9AA3AF]">Your prediction — for fun, no betting:</p>
+                  <p className="text-sm text-[#9AA3AF]">Your prediction, for fun, no betting:</p>
                   <div className="flex flex-wrap gap-2 mt-2">
                     {[m.home?.name || 'Home', 'Draw', m.away?.name || 'Away'].map((pick) => (
                       <button key={pick} type="button" onClick={() => vote(m.id, pick)}
@@ -141,7 +141,7 @@ export default function MatchCentre() {
             </article>
           ))}
         </div>
-        <p className="text-sm text-[#9AA3AF] mt-6">Scores update automatically. Prediction picks stay on your device — FideTV does not run betting.</p>
+        <p className="text-sm text-[#9AA3AF] mt-6">Scores update automatically. Prediction picks stay on your device, FideTV does not run betting.</p>
       </section>
     </div>
   );

@@ -334,7 +334,7 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
             Preview & Save Media
           </h2>
           <p className="text-[14px] text-[#9AA3AF] leading-[1.55] max-w-2xl">
-            Paste any link: YouTube/Vimeo play right here, direct MP4/WebM/MP3 files preview and download. Platform videos stay on their platform — open the original to use its own save options.
+            Paste any link: YouTube/Vimeo play right here, direct MP4/WebM/MP3 files preview and download. Platform videos stay on their platform, open the original to use its own save options.
           </p>
         </div>
 
@@ -424,7 +424,7 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
           ) : (
             <p className="text-[14px] text-[#9AA3AF]">{embed.platform} doesn't allow this video to play or download here. Open the original and use {embed.platform}'s own save/download option if available.</p>
           )}
-          {embed.embedUrl && <p className="text-[13px] text-[#9AA3AF]">Playing inside FideSave via {embed.platform}'s official player. Download isn't available for platform videos — use {embed.platform}'s own save option, or paste a direct MP4/WebM/MP3 file link to download.</p>}
+          {embed.embedUrl && <p className="text-[13px] text-[#9AA3AF]">Playing inside FideSave via {embed.platform}'s official player. Download isn't available for platform videos, use {embed.platform}'s own save option, or paste a direct MP4/WebM/MP3 file link to download.</p>}
           <a href={embed.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-[#F5F7FA] px-5 font-semibold text-[#0B0E13]"><ExternalLink size={16}/> Open original on {embed.platform}</a>
         </div>
       )}

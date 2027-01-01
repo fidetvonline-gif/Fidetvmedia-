@@ -8,7 +8,7 @@ export type ToolOptions = Record<string, string>;
 export type ToolHandler = (files: File[], opts: ToolOptions, progress: ProgressFn) => Promise<ToolResult[]>;
 
 export function formatBytes(bytes: number): string {
-  if (!Number.isFinite(bytes) || bytes < 0) return '—';
+  if (!Number.isFinite(bytes) || bytes < 0) return ', ';
   if (bytes < 1024) return `${bytes} B`;
   const units = ['KB', 'MB', 'GB'];
   let value = bytes / 1024;
@@ -154,7 +154,7 @@ export async function textToPdfBytes(title: string, text: string): Promise<Uint8
   let y = pageHeight - margin;
 
   const clean = (s: string) => s.replace(/[^\x20-\x7E]/g, (ch) => {
-    const map: Record<string, string> = { '₦': 'NGN ', '—': '-', '–': '-', '‘': "'", '’': "'", '“': '"', '”': '"', '…': '...', '•': '-' };
+    const map: Record<string, string> = { '₦': 'NGN ', ', ': '-', '–': '-', '‘': "'", '’': "'", '“': '"', '”': '"', '…': '...', '•': '-' };
     return map[ch] ?? '';
   });
 

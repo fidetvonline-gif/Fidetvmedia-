@@ -1192,7 +1192,7 @@ At **FideTV Media**, our commitment is to provide transparent, continuous insigh
         });
       }
 
-      // Single batched insert/upsert to Supabase — do NOT re-read inserted rows (.select() omitted)
+      // Single batched insert/upsert to Supabase, do NOT re-read inserted rows (.select() omitted)
       if (this.supabase && batchPayloads.length > 0) {
         try {
           console.log(`[AutoBlogService] Batch-inserting ${batchPayloads.length} new posts to Supabase...`);
