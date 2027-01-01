@@ -35,6 +35,8 @@ import Downloader from '@/pages/Downloader';
 import WebsiteDesignNigeria from '@/pages/WebsiteDesignNigeria';
 import WatchLiveTvNigeria from '@/pages/WatchLiveTvNigeria';
 import NotFound from '@/pages/NotFound';
+const LiveScores = React.lazy(() => import('@/pages/LiveScores'));
+const Tools = React.lazy(() => import('@/pages/Tools'));
 import Movies from '@/pages/Movies';
 import MovieWatch from '@/pages/MovieWatch';
 import MovieActor from '@/pages/MovieActor';
@@ -191,6 +193,8 @@ export default function App() {
               <Route path="/health" element={<Health />} />
               <Route path="/website-design-nigeria" element={<WebsiteDesignNigeria />} />
               <Route path="/watch-live-tv-nigeria" element={<WatchLiveTvNigeria />} />
+              <Route path="/live-scores" element={<React.Suspense fallback={<div className="p-8 text-center">Loading scores…</div>}><LiveScores /></React.Suspense>} />
+              <Route path="/tools" element={<React.Suspense fallback={<div className="p-8 text-center">Loading tools…</div>}><Tools /></React.Suspense>} />
               <Route path="/movies" element={<Movies />} />
               <Route path="/movies/watch/:slug" element={<MovieWatch />} />
               <Route path="/movies/actor/:slug" element={<MovieActor />} />

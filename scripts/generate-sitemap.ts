@@ -10,6 +10,8 @@ const BASE_URL = 'https://fidetv.online';
 const staticPages = [
   { url: '/', priority: '1.0', changefreq: 'daily' },
   { url: '/live', priority: '0.9', changefreq: 'always' },
+  { url: '/live-scores', priority: '0.9', changefreq: 'always' },
+  { url: '/tools', priority: '0.9', changefreq: 'weekly' },
   { url: '/news', priority: '0.9', changefreq: 'always' }, { url: '/movies', priority: '0.9', changefreq: 'daily' },
   { url: '/services', priority: '0.9', changefreq: 'weekly' },
   { url: '/advertise', priority: '0.8', changefreq: 'monthly' },
