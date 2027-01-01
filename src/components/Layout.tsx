@@ -525,6 +525,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                         </Link>
                       </li>
                       <li>
+                        <Link to="/book" className="hover:text-[#3B82F6] transition-colors duration-150">
+                          Book: Earn with AI
+                        </Link>
+                      </li>
+                      <li>
                         <Link to="/about" className="hover:text-[#3B82F6] transition-colors duration-150">
                           About FideTV
                         </Link>
@@ -564,12 +569,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     </li>
                     <li>
                       <a
-                        href="https://wa.me/2348124323608"
+                        href="https://wa.me/2348108889805?text=Hi%20FideTV%2C%20I%20want%20updates.%20My%20name%20is%20"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hover:text-[#3B82F6] transition-colors duration-150"
                       >
-                        WhatsApp: +234 812 432 3608
+                        WhatsApp updates: 08108889805
                       </a>
                     </li>
                     <li>
