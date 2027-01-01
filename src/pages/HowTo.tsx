@@ -200,6 +200,12 @@ export function HowToGuidePage() {
               <span>
                 <span className="block font-semibold">{step.heading}</span>
                 <span className="mt-1 block leading-relaxed text-[#C9D1DB]">{step.body}</span>
+                {(guide.images || []).filter((im) => im.step === i).map((im) => (
+                  <figure key={im.src} className="mt-4">
+                    <img src={im.src} alt={im.alt} loading="lazy" className="block h-auto w-full border border-[#1E242E]" />
+                    <figcaption className="mt-2 text-[13px] text-[#9AA3AF]">{im.caption}</figcaption>
+                  </figure>
+                ))}
               </span>
             </li>
           ))}

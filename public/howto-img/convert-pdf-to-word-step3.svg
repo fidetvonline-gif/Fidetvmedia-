@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Download and check">
+<rect width="800" height="450" fill="#12161D"/><rect width="800" height="6" fill="#E10600"/>
+<text x="48" y="64" fill="#9AA3AF" font-family="Arial" font-size="20">STEP 3 · ILLUSTRATION</text>
+<text x="48" y="112" fill="#F5F7FA" font-family="Arial" font-size="38" font-weight="700">Download and check</text>
+<rect x="48" y="150" width="704" height="190" fill="#0B0E13" stroke="#2A323E" stroke-width="2"/>
+<text x="80" y="225" fill="#F5F7FA" font-family="Arial" font-size="30" font-weight="700">Your Word file is ready</text>
+<text x="80" y="268" fill="#9AA3AF" font-family="Arial" font-size="22">Download, then compare tables and headings</text>
+<rect x="80" y="292" width="240" height="34" fill="#E10600"/>
+<text x="100" y="316" fill="#FFFFFF" font-family="Arial" font-size="19" font-weight="700">Download Word</text>
+<path d="M560 250 L650 300" stroke="#E10600" stroke-width="6" fill="none" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6 Z" fill="#E10600"/></marker></defs>
+<circle cx="668" cy="308" r="26" fill="none" stroke="#E10600" stroke-width="5"/>
+<text x="48" y="408" fill="#9AA3AF" font-family="Arial" font-size="19">FideTV Tools — files stay on your device</text></svg>
