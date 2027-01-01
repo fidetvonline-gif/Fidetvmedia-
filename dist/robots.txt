@@ -1,0 +1,46 @@
+# FideTV Media robots.txt
+# Directives for Googlebot, Googlebot-News, Bing, and Search Engine Crawlers
+
+User-agent: Googlebot
+Allow: /
+Allow: /live
+Allow: /news
+Allow: /news/
+Allow: /services
+Allow: /advertise
+Allow: /about
+Allow: /contact
+Allow: /content
+Allow: /broadcast-hub
+Allow: /fidesave
+Allow: /downloader
+Allow: /booking
+Allow: /partner
+Allow: /download
+Allow: /policies
+Allow: /og-share.jpg
+Disallow: /admin
+Disallow: /api/
+Disallow: /debug
+Disallow: /signal-debug
+
+User-agent: Googlebot-News
+Allow: /news/
+Allow: /news
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Googlebot-Image
+Allow: /
+Allow: /icon.svg
+Allow: /og-share.jpg
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /debug
+Disallow: /signal-debug
+
+Sitemap: https://fidetv.online/sitemap.xml
+Host: https://fidetv.online
