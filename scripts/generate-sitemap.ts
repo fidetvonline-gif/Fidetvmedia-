@@ -12,6 +12,7 @@ const staticPages = [
   { url: '/live', priority: '0.9', changefreq: 'always' },
   { url: '/live-scores', priority: '0.9', changefreq: 'always' },
   { url: '/tools', priority: '0.9', changefreq: 'weekly' },
+  { url: '/how-to', priority: '0.9', changefreq: 'weekly' },
   { url: '/news', priority: '0.9', changefreq: 'always' }, { url: '/movies', priority: '0.9', changefreq: 'daily' },
   { url: '/services', priority: '0.9', changefreq: 'weekly' },
   { url: '/advertise', priority: '0.8', changefreq: 'monthly' },
@@ -108,6 +109,14 @@ async function fetchPostsFromNewsApi(): Promise<any[]> { const posts: any[] = []
     xml += `    <priority>${page.priority}</priority>\n`;
     xml += `  </url>\n`;
   }
+
+  // How-To guides (slugs read from the data file, single source of truth)
+  try {
+    const data = fs.readFileSync(path.join(process.cwd(), 'src/data/howToGuides.ts'), 'utf8');
+    for (const m of data.matchAll(/"slug":\s*"([a-z0-9-]+)"/g)) {
+      xml += `  <url>\n    <loc>${BASE_URL}/how-to/${m[1]}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
+    }
+  } catch (e: any) { console.warn('[Generate Sitemap] How-To slugs skipped:', e.message); }
 
   // Published news articles
   let articleCount = 0;
