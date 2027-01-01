@@ -74,6 +74,11 @@ export interface News {
   tags?: string[];
   image_url?: string;
   image_urls?: string[];
+  video_url?: string;
+  youtube_id?: string;
+  source_name?: string;
+  source_url?: string;
+  read_time?: string;
   author_id?: string;
   is_published?: boolean;
   created_at: string;

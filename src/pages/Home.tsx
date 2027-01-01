@@ -17,8 +17,7 @@ import {
 import { format } from 'date-fns';
 import { SEO } from '@/components/SEO';
 import { parseResponseJson } from '@/lib/api';
-import { getHighQualityImage } from '@/lib/utils';
-import { getClientContentImage } from '@/lib/imageValidator';
+import StoryImage from '@/components/StoryImage';
 import { supabase } from '@/lib/supabase';
 import { PortfolioItem, News } from '@/types';
 import OptimizedImage from '@/components/OptimizedImage';
@@ -29,6 +28,7 @@ import { newsSyncService } from '@/services/newsSyncService';
 import AUTO_BLOGS from '@/data/auto_blogs.json';
 import { SectionErrorBoundary } from '@/components/SectionErrorBoundary';
 import FideTVFacebookLive from '@/components/FideTVFacebookLive';
+import { FeaturedCards } from '@/components/FeaturedBanners';
 import { TESTIMONIALS } from '@/data/testimonials';
 
 function formatNewsDateTime(dateValue?: string): string {
@@ -331,10 +331,7 @@ export default function Home() {
             description: item.description || item.excerpt,
             content: '',
             category: item.category || 'Editorial',
-            image_url:
-              item.image_url ||
-              item.urlToImage ||
-              'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=800',
+            image_url: item.image_url || item.urlToImage || '',
             created_at: item.created_at || item.publishedAt || new Date().toISOString(),
             profiles: item.profiles || { username: 'FideTV News Desk' },
           })) as News[]
@@ -683,6 +680,16 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Featured: Free File Tools + Live Scores */}
+      <section className="border-b border-[#1E242E] py-12 md:py-[72px]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+          <h2 className="text-[28px] md:text-[40px] font-display font-semibold leading-[1.15] text-[#F5F7FA] mb-8">
+            Free on FideTV
+          </h2>
+          <FeaturedCards />
+        </div>
+      </section>
+
       {/* 2. Live featured channels */}
       <section className="border-b border-[#1E242E] py-12 md:py-[72px]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
@@ -771,21 +778,7 @@ export default function Home() {
                     className="group flex flex-col bg-[#12161D] border border-[#1E242E] hover:border-[#3B82F6] rounded-[8px] overflow-hidden transition-colors duration-150 ease-out"
                   >
                     <div className="aspect-video w-full relative bg-[#171D27] overflow-hidden">
-                      <img
-                        src={getHighQualityImage(
-                          item.image_url || (item as any).cover_image,
-                          item.category,
-                          item.title
-                        )}
-                        alt={item.title}
-                        loading="lazy"
-                        referrerPolicy="no-referrer"
-                        onError={(e) => {
-                          e.currentTarget.onerror = null;
-                          e.currentTarget.src = getClientContentImage(item.title, item.category);
-                        }}
-                        className="w-full h-full object-cover"
-                      />
+                      <StoryImage item={item} />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
                     </div>
                     <div className="p-4 space-y-1.5">
