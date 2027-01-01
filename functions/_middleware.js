@@ -7,7 +7,7 @@
 // Preserves the existing pages.dev -> fidetv.online redirect.
 const ORIGIN = 'https://fidetv.online';
 const NOINDEX_PREFIXES = ['/admin', '/auth'];
-const KNOWN = /^\/(live|news|movies|services|broadcast-hub|advertise|about|contact|policies|content|fidesave|fidespace|booking|downloader|download|partner|watch-live-tv-nigeria|website-design-nigeria)(\/.*)?$/;
+const KNOWN = /^\/(live|live-scores|tools|apps|news|movies|services|broadcast-hub|advertise|about|contact|policies|content|fidesave|fidespace|booking|downloader|download|partner|watch-live-tv-nigeria|website-design-nigeria)(\/.*)?$/;
 
 export function canonicalFor(pathname) {
   let p = pathname || '/';
