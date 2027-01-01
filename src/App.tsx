@@ -42,6 +42,7 @@ const HowToGuidePage = React.lazy(() => import('@/pages/HowTo').then(m => ({ def
 const MatchCentre = React.lazy(() => import('@/pages/MatchCentre'));
 const BusinessTools = React.lazy(() => import('@/pages/BusinessTools'));
 import Movies from '@/pages/Movies';
+import Book from '@/pages/Book';
 import MovieWatch from '@/pages/MovieWatch';
 import MovieActor from '@/pages/MovieActor';
 import ReloadPrompt from '@/components/ReloadPrompt';
@@ -202,6 +203,7 @@ export default function App() {
               <Route path="/match-centre" element={<React.Suspense fallback={<div className="p-8 text-center">Loading match centre…</div>}><MatchCentre /></React.Suspense>} />
               <Route path="/tools/:tool" element={<React.Suspense fallback={<div className="p-8 text-center">Loading tool…</div>}><BusinessTools /></React.Suspense>} />
               <Route path="/how-to/:slug" element={<React.Suspense fallback={<div className="p-8 text-center">Loading guide…</div>}><HowToGuidePage /></React.Suspense>} />
+              <Route path="/book" element={<Book />} />
               <Route path="/movies" element={<Movies />} />
               <Route path="/movies/watch/:slug" element={<MovieWatch />} />
               <Route path="/movies/actor/:slug" element={<MovieActor />} />

@@ -15,6 +15,7 @@ const staticPages = [
   { url: '/how-to', priority: '0.9', changefreq: 'weekly' },
   { url: '/news', priority: '0.9', changefreq: 'always' }, { url: '/movies', priority: '0.9', changefreq: 'daily' },
   { url: '/services', priority: '0.9', changefreq: 'weekly' },
+  { url: '/book', priority: '0.9', changefreq: 'monthly' },
   { url: '/advertise', priority: '0.8', changefreq: 'monthly' },
   { url: '/content', priority: '0.8', changefreq: 'daily' },
   { url: '/broadcast-hub', priority: '0.8', changefreq: 'weekly' },

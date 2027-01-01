@@ -29,6 +29,7 @@ import AUTO_BLOGS from '@/data/auto_blogs.json';
 import { SectionErrorBoundary } from '@/components/SectionErrorBoundary';
 import FideTVFacebookLive from '@/components/FideTVFacebookLive';
 import { FeaturedCards } from '@/components/FeaturedBanners';
+import { BookSection, WhatsAppInvite } from '@/components/BookWhatsApp';
 import { TESTIMONIALS } from '@/data/testimonials';
 
 function formatNewsDateTime(dateValue?: string): string {
@@ -900,6 +901,9 @@ export default function Home() {
           <FeaturedCards />
         </div>
       </section>
+
+      <BookSection />
+      <WhatsAppInvite />
 
       {/* 6. PROOF */}
       <section className="border-b border-[#1E242E] py-12 md:py-[72px]">
