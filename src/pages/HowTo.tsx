@@ -1,8 +1,20 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { SEO } from '@/components/SEO';
-import { HOW_TO_CATEGORIES, HOW_TO_GUIDES, HowToCategory, HowToGuide } from '@/data/howToGuides';
+import { HOW_TO_CATEGORIES, HowToCategory, HowToGuide } from '@/data/howToMeta';
+
+type LightGuide = Pick<HowToGuide, 'slug' | 'title' | 'category' | 'summary'>;
+type FullGuide = HowToGuide & { relatedLight?: LightGuide[] };
+function shardFor(slug: string) { let h = 0; for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0; return h % 128; }
+let indexCache: LightGuide[] | null = null;
+async function loadIndex(): Promise<LightGuide[]> {
+  if (indexCache) return indexCache;
+  const r = await fetch('/howto/index.json');
+  if (!r.ok) throw new Error('index');
+  indexCache = await r.json();
+  return indexCache!;
+}
 
 // Flat editorial design: red rule, strong type, ruled rows.
 // No banner cards, pills, gradients or glass (Fidelis anti-AI rule).
@@ -35,7 +47,7 @@ function GuideArt({ category, title }: { category: HowToCategory; title: string 
   );
 }
 
-function GuideRow({ guide }: { guide: HowToGuide }) {
+function GuideRow({ guide }: { guide: LightGuide }) {
   return (
     <li className="border-b border-[#1E242E]">
       <Link to={`/how-to/${guide.slug}`} className="grid gap-4 py-5 sm:grid-cols-[220px_1fr] sm:items-center">
@@ -54,10 +66,13 @@ export function HowToHub() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<'All' | HowToCategory>('All');
   const [shown, setShown] = useState(30);
-  const visible = useMemo(() => HOW_TO_GUIDES.filter((g) =>
+  const [all, setAll] = useState<LightGuide[]>(indexCache || []);
+  const [loadError, setLoadError] = useState(false);
+  useEffect(() => { loadIndex().then(setAll).catch(() => setLoadError(true)); }, []);
+  const visible = useMemo(() => all.filter((g) =>
     (category === 'All' || g.category === category) &&
     (!query || `${g.title} ${g.summary} ${g.category}`.toLowerCase().includes(query.toLowerCase()))
-  ), [query, category]);
+  ), [query, category, all]);
 
   return (
     <div className="bg-[#0B0E13] text-[#F5F7FA] pb-16">
@@ -99,7 +114,7 @@ export function HowToHub() {
       </section>
       <section className="py-6">
         <div className="mx-auto max-w-[900px] px-4 sm:px-6">
-          {visible.length ? (
+          {loadError ? <p className="py-8 text-[#9AA3AF]">Guides could not load. Please refresh the page.</p> : !all.length ? <p className="py-8 text-[#9AA3AF]">Loading guides…</p> : visible.length ? (
             <><p className="text-sm text-[#9AA3AF]">{visible.length} guides</p><ul>{visible.slice(0, shown).map((g) => <GuideRow key={g.slug} guide={g} />)}</ul>{shown < visible.length ? <button type="button" onClick={() => setShown(shown + 30)} className="mt-6 min-h-[44px] border border-[#1E242E] px-5 font-semibold">Show more guides</button> : null}</>
           ) : (
             <p className="py-8 text-[#9AA3AF]">No guide matches “{query}” yet. Try “balance”, “data” or “result”.</p>
@@ -117,7 +132,19 @@ export function HowToHub() {
 
 export function HowToGuidePage() {
   const { slug } = useParams();
-  const guide = HOW_TO_GUIDES.find((g) => g.slug === slug);
+  const [guide, setGuide] = useState<FullGuide | null | undefined>(undefined);
+  useEffect(() => {
+    let live = true;
+    setGuide(undefined);
+    fetch(`/howto/shards/${shardFor(slug || '')}.json`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('shard'))))
+      .then((arr: FullGuide[]) => { if (live) setGuide(arr.find((g) => g.slug === slug) || null); })
+      .catch(() => { if (live) setGuide(null); });
+    return () => { live = false; };
+  }, [slug]);
+  if (guide === undefined) {
+    return <div className="bg-[#0B0E13] px-4 py-16 text-[#F5F7FA]"><div className="mx-auto max-w-[760px]"><p className="text-[#9AA3AF]">Loading guide…</p></div></div>;
+  }
   if (!guide) {
     return (
       <div className="bg-[#0B0E13] px-4 py-16 text-[#F5F7FA]">
@@ -128,9 +155,7 @@ export function HowToGuidePage() {
       </div>
     );
   }
-  const related = (guide.related || [])
-    .map((s) => HOW_TO_GUIDES.find((g) => g.slug === s))
-    .filter(Boolean) as HowToGuide[];
+  const related = guide.relatedLight || [];
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
