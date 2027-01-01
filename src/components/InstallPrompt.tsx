@@ -1,204 +1,101 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Download, X } from 'lucide-react';
-import { safeLocalStorage } from '@/lib/storage';
+
+/** The ONE install prompt for fidetv.online.
+ * Root cause of duplication (Jan 2027): index.html had an inline
+ * beforeinstallprompt bar AND this React component, with different
+ * dismissal keys, so visitors saw two overlays. The inline script is
+ * removed; PushOptIn no longer offers install. Do not add another. */
+const KEY = 'fidetv-install-dismissed';
+const LEGACY_KEY = 'installPromptDismissed';
+const COOLDOWN_MS = 14 * 24 * 60 * 60 * 1000;
+
+function dismissedRecently(): boolean {
+  try {
+    const t = Number(localStorage.getItem(KEY));
+    if (t && Date.now() - t < COOLDOWN_MS) return true;
+    if (localStorage.getItem(LEGACY_KEY)) return true;
+  } catch { /* ignore */ }
+  return false;
+}
 
 export default function InstallPrompt() {
-  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
-  const [showPrompt, setShowPrompt] = useState(false);
-  const [isTutorialOpen, setIsTutorialOpen] = useState(false);
-  const [isSafari, setIsSafari] = useState(false);
+  const [deferred, setDeferred] = useState<any>(null);
+  const [show, setShow] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    if (isTutorialOpen && videoRef.current) {
-      videoRef.current.play().catch(err => {
-        console.warn("Modal video autoplay failed:", err);
-      });
-    }
-  }, [isTutorialOpen]);
-
-  useEffect(() => {
-    const userAgent = window.navigator.userAgent.toLowerCase();
-    const isSafariBrowser = /safari/.test(userAgent) && !/chrome|crios|crmo|edge|opr|opios|fb_iab|instagram/.test(userAgent);
-    setIsSafari(isSafariBrowser);
-
-    const isIOSDevice = /iphone|ipad|ipod/.test(userAgent);
-    setIsIOS(isIOSDevice);
-
-    const isDesktopDevice = !/android|iphone|ipad|ipod/.test(userAgent);
-    setIsDesktop(isDesktopDevice);
-
-    const isStandaloneMode = window.matchMedia('(display-mode: standalone)').matches
+    const standalone = window.matchMedia('(display-mode: standalone)').matches
       || (window.navigator as any).standalone
       || document.referrer.includes('android-app://');
+    if (standalone || dismissedRecently()) return;
+    if (window.location.pathname.startsWith('/download')) return;
 
-    if (isStandaloneMode) return;
-
-    const handleBeforeInstallPrompt = (e: Event) => {
+    const ios = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+    setIsIOS(ios);
+    let timer: number | undefined;
+    const onPrompt = (e: Event) => {
       e.preventDefault();
-      setDeferredPrompt(e);
-      if (!safeLocalStorage.getItem('installPromptDismissed')) {
-        setTimeout(() => setShowPrompt(true), 500);
-      }
+      setDeferred(e);
+      timer = window.setTimeout(() => setShow(true), 4000);
     };
-
-    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-
-    if (isIOSDevice && !safeLocalStorage.getItem('installPromptDismissed')) {
-      setTimeout(() => {
-        setShowPrompt(true);
-      }, 500);
-    } else if (!isIOSDevice && !safeLocalStorage.getItem('installPromptDismissed')) {
-      setTimeout(() => {
-        if (!isStandaloneMode) {
-          setShowPrompt(true);
-        }
-      }, 1000);
-    }
-
+    const onInstalled = () => setShow(false);
+    window.addEventListener('beforeinstallprompt', onPrompt);
+    window.addEventListener('appinstalled', onInstalled);
+    if (ios) timer = window.setTimeout(() => setShow(true), 6000);
     return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+      window.removeEventListener('beforeinstallprompt', onPrompt);
+      window.removeEventListener('appinstalled', onInstalled);
+      if (timer) window.clearTimeout(timer);
     };
   }, []);
 
-  const handleInstall = async () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === 'accepted') {
-        setShowPrompt(false);
-      }
-      setDeferredPrompt(null);
-    } else {
-      setIsTutorialOpen(true);
-    }
+  const dismiss = () => {
+    setShow(false);
+    try {
+      localStorage.setItem(KEY, String(Date.now()));
+      localStorage.removeItem(LEGACY_KEY);
+    } catch { /* ignore */ }
   };
 
-  const handleDismiss = () => {
-    setShowPrompt(false);
-    safeLocalStorage.setItem('installPromptDismissed', 'true');
+  const install = async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    const { outcome } = await deferred.userChoice.catch(() => ({ outcome: 'dismissed' }));
+    setDeferred(null);
+    if (outcome === 'accepted') setShow(false);
+    else dismiss();
   };
 
+  if (!show) return null;
   return (
-    <>
-      {showPrompt && (
-        <div className="fixed bottom-20 md:bottom-6 left-4 right-4 md:left-auto md:w-80 z-[9999]">
-          <div
-            className="bg-[#12161D] p-4 rounded-[8px] border border-[#1E242E] hover:border-[#3B82F6] shadow-2xl flex items-center gap-3 relative cursor-pointer transition-colors duration-150"
-            onClick={handleInstall}
-          >
-            <div className="w-11 h-11 rounded-[6px] bg-[#171D27] border border-[#1E242E] flex items-center justify-center flex-shrink-0 text-[#3B82F6]">
-              <Download className="w-5 h-5" />
-            </div>
-            <div className="flex-1 min-w-0 pr-6">
-              <h4 className="text-[#F5F7FA] font-display font-semibold text-[14px] leading-tight">
-                Install FideTV App
-              </h4>
-              <p className="text-[#9AA3AF] text-[12px] leading-snug line-clamp-2 mt-0.5">
-                Watch live TV and news from your home screen.
-              </p>
-            </div>
-            <button
-              onClick={(e) => { e.stopPropagation(); handleDismiss(); }}
-              aria-label="Dismiss install banner"
-              className="absolute top-2 right-2 p-1.5 text-[#9AA3AF] hover:text-[#F5F7FA] rounded-[6px] transition-colors"
-            >
-              <X className="w-4 h-4" />
-            </button>
+    <div className="fixed bottom-20 md:bottom-6 left-4 right-4 md:left-auto md:w-80 z-[9999]" role="dialog" aria-label="Install FideTV app">
+      <div className="bg-[#12161D] p-4 rounded-[8px] border border-[#1E242E]">
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 rounded-[6px] bg-[#171D27] border border-[#1E242E] flex items-center justify-center shrink-0 text-[#3B82F6]">
+            <Download className="w-5 h-5" />
           </div>
-        </div>
-      )}
-
-      {/* Guided Tutorial Modal */}
-      {isTutorialOpen && (
-        <div className="fixed inset-0 z-[10001] flex items-center justify-center px-4 py-6 overflow-y-auto">
-          <div
-            onClick={() => setIsTutorialOpen(false)}
-            className="fixed inset-0 bg-[#0B0E13]/85"
-          />
-
-          <div className="relative w-full max-w-xl bg-[#12161D] border border-[#1E242E] rounded-[8px] p-6 sm:p-8 shadow-2xl space-y-6">
-            <div className="flex justify-between items-start gap-4">
-              <div className="space-y-1">
-                <span className="text-[12px] font-medium text-[#3B82F6]">Guided Setup</span>
-                <h3 className="text-[24px] font-display font-bold text-[#F5F7FA]">How to Install FideTV</h3>
-                <p className="text-[#9AA3AF] text-[14px]">Follow these steps to add FideTV to your home screen.</p>
-              </div>
-              <button
-                onClick={() => setIsTutorialOpen(false)}
-                aria-label="Close setup modal"
-                className="min-h-[44px] min-w-[44px] hover:bg-[#171D27] rounded-[6px] flex items-center justify-center text-[#9AA3AF] hover:text-[#F5F7FA] transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="rounded-[8px] overflow-hidden border border-[#1E242E] bg-[#0B0E13] aspect-video relative">
-              <video
-                ref={videoRef}
-                src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="auto"
-                crossOrigin="anonymous"
-                className="w-full h-full object-cover"
-              >
-                Your browser does not support the video tag.
-              </video>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-3 left-4">
-                <h4 className="text-[#F5F7FA] font-semibold text-[14px]">PWA Installation Demo</h4>
-              </div>
-            </div>
-
-            {isSafari || isIOS ? (
-              <div className="space-y-3 text-[14px] text-[#9AA3AF]">
-                <div className="p-4 bg-[#171D27] border border-[#1E242E] rounded-[8px]">
-                  <p className="text-[#F5F7FA] font-semibold mb-1">1. Tap the Share Button</p>
-                  <p>Open the Share bar at the bottom of Safari.</p>
-                </div>
-                <div className="p-4 bg-[#171D27] border border-[#1E242E] rounded-[8px]">
-                  <p className="text-[#F5F7FA] font-semibold mb-1">2. Select "Add to Home Screen"</p>
-                  <p>Scroll down in the sheet and tap Add to Home Screen.</p>
-                </div>
-              </div>
-            ) : isDesktop ? (
-              <div className="space-y-3 text-[14px] text-[#9AA3AF]">
-                <div className="p-4 bg-[#171D27] border border-[#1E242E] rounded-[8px]">
-                  <p className="text-[#F5F7FA] font-semibold mb-1">1. Locate the Install Icon</p>
-                  <p>Look for the install icon in the right side of your browser address bar.</p>
-                </div>
-                <div className="p-4 bg-[#171D27] border border-[#1E242E] rounded-[8px]">
-                  <p className="text-[#F5F7FA] font-semibold mb-1">2. Click "Install"</p>
-                  <p>Confirm Install to add FideTV to your desktop.</p>
-                </div>
-              </div>
-            ) : (
-              <div className="space-y-3 text-[14px] text-[#9AA3AF]">
-                <div className="p-4 bg-[#171D27] border border-[#1E242E] rounded-[8px]">
-                  <p className="text-[#F5F7FA] font-semibold mb-1">1. Open Browser Menu</p>
-                  <p>Tap the three-dot menu in Chrome.</p>
-                </div>
-                <div className="p-4 bg-[#171D27] border border-[#1E242E] rounded-[8px]">
-                  <p className="text-[#F5F7FA] font-semibold mb-1">2. Tap "Install App"</p>
-                  <p>Select Install App or Add to Home Screen.</p>
-                </div>
-              </div>
-            )}
-
-            <button
-              onClick={() => setIsTutorialOpen(false)}
-              className="w-full min-h-[44px] bg-[#F5F7FA] text-[#0B0E13] font-semibold text-[14px] rounded-[6px] hover:bg-white transition-colors"
-            >
-              Done
-            </button>
+          <div className="flex-1 min-w-0">
+            <h4 className="text-[#F5F7FA] font-display font-semibold text-[14px]">Install FideTV</h4>
+            <p className="text-[#9AA3AF] text-[12px] leading-snug mt-0.5">
+              {isIOS && !deferred
+                ? 'Tap Share, then Add to Home Screen.'
+                : 'Live TV, scores and news from your home screen.'}
+            </p>
           </div>
+          <button onClick={dismiss} aria-label="Dismiss install prompt" className="min-h-[36px] min-w-[36px] -mt-1 -mr-1 flex items-center justify-center text-[#9AA3AF] hover:text-[#F5F7FA] rounded-[6px]">
+            <X className="w-4 h-4" />
+          </button>
         </div>
-      )}
-    </>
+        <div className="flex gap-2 mt-3">
+          {deferred && (
+            <button onClick={install} className="flex-1 min-h-[44px] bg-[#F5F7FA] text-[#0B0E13] text-[13px] font-semibold rounded-[6px]">Install app</button>
+          )}
+          <Link to="/download" onClick={dismiss} className="flex-1 min-h-[44px] inline-flex items-center justify-center border border-[#1E242E] text-[#F5F7FA] text-[13px] font-semibold rounded-[6px]">Android APK</Link>
+          <button onClick={dismiss} className="min-h-[44px] px-3 text-[#9AA3AF] text-[13px] font-medium rounded-[6px]">Not now</button>
+        </div>
+      </div>
+    </div>
   );
 }

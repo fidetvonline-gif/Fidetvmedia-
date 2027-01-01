@@ -1084,7 +1084,7 @@ export default function LiveScores() {
             )}
           </div>
 
-          <div className="mt-5 border border-[#1E242E] rounded-lg px-4 py-4">
+          <div className="mt-5 border border-[#1E242E] rounded-[4px] px-4 py-4">
             <p className="text-sm font-semibold text-[#F5F7FA]">Pin a match, get alerts on this device</p>
             <p className="text-sm text-[#9AA3AF] mt-1">
               Tap 📍 to pin a match to the top, 🔕 to set a reminder. You get a pop-up here and a
@@ -1117,7 +1117,7 @@ export default function LiveScores() {
           {pinnedMatches.length > 0 && (
             <div className="mt-8">
               <h2 className="font-display font-semibold text-base mb-3">📌 Pinned matches</h2>
-              <ul className="divide-y divide-[#1E242E] border border-[#E10600]/50 rounded-lg overflow-hidden">
+              <ul className="divide-y divide-[#1E242E] border border-[#E10600]/50 rounded-[4px] overflow-hidden">
                 {pinnedMatches.map((match) => (
                   <MatchRow
                     key={`pinned:${match.league}:${match.id}`}
@@ -1150,12 +1150,12 @@ export default function LiveScores() {
           {loading ? (
             <p className="text-[#9AA3AF] mt-10">Loading scores…</p>
           ) : error && matches.length === 0 ? (
-            <div className="mt-10 border border-[#1E242E] rounded-lg px-4 py-6">
+            <div className="mt-10 border border-[#1E242E] rounded-[4px] px-4 py-6">
               <p className="text-[#F5F7FA] font-medium">Scores are unavailable right now.</p>
               <p className="text-sm text-[#9AA3AF] mt-1">{error}</p>
             </div>
           ) : grouped.length === 0 ? (
-            <div className="mt-10 border border-[#1E242E] rounded-lg px-4 py-6">
+            <div className="mt-10 border border-[#1E242E] rounded-[4px] px-4 py-6">
               <p className="text-[#F5F7FA] font-medium">{emptyText}</p>
               <p className="text-sm text-[#9AA3AF] mt-1">
                 {leagueFilter !== 'all'
@@ -1169,7 +1169,7 @@ export default function LiveScores() {
             grouped.map((group) => (
               <div key={group.slug} className="mt-8 first:mt-6">
                 <h2 className="font-display font-semibold text-base mb-3">{group.label}</h2>
-                <ul className="divide-y divide-[#1E242E] border border-[#1E242E] rounded-lg overflow-hidden">
+                <ul className="divide-y divide-[#1E242E] border border-[#1E242E] rounded-[4px] overflow-hidden">
                   {group.matches.map((match) => (
                     <MatchRow
                       key={`${match.league}:${match.id}`}
@@ -1207,7 +1207,7 @@ export default function LiveScores() {
                     {standings.length > 1 && (
                       <h3 className="text-sm font-semibold text-[#F5F7FA] mb-2">{group.name}</h3>
                     )}
-                    <div className="overflow-x-auto border border-[#1E242E] rounded-lg">
+                    <div className="overflow-x-auto border border-[#1E242E] rounded-[4px]">
                       <table className="w-full min-w-[560px] text-sm">
                         <thead>
                           <tr className="text-left text-xs text-[#9AA3AF] border-b border-[#1E242E]">
@@ -1288,7 +1288,7 @@ export default function LiveScores() {
       {toasts.length > 0 && (
         <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-50 space-y-2" role="status" aria-live="polite">
           {toasts.map((toast) => (
-            <div key={toast.toastId} className="bg-[#12161D] border border-[#E10600] rounded-lg px-4 py-3 flex gap-3 items-start">
+            <div key={toast.toastId} className="bg-[#12161D] border border-[#E10600] rounded-[4px] px-4 py-3 flex gap-3 items-start">
               <span aria-hidden="true">🔔</span>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold text-[#F5F7FA]">{toast.title}</span>

@@ -8,6 +8,24 @@ export default function Live(){
  const initialCat=(()=>{try{const c=new URLSearchParams(window.location.search).get('category');return c?c[0].toUpperCase()+c.slice(1).toLowerCase():'Featured'}catch{return 'Featured'}})();
  const [featured,setFeatured]=useState<Channel[]>([]),[all,setAll]=useState<Channel[]>([]),[cur,setCur]=useState<Channel|null>(null),[q,setQ]=useState(''),[cat,setCat]=useState(initialCat),[err,setErr]=useState(''),[note,setNote]=useState(''),[favs,setFavs]=useState<string[]>(()=>{try{return JSON.parse(localStorage.getItem('fidetv-live-favs')||'[]')}catch{return[]}});
  const videoRef=useRef<HTMLVideoElement>(null);
+ const [pipNote,setPipNote]=useState('');
+ // Pop-out: stays on screen when the visitor leaves the tab/app.
+ // Direct streams use video PiP; YouTube embeds use Document PiP
+ // where the browser supports it. Honest note otherwise.
+ const popOut=async()=>{
+   try{
+     const v:any=videoRef.current;
+     if(v&&document.pictureInPictureEnabled){await v.requestPictureInPicture();return}
+     const dp:any=(window as any).documentPictureInPicture;
+     if(dp&&cur){const win=await dp.requestWindow({width:420,height:240});
+       win.document.body.style.cssText='margin:0;background:#000';
+       const f=win.document.createElement('iframe');
+       f.src=cur.url;f.style.cssText='width:100%;height:100%;border:0';
+       f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+       win.document.body.appendChild(f);return}
+     setPipNote('Pop-out is not supported in this browser. Use fullscreen, or the FideTV app.');
+   }catch{setPipNote('Pop-out could not start here. Use fullscreen, or the FideTV app.')}
+ };
  useEffect(()=>{(async()=>{try{
    const bust='&_='+Date.now();const [f,a]=await Promise.all([fetch('/api/channels?featured=1'+bust,{cache:'no-store'}).then(r=>r.json()).catch(()=>({})),fetch('/api/channels?limit=10000'+bust,{cache:'no-store'}).then(r=>r.json()).catch(()=>({}))]);
    const fc=(f.channels?.length?f.channels:FEATURED_FALLBACK) as Channel[];const rest=(a.channels||[]).filter((c:Channel)=>!fc.some(x=>x.id===c.id));setFeatured(fc);setAll([...fc,...rest]);const pool=[...fc,...rest];const wanted=initialCat==='Featured'?fc[0]:pool.filter(c=>(c.category||'Live')===initialCat).sort((x,y)=>Number(y.id==='ng-sportytv')-Number(x.id==='ng-sportytv')||Number(!!y.featured)-Number(!!x.featured))[0];setCur(wanted||fc[0]||null);
@@ -43,8 +61,9 @@ export default function Live(){
       ?<iframe key={cur.id} title={cur.name} src={cur.url} style={{width:'100%',aspectRatio:'16/9',border:0,display:'block'}} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>
       :<video key={cur.id} ref={videoRef} controls autoPlay playsInline style={{width:'100%',aspectRatio:'16/9',display:'block',background:'#000'}}/>}
     <div style={{padding:16,display:'flex',gap:10,flexWrap:'wrap',alignItems:'center',justifyContent:'space-between'}}>
-      <div style={{display:'flex',gap:12,alignItems:'center'}}>{(cur.logo||cur.cover)&&<img src={cur.logo||cur.cover} alt='' style={{width:52,height:52,borderRadius:12,objectFit:'cover'}}/>}<div><h2 style={{margin:0}}>{cur.name}</h2><p style={{color:'#94a3b8',margin:'4px 0 0'}}>{cur.category||'Live'}{cur.country?` · ${cur.country}`:''}{cur.stream_type==='youtube'?' · Official live broadcast':''}</p>{note&&<p style={{color:'#fbbf24'}}>{note}</p>}</div></div>
+      <div style={{display:'flex',gap:12,alignItems:'center'}}>{(cur.logo||cur.cover)&&<img src={cur.logo||cur.cover} alt='' style={{width:52,height:52,borderRadius:12,objectFit:'cover'}}/>}<div><h2 style={{margin:0}}>{cur.name}</h2><p style={{color:'#94a3b8',margin:'4px 0 0'}}>{cur.category||'Live'}{cur.country?` · ${cur.country}`:''}{cur.stream_type==='youtube'?' · Official live broadcast':''}</p>{note&&<p style={{color:'#fbbf24'}}>{note}</p>}{pipNote&&<p style={{color:'#fbbf24'}}>{pipNote}</p>}</div></div>
       <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
+        <button style={{...S.chip,borderRadius:6}} onClick={popOut}>Pop out — stays on screen</button>
         <button style={S.chip} onClick={()=>toggleFav(cur.id)}>{favs.includes(cur.id)?'❤️ Favourite':'🤍 Favourite'}</button>
         <a style={S.btn} target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent('Watch '+cur.name+' live on FideTV https://fidetv.online/live')}`}>WhatsApp Share</a>
         {cur.official&&<a style={S.chip} target="_blank" rel="noreferrer" href={cur.official}>Official site</a>}
