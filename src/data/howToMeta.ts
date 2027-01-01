@@ -13,6 +13,7 @@ export interface HowToGuide {
   notes?: string[];
   faqs: { q: string; a: string }[];
   related?: string[]; // slugs
+  images?: { src: string; alt: string; caption: string; step?: number }[];
 }
 
 export const HOW_TO_CATEGORIES: HowToCategory[] = [
