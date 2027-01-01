@@ -62,13 +62,14 @@ async function sourceMedia(sourceUrl) {
     let embed = '';
     const ogType = metaContent(html, 'og:type');
     if (/^video/i.test(ogType) || /\/video\//i.test(new URL(sourceUrl).pathname)) {
-      const brightcove = html.match(
-        /https?:\/\/players\.brightcove\.net\/[^"'\s]+index\.html\?videoId=\d+/i,
-      );
+      // Brightcove players are deliberately not embedded: verified
+      // 2027-01-01 that the Al Jazeera player shows visitors a
+      // technical playback error off its own site. Those stories show
+      // their real featured image instead.
       const youtube = html.match(
         /https?:\/\/(?:www\.)?youtube(?:-nocookie)?\.com\/embed\/[A-Za-z0-9_-]+/i,
       );
-      embed = (brightcove && brightcove[0]) || (youtube && youtube[0]) || '';
+      embed = (youtube && youtube[0]) || '';
     }
     return {
       image: image ? absolute(image, sourceUrl) : '',
