@@ -112,8 +112,7 @@ async function fetchPostsFromNewsApi(): Promise<any[]> { const posts: any[] = []
 
   // How-To guides (slugs read from the data file, single source of truth)
   try {
-    const data = fs.readFileSync(path.join(process.cwd(), 'src/data/howToGuides.ts'), 'utf8');
-    const slugs = [...data.matchAll(/"slug":\s*"([a-z0-9-]+)"/g)].map((m) => m[1]);
+    const slugs: string[] = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'functions/how-to-slugs.json'), 'utf8'));
     // Pages Function sitemap imports this generated list (single source: howToGuides.ts)
     fs.writeFileSync(path.join(process.cwd(), 'functions/how-to-slugs.json'), JSON.stringify(slugs, null, 2) + '\n', 'utf8');
     console.log(`[Generate Sitemap] Wrote functions/how-to-slugs.json with ${slugs.length} How-To guides.`);
