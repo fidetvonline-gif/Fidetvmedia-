@@ -15,6 +15,8 @@ const CACHE_SECONDS = 1800;
 const STATIC_PAGES = [
   ['/', 'daily', '1.0'],
   ['/live', 'always', '0.9'],
+  ['/live-scores', 'always', '0.9'],
+  ['/tools', 'weekly', '0.9'],
   ['/news', 'always', '0.9'], ['/movies', 'daily', '0.9'], ['/movies/actor/ruthkadiri247', 'daily', '0.8'], ['/movies/actor/maurice-sam-tv', 'daily', '0.8'], ['/movies/actor/sonia-uche-tv', 'daily', '0.8'], ['/movies/actor/uche-montana-tv', 'daily', '0.8'], ['/movies/actor/mercyjohnsonokojie-tv', 'daily', '0.8'], ['/movies/actor/ini-edo-tv', 'daily', '0.8'], ['/movies/actor/destinyetiko-tv', 'daily', '0.8'], ['/movies/actor/omoni-oboli-tv', 'daily', '0.8'],
   ['/services', 'weekly', '0.9'],
   ['/broadcast-hub', 'weekly', '0.8'],
