@@ -14,6 +14,10 @@ const ART: Record<HowToCategory, { label: string; glyph: string }> = {
   'Government & NIN': { label: 'ID', glyph: 'M6 12h36v24H6zM14 20a4 4 0 1 0 0.01 0M10 32c2-4 10-4 12 0M28 20h10M28 27h10' },
   'Business': { label: 'CAC', glyph: 'M10 42V18l14-8 14 8v24M18 42V30h12v12' },
   'Tech & Tools': { label: 'PDF', glyph: 'M14 4h14l8 8v32H14zM28 4v8h8' },
+  'Health & Safety': { label: '+', glyph: 'M24 8v32M8 24h32' },
+  'Home & Utilities': { label: 'HOME', glyph: 'M8 24L24 8l16 16M14 22v18h20V22' },
+  'Travel': { label: 'GO', glyph: 'M6 34L42 14l-8 20-8-8zM26 26l-6 12' },
+  'Jobs & CV': { label: 'CV', glyph: 'M14 4h20v40H14zM20 16h8M20 24h8M20 32h5' },
 };
 
 function GuideArt({ category, title }: { category: HowToCategory; title: string }) {
@@ -66,7 +70,7 @@ export function HowToHub() {
           <div className="h-[3px] w-10 bg-[#E10600]" aria-hidden="true" />
           <h1 className="mt-4 font-display text-4xl font-bold leading-none tracking-tight md:text-5xl">How To</h1>
           <p className="mt-3 max-w-[560px] text-base leading-relaxed text-[#9AA3AF]">
-            Step-by-step answers for everyday Nigerian problems — banks, phone and data, school, NIN, business and tech. Checked against official sources.
+            Step-by-step answers for everyday Nigerian problems — banks, phone and data, school, NIN, business, tech, health, home, travel and jobs. Checked against official sources.
           </p>
           <label className="mt-6 block max-w-[520px]">
             <span className="sr-only">Search guides</span>
