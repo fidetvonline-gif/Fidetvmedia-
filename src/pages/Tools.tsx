@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, ChevronUp, Download, Search, Upload, X } from 'lucide-react';
 import { SEO } from '@/components/SEO';
 import { ToolsBanner } from '@/components/FeaturedBanners';
+import { ToolArtwork } from '@/components/ToolArtwork';
 import { ToolHandler, ToolResult, formatBytes } from '@/lib/tools/common';
 import {
   imagesToPdf, pdfCompress, pdfDeletePages, pdfMerge, pdfPageCount, pdfPageNumbers,
@@ -758,22 +759,25 @@ export default function Tools() {
         if (!tools.length) return null;
         return (
           <section key={category} className="py-10 border-b border-[#1E242E]">
-            <div className="max-w-[900px] mx-auto px-4 sm:px-6">
+            <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
               <h2 className="font-display font-semibold text-lg mb-4">{category}</h2>
-              <ul className="divide-y divide-[#1E242E] border border-[#1E242E] rounded-lg overflow-hidden">
+              <ul className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-3 gap-4">
                 {tools.map((tool) => (
                   <li key={tool.id}>
                     <button
                       type="button"
                       onClick={() => selectTool(tool)}
                       aria-pressed={selectedId === tool.id}
-                      className={`w-full flex items-center justify-between gap-4 px-4 py-4 min-h-[44px] text-left transition-colors hover:bg-[#12161D] ${selectedId === tool.id ? 'bg-[#12161D]' : ''}`}
+                      className={`group block w-full h-full overflow-hidden rounded-lg border text-left transition-colors hover:border-[#9AA3AF] ${selectedId === tool.id ? 'border-[#E10600] bg-[#12161D]' : 'border-[#1E242E] bg-[#12161D]'}`}
                     >
-                      <span className="min-w-0">
-                        <span className={`block font-medium ${selectedId === tool.id ? 'text-[#FF4D42]' : ''}`}>{tool.name}</span>
-                        <span className="block text-sm text-[#9AA3AF] mt-0.5">{tool.description}</span>
+                      <ToolArtwork id={tool.id} name={tool.name} />
+                      <span className="block px-4 py-4">
+                        <span className={`flex items-center justify-between gap-3 font-medium ${selectedId === tool.id ? 'text-[#FF4D42]' : ''}`}>
+                          <span>{tool.name}</span>
+                          <ChevronDown className="w-5 h-5 shrink-0 text-[#9AA3AF] -rotate-90 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                        </span>
+                        <span className="block text-sm leading-relaxed text-[#9AA3AF] mt-1">{tool.description}</span>
                       </span>
-                      <ChevronDown className="w-5 h-5 shrink-0 text-[#9AA3AF] -rotate-90" aria-hidden="true" />
                     </button>
                   </li>
                 ))}
