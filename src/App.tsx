@@ -45,7 +45,6 @@ import MovieActor from '@/pages/MovieActor';
 import ReloadPrompt from '@/components/ReloadPrompt';
 import InstallPrompt from '@/components/InstallPrompt';
 import MessageNotifier from '@/components/MessageNotifier';import MiniPlayer from '@/components/MiniPlayer';import FideSpace from '@/pages/FideSpace';
-import MonetagScript from '@/components/MonetagScript';
 import SplashScreen from '@/components/SplashScreen';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 
@@ -209,7 +208,7 @@ export default function App() {
         <ReloadPrompt />
         <InstallPrompt />
         <MessageNotifier /><MiniPlayer />
-        <MonetagScript />
+        {/* Monetag pop-up ads disabled 2027-01-01 at Fidelis's direction — do not re-enable without his approval. */}
       </Router>
     </MotionConfig>
   );
