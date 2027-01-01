@@ -114,7 +114,7 @@ async function buildSitemap() {
 
 export async function onRequestGet(context) {
   const cache = caches.default;
-  const cacheKey = new Request(new URL('/sitemap.xml', context.request.url).toString(), {
+  const cacheKey = new Request(new URL(`/sitemap-v${HOW_TO_SLUGS.length}.xml`, context.request.url).toString(), {
     method: 'GET',
   });
   const cached = await cache.match(cacheKey);
