@@ -170,6 +170,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     { name: 'Fidesave', path: '/fidesave', icon: DownloadCloud },    { name: 'FideSpace', path: '/fidespace', icon: Headset },
     { name: 'Scores', path: '/live-scores', icon: Trophy },
     { name: 'Tools', path: '/tools', icon: Construction },
+    { name: 'How To', path: '/how-to', icon: Construction },
     { name: 'Apps', path: '/apps', icon: LayoutGrid },
     { name: 'About', path: '/about', icon: Info },
     { name: 'Contact', path: '/contact', icon: Mail },
