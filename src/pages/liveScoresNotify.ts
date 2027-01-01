@@ -53,7 +53,7 @@ export function diffFollowedMatches(
     const before = prev.get(key);
     if (!before) continue; // first sighting: seed only, never notify
     if (before.state === 'pre' && match.state === 'in') {
-      events.push({ kind: 'kickoff', key, title: 'Match started', body: `${matchTitle(match)} · ${match.label}. Watch live sports on FideTV.` });
+      events.push({ kind: 'kickoff', key, title: 'Match started', body: `${matchTitle(match)} · ${match.label}. Watch live games on FideTV.` });
     }
     const scoreChanged =
       before.home?.score !== match.home?.score || before.away?.score !== match.away?.score;
