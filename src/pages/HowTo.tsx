@@ -53,6 +53,7 @@ function GuideRow({ guide }: { guide: HowToGuide }) {
 export function HowToHub() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<'All' | HowToCategory>('All');
+  const [shown, setShown] = useState(30);
   const visible = useMemo(() => HOW_TO_GUIDES.filter((g) =>
     (category === 'All' || g.category === category) &&
     (!query || `${g.title} ${g.summary} ${g.category}`.toLowerCase().includes(query.toLowerCase()))
@@ -76,7 +77,7 @@ export function HowToHub() {
             <span className="sr-only">Search guides</span>
             <input
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => { setQuery(e.target.value); setShown(30); }}
               placeholder="Search — try “check balance”, “JAMB”, “NIN”"
               className="w-full border border-[#1E242E] bg-[#12161D] px-3 py-3 text-base outline-none placeholder:text-[#6B7280] focus:border-[#E10600]"
             />
@@ -86,7 +87,7 @@ export function HowToHub() {
               <button
                 key={c}
                 type="button"
-                onClick={() => setCategory(c)}
+                onClick={() => { setCategory(c); setShown(30); }}
                 aria-pressed={category === c}
                 className={`min-h-[44px] border-b-2 text-sm font-semibold ${category === c ? 'border-[#E10600] text-[#F5F7FA]' : 'border-transparent text-[#9AA3AF] hover:text-[#F5F7FA]'}`}
               >
@@ -99,7 +100,7 @@ export function HowToHub() {
       <section className="py-6">
         <div className="mx-auto max-w-[900px] px-4 sm:px-6">
           {visible.length ? (
-            <ul>{visible.map((g) => <GuideRow key={g.slug} guide={g} />)}</ul>
+            <><p className="text-sm text-[#9AA3AF]">{visible.length} guides</p><ul>{visible.slice(0, shown).map((g) => <GuideRow key={g.slug} guide={g} />)}</ul>{shown < visible.length ? <button type="button" onClick={() => setShown(shown + 30)} className="mt-6 min-h-[44px] border border-[#1E242E] px-5 font-semibold">Show more guides</button> : null}</>
           ) : (
             <p className="py-8 text-[#9AA3AF]">No guide matches “{query}” yet. Try “balance”, “data” or “result”.</p>
           )}

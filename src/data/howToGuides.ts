@@ -5233,5 +5233,7832 @@ export const HOW_TO_GUIDES: HowToGuide[] = [
   ],
   "summary": "Request via POSSAP police portal, then biometric capture as directed.",
   "title": "How to Apply for a Police Character Certificate in Nigeria"
+},
+{
+  "slug": "cac-post-incorporation-changes-nigeria",
+  "title": "How to Make CAC Post-Incorporation Changes in Nigeria",
+  "category": "Business",
+  "summary": "Update directors, shareholders, address or other company details with the Corporate Affairs Commission after incorporation, and keep your records consistent everywhere.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Corporate Affairs Commission",
+      "url": "https://www.cac.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Decide exactly what is changing",
+      "body": "List the old and new details side by side: registered address, directors, shareholders, share capital, company secretary or objects. Check your memorandum and articles first, because some changes need a special resolution or an amendment, not just a form."
+    },
+    {
+      "heading": "Hold and record the proper meeting",
+      "body": "Convene the board or general meeting your articles require, pass the resolution, and keep signed minutes. Banks, auditors and future investors may ask for the resolution long after CAC has approved the filing."
+    },
+    {
+      "heading": "File on the CAC portal",
+      "body": "Log in to the CAC Company Registration Portal, open the post-incorporation section for your company, complete the relevant form, upload the resolution and supporting documents, and pay only through the portal payment channel shown there."
+    },
+    {
+      "heading": "Update every other record",
+      "body": "After approval, download the updated documents and notify your bank, tax office, landlord, insurers and major customers. A CAC record that disagrees with your bank mandate or tax file creates delays when you need a loan, tender or contract."
+    }
+  ],
+  "notes": [
+    "Keep the CAC acknowledgement and approved documents with your incorporation certificate, not in a chat thread.",
+    "Do not backdate minutes. Record the real meeting date and file promptly."
+  ],
+  "faqs": [
+    {
+      "q": "Can an agent file for me?",
+      "a": "Yes, many people use an accredited agent or lawyer, but ask for the portal acknowledgement and approved documents in your company name and keep your own portal access."
+    },
+    {
+      "q": "What if I only moved office?",
+      "a": "A registered-address change still needs to be filed with CAC and then updated with your bank and tax office, so official letters reach you."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "register-trademark-nigeria",
+  "title": "How to Register a Trademark in Nigeria",
+  "category": "Business",
+  "summary": "Protect your business name, logo or slogan as a trademark through Nigeria's intellectual property office, starting with a search before you spend on branding.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Intellectual Property Office Nigeria",
+      "url": "https://www.iponigeria.com/"
+    },
+    {
+      "label": "Corporate Affairs Commission",
+      "url": "https://www.cac.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Search before you file",
+      "body": "Search the trademark register and also check CAC names, social handles and domains for similar marks in your line of business. A name can be available at CAC and still clash with an existing trademark."
+    },
+    {
+      "heading": "Choose the right classes",
+      "body": "Trademarks are registered for classes of goods or services. List what you actually sell now and what you credibly plan to sell, because protection is tied to those classes."
+    },
+    {
+      "heading": "File the application",
+      "body": "Prepare a clear image of the mark, the owner's correct legal name and address, and the class list, then file through the IP office or an accredited trademark agent. Keep the filing acknowledgement and application number safe."
+    },
+    {
+      "heading": "Respond and watch for publication",
+      "body": "Answer any office objections within the time given and monitor publication for opposition. Once registered, use the mark consistently and diarise renewal so protection does not lapse."
+    }
+  ],
+  "notes": [
+    "Registering a business name at CAC is not the same as owning a trademark.",
+    "Keep dated evidence of first use: invoices, packaging, adverts and screenshots."
+  ],
+  "faqs": [
+    {
+      "q": "Can I trademark a slogan?",
+      "a": "Possibly, if it distinguishes your goods or services and is not merely descriptive. A search and professional advice help before you print packaging."
+    },
+    {
+      "q": "Do I need a logo first?",
+      "a": "You can often protect a word mark, a logo, or both. Decide which version customers actually recognise before filing."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "nafdac-product-registration-nigeria",
+  "title": "How to Register a Product with NAFDAC in Nigeria",
+  "category": "Business",
+  "summary": "Understand the NAFDAC route for food, drinks, cosmetics, drugs and related products, from facility standards to labelling and approval.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "NAFDAC",
+      "url": "https://www.nafdac.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Confirm your product category",
+      "body": "Check whether your product is food, a beverage, cosmetic, drug, medical device or another regulated item, and whether it is made in Nigeria or imported. The category decides the documents, tests and facility requirements."
+    },
+    {
+      "heading": "Get your facility and process ready",
+      "body": "NAFDAC looks beyond the recipe: premises, hygiene, equipment, water, storage, staff practices and batch records matter. Fix obvious gaps before inspection instead of hoping they will be overlooked."
+    },
+    {
+      "heading": "Prepare documents and samples",
+      "body": "Assemble business registration, product specifications, ingredient or composition details, labels, and samples exactly as the current NAFDAC guidance for your category requires. Make sure the label name, net content and manufacturer details match your application."
+    },
+    {
+      "heading": "Apply, respond and maintain approval",
+      "body": "Submit through the official NAFDAC channel, respond to queries, and complete any inspection or laboratory steps. After approval, keep production consistent with what was registered and renew or vary the registration when required."
+    }
+  ],
+  "notes": [
+    "Do not sell first and register later; unregistered regulated products can be seized and your adverts can be taken down.",
+    "Use only contact details and payment channels published on the official NAFDAC website."
+  ],
+  "faqs": [
+    {
+      "q": "Does a CAC certificate replace NAFDAC approval?",
+      "a": "No. CAC registers the business; NAFDAC regulates the safety and quality of the product itself."
+    },
+    {
+      "q": "Can I change my label after approval?",
+      "a": "Material label or formulation changes may need NAFDAC notification or a variation. Check before printing new packaging in bulk."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "son-product-certification-nigeria",
+  "title": "How to Get SON Product Certification in Nigeria",
+  "category": "Business",
+  "summary": "Work through Standards Organisation of Nigeria certification for manufactured and imported products, including testing and factory or consignment checks.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Standards Organisation of Nigeria",
+      "url": "https://son.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Identify the applicable standard",
+      "body": "Find the Nigerian Industrial Standard or mandatory requirement for your product. If you manufacture locally, ask about the Mandatory Conformity Assessment Programme; importers should check the offshore conformity route before shipping."
+    },
+    {
+      "heading": "Prepare your product and documents",
+      "body": "Gather specifications, test reports, labels, business registration and production or import documents. Make sure samples sent for testing are the same quality customers will receive."
+    },
+    {
+      "heading": "Apply and complete testing",
+      "body": "Apply through the official SON channel for your route, pay only through official channels, and complete laboratory testing or factory inspection. Correct any failures at source rather than resubmitting the same product unchanged."
+    },
+    {
+      "heading": "Use the mark correctly and stay compliant",
+      "body": "Only use SON marks as authorised, keep batch and quality records, and prepare for surveillance checks. Certification is maintained, not earned once and forgotten."
+    }
+  ],
+  "notes": [
+    "Check SON requirements before importing a full container; correcting non-compliant goods after arrival is far more expensive.",
+    "Keep test reports tied to batch numbers so you can answer customer or regulator queries."
+  ],
+  "faqs": [
+    {
+      "q": "Is SON the same as NAFDAC?",
+      "a": "No. SON covers standards and product conformity broadly, while NAFDAC regulates food, drugs and related products. Some products need both."
+    },
+    {
+      "q": "Can a small maker apply?",
+      "a": "Yes, small manufacturers can apply, but the product and process still have to meet the standard for that item."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "vat-basics-small-business-nigeria",
+  "title": "VAT Basics for Small Businesses in Nigeria",
+  "category": "Business",
+  "summary": "Understand when Value Added Tax applies, how to charge and record it, and why your invoice and filing records must agree.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Federal Inland Revenue Service",
+      "url": "https://www.firs.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Confirm whether you must register and charge VAT",
+      "body": "VAT rules and small-business thresholds change, so confirm your current obligation with the tax authority or a qualified tax adviser before you start adding VAT to prices. Do not copy another trader's practice blindly."
+    },
+    {
+      "heading": "Show VAT clearly on invoices",
+      "body": "Where VAT applies, show the amount for the goods or services, the VAT element and the total separately, with your business name, customer details and date. Clear invoices reduce disputes and make filing easier."
+    },
+    {
+      "heading": "Track input and output VAT separately",
+      "body": "Record VAT you charge customers and VAT you pay on eligible business purchases in separate columns. Mixing them into general sales and expenses makes your return hard to defend."
+    },
+    {
+      "heading": "File and pay on time",
+      "body": "Prepare your return from your records for the correct period, file through the official tax portal, and keep the acknowledgement and payment receipt. If sales were nil, check whether a nil return is still required."
+    }
+  ],
+  "notes": [
+    "VAT you collect is not your profit; set it aside so filing day does not become a cash-flow crisis.",
+    "Confirm the current rate and threshold from official guidance before quoting prices."
+  ],
+  "faqs": [
+    {
+      "q": "Should I add VAT to every price?",
+      "a": "Only if your business and supply are within the VAT rules. Get advice for your sector, especially for exempt or zero-rated items."
+    },
+    {
+      "q": "What records should I keep?",
+      "a": "Sales invoices, purchase invoices, receipts, bank statements and filed returns, organised by month."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "withholding-tax-basics-nigeria",
+  "title": "Withholding Tax Basics in Nigeria",
+  "category": "Business",
+  "summary": "Learn how withholding tax deductions on contracts, rent, commissions and professional fees work, and how to claim credit for tax already deducted.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Federal Inland Revenue Service",
+      "url": "https://www.firs.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Identify payments that attract withholding",
+      "body": "Withholding commonly applies to certain contract, consultancy, commission, rent and professional payments. The rate and treatment depend on the payment type and the recipient, so check current official guidance for each category."
+    },
+    {
+      "heading": "Agree the treatment before payment",
+      "body": "State in the contract or invoice whether the amount is gross or net and who bears the deduction. Surprises at payment time damage supplier relationships."
+    },
+    {
+      "heading": "Deduct, remit and issue evidence",
+      "body": "When you are the payer, deduct correctly, remit to the appropriate tax authority, and give the recipient evidence of the deduction. When a customer deducts from you, chase the credit note or receipt immediately."
+    },
+    {
+      "heading": "Use credits in your tax filing",
+      "body": "Keep withholding receipts by period and reconcile them with your sales ledger before filing company or personal income tax, so tax already deducted is not paid twice."
+    }
+  ],
+  "notes": [
+    "A deduction without a receipt is hard to claim later; follow up while the payer still has the file open.",
+    "State and federal tax authorities have different roles depending on the taxpayer and payment."
+  ],
+  "faqs": [
+    {
+      "q": "Is withholding tax an extra tax?",
+      "a": "Generally it is an advance collection credited against the recipient's final tax, provided you have the proper evidence."
+    },
+    {
+      "q": "What if a client deducted but gave no receipt?",
+      "a": "Ask in writing for the credit evidence and keep the remittance details with the invoice until it arrives."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "paye-employer-basics-nigeria",
+  "title": "PAYE Basics for Employers in Nigeria",
+  "category": "Business",
+  "summary": "Set up Pay As You Earn deductions correctly when you employ staff, from payroll records to remittance and annual returns.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Federal Inland Revenue Service",
+      "url": "https://www.firs.gov.ng/"
+    },
+    {
+      "label": "Joint Tax Board",
+      "url": "https://www.jtb.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Register and understand your state obligations",
+      "body": "PAYE is generally administered by the state tax authority where employees work. Confirm registration, filing format and deadlines with that authority before your first payroll."
+    },
+    {
+      "heading": "Build a clean payroll",
+      "body": "For each employee record gross pay, allowances, pension and other deductions, taxable income and PAYE deducted. Use a consistent template and keep contracts and payslips that match the payroll."
+    },
+    {
+      "heading": "Deduct and remit every month",
+      "body": "Deduct PAYE when you pay salaries and remit it within the deadline your state requires, keeping the payment receipt and schedule. Late remittance can attract penalties and interest."
+    },
+    {
+      "heading": "File annual returns and give staff evidence",
+      "body": "Complete the employer's annual PAYE return and give employees evidence of tax deducted. Staff need it for visas, loans and personal filings, and you need it if the tax office audits you."
+    }
+  ],
+  "notes": [
+    "Do not treat deducted PAYE as working capital; it belongs to the tax authority from payday.",
+    "Confirm current reliefs and bands from official guidance rather than old payroll screenshots."
+  ],
+  "faqs": [
+    {
+      "q": "Do casual workers count?",
+      "a": "Treatment depends on the working relationship and state rules. Get advice instead of assuming casual pay is outside PAYE."
+    },
+    {
+      "q": "What should a payslip show?",
+      "a": "Gross pay, each deduction by name, net pay, pay period and employer details."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "write-business-plan-nigeria",
+  "title": "How to Write a Business Plan in Nigeria",
+  "category": "Business",
+  "summary": "Write a practical business plan that explains your customer, offer, costs, pricing and cash flow clearly enough for a bank, grant panel or partner.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "SMEDAN",
+      "url": "https://smedan.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Start with the customer and problem",
+      "body": "Name the specific customer, where they are, what problem they pay to solve, and what they use today. A plan for 'everybody in Nigeria' convinces nobody."
+    },
+    {
+      "heading": "Describe the offer and how you will sell",
+      "body": "Explain the product or service, why it wins, your price, and the exact channels you will use to reach buyers in the first six months. Include evidence: enquiries, pre-orders, pilot sales or letters of intent."
+    },
+    {
+      "heading": "Build honest numbers",
+      "body": "List start-up costs, monthly fixed costs, cost per sale, expected sales volume and break-even point. Show a cautious case as well as your target case, and state your assumptions in plain language."
+    },
+    {
+      "heading": "Add operations, risks and milestones",
+      "body": "Cover suppliers, staff, licences, record-keeping and the main risks with your response to each. End with dated milestones for the next 90 days and 12 months so progress can be measured."
+    }
+  ],
+  "notes": [
+    "A short, evidence-based plan beats a long copied template with foreign examples.",
+    "Update the plan after real sales; your first assumptions will be wrong in useful ways."
+  ],
+  "faqs": [
+    {
+      "q": "How long should it be?",
+      "a": "Long enough to answer customer, offer, numbers and risks clearly. Many small-business plans work at 8 to 15 pages plus financial tables."
+    },
+    {
+      "q": "Do I need a plan if I am self-funding?",
+      "a": "Yes. It is your own decision tool for pricing, stock and hiring, not only a document for lenders."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "price-your-products-services-nigeria",
+  "title": "How to Price Your Products and Services in Nigeria",
+  "category": "Business",
+  "summary": "Price with your full costs, delivery, platform fees, tax and profit in view, instead of copying competitors or guessing.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "SMEDAN",
+      "url": "https://smedan.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Calculate your true cost per sale",
+      "body": "Add materials or stock, packaging, transport, data, platform and payment fees, and a fair share of rent, power and your time. If your time is free in the calculation, the business is quietly subsidising customers."
+    },
+    {
+      "heading": "Check the market without copying blindly",
+      "body": "Compare similar offers, quality and delivery speed, then decide where you sit: budget, mid-range or premium. A lower price needs a cost or volume advantage, not just hope."
+    },
+    {
+      "heading": "Set margin and test",
+      "body": "Choose a margin that covers overheads, tax, replacements and profit, then test the price on real customers. Track enquiries, conversion and complaints, not only sales."
+    },
+    {
+      "heading": "Review on a schedule",
+      "body": "Review prices when exchange rates, fuel, supplier or delivery costs move materially. Announce changes clearly to regular customers and honour prices already quoted for a stated period."
+    }
+  ],
+  "notes": [
+    "Discounts should buy something: volume, upfront payment, off-peak work or a testimonial you can use.",
+    "Keep a simple price list with the date it took effect so staff quote consistently."
+  ],
+  "faqs": [
+    {
+      "q": "What if competitors are cheaper?",
+      "a": "Compete on reliability, speed, warranty, packaging or service, and make the difference visible. Matching an unsustainable price helps nobody."
+    },
+    {
+      "q": "Should delivery be inside the price?",
+      "a": "Either way works if it is clear before payment. Hidden delivery charges cause abandoned orders and disputes."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "manage-inventory-small-shop-nigeria",
+  "title": "How to Manage Inventory in a Small Shop in Nigeria",
+  "category": "Business",
+  "summary": "Keep stock records that prevent theft, expiry losses and empty shelves, using simple counts your staff can actually maintain.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "SMEDAN",
+      "url": "https://smedan.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Create a stock list with codes",
+      "body": "Give every product a short code, name, unit, cost price and selling price. Similar items with different sizes or colours need separate lines, or counts will never agree."
+    },
+    {
+      "heading": "Record every movement",
+      "body": "Log purchases, sales, returns, damages and transfers the same day. A notebook or spreadsheet updated daily beats expensive software nobody opens."
+    },
+    {
+      "heading": "Count on a rota and investigate gaps",
+      "body": "Count fast-moving and high-value items weekly and the full shop monthly. Investigate differences calmly: receiving errors, unrecorded sales and expiry explain many gaps before theft does."
+    },
+    {
+      "heading": "Set reorder points",
+      "body": "For each key item, note how many days stock lasts and how long suppliers take, then set a reorder level. Review slow stock monthly and discount or bundle before it expires or goes out of fashion."
+    }
+  ],
+  "notes": [
+    "Separate the person receiving goods from the person recording them where staffing allows.",
+    "Photograph delivery notes and keep them with the stock record for the month."
+  ],
+  "faqs": [
+    {
+      "q": "Do I need inventory software?",
+      "a": "Start with a disciplined spreadsheet or notebook. Move to software when volume or multiple locations make manual records unreliable."
+    },
+    {
+      "q": "How do I reduce expiry losses?",
+      "a": "Use first-in, first-out shelving, mark expiry dates visibly, and promote short-dated stock early."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "whatsapp-business-labels-nigeria",
+  "title": "How to Use WhatsApp Business Labels to Organise Customers",
+  "category": "Business",
+  "summary": "Use labels and chat organisation in WhatsApp Business so enquiries, orders, payments and follow-ups do not get lost.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "WhatsApp Help Centre",
+      "url": "https://faq.whatsapp.com/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Design a small label system",
+      "body": "Create labels that match your workflow, such as New enquiry, Awaiting payment, Paid, Delivered and Follow up. Too many labels become another mess, so keep the list short enough for staff to use consistently."
+    },
+    {
+      "heading": "Label at the moment of action",
+      "body": "Apply or change the label when the status changes, not at the end of the week from memory. Add the customer to contacts with a real name and location where they have shared it."
+    },
+    {
+      "heading": "Work the lists daily",
+      "body": "Each morning open Awaiting payment and Follow up first, then New enquiry. Close the loop with a polite message and update the label so another staff member does not repeat the same chase."
+    },
+    {
+      "heading": "Combine labels with catalogue and quick replies",
+      "body": "Keep your catalogue prices current and save quick replies for delivery areas, payment details and opening hours. Labels organise people; the catalogue and replies reduce repeated typing."
+    }
+  ],
+  "notes": [
+    "Labels are private to your business account; customers do not see them.",
+    "Back up chats and protect the phone with a screen lock, because customer data lives there."
+  ],
+  "faqs": [
+    {
+      "q": "Can I label group chats?",
+      "a": "Label features are designed mainly for customer chats; check the current WhatsApp Business app for what your version supports."
+    },
+    {
+      "q": "How many labels should I use?",
+      "a": "Start with five to eight that reflect real stages in your sales process."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "whatsapp-broadcast-lists-safely-nigeria",
+  "title": "How to Use WhatsApp Broadcast Lists Safely for Business",
+  "category": "Business",
+  "summary": "Send useful updates to customers who want them, without spamming people or risking your WhatsApp number.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "WhatsApp Help Centre",
+      "url": "https://faq.whatsapp.com/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Build lists from real customers",
+      "body": "Add people who have bought from you or clearly asked for updates, and save their numbers in your contacts with real names. A bought list of strangers is spam, however cheap it was."
+    },
+    {
+      "heading": "Segment by interest",
+      "body": "Split lists by product interest, location or customer type so a message about a restock only reaches people it concerns. Relevant messages get replies; generic blasts get blocks."
+    },
+    {
+      "heading": "Keep messages short and useful",
+      "body": "Lead with the benefit, price and how to order, and send at reasonable hours. One clear message beats five follow-ups, and every message should be easy to ignore or opt out of."
+    },
+    {
+      "heading": "Watch responses and clean the list",
+      "body": "Remove people who ask to stop, note numbers that never receive messages, and slow down if blocks or reports rise. Protecting your main business number is worth more than one campaign."
+    }
+  ],
+  "notes": [
+    "Broadcast recipients only receive your message if they have saved your number, so ask customers to save it when they buy.",
+    "Never use unofficial bulk-sending tools on your main business line; bans can cut off your customers overnight."
+  ],
+  "faqs": [
+    {
+      "q": "What is the difference between broadcast and a group?",
+      "a": "Broadcast sends individual chats to many people; recipients cannot see each other. A group is one shared conversation."
+    },
+    {
+      "q": "How often should I broadcast?",
+      "a": "Only when you have something genuinely useful: a restock, price change or deadline. Quality beats frequency."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "set-up-facebook-shop-nigeria",
+  "title": "How to Set Up a Facebook Shop for Your Business",
+  "category": "Business",
+  "summary": "Create a shop on your Facebook Page with clear product photos, prices and checkout or messaging options customers trust.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Meta Business Help Centre",
+      "url": "https://www.facebook.com/business/help"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Prepare your Page and business details",
+      "body": "Use a complete Facebook Page with your real business name, contact details, location and opening hours. Make sure you are an admin and that the Page category matches what you sell."
+    },
+    {
+      "heading": "Add products properly",
+      "body": "Upload bright, honest photos, a clear title, price, condition and delivery information for each item. Avoid stock photos that do not match what will arrive; mismatches drive returns and bad reviews."
+    },
+    {
+      "heading": "Choose how customers buy",
+      "body": "Depending on availability in your region and account, customers may check out on Facebook or message you to complete the order. Test the full journey yourself from a customer's view before announcing the shop."
+    },
+    {
+      "heading": "Keep the catalogue alive",
+      "body": "Update prices and remove sold-out items promptly, answer messages quickly, and post regularly so the shop does not look abandoned. Review insights to see which products people actually view."
+    }
+  ],
+  "notes": [
+    "Availability of checkout features varies by country and account; check Meta Business Help for your current options.",
+    "Keep payment and delivery terms written on the product or in a pinned post."
+  ],
+  "faqs": [
+    {
+      "q": "Do I need a website to have a Facebook Shop?",
+      "a": "Not always; you can start with a Page catalogue and messaging, then add a website as you grow."
+    },
+    {
+      "q": "Why was my product rejected?",
+      "a": "Common reasons include prohibited items, misleading claims or poor images. Read the rejection notice and fix the specific issue."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "set-up-instagram-shop-nigeria",
+  "title": "How to Set Up an Instagram Shop in Nigeria",
+  "category": "Business",
+  "summary": "Turn your Instagram profile into a storefront with tagged products, clear prices and a smooth path from post to purchase.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Instagram Help Centre",
+      "url": "https://help.instagram.com/"
+    },
+    {
+      "label": "Meta Business Help Centre",
+      "url": "https://www.facebook.com/business/help"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Switch to a professional account",
+      "body": "Use a business or creator account, complete your bio with what you sell and where, and connect the Facebook Page and catalogue Meta asks for in your region."
+    },
+    {
+      "heading": "Build a clean catalogue",
+      "body": "Add products with real photos, prices, sizes and delivery notes. Keep titles searchable: include the item, material or use, not only a cute nickname."
+    },
+    {
+      "heading": "Tag products in content",
+      "body": "Tag items in posts, Reels and Stories so viewers can tap through to details. Show the product in use, state the price in the caption where possible, and answer comments with ordering steps."
+    },
+    {
+      "heading": "Manage orders and trust",
+      "body": "Reply to DMs promptly, confirm orders in writing, share delivery timelines honestly and post customer proof with permission. Remove or mark sold-out items so followers are not disappointed."
+    }
+  ],
+  "notes": [
+    "Shopping features and checkout availability vary; check Instagram Help for your account's current eligibility.",
+    "Never ask customers to pay into an account with a name that does not match your business without explaining why."
+  ],
+  "faqs": [
+    {
+      "q": "Can I sell without a website?",
+      "a": "Many sellers start with catalogue plus DM ordering. A website helps later for search traffic and payments."
+    },
+    {
+      "q": "How often should I post products?",
+      "a": "Mix product posts with useful tips, behind-the-scenes and customer results so the feed is not only adverts."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "google-ads-basics-nigeria",
+  "title": "Google Ads Basics for Nigerian Small Businesses",
+  "category": "Business",
+  "summary": "Run your first search advert carefully: tight keywords, a clear landing page, a small test budget and conversion tracking.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Google Ads Help",
+      "url": "https://support.google.com/google-ads/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Start with one offer and one area",
+      "body": "Advertise a single service or product to the locations you can actually serve. A plumber in Ibadan does not need clicks from everywhere in Nigeria."
+    },
+    {
+      "heading": "Choose search keywords buyers use",
+      "body": "Pick phrases people type when ready to buy, add negative keywords for jobs, free and unrelated meanings, and write adverts that match the search and state your area and next step."
+    },
+    {
+      "heading": "Send clicks to a page that converts",
+      "body": "The landing page must load fast on mobile, repeat the offer, show price guidance or proof, and make calling or messaging one tap. Sending paid clicks to a vague homepage wastes money."
+    },
+    {
+      "heading": "Measure and prune weekly",
+      "body": "Track calls, messages or sales, not only clicks. Pause keywords that spend without enquiries, improve the page, and only raise budget on what already produces customers."
+    }
+  ],
+  "notes": [
+    "Set a daily budget you can afford to lose while learning, and check the account yourself.",
+    "Never let an agent own your ad account; you should be the admin with full billing visibility."
+  ],
+  "faqs": [
+    {
+      "q": "How much should I start with?",
+      "a": "Start with a small test you can measure over a week or two, then scale the keywords that bring real enquiries."
+    },
+    {
+      "q": "Are clicks the same as customers?",
+      "a": "No. Judge adverts by calls, messages and sales, and by the cost of each real enquiry."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "email-marketing-small-business-nigeria",
+  "title": "How to Start Email Marketing for a Small Business",
+  "category": "Business",
+  "summary": "Build a permission-based email list and send useful campaigns that bring repeat sales without landing in spam.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Mailchimp Help",
+      "url": "https://mailchimp.com/help/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Collect emails with permission",
+      "body": "Ask at checkout, on your website and at events, and say what subscribers will receive and how often. Never buy or scrape email lists; they damage deliverability and trust."
+    },
+    {
+      "heading": "Set up your sender properly",
+      "body": "Use an email platform, authenticate your domain as the platform instructs, and send from a recognisable business name and address. Test every campaign on your own phone before sending."
+    },
+    {
+      "heading": "Write one useful message at a time",
+      "body": "Each email should have one main job: a restock, a guide, an offer or a story with a clear button. Subject lines should be honest and specific, not clickbait."
+    },
+    {
+      "heading": "Clean and learn from results",
+      "body": "Remove hard bounces, respect unsubscribes immediately, and watch clicks and sales more than opens. Segment loyal customers from new subscribers as your list grows."
+    }
+  ],
+  "notes": [
+    "Keep a welcome email ready so new subscribers hear from you while they remember signing up.",
+    "Include your business name, location and an unsubscribe link in every campaign."
+  ],
+  "faqs": [
+    {
+      "q": "How often should I send?",
+      "a": "Start with a rhythm you can keep, such as twice a month, and increase only if content stays useful."
+    },
+    {
+      "q": "Can I use my normal Gmail to bulk send?",
+      "a": "Use a proper email platform for bulk mail; ordinary inboxes are not built for lists and can be restricted."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "join-cooperative-society-nigeria",
+  "title": "How to Join a Cooperative Society in Nigeria",
+  "category": "Business",
+  "summary": "Evaluate and join a cooperative for savings, loans and member benefits, after checking registration, rules and how money is controlled.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Federal Ministry of Industry, Trade and Investment",
+      "url": "https://fmiti.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Verify the cooperative is real",
+      "body": "Ask for registration details, office address, executives and recent audited or annual reports. Visit the office and speak to ordinary members, not only the person recruiting you."
+    },
+    {
+      "heading": "Read the bye-laws before paying",
+      "body": "Understand share capital, monthly contributions, loan eligibility, interest, guarantor rules, withdrawal terms and what happens if you miss payments or leave."
+    },
+    {
+      "heading": "Start with contributions you can sustain",
+      "body": "Begin with an amount that fits your income in a bad month, not only a good one. Keep every receipt and check your balance regularly against your own record."
+    },
+    {
+      "heading": "Use loans for planned purposes",
+      "body": "Borrow for stock, equipment, school fees or other planned needs with a repayment source you can name. Avoid taking a cooperative loan to fund consumption you cannot repay."
+    }
+  ],
+  "notes": [
+    "A cooperative promising unrealistic returns is a warning sign, whatever it calls itself.",
+    "Confirm who the signatories are and how members approve large spending."
+  ],
+  "faqs": [
+    {
+      "q": "Is a cooperative the same as a bank?",
+      "a": "No. It is member-owned and regulated differently. Check its registration and rules before saving large sums."
+    },
+    {
+      "q": "Can I withdraw anytime?",
+      "a": "It depends on the bye-laws and loan status. Ask before joining, not when you need the money."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "apply-business-grants-safely-nigeria",
+  "title": "How to Apply for Business Grants in Nigeria Safely",
+  "category": "Business",
+  "summary": "Find genuine grant and support programmes, prepare a strong application, and avoid the scams that target small businesses.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "SMEDAN",
+      "url": "https://smedan.gov.ng/"
+    },
+    {
+      "label": "Tony Elumelu Foundation",
+      "url": "https://www.tonyelumelufoundation.org/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Verify the programme at the source",
+      "body": "Go to the official website of the agency or foundation, not a forwarded flyer or a lookalike page. Genuine programmes publish eligibility, deadlines and how to apply without asking for payment to a personal account."
+    },
+    {
+      "heading": "Check you actually qualify",
+      "body": "Read sector, location, business age, registration and turnover requirements carefully. Applying for programmes you do not qualify for wastes the time you need for ones you do."
+    },
+    {
+      "heading": "Prepare your documents early",
+      "body": "Keep CAC documents, tax identification, bank details in the business name, a short business plan, financial records and clear photos of your operation ready before deadlines open."
+    },
+    {
+      "heading": "Write a specific, honest application",
+      "body": "Explain the problem, your customers, what the grant will buy and what will change in numbers: jobs, output or sales. Vague promises and copied text are easy for reviewers to spot."
+    }
+  ],
+  "notes": [
+    "Never pay a 'processing fee' to a personal account to release a grant.",
+    "Keep copies of everything you submit and the acknowledgement or reference number."
+  ],
+  "faqs": [
+    {
+      "q": "Do grants need to be repaid?",
+      "a": "A true grant usually does not, but some programmes mix grants with loans or training conditions. Read the terms before accepting."
+    },
+    {
+      "q": "Can an agent guarantee a grant?",
+      "a": "No honest agent can guarantee selection. Paying for a guarantee is a common scam pattern."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "keep-business-records-nigeria",
+  "title": "How to Keep Business Records That Save You Money",
+  "category": "Business",
+  "summary": "Set up simple daily, weekly and monthly records for sales, expenses, stock and tax so you know whether the business is truly making money.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "SMEDAN",
+      "url": "https://smedan.gov.ng/"
+    },
+    {
+      "label": "Federal Inland Revenue Service",
+      "url": "https://www.firs.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Separate business and personal money",
+      "body": "Use a business account or at least a dedicated wallet and record every transfer between you and the business. Mixed money makes profit impossible to prove."
+    },
+    {
+      "heading": "Record daily, reconcile weekly",
+      "body": "Log sales, expenses, stock movements and debts the same day, then reconcile with bank and POS records weekly. Small daily discipline prevents month-end archaeology."
+    },
+    {
+      "heading": "Keep source documents",
+      "body": "File invoices, receipts, delivery notes, contracts and tax acknowledgements by month, with phone photos as backup. Records without evidence are weak for loans, tax and disputes."
+    },
+    {
+      "heading": "Review three numbers monthly",
+      "body": "Check total sales, gross margin and cash left after expenses, and compare with last month. Decide one action from the numbers: reprice, cut a cost, push a product or chase debts."
+    }
+  ],
+  "notes": [
+    "Back up records outside the shop phone; a lost phone should not erase the business history.",
+    "Give staff a simple template and check it, rather than expecting perfect bookkeeping unaided."
+  ],
+  "faqs": [
+    {
+      "q": "Notebook or spreadsheet?",
+      "a": "Either works if updated daily. A spreadsheet is easier to total, search and share with an accountant."
+    },
+    {
+      "q": "How long should I keep records?",
+      "a": "Keep tax and company records for several years as advised by your accountant or tax authority, and longer for property and contracts."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "win-supply-contracts-tenders-nigeria",
+  "title": "How to Prepare for Supply Contracts and Tenders in Nigeria",
+  "category": "Business",
+  "summary": "Get tender-ready with compliance documents, realistic pricing and delivery capacity before chasing government or corporate supply contracts.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Bureau of Public Procurement",
+      "url": "https://www.bpp.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Build your compliance file",
+      "body": "Keep CAC documents, tax clearance, bank details, company profile, past job evidence and any sector licences current in one folder, with expiry dates diarised."
+    },
+    {
+      "heading": "Read the tender documents fully",
+      "body": "Check specifications, quantities, delivery location and timeline, bid security, submission format and deadline. Many bids fail on a missing document or wrong format, not on price."
+    },
+    {
+      "heading": "Price the whole job",
+      "body": "Include transport, loading, taxes, payment-delay cost and a contingency for price movement. Winning a contract that loses money or cannot be delivered damages your record for the next one."
+    },
+    {
+      "heading": "Deliver and document professionally",
+      "body": "Confirm orders in writing, deliver to specification, get signed delivery notes, invoice correctly and follow up payment politely with documents attached."
+    }
+  ],
+  "notes": [
+    "Verify tender notices on official portals; fake award letters asking for fees are a known fraud.",
+    "Never pay to 'secure' a contract outside official, receipted channels."
+  ],
+  "faqs": [
+    {
+      "q": "Do small businesses win tenders?",
+      "a": "Yes, especially smaller lots and local supply needs, if documents are complete and pricing is realistic."
+    },
+    {
+      "q": "What is bid security?",
+      "a": "A guarantee some tenders require to show seriousness. Read the exact form and amount required before arranging it."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "start-freelancing-upwork-nigeria",
+  "title": "How to Start Freelancing on Upwork from Nigeria",
+  "category": "Jobs & CV",
+  "summary": "Create an Upwork profile that wins first clients with a narrow skill, strong samples and proposals written for each job.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Upwork Support",
+      "url": "https://support.upwork.com/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Pick one sellable skill",
+      "body": "Start with a service buyers already search for, such as bookkeeping, design, writing, data entry with a niche, or web fixes. 'I can do everything' reads as 'I am expert in nothing'."
+    },
+    {
+      "heading": "Build proof before applying",
+      "body": "Create two or three samples that look like real client work, with the problem, your process and the result. Use your portfolio link and keep files ready to attach."
+    },
+    {
+      "heading": "Write proposals that answer the brief",
+      "body": "Open with the client's problem, your relevant sample, your approach and one sensible question. Copy-paste proposals that ignore the brief are easy to spot and easy to skip."
+    },
+    {
+      "heading": "Deliver, communicate and earn reviews",
+      "body": "Agree scope and milestones in Upwork messages, update before deadlines, and ask satisfied clients for honest reviews. Early reputation is worth more than squeezing the first fee."
+    }
+  ],
+  "notes": [
+    "Keep work and payment on the platform until you understand its rules and protections.",
+    "Check current identity, tax and payment-method requirements in Upwork Support for Nigeria."
+  ],
+  "faqs": [
+    {
+      "q": "How many proposals should I send?",
+      "a": "Send fewer, better-matched proposals you can tailor properly, and track which niches reply."
+    },
+    {
+      "q": "Should I work for free for reviews?",
+      "a": "Avoid free work that breaks platform rules. Small, fairly priced starter projects with clear scope are safer."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "start-selling-fiverr-nigeria",
+  "title": "How to Start Selling Services on Fiverr from Nigeria",
+  "category": "Jobs & CV",
+  "summary": "Package a clear Fiverr gig with honest samples, tiered pricing and delivery promises you can keep.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Fiverr Help Centre",
+      "url": "https://help.fiverr.com/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Package one clear outcome",
+      "body": "Define exactly what the buyer receives: for example a logo set, a cleaned spreadsheet, or a product description. Vague gigs attract vague buyers and disputes."
+    },
+    {
+      "heading": "Create honest gig media",
+      "body": "Show your own samples, explain your process in the description, and state what you need from the buyer to start. Do not use another seller's portfolio images."
+    },
+    {
+      "heading": "Price in tiers with boundaries",
+      "body": "Offer basic, standard and premium packages that differ by scope, revisions or speed, and list extras separately. Protect yourself from unlimited revisions in writing."
+    },
+    {
+      "heading": "Respond fast and deliver early",
+      "body": "Answer messages professionally, confirm requirements before starting, and deliver with a short summary of files included. Early, tidy delivery earns repeat buyers."
+    }
+  ],
+  "notes": [
+    "Read Fiverr's current rules on communication and payment; taking buyers off-platform can cost your account.",
+    "Keep source files organised by order so revisions are quick."
+  ],
+  "faqs": [
+    {
+      "q": "Why is my gig not getting orders?",
+      "a": "Check title keywords, thumbnail clarity, price against competitors and whether your samples prove the exact service."
+    },
+    {
+      "q": "Can I offer several gigs?",
+      "a": "Yes, but launch one strong gig first, learn what buyers ask, then expand into related services."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "find-remote-jobs-nigeria",
+  "title": "How to Find Remote Jobs from Nigeria",
+  "category": "Jobs & CV",
+  "summary": "Search for legitimate remote work, prove you can work across time zones, and avoid scams that target job seekers.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "LinkedIn Help",
+      "url": "https://www.linkedin.com/help/linkedin"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Target roles that hire across borders",
+      "body": "Focus on roles where output is digital and measurable: support, design, writing, development, operations, sales and data. Check each advert for location and work-authorisation limits before applying."
+    },
+    {
+      "heading": "Prove remote readiness",
+      "body": "Show reliable internet and power backup plans, clear written communication, and tools you know such as Slack, Zoom, Google Workspace or project boards. Put time-zone availability in your application."
+    },
+    {
+      "heading": "Apply with evidence, not volume",
+      "body": "Tailor your CV and cover note to the role, link samples, and answer screening questions directly. Fifty generic applications lose to ten strong ones."
+    },
+    {
+      "heading": "Verify the employer before sharing documents",
+      "body": "Check the company website, staff profiles and email domain. Legitimate employers do not ask you to pay for training, equipment or processing before you start."
+    }
+  ],
+  "notes": [
+    "Never pay to receive a job offer, laptop or training slot.",
+    "Keep a tracker of applications, dates, contacts and follow-ups."
+  ],
+  "faqs": [
+    {
+      "q": "Do I need foreign experience?",
+      "a": "No, but you need proof of skill and communication. Freelance, volunteer and personal projects can provide that proof."
+    },
+    {
+      "q": "How do I handle time zones?",
+      "a": "State your working hours in the employer's time zone and be reliably present for agreed overlap hours."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "make-cv-ats-friendly-nigeria",
+  "title": "How to Make Your CV ATS-Friendly",
+  "category": "Jobs & CV",
+  "summary": "Format your CV so applicant tracking systems and human recruiters can both read it, with keywords taken honestly from the job advert.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Jobberman",
+      "url": "https://www.jobberman.com/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Use a simple, readable structure",
+      "body": "Use standard headings such as Summary, Experience, Education and Skills, one clean font, and no tables, text boxes or images carrying important information. Save as PDF unless the advert asks for Word."
+    },
+    {
+      "heading": "Mirror the advert's language honestly",
+      "body": "Include the exact skills, tools and qualifications the advert asks for, where you genuinely have them. Keyword stuffing skills you cannot discuss in interview backfires."
+    },
+    {
+      "heading": "Write achievement bullets",
+      "body": "Start bullets with action verbs and add numbers where true: customers served, reports produced, time saved, sales supported. Duties alone do not separate you from other applicants."
+    },
+    {
+      "heading": "Check contact details and file name",
+      "body": "Use a professional email, a phone number that reaches you, and a file name with your name and role. Proofread aloud and ask someone else to check for errors."
+    }
+  ],
+  "notes": [
+    "Keep a master CV, then tailor a copy for each application.",
+    "Do not include your full home address, bank details or ID numbers on a CV."
+  ],
+  "faqs": [
+    {
+      "q": "Should I include a photo?",
+      "a": "Only if the employer or sector expects it. For many corporate and remote roles, a clean text CV is safer."
+    },
+    {
+      "q": "How long should my CV be?",
+      "a": "One page for early career, two for experienced professionals, unless an academic CV is requested."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "write-cover-letter-nigeria",
+  "title": "How to Write a Cover Letter That Gets Read",
+  "category": "Jobs & CV",
+  "summary": "Write a short, specific cover letter that connects your experience to the employer's problem instead of repeating your CV.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Jobberman",
+      "url": "https://www.jobberman.com/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Open with the role and your fit",
+      "body": "Name the exact job, where you saw it, and your strongest relevant qualification in two sentences. Hiring managers skim; make the fit obvious immediately."
+    },
+    {
+      "heading": "Prove it with two examples",
+      "body": "Pick two achievements that match the advert's main requirements and give brief numbers or outcomes. This is evidence, not a list of adjectives about yourself."
+    },
+    {
+      "heading": "Show you know the organisation",
+      "body": "Mention a real product, programme or challenge of the employer and how your skills help. One specific sentence beats a paragraph of generic praise."
+    },
+    {
+      "heading": "Close with a clear next step",
+      "body": "Thank them, state your availability for interview, and sign off professionally. Keep the whole letter to one page and proofread names and job title carefully."
+    }
+  ],
+  "notes": [
+    "Never send a letter addressed to the wrong company; recruiters notice instantly.",
+    "Match the tone to the sector: formal for banks and government, warmer for startups and NGOs."
+  ],
+  "faqs": [
+    {
+      "q": "Do I need a cover letter if it is optional?",
+      "a": "Yes, a short tailored one can separate you from similar CVs, especially for competitive roles."
+    },
+    {
+      "q": "Can I reuse one letter?",
+      "a": "Reuse the structure, but rewrite the fit, examples and organisation sentence for each application."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "prepare-job-interview-nigeria",
+  "title": "How to Prepare for a Job Interview in Nigeria",
+  "category": "Jobs & CV",
+  "summary": "Prepare stories, research and questions for your interview, and handle logistics so you arrive calm and on time.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Jobberman",
+      "url": "https://www.jobberman.com/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Research the organisation and role",
+      "body": "Read the employer's website, recent news and the job description, and note how the role contributes. Prepare to explain why this organisation, not just any job."
+    },
+    {
+      "heading": "Prepare STAR stories",
+      "body": "For common questions, prepare short stories: Situation, Task, Action, Result. Cover teamwork, a problem you solved, a mistake you fixed and a result you are proud of."
+    },
+    {
+      "heading": "Practise aloud and prepare questions",
+      "body": "Rehearse answers out loud, record yourself if possible, and prepare thoughtful questions about the team, success measures and next steps. Avoid asking only about salary in a first interview."
+    },
+    {
+      "heading": "Plan logistics and documents",
+      "body": "Confirm venue or video link, test your connection and camera for virtual interviews, plan transport with spare time, and carry copies of your CV and credentials if attending in person."
+    }
+  ],
+  "notes": [
+    "Dress one level more formally than the workplace norm unless told otherwise.",
+    "Send a brief thank-you message after the interview, restating your interest."
+  ],
+  "faqs": [
+    {
+      "q": "What if I do not know an answer?",
+      "a": "Say so honestly, explain how you would find out, and give a related example. Bluffing is usually obvious."
+    },
+    {
+      "q": "Should I discuss salary?",
+      "a": "If asked, give a researched range and flexibility based on the full package, rather than one rigid figure."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "optimise-linkedin-profile-job-search",
+  "title": "How to Optimise Your LinkedIn Profile for Job Search",
+  "category": "Jobs & CV",
+  "summary": "Turn your LinkedIn profile into a searchable, credible summary of your skills, results and availability for recruiters.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "LinkedIn Help",
+      "url": "https://www.linkedin.com/help/linkedin"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Write a headline with role and value",
+      "body": "State your role, sector and a key skill or result, not only your job title or 'seeking opportunities'. Recruiters search by keywords, so use the words employers use."
+    },
+    {
+      "heading": "Make the About section specific",
+      "body": "Explain what you do, who you help, your strongest tools and one or two achievements, in first person. End with the roles or collaborations you welcome."
+    },
+    {
+      "heading": "Fill experience with achievements",
+      "body": "For each role add scope and results with numbers where true, plus media or links to work. Keep dates and titles consistent with your CV."
+    },
+    {
+      "heading": "Engage and signal availability carefully",
+      "body": "Follow target companies, comment usefully, share work you have done, and use LinkedIn's job-seeking settings thoughtfully if you do not want your current employer alerted."
+    }
+  ],
+  "notes": [
+    "Use a clear, recent profile photo and a banner that does not distract.",
+    "Ask former colleagues for recommendations that mention specific work, not generic praise."
+  ],
+  "faqs": [
+    {
+      "q": "Should I post every day?",
+      "a": "No. Consistent, useful posts and comments beat daily noise. Quality and relevance matter."
+    },
+    {
+      "q": "Can recruiters find me without connections?",
+      "a": "Yes, if your headline, skills and location use searchable terms and your profile is complete."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "build-portfolio-website-nigeria",
+  "title": "How to Build a Portfolio Website That Wins Work",
+  "category": "Jobs & CV",
+  "summary": "Show your best work, results and contact details on a fast portfolio site clients and employers can trust.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Google Search Central",
+      "url": "https://developers.google.com/search"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Choose your best, relevant work",
+      "body": "Show six to ten strong pieces for the work you want next, not everything you have ever done. For each, state the client or context, your role, the process and the result."
+    },
+    {
+      "heading": "Make the homepage answer three questions",
+      "body": "Who you are, what you do and how to hire you should be clear within seconds, with a visible contact button. Put your location and availability where clients look for them."
+    },
+    {
+      "heading": "Keep it fast and mobile-friendly",
+      "body": "Compress images, avoid heavy animations, and test on a mid-range phone with mobile data. Most Nigerian clients will first see your site on a phone."
+    },
+    {
+      "heading": "Add proof and keep it updated",
+      "body": "Include testimonials with permission, links to live work, and a short about section. Review the site quarterly, remove weak early work and add recent results."
+    }
+  ],
+  "notes": [
+    "Use your own domain if you can; it looks established and travels with you between jobs.",
+    "Never publish client work you do not have permission to show."
+  ],
+  "faqs": [
+    {
+      "q": "Do I need to code my portfolio?",
+      "a": "No. Website builders are fine if the site is fast, clear and easy to update."
+    },
+    {
+      "q": "What if I have no client work yet?",
+      "a": "Show well-made personal, volunteer or redesign projects and label them honestly as such."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "nysc-ppa-placement-nigeria",
+  "title": "How to Handle NYSC PPA Placement and Documentation",
+  "category": "Jobs & CV",
+  "summary": "Navigate NYSC posting to your Place of Primary Assignment, acceptance, documentation and monthly clearance without avoidable problems.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "NYSC",
+      "url": "https://www.nysc.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Confirm your posting and reporting details",
+      "body": "Check your dashboard and call-up information for camp and posting instructions, and keep copies of your credentials, call-up letter and identity documents together."
+    },
+    {
+      "heading": "Report to your PPA promptly",
+      "body": "After camp posting, report to the Place of Primary Assignment within the time given, present your posting letter politely, and confirm whether you are accepted. Get acceptance or rejection documented properly."
+    },
+    {
+      "heading": "Complete documentation with your LGI",
+      "body": "Follow your Local Government Inspector's instructions for documentation, file opening and monthly clearance. Keep your own copies of every stamped form."
+    },
+    {
+      "heading": "Serve professionally and plan ahead",
+      "body": "Agree your duties and hours with your PPA supervisor, keep attendance clean, and use service year to build skills and contacts. Start job or business preparation before passing out, not after."
+    }
+  ],
+  "notes": [
+    "Only follow instructions from NYSC officials and official channels; beware anyone selling postings or redeployment.",
+    "Keep your NYSC documents safe; replacements are stressful and slow."
+  ],
+  "faqs": [
+    {
+      "q": "What if my PPA rejects me?",
+      "a": "Return to your LGI with the documented rejection and follow the reposting process instead of staying home."
+    },
+    {
+      "q": "Can I change my PPA?",
+      "a": "Changes follow NYSC rules and approval. Ask your LGI about the proper process rather than arranging it privately."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "find-internship-nigeria",
+  "title": "How to Find an Internship in Nigeria",
+  "category": "Jobs & CV",
+  "summary": "Find internships that teach real skills, apply with a focused pitch, and turn the placement into experience you can prove.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Jobberman",
+      "url": "https://www.jobberman.com/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Target organisations that train",
+      "body": "List companies, agencies, NGOs and startups in your field and city, and check their careers pages and social accounts. Smaller organisations often give interns broader, faster learning."
+    },
+    {
+      "heading": "Apply with a specific pitch",
+      "body": "Send a short email naming the department you want, skills you bring, your availability and one sample of work. Generic 'I need IT placement' messages are easy to ignore."
+    },
+    {
+      "heading": "Confirm terms before starting",
+      "body": "Agree duration, hours, supervisor, stipend or transport support if any, and what you will work on. Get the acceptance letter your school requires, signed correctly."
+    },
+    {
+      "heading": "Document everything you learn",
+      "body": "Keep a weekly log of tasks, tools and results, save samples you may show, and ask for feedback and a reference before you leave. Your log becomes CV bullets and interview stories."
+    }
+  ],
+  "notes": [
+    "Never pay an agent or staff member for an internship slot.",
+    "Treat the internship like a job interview that lasts months: punctuality and attitude are noticed."
+  ],
+  "faqs": [
+    {
+      "q": "What if internships are unpaid?",
+      "a": "Weigh transport and feeding costs against real training and mentorship. A short, structured unpaid placement can help; open-ended free labour should not."
+    },
+    {
+      "q": "Can I intern remotely?",
+      "a": "Yes for digital roles, if you agree deliverables, meeting times and supervision in writing."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "find-apprenticeship-nigeria",
+  "title": "How to Find and Complete an Apprenticeship in Nigeria",
+  "category": "Jobs & CV",
+  "summary": "Choose a trade and a good master or training centre, agree terms clearly, and finish with skills and proof you can sell.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Industrial Training Fund",
+      "url": "https://www.itf.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Choose a trade with real demand",
+      "body": "Look at what people in your area pay for repeatedly: electrical work, plumbing, tailoring, hairdressing, welding, phone repair, catering or digital services. Talk to working artisans about income and seasonality."
+    },
+    {
+      "heading": "Vet the master or centre",
+      "body": "Visit the workshop, see finished work, speak to current and former apprentices, and ask how long training takes and what you will be able to do at the end."
+    },
+    {
+      "heading": "Agree terms in writing",
+      "body": "Record duration, fees or stipend, working hours, tools you must provide, safety expectations and any certificate or freedom ceremony requirements. Clarity now prevents disputes later."
+    },
+    {
+      "heading": "Practise, document and plan your exit",
+      "body": "Keep photos of your work, note jobs you can do unaided, save towards your own tools, and build customer relationships honestly without poaching your master's clients."
+    }
+  ],
+  "notes": [
+    "Safety gear and safe methods are part of the trade, not optional extras.",
+    "Ask about recognised certification routes that can strengthen your credentials."
+  ],
+  "faqs": [
+    {
+      "q": "How long should an apprenticeship last?",
+      "a": "It depends on the trade and your practice hours. Judge by skills mastered, not only months served."
+    },
+    {
+      "q": "Should I pay to learn?",
+      "a": "Many trades charge training fees. Confirm total cost and what it covers before starting, and get receipts."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "learn-excel-for-work-nigeria",
+  "title": "How to Learn Excel for Work",
+  "category": "Jobs & CV",
+  "summary": "Build job-ready Excel skills in the right order: clean data, formulas, pivot tables and clear reports employers actually need.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Microsoft Excel support",
+      "url": "https://support.microsoft.com/en-us/excel"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Master the foundations first",
+      "body": "Learn cell formatting, sorting, filters, freeze panes, print setup and tidy table structure. Most workplace spreadsheets fail on messy data, not advanced formulas."
+    },
+    {
+      "heading": "Learn the core formulas",
+      "body": "Practise SUM, AVERAGE, IF, COUNTIF, SUMIF, VLOOKUP or XLOOKUP and basic text and date functions on realistic Nigerian business data such as sales, stock and payroll lists."
+    },
+    {
+      "heading": "Use pivot tables and charts",
+      "body": "Summarise data with pivot tables, then present it with simple charts that have clear titles and labels. Managers want answers, not raw tables."
+    },
+    {
+      "heading": "Build a small portfolio",
+      "body": "Create three sample workbooks: a sales dashboard, a stock tracker and a budget. Keep them clean and be ready to explain every formula in an interview or test."
+    }
+  ],
+  "notes": [
+    "Practise a little daily on real data rather than watching tutorials passively.",
+    "Learn keyboard shortcuts gradually; speed matters in data-heavy roles."
+  ],
+  "faqs": [
+    {
+      "q": "Excel or Google Sheets?",
+      "a": "Learn spreadsheet thinking in either; many employers use Excel, and skills transfer well between them."
+    },
+    {
+      "q": "How long to become employable?",
+      "a": "With focused daily practice, core workplace skills can be built in a few months. Depth grows with real projects."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "learn-canva-for-business-nigeria",
+  "title": "How to Learn Canva for Business Design",
+  "category": "Jobs & CV",
+  "summary": "Design clean social posts, flyers and price lists in Canva that look professional and stay consistent with your brand.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Canva Help Centre",
+      "url": "https://www.canva.com/help/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Set up your brand basics",
+      "body": "Save your logo, brand colours and fonts, and reuse them. Consistency makes a small business look established across Instagram, WhatsApp and print."
+    },
+    {
+      "heading": "Start from templates, then simplify",
+      "body": "Choose a template near your goal, replace text and images, then remove clutter. One message, one strong image and clear contact details beat a crowded flyer."
+    },
+    {
+      "heading": "Design for the phone first",
+      "body": "Most customers see your design on a small screen. Use large readable text, strong contrast and enough spacing, and check the exported image at phone size before posting."
+    },
+    {
+      "heading": "Export and organise correctly",
+      "body": "Export PNG or JPG for social media and PDF for print, name files clearly, and keep editable copies in folders by campaign or month."
+    }
+  ],
+  "notes": [
+    "Check you have the right to use photos and elements commercially, especially for products you sell.",
+    "Avoid stretching images and mixing many fonts; two fonts are usually enough."
+  ],
+  "faqs": [
+    {
+      "q": "Is Canva enough for a logo?",
+      "a": "It can produce a starter logo, but check trademark and uniqueness issues before building a big brand on a template."
+    },
+    {
+      "q": "What size for Instagram posts?",
+      "a": "Use Canva's Instagram post preset and keep important text away from the edges."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "start-learning-coding-nigeria",
+  "title": "How to Start Learning Coding in Nigeria",
+  "category": "Jobs & CV",
+  "summary": "Choose a path, learn by building small projects, and prepare for freelance or junior roles without wasting money on the wrong course.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "freeCodeCamp",
+      "url": "https://www.freecodecamp.org/"
+    },
+    {
+      "label": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Pick one path and stick to it",
+      "body": "Web development is a practical start for many beginners: HTML, CSS and JavaScript, then a framework. Avoid switching languages every month because a new video promised faster money."
+    },
+    {
+      "heading": "Learn by building weekly",
+      "body": "After each topic, build something small: a price calculator, a business landing page, a to-do app. Projects expose gaps tutorials hide and become your portfolio."
+    },
+    {
+      "heading": "Use free, quality resources first",
+      "body": "Work through structured free curricula and official documentation, and join a developer community for feedback. Pay for a course only when you know the exact gap it fills."
+    },
+    {
+      "heading": "Prepare for work early",
+      "body": "Put code on GitHub, write clear project descriptions, practise explaining your work, and apply for internships or small freelance jobs once you can build complete, tidy projects."
+    }
+  ],
+  "notes": [
+    "Budget for data and power backup realistically; consistency beats occasional marathon sessions.",
+    "Typing speed and English communication are career skills for developers, not extras."
+  ],
+  "faqs": [
+    {
+      "q": "Do I need a computer science degree?",
+      "a": "It helps for some employers, but a strong portfolio and demonstrable skill open many doors, especially in freelance and startup work."
+    },
+    {
+      "q": "Which language first?",
+      "a": "For web work, JavaScript after HTML and CSS. For data or automation, Python is a friendly start."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "negotiate-salary-nigeria",
+  "title": "How to Negotiate Your Salary in Nigeria",
+  "category": "Jobs & CV",
+  "summary": "Research the market, present your value and negotiate the full package professionally without burning the offer.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Jobberman",
+      "url": "https://www.jobberman.com/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Research before the conversation",
+      "body": "Check salary ranges for the role, sector and city, and know your current total package including allowances, pension, health cover and bonuses. Negotiate from evidence, not need alone."
+    },
+    {
+      "heading": "Let them name a figure where possible",
+      "body": "If pressed, give a researched range with the lower end still acceptable to you, and link it to the role's scope and your experience."
+    },
+    {
+      "heading": "Negotiate the whole package",
+      "body": "If base pay is fixed, discuss allowances, transport, data, training, review timing, work-from-home days or title. Get every agreed item in the offer letter."
+    },
+    {
+      "heading": "Stay professional whatever the outcome",
+      "body": "Thank them, ask for time to review the written offer, and respond by the agreed date. Never accept verbally under pressure and then disappear."
+    }
+  ],
+  "notes": [
+    "Do not invent a competing offer; it can unravel during reference checks.",
+    "Confirm whether figures quoted are gross or net, and what deductions apply."
+  ],
+  "faqs": [
+    {
+      "q": "Can a fresh graduate negotiate?",
+      "a": "Yes, politely and with research, though flexibility may be smaller. Package items and review timing are fair topics."
+    },
+    {
+      "q": "What if the offer is below my minimum?",
+      "a": "Decline graciously and keep the relationship. Accepting pay you resent usually ends in a quick, unhappy exit."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "write-resignation-letter-nigeria",
+  "title": "How to Write a Resignation Letter in Nigeria",
+  "category": "Jobs & CV",
+  "summary": "Resign professionally with correct notice, a clean handover and relationships intact for references and future work.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Jobberman",
+      "url": "https://www.jobberman.com/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Check your contract first",
+      "body": "Confirm your notice period, leave balance, and any bond, loan or company property obligations. Resigning correctly protects your final pay and reference."
+    },
+    {
+      "heading": "Write a short, gracious letter",
+      "body": "State your role, your last working day based on the notice period, and brief thanks for opportunities. You do not need to detail grievances or your next employer."
+    },
+    {
+      "heading": "Hand over properly",
+      "body": "Prepare a handover note covering current tasks, files, passwords through proper channels, key contacts and deadlines, and train whoever takes over where possible."
+    },
+    {
+      "heading": "Close out formally",
+      "body": "Return company property, confirm final salary, pension and tax documents, and keep copies of your resignation acknowledgement and clearance. Leave on good terms; industries are smaller than they look."
+    }
+  ],
+  "notes": [
+    "Tell your manager in person or by call before the letter circulates, where the relationship allows.",
+    "Do not resign in anger by message; sleep on it and write professionally."
+  ],
+  "faqs": [
+    {
+      "q": "How much notice should I give?",
+      "a": "Whatever your contract states, unless you negotiate a different date in writing with your employer."
+    },
+    {
+      "q": "Must I state my reason?",
+      "a": "No. A brief, positive reason such as pursuing a new opportunity is enough."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "check-pension-rsa-nigeria",
+  "title": "How to Check Your Pension RSA in Nigeria",
+  "category": "Jobs & CV",
+  "summary": "Find your Retirement Savings Account, check contributions are being remitted, and keep your pension records correct.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "National Pension Commission",
+      "url": "https://www.pencom.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Identify your Pension Fund Administrator",
+      "body": "Find your RSA PIN and PFA from your payslip, HR department or old pension statements. Keep the PIN private; it is a key financial identifier."
+    },
+    {
+      "heading": "Register for online access",
+      "body": "Create an account on your PFA's official website or app using your RSA PIN and personal details, and confirm your phone, email and next-of-kin information are current."
+    },
+    {
+      "heading": "Check contributions monthly",
+      "body": "Compare deductions on your payslip with credits in your RSA. If your employer deducts but does not remit, raise it with HR in writing and escalate to PenCom if it persists."
+    },
+    {
+      "heading": "Review statements and beneficiaries",
+      "body": "Read periodic statements, understand your fund type, and update beneficiaries after marriage, children or other life changes. Tell a trusted family member where pension documents are kept."
+    }
+  ],
+  "notes": [
+    "Only use contact details and links from PenCom or your PFA's official website.",
+    "Changing jobs does not require a new RSA; give the same PIN to the new employer."
+  ],
+  "faqs": [
+    {
+      "q": "What if I have two RSA PINs?",
+      "a": "Contact your PFA or PenCom to harmonise them so your savings are not scattered."
+    },
+    {
+      "q": "Can I withdraw pension before retirement?",
+      "a": "Access is restricted by pension law and your circumstances. Ask your PFA for current rules rather than relying on rumours."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "prepare-aptitude-test-nigeria",
+  "title": "How to Prepare for an Aptitude Test in Nigeria",
+  "category": "Jobs & CV",
+  "summary": "Prepare for bank, corporate and government aptitude tests with timed practice in verbal, numerical and abstract reasoning.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Jobberman",
+      "url": "https://www.jobberman.com/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Find out the test format",
+      "body": "Check the invitation for provider, sections, duration and whether it is online or at a centre. Banks, multinationals and public agencies use different mixes of verbal, numerical, abstract and situational questions."
+    },
+    {
+      "heading": "Practise under time pressure",
+      "body": "Use timed sets, not untimed reading. Learn to skip hard questions, return later, and guess sensibly where there is no penalty for wrong answers."
+    },
+    {
+      "heading": "Refresh core maths and English",
+      "body": "Revise percentages, ratios, averages, data tables, synonyms, comprehension and basic logic. Most questions test speed and accuracy on familiar material, not advanced theory."
+    },
+    {
+      "heading": "Prepare logistics and documents",
+      "body": "Test your device and internet for online tests, charge backups, and carry required ID and invitation for centre-based tests. Arrive early and follow instructions exactly."
+    }
+  ],
+  "notes": [
+    "Beware anyone selling 'leaked questions' or promising to write the test for you; both can end your candidacy.",
+    "Sleep well before the test; tired candidates make simple arithmetic errors."
+  ],
+  "faqs": [
+    {
+      "q": "How long should I prepare?",
+      "a": "Daily timed practice for two to four weeks suits most candidates, longer if maths is rusty."
+    },
+    {
+      "q": "What if my internet fails during an online test?",
+      "a": "Contact the test organiser immediately through the channel in your invitation and keep evidence of the failure."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "hire-first-employee-nigeria",
+  "title": "How to Hire Your First Employee in Nigeria",
+  "category": "Business",
+  "summary": "Hire your first staff member with a clear role, written terms, proper payroll setup and a probation plan that protects both sides.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "SMEDAN",
+      "url": "https://smedan.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Define the role before advertising",
+      "body": "Write the tasks, hours, location, skills and results you expect in the first 90 days. Hiring 'a helper' without a defined role leads to confusion and disappointment on both sides."
+    },
+    {
+      "heading": "Interview and check references",
+      "body": "Ask candidates to demonstrate key skills where possible, such as a short sales, bookkeeping or design task, and call referees. Verify identity and credentials for roles handling money or stock."
+    },
+    {
+      "heading": "Put terms in writing",
+      "body": "Issue an offer letter or contract covering pay, hours, leave, probation, notice, confidentiality and conduct. Register payroll obligations such as PAYE and pension where they apply before the first salary."
+    },
+    {
+      "heading": "Onboard and review during probation",
+      "body": "Train the new hire on your systems, introduce customers and suppliers properly, and review performance weekly at first. Confirm, extend or end probation based on evidence, communicated honestly."
+    }
+  ],
+  "notes": [
+    "Budget the full cost of employment, not only salary: pension, tax administration, tools, transport and training.",
+    "Never keep an employee's original certificates as security; take copies and return originals."
+  ],
+  "faqs": [
+    {
+      "q": "Should I hire family first?",
+      "a": "Only if they meet the role requirements and you can manage them by the same rules as other staff."
+    },
+    {
+      "q": "What if I cannot afford full-time staff?",
+      "a": "Consider part-time, contract or outsourced support with clear deliverables until revenue supports a full-time hire."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "open-gtbank-account-online-nigeria",
+  "title": "How to Open a GTBank Account in Nigeria",
+  "category": "Money & Banks",
+  "summary": "Open a GTBank savings or current account through the bank's official channels, prepare your BVN and identification first, and understand what limits apply until your details are fully verified.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "GTBank official website",
+      "url": "https://www.gtbank.com"
+    },
+    {
+      "label": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Decide the account type",
+      "body": "Choose savings for personal use or current if you need cheque facilities and higher transaction activity. Read the account features on GTBank's official site before applying, because documentation and operating conditions differ between account types."
+    },
+    {
+      "heading": "Prepare your documents",
+      "body": "Have your Bank Verification Number, a valid government identity document, a recent passport photograph, and proof of address ready if requested. Use a phone number and email address that only you control, as alerts and recovery messages will go there."
+    },
+    {
+      "heading": "Apply only through official channels",
+      "body": "Start from GTBank's website, its official mobile app, or a branch — never from a link sent by an unknown person on social media. Fill in your name exactly as it appears on your BVN and identity document to avoid verification delays."
+    },
+    {
+      "heading": "Complete verification and secure access",
+      "body": "Follow the bank's instructions to finish identity verification and collect or activate any debit card issued. Set your app password and card PIN privately, turn on transaction alerts, and make a small first transaction to confirm the account works."
+    }
+  ],
+  "notes": [
+    "Never share your BVN, PIN, password, or one-time code with anyone claiming to help you open an account; bank staff do not need your PIN or OTP.",
+    "A newly opened account may have transaction limits until the bank completes full verification of your documents."
+  ],
+  "faqs": [
+    {
+      "q": "Can I open a GTBank account without visiting a branch?",
+      "a": "Many personal accounts can be started online or in the app, but the bank may still ask you to visit a branch to complete verification or collect a card, depending on the account type."
+    },
+    {
+      "q": "What if my name differs from my BVN record?",
+      "a": "Correct the mismatch at the bank where your BVN was enrolled or follow GTBank's guidance before applying again, because inconsistent names are a common cause of failed account opening."
+    }
+  ],
+  "related": [
+    "check-gtbank-account-balance",
+    "check-bvn",
+    "open-business-bank-account-nigeria"
+  ]
+},
+{
+  "slug": "open-access-bank-account-nigeria",
+  "title": "How to Open an Access Bank Account in Nigeria",
+  "category": "Money & Banks",
+  "summary": "A practical route to opening an Access Bank personal account in Nigeria: choose the right product, gather BVN and identity documents, apply through official channels, and secure the account from day one.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Access Bank official website",
+      "url": "https://www.accessbankplc.com"
+    },
+    {
+      "label": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Compare account options",
+      "body": "Look at Access Bank's savings and current account options on its official website and note who each account is designed for. Students, salary earners, and traders often need different features, so do not pick based only on advertising."
+    },
+    {
+      "heading": "Get your details ready",
+      "body": "Prepare your BVN, valid identification, passport photograph, and address details. Make sure the phone number you provide is active and registered in a way you can keep, because it will receive alerts and security codes."
+    },
+    {
+      "heading": "Submit the application",
+      "body": "Apply through the bank's official website, mobile app, or a branch. Enter your personal details carefully and review them before submitting, especially the spelling of your name and your date of birth."
+    },
+    {
+      "heading": "Verify, fund, and protect the account",
+      "body": "Complete any identity checks the bank requests, then fund the account with a small amount and confirm you receive an alert. Create a strong app password, keep your card PIN secret, and decline help from strangers offering to activate the account for you."
+    }
+  ],
+  "notes": [
+    "Access Bank will not ask for your full PIN or OTP by phone, email, or social media; treat any such request as fraud.",
+    "Ask the bank to explain any account maintenance or card charges before you agree to optional services."
+  ],
+  "faqs": [
+    {
+      "q": "Do I need a BVN to open an Access Bank account?",
+      "a": "In practice, yes for a normal Nigerian bank account. If you do not have one, ask the bank how to enrol for BVN with proper identification."
+    },
+    {
+      "q": "Can someone else open the account for me?",
+      "a": "No. Open it yourself with your own details and documents so that you control the phone number, email, password, and PIN attached to the account."
+    }
+  ],
+  "related": [
+    "check-access-bank-balance",
+    "check-bvn",
+    "transfer-money-ussd-nigeria"
+  ]
+},
+{
+  "slug": "open-firstbank-account-nigeria",
+  "title": "How to Open a FirstBank Account in Nigeria",
+  "category": "Money & Banks",
+  "summary": "Open a FirstBank account in Nigeria with the right documents, through official digital or branch channels, and learn how to verify, fund, and protect the new account.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "FirstBank official website",
+      "url": "https://www.firstbanknigeria.com"
+    },
+    {
+      "label": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Choose savings or current",
+      "body": "Decide whether a savings account meets your needs or whether you require a current account for business-style payments and cheques. Check the requirements for each option on FirstBank's official website or at a branch."
+    },
+    {
+      "heading": "Prepare identification and BVN",
+      "body": "Bring or have ready your BVN, a valid identity document, a passport photograph, and proof of address where required. Your details should match across documents; resolve differences first to prevent the application being paused."
+    },
+    {
+      "heading": "Apply through an official route",
+      "body": "Use FirstBank's website, its official app, an authorised agent where appropriate, or a branch. Avoid people who promise instant accounts for a fee outside the bank, as they may misuse your identity details."
+    },
+    {
+      "heading": "Activate and test carefully",
+      "body": "Complete verification, set your PIN and app credentials in private, and confirm alerts reach your phone. Test with a small deposit or transfer and keep the account number and bank confirmation safely for your records."
+    }
+  ],
+  "notes": [
+    "Keep your BVN private. It is an identity number for banking, not something to post online or give to online sellers.",
+    "If an agent helps you, confirm the account number directly from the bank by alert or official channel before paying money in."
+  ],
+  "faqs": [
+    {
+      "q": "Can I open a FirstBank account from my phone?",
+      "a": "You can start through official digital channels for eligible accounts, but the bank may require additional verification before the account is fully operational."
+    },
+    {
+      "q": "What should I do if I do not receive alerts?",
+      "a": "Check that the phone number on the account is correct and ask the bank to confirm your alert subscription; do not rely on screenshots from other people as proof of payment."
+    }
+  ],
+  "related": [
+    "check-firstbank-account-balance",
+    "check-bvn",
+    "block-lost-atm-card-nigeria"
+  ]
+},
+{
+  "slug": "request-new-debit-card-nigeria-bank",
+  "title": "How to Request a New Debit Card from Your Nigerian Bank",
+  "category": "Money & Banks",
+  "summary": "Request a replacement or first debit card in Nigeria through your bank app or branch, block a missing card first, and check collection, delivery, and activation requirements.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng"
+    },
+    {
+      "label": "GTBank official website",
+      "url": "https://www.gtbank.com"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Block a lost or stolen card first",
+      "body": "If the old card is missing, block or hotlist it immediately through your bank app, official phone line, or a branch before requesting a replacement. This stops someone else using the card while you wait for a new one."
+    },
+    {
+      "heading": "Choose app or branch request",
+      "body": "Many banks let you request a card inside the mobile app under cards or account services; others require a branch visit with identification. Use only the app you downloaded from the official app store and signed into yourself."
+    },
+    {
+      "heading": "Confirm cost and delivery",
+      "body": "Ask the bank what issuance or delivery charges apply and whether the card will be collected at a branch or delivered. Never pay a personal account for a card; legitimate charges are debited by the bank or paid through official channels."
+    },
+    {
+      "heading": "Collect, activate, and set PIN",
+      "body": "Collect the card with valid identification if required, check your name and card details, then activate it through the bank's official process. Choose a PIN that is not your birth year or phone number and do not write it on the card."
+    }
+  ],
+  "notes": [
+    "Your bank will never need your full card number, PIN, and OTP together to issue a replacement; anyone asking for all three is likely a fraudster.",
+    "Destroy an expired or replaced card by cutting through the chip and magnetic strip before disposal."
+  ],
+  "faqs": [
+    {
+      "q": "How long does a replacement card take?",
+      "a": "Timing varies by bank and whether the card is instant-issue at a branch or personalised and delivered. Ask the bank for its current timeline when you request it."
+    },
+    {
+      "q": "Will my account number change with a new card?",
+      "a": "Usually the account number stays the same and only the card details change, but confirm with your bank, especially if fraud was involved."
+    }
+  ],
+  "related": [
+    "block-lost-atm-card-nigeria",
+    "check-gtbank-account-balance",
+    "check-access-bank-balance"
+  ]
+},
+{
+  "slug": "activate-new-debit-card-nigeria",
+  "title": "How to Activate a New Debit Card in Nigeria",
+  "category": "Money & Banks",
+  "summary": "Activate a newly issued Nigerian debit card safely through your bank's app, ATM, or branch, set a private PIN, and test it without exposing your details to strangers.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng"
+    },
+    {
+      "label": "Access Bank official website",
+      "url": "https://www.accessbankplc.com"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Check the card and envelope",
+      "body": "Confirm the card bears your name, the envelope was sealed, and it is linked to the account you expect. If anything looks tampered with, do not activate it; return it to the bank and ask for a replacement."
+    },
+    {
+      "heading": "Use the bank's activation channel",
+      "body": "Follow the instructions supplied by your bank, which may involve the mobile app, an ATM, or a branch. Type the bank's website address yourself rather than following activation links in unsolicited messages."
+    },
+    {
+      "heading": "Create your PIN privately",
+      "body": "Choose a four-digit PIN you can remember but others cannot guess, avoiding repeated digits, birthdays, and parts of your phone number. Shield the keypad at an ATM and never tell the PIN to bank staff or helpers."
+    },
+    {
+      "heading": "Test with a small transaction",
+      "body": "Check your balance or make a small purchase or withdrawal and confirm the alert matches. If the card declines everywhere, contact the bank through its official line rather than handing the card to someone to test."
+    }
+  ],
+  "notes": [
+    "Activation should not require sending your PIN or OTP to a person on WhatsApp or social media.",
+    "Keep the card separate from any written record of the PIN."
+  ],
+  "faqs": [
+    {
+      "q": "Can I use the card online immediately after activation?",
+      "a": "Online use may need a separate enablement in your bank app and may be limited by the card type. Check the card settings in the official app."
+    },
+    {
+      "q": "What if I forget the PIN I just set?",
+      "a": "Use your bank's official PIN reset process in the app, at an ATM where supported, or in a branch with identification. Do not keep guessing, as repeated attempts can block the card."
+    }
+  ],
+  "related": [
+    "block-lost-atm-card-nigeria",
+    "buy-airtime-with-bank-ussd",
+    "check-firstbank-account-balance"
+  ]
+},
+{
+  "slug": "change-atm-card-pin-safely-nigeria",
+  "title": "How to Change Your ATM Card PIN Safely in Nigeria",
+  "category": "Money & Banks",
+  "summary": "Change a debit card PIN through your bank app, ATM, or branch in Nigeria, choose a PIN that is hard to guess, and know what to do if you suspect the old PIN is known.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng"
+    },
+    {
+      "label": "Zenith Bank official website",
+      "url": "https://www.zenithbank.com"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Decide whether to block instead",
+      "body": "If the card itself is missing or you believe a fraudster has both card and PIN, block the card immediately rather than only changing the PIN. A PIN change is enough when the card is safely in your possession."
+    },
+    {
+      "heading": "Open the official PIN-change route",
+      "body": "Look for card PIN change inside your bank's mobile app, at your bank's ATM, or ask in a branch. Do not search for random PIN-change codes or follow instructions from unsolicited messages."
+    },
+    {
+      "heading": "Enter old and new PIN privately",
+      "body": "Enter the current PIN, then a new PIN that is not your date of birth, phone digits, or a simple sequence. Shield your hand from cameras and people nearby, and cancel if the ATM screen looks unusual."
+    },
+    {
+      "heading": "Confirm and monitor alerts",
+      "body": "Wait for the success message and test the new PIN with a balance enquiry. Watch your alerts over the next few days and report any transaction you did not make to the bank immediately."
+    }
+  ],
+  "notes": [
+    "No bank official needs your new PIN after a change; keep it to yourself.",
+    "Avoid using the same PIN for your bank card, phone lock, and mobile money account."
+  ],
+  "faqs": [
+    {
+      "q": "Can I change my PIN if I have forgotten the old one?",
+      "a": "Usually you will need the bank's reset process through the app or a branch with identification, rather than the normal change option."
+    },
+    {
+      "q": "How often should I change my PIN?",
+      "a": "Change it whenever you suspect someone saw it, after using a suspicious ATM, or if you previously shared it. There is no benefit in changing it so often that you write it down."
+    }
+  ],
+  "related": [
+    "block-lost-atm-card-nigeria",
+    "check-zenith-bank-balance-ussd",
+    "check-uba-account-balance"
+  ]
+},
+{
+  "slug": "increase-bank-transfer-limit-nigeria",
+  "title": "How to Increase Your Bank Transfer Limit in Nigeria",
+  "category": "Money & Banks",
+  "summary": "Raise a daily or per-transaction transfer limit through your Nigerian bank app or branch, understand verification requirements, and avoid setting limits higher than you need.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng"
+    },
+    {
+      "label": "UBA official website",
+      "url": "https://www.ubagroup.com"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Check your current limit",
+      "body": "Open your bank app's transfer or account settings to see daily and single-transaction limits for app, USSD, and card channels. Limits often differ by channel, so identify which one is blocking your payment."
+    },
+    {
+      "heading": "Prepare for verification",
+      "body": "Banks may require stronger identity verification, an upgraded account tier, or a branch visit before raising limits. Have your identification and BVN details ready and ensure your phone number and email on file are current."
+    },
+    {
+      "heading": "Request the increase officially",
+      "body": "Use the limit-management option in the official app or submit the bank's form in a branch. State the amount you genuinely need; staff should not ask for your PIN or OTP to process the request."
+    },
+    {
+      "heading": "Confirm the new limit",
+      "body": "After approval, check the limit in the app and make a test transfer within the new range. If the change was temporary, note when it expires so a future urgent payment is not delayed."
+    }
+  ],
+  "notes": [
+    "Higher limits increase loss if your phone or credentials are compromised, so raise them only as far as your real needs require.",
+    "Never pay an unofficial person who promises to lift your limit instantly."
+  ],
+  "faqs": [
+    {
+      "q": "Why is my USSD limit lower than my app limit?",
+      "a": "Banks commonly set lower limits on channels they consider higher risk. The app or internet banking may allow more after stronger authentication."
+    },
+    {
+      "q": "Can a limit increase be reversed?",
+      "a": "Yes, you can usually lower limits again in the app or through the bank, and doing so after a large one-off payment is a sensible safety step."
+    }
+  ],
+  "related": [
+    "transfer-money-ussd-nigeria",
+    "check-uba-account-balance",
+    "check-bvn"
+  ]
+},
+{
+  "slug": "dispute-failed-transfer-debited-nigeria",
+  "title": "What to Do When a Transfer Fails but You Are Debited in Nigeria",
+  "category": "Money & Banks",
+  "summary": "If a Nigerian bank transfer fails and your account is still debited, gather evidence, report it to your bank promptly, track the reference, and escalate properly if it is not resolved.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng"
+    },
+    {
+      "label": "Nigeria Deposit Insurance Corporation",
+      "url": "https://ndic.gov.ng"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Confirm what actually happened",
+      "body": "Check your transaction history and balance, and ask the receiver to check theirs rather than relying on a screenshot. Note the date, time, amount, destination account, and transaction reference exactly as shown."
+    },
+    {
+      "heading": "Report to your own bank first",
+      "body": "Use the dispute or transaction-complaint option in your bank app, its official phone line, or a branch. Your bank is responsible for tracing a debit from your account even if the receiver banks elsewhere."
+    },
+    {
+      "heading": "Keep the reference and follow up",
+      "body": "Write down the complaint reference and the timeframe the bank gives you. Follow up through official channels with that reference, and keep copies of alerts and statements showing the debit and any reversal."
+    },
+    {
+      "heading": "Escalate if unresolved",
+      "body": "If the bank misses its stated timeframe, ask for escalation within the bank and then consider a complaint to the Central Bank of Nigeria through its official consumer-protection channels, attaching your evidence and complaint reference."
+    }
+  ],
+  "notes": [
+    "Do not pay anyone who claims they can reverse the transaction for a fee, and never share your PIN or OTP during a dispute.",
+    "Avoid repeating the same transfer immediately until you know whether the first one is pending, to prevent a double payment."
+  ],
+  "faqs": [
+    {
+      "q": "How long should a reversal take?",
+      "a": "It depends on whether the transfer stayed within one bank or went to another bank. Ask your bank for the applicable timeframe and hold it to that date."
+    },
+    {
+      "q": "The receiver says nothing arrived but my bank says successful. What next?",
+      "a": "Ask your bank for the transaction status and reference details the receiving bank can trace, then have the receiver raise it with their bank using that reference."
+    }
+  ],
+  "related": [
+    "transfer-money-ussd-nigeria",
+    "check-gtbank-account-balance",
+    "check-opay-balance"
+  ]
+},
+{
+  "slug": "update-bvn-details-bank-nigeria",
+  "title": "How to Update Your BVN Details at a Bank in Nigeria",
+  "category": "Money & Banks",
+  "summary": "Correct BVN name, date of birth, phone number, or other details through a Nigerian bank branch, with supporting documents, and understand why some changes need extra approval.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng"
+    },
+    {
+      "label": "National Identity Management Commission",
+      "url": "https://nimc.gov.ng"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Identify the exact error",
+      "body": "Compare your BVN record with your valid identity document and note precisely what is wrong, such as spelling of name, date of birth, or phone number. Banks treat minor corrections and major identity changes differently."
+    },
+    {
+      "heading": "Gather supporting documents",
+      "body": "Take valid identification and any document that proves the correct detail, such as a birth certificate, marriage certificate, or court affidavit where the bank requires it. Ask the bank beforehand so you do not make repeated trips."
+    },
+    {
+      "heading": "Apply in a branch",
+      "body": "BVN corrections are normally handled in person at a bank branch, often the bank where you enrolled or where you hold an account. Complete the bank's form yourself and do not hand your BVN and documents to an unofficial agent."
+    },
+    {
+      "heading": "Confirm the update",
+      "body": "Ask how long approval will take and how you will be notified. Afterwards, confirm the corrected details reflect when you use banking services, and update any account that still holds the old information."
+    }
+  ],
+  "notes": [
+    "Never pay a stranger online who promises to change your BVN remotely; BVN data is sensitive identity information.",
+    "Changing a BVN phone number affects where security codes go, so complete it only through the bank."
+  ],
+  "faqs": [
+    {
+      "q": "Can I update BVN details from my phone?",
+      "a": "Some banks let you view details digitally, but corrections generally require a branch visit and supporting documents because of identity-fraud risk."
+    },
+    {
+      "q": "Will updating BVN affect my existing accounts?",
+      "a": "Your accounts remain yours, but banks may need the corrected details to match before certain services work smoothly, so notify your banks after approval."
+    }
+  ],
+  "related": [
+    "check-bvn",
+    "open-opay-palmpay-account",
+    "open-business-bank-account-nigeria"
+  ]
+},
+{
+  "slug": "upgrade-bank-account-tier-nigeria",
+  "title": "How to Upgrade Your Bank Account Tier in Nigeria",
+  "category": "Money & Banks",
+  "summary": "Upgrade a limited Nigerian bank or wallet account by completing identity verification, linking BVN or NIN where required, and confirming your new transaction limits.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng"
+    },
+    {
+      "label": "OPay official website",
+      "url": "https://www.opayweb.com"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Check why your account is limited",
+      "body": "Open the account or profile section of your bank or fintech app to see your current tier and what is missing. Limits usually relate to identity verification, address confirmation, or BVN/NIN linkage."
+    },
+    {
+      "heading": "Prepare identity documents",
+      "body": "Have your BVN, NIN, valid identity document, and proof of address ready as requested. Details must match across records; a name mismatch is a common reason upgrades stall."
+    },
+    {
+      "heading": "Complete verification in the official app or branch",
+      "body": "Follow the upgrade flow in the official app or visit a branch for a traditional bank account. Upload documents only inside the app or hand them to bank staff, not to contacts on messaging apps."
+    },
+    {
+      "heading": "Confirm new limits",
+      "body": "After approval, re-check your tier and daily limits in the app and test a transaction that previously failed. If approval is pending, keep the reference and follow up through official support."
+    }
+  ],
+  "notes": [
+    "Account upgrade should not require sharing your PIN or OTP with a support agent.",
+    "Higher tiers allow larger transactions, so strengthen your app password and phone lock at the same time."
+  ],
+  "faqs": [
+    {
+      "q": "Does upgrading cost money?",
+      "a": "Ask the provider directly and check any charge shown in the official app before confirming; do not pay unofficial upgrade fees to individuals."
+    },
+    {
+      "q": "What if my BVN and NIN names differ?",
+      "a": "Correct the record with the relevant institution first, then retry the upgrade, because automated checks will keep failing while names conflict."
+    }
+  ],
+  "related": [
+    "open-opay-palmpay-account",
+    "check-bvn",
+    "check-opay-balance"
+  ]
+},
+{
+  "slug": "get-dollar-virtual-card-nigeria-safely",
+  "title": "How to Get a Dollar Virtual Card in Nigeria Safely",
+  "category": "Money & Banks",
+  "summary": "Choose a regulated Nigerian bank or fintech dollar virtual card for online payments, check funding and currency-conversion terms, and protect the card details like cash.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng"
+    },
+    {
+      "label": "Kuda official website",
+      "url": "https://www.kuda.com"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Choose a regulated provider",
+      "body": "Use a licensed Nigerian bank or fintech whose official app offers a dollar virtual card, and verify the provider through its official website. Avoid websites selling card numbers or asking you to fund a stranger's card."
+    },
+    {
+      "heading": "Read funding and fee terms",
+      "body": "Check how the card is funded, what exchange rate applies, and what issuance, maintenance, or transaction charges the provider discloses in the app. Compare the total cost of a payment, not just the headline rate."
+    },
+    {
+      "heading": "Create the card in the app",
+      "body": "Complete identity verification, open the cards section, and create the virtual card yourself. Set spending controls if available and fund only what you need for planned online payments."
+    },
+    {
+      "heading": "Use and protect the details",
+      "body": "Enter card details only on the genuine website or app you intend to pay, checking the address carefully. Freeze or delete the virtual card in the app if details are exposed or a merchant charges you unexpectedly."
+    }
+  ],
+  "notes": [
+    "A virtual card number is as sensitive as a physical card; never send screenshots of it to anyone.",
+    "Some merchants and subscriptions may still decline Nigerian-issued cards; check merchant acceptance before funding large amounts."
+  ],
+  "faqs": [
+    {
+      "q": "Can I withdraw cash with a virtual dollar card?",
+      "a": "No, a virtual card is for online payments. Cash access requires a physical card and an account arrangement your provider supports."
+    },
+    {
+      "q": "What happens if a subscription renews unexpectedly?",
+      "a": "Cancel with the merchant first, then freeze or replace the virtual card in your provider's app and dispute any unauthorised charge through official support."
+    }
+  ],
+  "related": [
+    "check-kuda-balance-app",
+    "open-opay-palmpay-account",
+    "block-lost-atm-card-nigeria"
+  ]
+},
+{
+  "slug": "open-domiciliary-account-nigeria",
+  "title": "How to Open a Domiciliary Account in Nigeria",
+  "category": "Money & Banks",
+  "summary": "Open a foreign-currency domiciliary account with a Nigerian bank, understand the documents and referees that may be required, and confirm how deposits and withdrawals work.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng"
+    },
+    {
+      "label": "FirstBank official website",
+      "url": "https://www.firstbanknigeria.com"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Confirm you need one",
+      "body": "A domiciliary account holds foreign currency such as dollars, pounds, or euros with a Nigerian bank. It suits people receiving foreign income or paying foreign obligations, but it is not necessary for ordinary naira banking."
+    },
+    {
+      "heading": "Ask the bank for requirements",
+      "body": "Requirements vary and may include BVN, valid identification, proof of address, passport photographs, and referees, plus an existing naira account with the bank. Get the current list from the branch or official website before visiting."
+    },
+    {
+      "heading": "Complete the application",
+      "body": "Fill in the bank's forms accurately, stating the currency you want and the expected source of funds. Banks must understand the source of foreign-currency inflows, so be ready to explain and document legitimate income."
+    },
+    {
+      "heading": "Confirm operating rules",
+      "body": "Ask how foreign transfers are received, what charges and documentation apply, how withdrawals work, and what exchange arrangements are available. Keep transfer confirmations and supporting documents for every inflow."
+    }
+  ],
+  "notes": [
+    "Foreign-currency rules can change; rely on current guidance from your bank and the Central Bank of Nigeria, not old social-media posts.",
+    "Never receive foreign funds for a stranger through your domiciliary account; you could be liable for money laundering."
+  ],
+  "faqs": [
+    {
+      "q": "Must I already have a naira account with the bank?",
+      "a": "Many banks require or prefer an existing relationship. Ask your chosen bank, as policies differ."
+    },
+    {
+      "q": "Can I spend from a domiciliary account with a card?",
+      "a": "Some banks issue cards linked to domiciliary accounts for foreign transactions. Confirm availability, limits, and charges with the bank."
+    }
+  ],
+  "related": [
+    "open-business-bank-account-nigeria",
+    "check-bvn",
+    "check-firstbank-account-balance"
+  ]
+},
+{
+  "slug": "open-savings-account-vs-current-nigeria",
+  "title": "Savings vs Current Account in Nigeria: Which Should You Open?",
+  "category": "Money & Banks",
+  "summary": "Compare Nigerian savings and current accounts by purpose, cheque access, documentation, and transaction needs so you open the account that fits how you actually use money.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng"
+    },
+    {
+      "label": "Fidelity Bank official website",
+      "url": "https://www.fidelitybank.ng"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Start with how you will use it",
+      "body": "For personal saving, salary, and everyday transfers, a savings account is usually sufficient. If you run a business, issue cheques, or handle frequent large payments, a current account may fit better."
+    },
+    {
+      "heading": "Compare requirements",
+      "body": "Current accounts often need more documentation, such as referees or business registration for business accounts. Savings accounts are generally simpler to open, including through digital channels."
+    },
+    {
+      "heading": "Check charges and limits",
+      "body": "Ask each bank about account maintenance, card, transfer, and cheque charges, plus transaction limits for your verification tier. Compare the full cost for your expected usage rather than assuming one type is always cheaper."
+    },
+    {
+      "heading": "Open and review after a few months",
+      "body": "Open the account that matches your current needs through official channels, then review statements after a few months. If your usage changes, ask the bank about opening the other type rather than running business money through a personal account."
+    }
+  ],
+  "notes": [
+    "Using a personal savings account for heavy business transactions can trigger bank compliance questions; keep business money separate.",
+    "Interest on savings varies and may have conditions; ask the bank how it is calculated."
+  ],
+  "faqs": [
+    {
+      "q": "Can I have both a savings and a current account?",
+      "a": "Yes, many customers hold both, using savings for personal funds and current for business or cheque needs."
+    },
+    {
+      "q": "Can a student open a current account?",
+      "a": "It depends on the bank and documentation. A student savings account is usually the simpler starting point."
+    }
+  ],
+  "related": [
+    "open-business-bank-account-nigeria",
+    "check-fidelity-bank-balance-ussd",
+    "check-bvn"
+  ]
+},
+{
+  "slug": "bank-loan-application-caution-nigeria",
+  "title": "How to Apply for a Bank Loan in Nigeria Without Falling for Scams",
+  "category": "Money & Banks",
+  "summary": "Apply for a Nigerian bank or licensed lender loan through official channels, compare total repayment cost, and spot advance-fee loan scams before you share documents or money.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng"
+    },
+    {
+      "label": "Federal Competition and Consumer Protection Commission",
+      "url": "https://fccpc.gov.ng"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Check the lender is legitimate",
+      "body": "Borrow only from your bank or a lender you can verify through official channels. Be suspicious of unsolicited loan offers on social media, especially those promising approval without checks."
+    },
+    {
+      "heading": "Compare total repayment, not just monthly payment",
+      "body": "Ask for the interest rate, fees, tenor, total amount repayable, and penalties for late payment in writing. A small monthly payment over a long period can cost far more overall."
+    },
+    {
+      "heading": "Apply through official channels",
+      "body": "Submit applications in the bank's app, website, or branch, and provide documents only there. A legitimate lender should not ask you to pay an upfront processing fee into a personal account."
+    },
+    {
+      "heading": "Read before you accept",
+      "body": "Review the offer terms, repayment dates, and what happens if you miss a payment before signing or tapping accept. Keep copies of the agreement and set reminders so repayments do not damage your credit record."
+    }
+  ],
+  "notes": [
+    "Never share your BVN, PIN, or OTP with a loan agent, and never pay an advance fee to unlock a loan.",
+    "Borrow only what you have a clear repayment plan for; loan apps that harass contacts are a warning sign."
+  ],
+  "faqs": [
+    {
+      "q": "Why was my loan application declined?",
+      "a": "Common reasons include insufficient income evidence, existing debts, or incomplete verification. Ask the lender what can be improved before reapplying repeatedly."
+    },
+    {
+      "q": "What should I do about a loan app threatening me?",
+      "a": "Keep evidence, stop engaging with threats, and report through official consumer-protection and regulatory channels. Do not pay extra unofficial charges out of fear."
+    }
+  ],
+  "related": [
+    "borrow-airtime-nigeria",
+    "check-bvn",
+    "check-opay-balance"
+  ]
+},
+{
+  "slug": "become-pos-agent-bank-nigeria",
+  "title": "How to Become a POS Agent in Nigeria",
+  "category": "Money & Banks",
+  "summary": "Start POS agent banking in Nigeria through a licensed bank or fintech, meet identity and location requirements, plan float and security, and keep proper records from day one.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng"
+    },
+    {
+      "label": "Moniepoint official website",
+      "url": "https://moniepoint.com"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Choose a licensed provider",
+      "body": "Apply through a bank or fintech that offers agency banking, such as established POS providers, using their official website or office. Confirm the provider is a real regulated business before paying for any terminal."
+    },
+    {
+      "heading": "Meet identity and location requirements",
+      "body": "Expect to provide BVN, NIN, valid identification, proof of address, and details of your shop or operating location. Providers assess agents because you will handle other people's cash and transactions."
+    },
+    {
+      "heading": "Plan float, power, and security",
+      "body": "You need working capital (float) in your agent account and cash on hand, plus reliable power and network. Think through security: safe cash handling, not displaying large amounts, and a plan for closing time."
+    },
+    {
+      "heading": "Learn the rules and keep records",
+      "body": "Complete the provider's training, display required signage and charges clearly, issue receipts, and reconcile transactions daily. Report failed transactions through the provider's official support instead of settling disputes from your pocket without records."
+    }
+  ],
+  "notes": [
+    "Never buy a POS terminal from an unknown seller who cannot link it to your own agent account with a licensed provider.",
+    "Do not ask customers for their PIN; customers should enter it themselves, shielded from view."
+  ],
+  "faqs": [
+    {
+      "q": "Do I need a shop to be a POS agent?",
+      "a": "Providers usually require a fixed, verifiable operating location, though exact requirements differ. Ask the provider before investing."
+    },
+    {
+      "q": "How do POS agents earn?",
+      "a": "Agents typically earn commissions set by their provider on transactions. Confirm the current commission structure and charges directly with the provider."
+    }
+  ],
+  "related": [
+    "get-pos-terminal-nigeria-moniepoint-opay",
+    "open-business-bank-account-nigeria",
+    "check-moniepoint-balance-ussd"
+  ]
+},
+{
+  "slug": "agent-banking-safety-nigeria",
+  "title": "How to Use a POS Agent Safely in Nigeria",
+  "category": "Money & Banks",
+  "summary": "Withdraw, deposit, and transfer through Nigerian POS agents safely: verify the agent, shield your PIN, confirm amounts and alerts, and keep receipts for disputes.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng"
+    },
+    {
+      "label": "Moniepoint official website",
+      "url": "https://moniepoint.com"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Use an identifiable agent",
+      "body": "Choose an agent operating from a fixed location with provider branding and clear charges displayed. Be cautious with roadside operators who cannot show which bank or fintech they represent."
+    },
+    {
+      "heading": "State the transaction and confirm charges",
+      "body": "Say clearly whether you want withdrawal, deposit, or transfer, and agree the service charge before the transaction starts. For transfers, read back the destination account name shown by the agent before confirming."
+    },
+    {
+      "heading": "Enter your PIN yourself",
+      "body": "Insert or present your card as required and type your PIN shielded by your hand. Never say the PIN aloud or hand the card over for the agent to operate out of sight."
+    },
+    {
+      "heading": "Verify completion before leaving",
+      "body": "Count cash received, check your alert or balance, and collect a receipt or transaction reference. If a transaction fails but you are debited, keep the reference and report it to your bank and the agent's provider."
+    }
+  ],
+  "notes": [
+    "A genuine agent does not need your BVN, OTP, or full card details to process a normal transaction.",
+    "Avoid large cash withdrawals in isolated places; consider a bank ATM or branch for safety."
+  ],
+  "faqs": [
+    {
+      "q": "The agent says the transaction failed but I got a debit alert. What do I do?",
+      "a": "Keep the receipt and reference, ask the agent to log it with their provider, and also dispute it with your own bank promptly."
+    },
+    {
+      "q": "Is it safe to deposit cash with a POS agent?",
+      "a": "It is a recognised service when done through a licensed provider's agent. Confirm the money reflects in your account before leaving the agent's location."
+    }
+  ],
+  "related": [
+    "get-pos-terminal-nigeria-moniepoint-opay",
+    "block-lost-atm-card-nigeria",
+    "transfer-money-ussd-nigeria"
+  ]
+},
+{
+  "slug": "open-kuda-account-nigeria",
+  "title": "How to Open a Kuda Account in Nigeria",
+  "category": "Money & Banks",
+  "summary": "Open a Kuda account in Nigeria through the official app, complete BVN-based verification, understand tiers and limits, and secure the account before funding it.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Kuda official website",
+      "url": "https://www.kuda.com"
+    },
+    {
+      "label": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Download the official app",
+      "body": "Get the Kuda app from your phone's official app store and check the publisher name before installing. Avoid APK files or links sent by strangers, which can be modified to steal login details."
+    },
+    {
+      "heading": "Register with your own details",
+      "body": "Sign up with your legal name, active phone number, and email address. Use details that match your BVN record so verification does not fail."
+    },
+    {
+      "heading": "Complete identity verification",
+      "body": "Follow the in-app steps to verify your BVN and identity and set a strong password and transaction PIN. Never share the verification codes sent to your phone with anyone claiming to assist."
+    },
+    {
+      "heading": "Fund and test the account",
+      "body": "Note your account number, make a small transfer in, and confirm the alert and balance in the app. Review your account tier and limits, and upgrade verification if you need higher limits."
+    }
+  ],
+  "notes": [
+    "Kuda support will not ask for your PIN, password, or OTP; report anyone who does.",
+    "Keep your phone locked, because app access plus your PIN can move money."
+  ],
+  "faqs": [
+    {
+      "q": "Do I need to visit a branch to open Kuda?",
+      "a": "Kuda is app-based, so account opening and most support happen in the app through official channels."
+    },
+    {
+      "q": "Can I use Kuda for business payments?",
+      "a": "Check Kuda's current business offerings in the app or on its official site and keep business records separate from personal spending."
+    }
+  ],
+  "related": [
+    "check-kuda-balance-app",
+    "open-opay-palmpay-account",
+    "check-bvn"
+  ]
+},
+{
+  "slug": "open-moniepoint-business-account-nigeria",
+  "title": "How to Open a Moniepoint Business Account in Nigeria",
+  "category": "Money & Banks",
+  "summary": "Open a Moniepoint business account for a Nigerian business, prepare owner and business documents, complete verification, and set up POS or transfers correctly.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Moniepoint official website",
+      "url": "https://moniepoint.com"
+    },
+    {
+      "label": "Corporate Affairs Commission",
+      "url": "https://www.cac.gov.ng"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Prepare business and owner details",
+      "body": "Have the business name, registration details if registered, owner BVN and NIN, valid identification, and business address ready. The name on documents should be consistent to avoid verification delays."
+    },
+    {
+      "heading": "Apply through official channels",
+      "body": "Start from Moniepoint's official website or app, or through a verified Moniepoint representative whose identity you can confirm. Do not pay account-opening fees into a personal account."
+    },
+    {
+      "heading": "Complete verification",
+      "body": "Follow the identity and business verification steps and set strong login credentials and a transaction PIN privately. Confirm the account name customers will see before printing it on receipts or banners."
+    },
+    {
+      "heading": "Set up collections and records",
+      "body": "Test a small transfer into the account, confirm alerts, and arrange POS terminal setup through Moniepoint if you need one. Keep daily records of sales and settlements separate from personal money."
+    }
+  ],
+  "notes": [
+    "Confirm any terminal or service charges with Moniepoint directly before agreeing; keep receipts for every payment.",
+    "Staff should never know the owner's PIN; use proper staff access controls where available."
+  ],
+  "faqs": [
+    {
+      "q": "Must my business be registered first?",
+      "a": "Requirements depend on the account type. Moniepoint will tell you what is needed for your category, and registering the business helps with higher limits and credibility."
+    },
+    {
+      "q": "Can I receive transfers before getting a POS?",
+      "a": "A business account can generally receive transfers once active; POS is a separate service arranged with the provider."
+    }
+  ],
+  "related": [
+    "get-pos-terminal-nigeria-moniepoint-opay",
+    "open-business-bank-account-nigeria",
+    "check-moniepoint-balance-ussd"
+  ]
+},
+{
+  "slug": "freeze-bank-account-fraud-nigeria",
+  "title": "How to Freeze Your Bank Account If You Suspect Fraud in Nigeria",
+  "category": "Money & Banks",
+  "summary": "Act fast when fraud is suspected on a Nigerian bank account: block cards and channels, contact the bank through official lines, document unauthorised transactions, and secure your phone and email.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng"
+    },
+    {
+      "label": "Nigeria Deposit Insurance Corporation",
+      "url": "https://ndic.gov.ng"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Block the card and channels immediately",
+      "body": "Use your bank app's card-block or account-freeze option if available, or call the bank's official number from its website or the back of your card. Speed matters more than investigating on your own first."
+    },
+    {
+      "heading": "Tell the bank exactly what is unauthorised",
+      "body": "List transactions you did not make, with dates, amounts, and references from alerts or statements. Ask the bank to restrict further debits and give you a complaint reference."
+    },
+    {
+      "heading": "Secure phone, email, and passwords",
+      "body": "Change your bank app password and email password from a safe device, review SIM security with your network if you suspect SIM swap, and turn on two-factor authentication where available."
+    },
+    {
+      "heading": "Follow up and escalate",
+      "body": "Submit any written complaint the bank requires and keep copies. If the bank does not resolve it within its stated timeframe, escalate within the bank and then to the Central Bank of Nigeria's consumer-protection channels."
+    }
+  ],
+  "notes": [
+    "Do not use phone numbers from unsolicited fraud-alert messages; look up the bank's number yourself.",
+    "Never share OTPs with anyone claiming to be reversing fraud for you."
+  ],
+  "faqs": [
+    {
+      "q": "Will freezing stop salary or transfers coming in?",
+      "a": "Restrictions vary; ask the bank exactly what is blocked and what credits can still arrive, and tell your employer if you must change accounts."
+    },
+    {
+      "q": "Can I unfreeze the account later?",
+      "a": "Yes, through the bank's verification process once the risk is addressed, often with new credentials and a replacement card."
+    }
+  ],
+  "related": [
+    "block-lost-atm-card-nigeria",
+    "check-gtbank-account-balance",
+    "check-access-bank-balance"
+  ]
+},
+{
+  "slug": "update-bank-phone-number-email-nigeria",
+  "title": "How to Update Your Phone Number and Email with Your Nigerian Bank",
+  "category": "Money & Banks",
+  "summary": "Change the phone number or email on your Nigerian bank account through the app or branch so alerts and security codes reach you, and avoid losing access when you change SIMs.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng"
+    },
+    {
+      "label": "Wema Bank official website",
+      "url": "https://wemabank.com"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Update before you lose the old number",
+      "body": "If you still have the old SIM, update bank details before discarding it, because verification codes may be sent there. If the number is already lost, expect a branch visit with identification."
+    },
+    {
+      "heading": "Use app or branch process",
+      "body": "Look for profile or contact-detail update in your bank's official app; many banks require a branch form for phone-number changes because the number controls account security."
+    },
+    {
+      "heading": "Verify the new contact",
+      "body": "Complete the bank's confirmation, such as entering a code sent to the new number or email. Type codes only into the official app or website you opened yourself."
+    },
+    {
+      "heading": "Test alerts and access",
+      "body": "Make a small transaction and confirm the alert arrives on the new number or email. Also update your contact details with other banks and fintech apps so nothing still points to the old SIM."
+    }
+  ],
+  "notes": [
+    "A recycled phone number can expose your banking alerts to a stranger, so update banks promptly when you change numbers.",
+    "Bank staff should not ask for your PIN or OTP to change contact details."
+  ],
+  "faqs": [
+    {
+      "q": "Can I update my number by calling the bank?",
+      "a": "Policies differ; many banks require in-person verification for phone changes. Call the official line to ask what your bank requires."
+    },
+    {
+      "q": "What if my email was hacked?",
+      "a": "Secure the email account first, then ask the bank to update it and review recent account activity with you."
+    }
+  ],
+  "related": [
+    "check-wema-alat-balance-ussd",
+    "retrieve-lost-sim-nigeria",
+    "check-your-phone-number-nigeria"
+  ]
+},
+{
+  "slug": "activate-esim-nigeria-phone",
+  "title": "How to Activate an eSIM on Your Phone in Nigeria",
+  "category": "Phone & Data",
+  "summary": "Check whether your phone and Nigerian network support eSIM, get activation from the network through official channels, and keep your physical SIM and number safe during setup.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Nigerian Communications Commission",
+      "url": "https://www.ncc.gov.ng"
+    },
+    {
+      "label": "Apple Support",
+      "url": "https://support.apple.com/iphone"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Confirm phone and network support",
+      "body": "Check your phone manufacturer's specifications for eSIM support and ask your network whether it currently offers eSIM for your line type. Availability and process differ by network and may require a service-centre visit."
+    },
+    {
+      "heading": "Prepare identity and line details",
+      "body": "Have valid identification and your NIN-linked line details ready, as SIM changes in Nigeria require proper registration. Back up contacts before making changes to your SIM setup."
+    },
+    {
+      "heading": "Activate through the network",
+      "body": "Follow the network's official activation process, which may involve scanning a QR code provided by the network or using its app. Only scan eSIM QR codes issued to you by the network, never codes from strangers."
+    },
+    {
+      "heading": "Test calls, SMS, and data",
+      "body": "Make a call, send and receive an SMS, and browse with mobile data. If you use dual SIM, label each line and set default data and calling preferences so you do not spend from the wrong line."
+    }
+  ],
+  "notes": [
+    "An eSIM QR code can be used to take over a line; treat it like a password and do not share screenshots of it.",
+    "Keep your old physical SIM until the eSIM is working and the network confirms the change is complete."
+  ],
+  "faqs": [
+    {
+      "q": "Can I keep my number when moving to eSIM?",
+      "a": "Networks generally allow moving an existing number to eSIM where the service is offered, subject to identity verification. Confirm with your network first."
+    },
+    {
+      "q": "What happens if I change phones?",
+      "a": "You will usually need the network to reissue or transfer the eSIM to the new phone; do not assume it moves automatically."
+    }
+  ],
+  "related": [
+    "register-new-sim-nigeria",
+    "retrieve-lost-sim-nigeria",
+    "port-your-number-nigeria"
+  ]
+},
+{
+  "slug": "data-rollover-mtn-airtel-glo-nigeria",
+  "title": "How Data Rollover Works in Nigeria and How to Keep Unused Data",
+  "category": "Phone & Data",
+  "summary": "Understand data rollover on Nigerian networks: renew before expiry where required, check plan terms in the official app, and avoid losing unused data at the end of a bundle.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "MTN Nigeria",
+      "url": "https://www.mtn.ng"
+    },
+    {
+      "label": "Airtel Nigeria",
+      "url": "https://www.airtel.com.ng"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Check your plan's rollover terms",
+      "body": "Rollover rules differ by network and plan. Open your network's official app or website and read whether unused data rolls over, how long it lasts, and whether you must renew before expiry."
+    },
+    {
+      "heading": "Track expiry dates",
+      "body": "Check your data balance and expiry regularly in the official app, especially near the end of a monthly plan. Set a phone reminder a day before expiry if you usually have data left."
+    },
+    {
+      "heading": "Renew in time where required",
+      "body": "Many plans only roll over unused data if you buy a new qualifying bundle before the old one expires. Renew through the official app or your bank and confirm the new balance includes the rolled-over amount."
+    },
+    {
+      "heading": "Adjust your bundle size",
+      "body": "If data keeps expiring unused, buy a smaller bundle; if you finish early, consider a larger one. Matching bundle size to real usage saves more than relying on rollover."
+    }
+  ],
+  "notes": [
+    "Promotional and bonus data often expires separately and may not roll over; check each balance type in the app.",
+    "Do not buy data from unofficial sellers promising rollover tricks; use official channels."
+  ],
+  "faqs": [
+    {
+      "q": "Does all unused data roll over automatically?",
+      "a": "No. It depends on the network, plan, and renewal timing. The plan terms in the official app are the reliable source."
+    },
+    {
+      "q": "Why did my rolled-over data disappear?",
+      "a": "Rolled-over data usually has its own shorter validity. Check expiry details in the app and ask the network's official support if it differs from the terms."
+    }
+  ],
+  "related": [
+    "check-mtn-data-balance-buy-data",
+    "check-airtel-data-balance",
+    "check-glo-data-balance"
+  ]
+},
+{
+  "slug": "share-data-family-nigeria-networks",
+  "title": "How to Share Data with Family on Nigerian Networks",
+  "category": "Phone & Data",
+  "summary": "Share or gift data to family on MTN, Airtel, Glo, or 9mobile through official apps, confirm the receiver's number, and control how much of your bundle others can use.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "MTN Nigeria",
+      "url": "https://www.mtn.ng"
+    },
+    {
+      "label": "Glo official website",
+      "url": "https://www.gloworld.com"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Choose gift or shared plan",
+      "body": "Networks offer options such as gifting a bundle, transferring data, or adding numbers to a shared plan, and availability changes. Check your network's official app for the current data-sharing feature and its terms."
+    },
+    {
+      "heading": "Confirm the receiver's number",
+      "body": "Read the phone number back carefully and confirm the person is on the same network if the feature requires it. Data sent to a wrong number usually cannot be recovered."
+    },
+    {
+      "heading": "Set the amount and confirm",
+      "body": "Enter the amount to share, review any charge shown, and confirm in the app. Never enter your app password or a code on a page linked from an unsolicited message promising free data."
+    },
+    {
+      "heading": "Verify both balances",
+      "body": "Check your remaining balance and ask the receiver to confirm theirs in their network app. If it does not reflect, keep the transaction reference and contact the network's official support."
+    }
+  ],
+  "notes": [
+    "Shared-plan members can consume your bundle quickly; set limits where the network allows and review usage.",
+    "Do not share your network app login so family can help themselves to data; use the sharing feature instead."
+  ],
+  "faqs": [
+    {
+      "q": "Can I share data to a different network?",
+      "a": "Data sharing is normally within the same network. For another network, you would buy a bundle directly for that number through an official channel."
+    },
+    {
+      "q": "Can I remove someone from a shared plan?",
+      "a": "Networks that offer shared plans usually allow the owner to manage members in the app. Check the feature settings or ask official support."
+    }
+  ],
+  "related": [
+    "transfer-airtime-nigeria-networks",
+    "check-mtn-data-balance-buy-data",
+    "check-airtel-data-balance"
+  ]
+},
+{
+  "slug": "night-data-plan-caution-nigeria",
+  "title": "Night Data Plans in Nigeria: How to Use Them Without Surprises",
+  "category": "Phone & Data",
+  "summary": "Use Nigerian night data plans wisely by checking valid hours and expiry in the official app, scheduling downloads, and avoiding daytime charges when the night bundle ends.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Airtel Nigeria",
+      "url": "https://www.airtel.com.ng"
+    },
+    {
+      "label": "MTN Nigeria",
+      "url": "https://www.mtn.ng"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Read the exact valid hours",
+      "body": "Night plans are only valid during specific hours stated by the network. Confirm those hours, the data amount, and expiry in the official app before buying, because offers change frequently."
+    },
+    {
+      "heading": "Plan downloads in advance",
+      "body": "Queue large downloads, app updates, and cloud backups to run during the valid window. Start them after the window begins so they do not consume your regular daytime bundle."
+    },
+    {
+      "heading": "Watch the switch-over",
+      "body": "When the night window ends, your phone may continue downloading from your main balance. Pause downloads before the window closes or turn on data saver to limit background use."
+    },
+    {
+      "heading": "Check balances after use",
+      "body": "Review night and main balances separately in the network app the next morning. If data was deducted outside the stated terms, keep screenshots and contact official support."
+    }
+  ],
+  "notes": [
+    "Cheap night data is poor value if it forces you to stay awake or expires unused; compare with regular bundles you will actually finish.",
+    "Avoid unofficial night-plan sellers; buy through the network app, your bank, or authorised channels."
+  ],
+  "faqs": [
+    {
+      "q": "Can night data be used during the day?",
+      "a": "Generally no; it is restricted to the stated night hours. Daytime use draws from another bundle or airtime depending on your settings."
+    },
+    {
+      "q": "Why did my main data reduce at night?",
+      "a": "The download may have started before the window, continued after it, or used a service excluded from the plan. Check timings and plan terms in the app."
+    }
+  ],
+  "related": [
+    "check-mtn-data-balance-buy-data",
+    "check-airtel-data-balance",
+    "borrow-airtime-nigeria"
+  ]
+},
+{
+  "slug": "fix-sim-registration-nin-issue-nigeria",
+  "title": "How to Fix SIM Registration and NIN Linkage Issues in Nigeria",
+  "category": "Phone & Data",
+  "summary": "Resolve blocked lines and SIM-NIN mismatch problems in Nigeria by verifying your records, visiting your network's service centre with identification, and avoiding unofficial fixers.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Nigerian Communications Commission",
+      "url": "https://www.ncc.gov.ng"
+    },
+    {
+      "label": "National Identity Management Commission",
+      "url": "https://nimc.gov.ng"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Find out the exact problem",
+      "body": "Check messages from your network and test whether calls, SMS, or data are blocked. Note whether the issue is NIN linkage, a name mismatch, or incomplete SIM registration, as each has a different fix."
+    },
+    {
+      "heading": "Verify your NIN record",
+      "body": "Confirm your name and date of birth on your NIN record match your SIM registration details. If the NIN record itself is wrong, NIMC correction processes apply before the network can fix linkage."
+    },
+    {
+      "heading": "Visit an official service centre",
+      "body": "Take valid identification and the SIM to your network's service centre or authorised outlet. Staff should verify you biometrically or with documents; do not hand your NIN and phone to roadside fixers."
+    },
+    {
+      "heading": "Confirm the line is fully restored",
+      "body": "Before leaving, test outgoing and incoming calls, SMS, and data. Ask how long full restoration takes if it is not immediate, and keep any reference number given."
+    }
+  ],
+  "notes": [
+    "Your NIN is sensitive identity information; never post it online or send it to unknown people promising to unblock your line.",
+    "A line registered in another person's name can be hard to recover; register SIMs in your own name."
+  ],
+  "faqs": [
+    {
+      "q": "Can I fix NIN linkage from home?",
+      "a": "Some checks and linkage steps are available through official network or NIMC channels, but mismatches usually need in-person verification. Start from official websites or apps."
+    },
+    {
+      "q": "What if my SIM was registered with wrong details?",
+      "a": "Visit your network's service centre with identification and explain the error; they will advise whether correction or a fresh registration is required."
+    }
+  ],
+  "related": [
+    "register-new-sim-nigeria",
+    "retrieve-lost-sim-nigeria",
+    "check-your-phone-number-nigeria"
+  ]
+},
+{
+  "slug": "set-up-phone-hotspot-safely",
+  "title": "How to Set Up a Phone Hotspot Safely",
+  "category": "Phone & Data",
+  "summary": "Turn your Android or iPhone into a hotspot with a strong password, data limits, and automatic switch-off so sharing internet does not drain your Nigerian data bundle.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Google Android Help",
+      "url": "https://support.google.com/android"
+    },
+    {
+      "label": "Apple Support",
+      "url": "https://support.apple.com/iphone"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Open hotspot settings",
+      "body": "On Android, look under Settings for network, connections, or hotspot options; on iPhone, open Settings and Personal Hotspot. Menu names vary by brand, so use the settings search if needed."
+    },
+    {
+      "heading": "Set a strong password",
+      "body": "Rename the hotspot to something neutral and set a password you do not use elsewhere. Do not leave it open, as strangers can consume your data and misuse the connection."
+    },
+    {
+      "heading": "Set limits and timeout",
+      "body": "Where available, set a data limit for hotspot use and automatic turn-off when no device is connected. Check your network plan terms, as some bundles treat hotspot use differently."
+    },
+    {
+      "heading": "Connect and monitor",
+      "body": "Connect your laptop or other device, then watch data usage in phone settings during the session. Turn the hotspot off when finished to save battery and prevent background downloads."
+    }
+  ],
+  "notes": [
+    "Hotspot use can finish a data bundle quickly, especially with laptop updates; check balances in your network app.",
+    "Never share your hotspot password publicly or leave it unchanged after sharing with many people."
+  ],
+  "faqs": [
+    {
+      "q": "Why is my hotspot slow?",
+      "a": "Signal strength, network congestion, distance, and many connected devices all affect speed. Move closer to the phone and disconnect unused devices."
+    },
+    {
+      "q": "Does hotspot use extra charges?",
+      "a": "It normally uses your data bundle, but plan terms differ. Confirm with your network if a specific bundle restricts tethering."
+    }
+  ],
+  "related": [
+    "check-mtn-data-balance-buy-data",
+    "check-airtel-data-balance",
+    "check-glo-data-balance"
+  ]
+},
+{
+  "slug": "roaming-abroad-nigerian-sim",
+  "title": "How to Use Your Nigerian SIM While Roaming Abroad",
+  "category": "Phone & Data",
+  "summary": "Prepare a Nigerian line for travel: check roaming availability and charges with your network, control data roaming, and use Wi-Fi or local options to avoid bill shock.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "MTN Nigeria",
+      "url": "https://www.mtn.ng"
+    },
+    {
+      "label": "Airtel Nigeria",
+      "url": "https://www.airtel.com.ng"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Check roaming before you travel",
+      "body": "Ask your network whether roaming works in your destination, whether you must activate it, and what calls, SMS, and data cost. Charges vary widely by country, so get current rates from the official app or website."
+    },
+    {
+      "heading": "Load airtime or buy a roaming bundle",
+      "body": "If you plan to roam, load sufficient airtime or buy the network's roaming bundle through official channels before departure. Confirm the bundle's validity period covers your trip."
+    },
+    {
+      "heading": "Control data roaming",
+      "body": "Keep data roaming off until you need it, turn off automatic app updates and cloud backups, and prefer trusted Wi-Fi for large downloads. Receiving bank OTPs by SMS is a common reason to keep the Nigerian line active."
+    },
+    {
+      "heading": "Consider a local or travel eSIM",
+      "body": "For heavy data use, compare a local SIM or travel eSIM with roaming, while keeping your Nigerian SIM in the phone for bank and identity messages if it is dual-SIM."
+    }
+  ],
+  "notes": [
+    "Roaming data can be very expensive; a few background updates can consume a large balance.",
+    "Protect your Nigerian SIM abroad, as it receives banking codes; report loss to your network and bank immediately."
+  ],
+  "faqs": [
+    {
+      "q": "Will I be charged for receiving calls while roaming?",
+      "a": "Often yes, depending on destination and network. Check your network's current roaming rates before answering freely."
+    },
+    {
+      "q": "Can I buy airtime from abroad?",
+      "a": "Usually through your bank app or network app with internet access. Test your banking app login before travelling."
+    }
+  ],
+  "related": [
+    "check-your-phone-number-nigeria",
+    "port-your-number-nigeria",
+    "retrieve-lost-sim-nigeria"
+  ]
+},
+{
+  "slug": "call-forwarding-android-iphone-nigeria",
+  "title": "How to Set Up Call Forwarding on Android and iPhone in Nigeria",
+  "category": "Phone & Data",
+  "summary": "Forward calls from your Nigerian number to another line using phone settings, understand network charges and conditions, and turn forwarding off when you no longer need it.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Google Android Help",
+      "url": "https://support.google.com/android"
+    },
+    {
+      "label": "Apple Support",
+      "url": "https://support.apple.com/iphone"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Decide the forwarding condition",
+      "body": "Choose whether all calls forward, or only when busy, unanswered, or unreachable. Forwarding all calls is useful when your main phone is off, but conditional forwarding is less disruptive day to day."
+    },
+    {
+      "heading": "Open call settings",
+      "body": "On Android, open the Phone app settings and look for calling accounts or supplementary services; on iPhone, open Settings, then Phone, then Call Forwarding. Options depend on network support and dual-SIM selection."
+    },
+    {
+      "heading": "Enter the destination number",
+      "body": "Type the full number that should receive forwarded calls and confirm. Test by calling your number from another phone and checking the destination rings as expected."
+    },
+    {
+      "heading": "Check charges and switch off later",
+      "body": "Ask your network whether forwarded calls are charged to your line. When finished, return to the same settings and turn forwarding off, then test again so calls are not silently going elsewhere."
+    }
+  ],
+  "notes": [
+    "Forwarding your bank-alert number's calls does not forward SMS or OTPs; those still go to the original SIM.",
+    "Only forward to numbers you control, as callers may share private information."
+  ],
+  "faqs": [
+    {
+      "q": "Why is call forwarding missing from my settings?",
+      "a": "Some networks and dual-SIM setups hide or restrict the option. Ask your network's official support how forwarding is managed on your line."
+    },
+    {
+      "q": "Can I forward calls to an international number?",
+      "a": "Possibly, subject to network support and charges. Confirm rates with your network first to avoid unexpected costs."
+    }
+  ],
+  "related": [
+    "check-your-phone-number-nigeria",
+    "port-your-number-nigeria",
+    "stop-unsolicited-sms-dnd-2442"
+  ]
+},
+{
+  "slug": "set-up-voicemail-nigeria-phone",
+  "title": "How to Set Up Voicemail on Your Phone in Nigeria",
+  "category": "Phone & Data",
+  "summary": "Check whether your Nigerian network offers voicemail, set it up through official channels, record a greeting, and protect the mailbox with a PIN.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Nigerian Communications Commission",
+      "url": "https://www.ncc.gov.ng"
+    },
+    {
+      "label": "Apple Support",
+      "url": "https://support.apple.com/iphone"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Confirm your network offers voicemail",
+      "body": "Voicemail availability and setup differ by Nigerian network and plan. Check your network's official app or website, or ask its support, rather than dialling codes from random websites."
+    },
+    {
+      "heading": "Activate through the network",
+      "body": "Follow the network's activation instructions and set a mailbox PIN that is not your birth year. Activation may involve call-forwarding settings so unanswered calls go to the mailbox."
+    },
+    {
+      "heading": "Record a clear greeting",
+      "body": "State your name and ask callers to leave a message and callback number. Avoid announcing personal details such as your address or that you are away from home for a long period."
+    },
+    {
+      "heading": "Test and manage messages",
+      "body": "Call your number from another phone, leave a test message, and confirm you can retrieve and delete it. Check whether retrieving messages is charged under your plan."
+    }
+  ],
+  "notes": [
+    "Change any default voicemail PIN immediately; default PINs let strangers listen to your messages.",
+    "Voicemail does not replace SMS alerts for banking; keep your SIM active for codes."
+  ],
+  "faqs": [
+    {
+      "q": "Why do callers not reach voicemail?",
+      "a": "Forwarding to voicemail may not be active, or the service may not be provisioned on your line. Ask your network to check."
+    },
+    {
+      "q": "Can I turn voicemail off?",
+      "a": "Yes, through your network's official channels or call-forwarding settings. Test afterwards to confirm callers hear ringing or busy tone as expected."
+    }
+  ],
+  "related": [
+    "check-your-phone-number-nigeria",
+    "stop-unsolicited-sms-dnd-2442",
+    "register-new-sim-nigeria"
+  ]
+},
+{
+  "slug": "block-unwanted-number-android-iphone",
+  "title": "How to Block an Unwanted Number on Android and iPhone",
+  "category": "Phone & Data",
+  "summary": "Block nuisance callers and message senders on Android and iPhone, report spam where available, and understand what blocking does not stop.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Google Android Help",
+      "url": "https://support.google.com/android"
+    },
+    {
+      "label": "Apple Support",
+      "url": "https://support.apple.com/iphone"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Open the call or message",
+      "body": "Find the unwanted number in your recent calls or messages. Blocking from the actual conversation helps ensure you block the right number rather than a similar one."
+    },
+    {
+      "heading": "Block and report spam",
+      "body": "On Android, open the number's details or options and choose block, reporting spam if offered. On iPhone, open the contact or info screen and choose Block this Caller, with similar options in Messages."
+    },
+    {
+      "heading": "Review blocked list",
+      "body": "Check blocked numbers in phone settings occasionally and remove any blocked by mistake, such as a delivery rider or bank number you actually need."
+    },
+    {
+      "heading": "Handle persistent harassment",
+      "body": "If the person uses new numbers, save evidence, tighten privacy settings on messaging apps, and consider reporting to your network or the police if there are threats."
+    }
+  ],
+  "notes": [
+    "Blocking stops calls and messages from that number on your phone, but the person may still contact you from other numbers or apps.",
+    "Do not block your bank's official alert numbers by mistake; verify numbers before blocking."
+  ],
+  "faqs": [
+    {
+      "q": "Will the blocked person know?",
+      "a": "They generally are not notified, though calls may go to voicemail or fail, which they might notice."
+    },
+    {
+      "q": "Can I block unknown or private numbers?",
+      "a": "Phones offer silence-unknown-callers type features with different names. Check phone settings, noting it may also silence legitimate first-time callers."
+    }
+  ],
+  "related": [
+    "stop-unsolicited-sms-dnd-2442",
+    "check-your-phone-number-nigeria",
+    "register-new-sim-nigeria"
+  ]
+},
+{
+  "slug": "truecaller-privacy-settings-nigeria",
+  "title": "Truecaller Privacy Settings Nigerians Should Check",
+  "category": "Phone & Data",
+  "summary": "Review Truecaller privacy and spam settings in Nigeria: control profile visibility, contact sharing, call recording and blocking, and decide what the app can access.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Truecaller official website",
+      "url": "https://www.truecaller.com"
+    },
+    {
+      "label": "Nigeria Data Protection Commission",
+      "url": "https://ndpc.gov.ng"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Review app permissions",
+      "body": "Open phone settings and check what Truecaller can access, such as contacts, calls, SMS, and notifications. Remove permissions you do not want it to have, noting some features will stop working."
+    },
+    {
+      "heading": "Check profile and visibility settings",
+      "body": "Inside Truecaller's settings, review how your name and photo appear to others and any availability or profile options. Use a name you are comfortable strangers seeing when you call."
+    },
+    {
+      "heading": "Tune spam blocking",
+      "body": "Set spam and fraud blocking to a level that protects you without blocking banks, delivery services, or customers. Review blocked calls so important numbers are not silently rejected."
+    },
+    {
+      "heading": "Decide whether to keep the account",
+      "body": "If you no longer want the service, use Truecaller's official account-deactivation or unlisting options and then uninstall. Confirm through its official website rather than third-party removal services."
+    }
+  ],
+  "notes": [
+    "Caller-ID apps rely on contact data; think carefully before uploading your full address book.",
+    "A name shown by an app is not proof of identity; fraudsters can spoof numbers, so verify bank callers independently."
+  ],
+  "faqs": [
+    {
+      "q": "Why does Truecaller show a wrong name for me?",
+      "a": "Names come from user data and may be outdated. Correct your profile in the app or use its official unlisting process."
+    },
+    {
+      "q": "Can I use Truecaller without sharing contacts?",
+      "a": "You can limit permissions, but caller identification features may be reduced. Review current options in the app's privacy settings."
+    }
+  ],
+  "related": [
+    "stop-unsolicited-sms-dnd-2442",
+    "check-your-phone-number-nigeria",
+    "register-new-sim-nigeria"
+  ]
+},
+{
+  "slug": "turn-on-two-factor-authentication-phone-apps",
+  "title": "How to Turn On Two-Factor Authentication for Important Apps",
+  "category": "Phone & Data",
+  "summary": "Protect email, banking, and social accounts with two-factor authentication, prefer authenticator apps where possible, and store recovery codes safely offline.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Google Account Help",
+      "url": "https://support.google.com/accounts"
+    },
+    {
+      "label": "Apple Support",
+      "url": "https://support.apple.com/iphone"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Start with email and money apps",
+      "body": "Secure your main email first, because it resets other accounts, then banking, fintech, and social accounts. Use a unique password for each before adding the second factor."
+    },
+    {
+      "heading": "Choose the strongest available method",
+      "body": "Where offered, an authenticator app or passkey is generally stronger than SMS, though SMS is better than nothing. Follow the setup inside each app's official security settings."
+    },
+    {
+      "heading": "Save recovery codes offline",
+      "body": "Write recovery or backup codes on paper and store them somewhere safe at home, not as a phone screenshot. These codes are your way back in if the phone is lost."
+    },
+    {
+      "heading": "Test and review sessions",
+      "body": "Sign out and back in on one device to confirm the second factor works, and review active sessions in security settings, signing out devices you do not recognise."
+    }
+  ],
+  "notes": [
+    "Never share a two-factor code with anyone, including people claiming to be bank or network staff.",
+    "If you change SIMs, update two-factor settings before losing access to the old number."
+  ],
+  "faqs": [
+    {
+      "q": "What if I lose the phone with my authenticator?",
+      "a": "Use your saved recovery codes or the service's account-recovery process, then set up two-factor again on the new phone."
+    },
+    {
+      "q": "Is SMS two-factor still worth using?",
+      "a": "Yes if it is the only option, but protect your SIM and be alert to SIM-swap fraud; prefer app-based methods where available."
+    }
+  ],
+  "related": [
+    "retrieve-lost-sim-nigeria",
+    "check-opay-balance",
+    "check-palmpay-balance-app"
+  ]
+},
+{
+  "slug": "free-up-phone-storage-android-iphone",
+  "title": "How to Free Up Storage on Android and iPhone",
+  "category": "Phone & Data",
+  "summary": "Reclaim phone storage safely by finding large apps, videos, and downloads, backing up important files first, and clearing caches without deleting what you need.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Google Android Help",
+      "url": "https://support.google.com/android"
+    },
+    {
+      "label": "Apple Support",
+      "url": "https://support.apple.com/iphone"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "See what is using space",
+      "body": "Open storage settings on Android or iPhone storage settings on iOS to see whether photos, apps, or system files dominate. Work on the largest category first for the fastest result."
+    },
+    {
+      "heading": "Back up before deleting",
+      "body": "Copy important photos, documents, and chat backups to a computer or trusted cloud account and confirm they open. Deleting the only copy of family photos or business records to gain space is a costly mistake."
+    },
+    {
+      "heading": "Remove large, unused items",
+      "body": "Delete downloaded videos you have watched, duplicate files, old app installers, and apps you no longer use. Review messaging-app media folders, which often hold years of forwarded videos."
+    },
+    {
+      "heading": "Clear caches and review downloads",
+      "body": "Clear cache for heavy apps in settings where available, and empty trash or recently-deleted folders to actually reclaim space. Restart the phone and check storage again."
+    }
+  ],
+  "notes": [
+    "Avoid cleaner apps that demand broad permissions and show alarming warnings; built-in storage tools are usually enough.",
+    "Do not delete system files or folders you do not recognise."
+  ],
+  "faqs": [
+    {
+      "q": "Why does storage fill up again quickly?",
+      "a": "Messaging apps auto-downloading media, camera videos, and offline downloads are common causes. Turn off auto-download on mobile data."
+    },
+    {
+      "q": "Will clearing cache delete my account?",
+      "a": "Clearing cache should not delete account data, but clearing app data or storage can sign you out. Choose cache specifically."
+    }
+  ],
+  "related": [
+    "check-mtn-data-balance-buy-data",
+    "load-recharge-card-pin-nigeria",
+    "check-airtime-balance-all-networks"
+  ]
+},
+{
+  "slug": "fix-mobile-data-not-working-nigeria",
+  "title": "How to Fix Mobile Data Not Working on a Nigerian Network",
+  "category": "Phone & Data",
+  "summary": "Troubleshoot mobile data on MTN, Airtel, Glo, or 9mobile: check balance and expiry, SIM and APN settings, network mode, and when to contact the network.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Nigerian Communications Commission",
+      "url": "https://www.ncc.gov.ng"
+    },
+    {
+      "label": "MTN Nigeria",
+      "url": "https://www.mtn.ng"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Check the basics first",
+      "body": "Confirm mobile data is on, aeroplane mode is off, and you have an active data bundle that has not expired, checking in the network's official app. On dual-SIM phones, confirm data is set to the correct SIM."
+    },
+    {
+      "heading": "Restart and test signal",
+      "body": "Restart the phone and try browsing in a location with good signal. Test whether calls work; if there is no network at all, the issue may be SIM registration, outage, or coverage rather than data settings."
+    },
+    {
+      "heading": "Review APN and network mode",
+      "body": "Compare access point name settings with those published by your network on its official website or app, and ensure network mode allows the service available in your area. Reset network settings only as a later step, as it removes saved Wi-Fi passwords."
+    },
+    {
+      "heading": "Contact the network with details",
+      "body": "If data still fails, contact official support with your number, location, phone model, and when the problem started. Keep any reference number and avoid paying unofficial fixers."
+    }
+  ],
+  "notes": [
+    "Do not install configuration profiles or apps sent by strangers claiming to fix data; they can compromise the phone.",
+    "Check whether a VPN or data-saver app is blocking connections before changing SIM settings."
+  ],
+  "faqs": [
+    {
+      "q": "Why does data work on one SIM but not the other?",
+      "a": "Common causes are no active bundle on that SIM, wrong default data SIM, or incorrect APN for that network. Check each in settings."
+    },
+    {
+      "q": "What if only one app has no internet?",
+      "a": "Check that app's mobile-data permission and data-saver restrictions, and update the app, rather than resetting the whole phone."
+    }
+  ],
+  "related": [
+    "check-mtn-data-balance-buy-data",
+    "check-airtel-data-balance",
+    "check-glo-data-balance"
+  ]
+},
+{
+  "slug": "check-data-usage-by-app-phone",
+  "title": "How to Check Which Apps Use Your Data",
+  "category": "Phone & Data",
+  "summary": "See per-app mobile data usage on Android and iPhone, spot background consumption, and restrict heavy apps so your Nigerian data bundle lasts longer.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Google Android Help",
+      "url": "https://support.google.com/android"
+    },
+    {
+      "label": "Apple Support",
+      "url": "https://support.apple.com/iphone"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Open data-usage settings",
+      "body": "On Android, look under network or connections settings for data usage; on iPhone, open Settings, then Mobile Data or Cellular. Note the period covered, as phone statistics may not match your network bundle cycle."
+    },
+    {
+      "heading": "Identify the heaviest apps",
+      "body": "Sort or scan for apps using the most mobile data, paying attention to video, social, and messaging apps with auto-play or auto-download enabled."
+    },
+    {
+      "heading": "Restrict background use",
+      "body": "Turn off background mobile data or auto-download for heavy apps, set video quality lower on mobile data, and schedule updates for Wi-Fi where possible."
+    },
+    {
+      "heading": "Reset statistics and monitor",
+      "body": "Reset usage statistics at the start of a new bundle on phones that allow it, then check after a few days to confirm changes worked. Compare with the network app balance for the authoritative figure."
+    }
+  ],
+  "notes": [
+    "Phone usage figures are estimates; your network's balance is what determines when a bundle finishes.",
+    "Restricting messaging apps too aggressively can delay important messages; test after changing settings."
+  ],
+  "faqs": [
+    {
+      "q": "Why does my data finish overnight?",
+      "a": "Background backups, updates, and auto-downloads are likely. Check per-app usage and disable those activities on mobile data."
+    },
+    {
+      "q": "Does Wi-Fi usage count in these figures?",
+      "a": "Mobile-data screens usually separate Wi-Fi. Make sure you are reading the mobile or cellular section."
+    }
+  ],
+  "related": [
+    "check-mtn-data-balance-buy-data",
+    "check-airtel-data-balance",
+    "check-glo-data-balance"
+  ]
+},
+{
+  "slug": "data-saver-mode-android-iphone",
+  "title": "How to Use Data Saver Mode on Android and iPhone",
+  "category": "Phone & Data",
+  "summary": "Turn on Data Saver or Low Data Mode to stretch a Nigerian data bundle, choose which apps may still use background data, and understand the trade-offs.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Google Android Help",
+      "url": "https://support.google.com/android"
+    },
+    {
+      "label": "Apple Support",
+      "url": "https://support.apple.com/iphone"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Find the setting",
+      "body": "On Android, search settings for Data Saver under network options; on iPhone, open mobile data options and look for Low Data Mode or Data Mode. Names vary by phone brand and software version."
+    },
+    {
+      "heading": "Turn it on for mobile data",
+      "body": "Enable the mode for your mobile connection and, if offered, decide whether it also applies on Wi-Fi. This reduces background data, automatic updates, and high-quality media loading."
+    },
+    {
+      "heading": "Allow essential apps",
+      "body": "Whitelist apps that must work in the background, such as banking alerts or work messaging, where the phone allows exceptions. Test those apps after enabling the mode."
+    },
+    {
+      "heading": "Combine with in-app settings",
+      "body": "Also reduce video quality, disable auto-play, and stop messaging apps auto-downloading media on mobile data. Data saver works best alongside these habits."
+    }
+  ],
+  "notes": [
+    "Data saver can delay email, backups, and app refresh; turn it off on trusted Wi-Fi if you need everything current.",
+    "It does not create free data; it only reduces consumption."
+  ],
+  "faqs": [
+    {
+      "q": "Will data saver slow my browsing?",
+      "a": "Pages may load with lower-quality images and less preloading, which can feel different but usually saves data. Try it for a bundle cycle and compare."
+    },
+    {
+      "q": "Can I schedule data saver?",
+      "a": "Some phones and automation features allow scheduling, but availability varies. A manual toggle before heavy browsing days is simpler."
+    }
+  ],
+  "related": [
+    "check-mtn-data-balance-buy-data",
+    "borrow-airtime-nigeria",
+    "check-airtime-balance-all-networks"
+  ]
+},
+{
+  "slug": "find-lost-android-iphone-nigeria",
+  "title": "How to Find or Lock a Lost Android Phone or iPhone in Nigeria",
+  "category": "Phone & Data",
+  "summary": "Locate, lock, or erase a lost phone using Google Find My Device or Apple Find My, protect bank and SIM access, and report the loss properly.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Google Account Help",
+      "url": "https://support.google.com/accounts"
+    },
+    {
+      "label": "Apple Support",
+      "url": "https://support.apple.com/iphone"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Try locating it immediately",
+      "body": "Sign in to Google Find My Device or Apple Find My from another device or computer using your own account. If the phone is nearby and online, play a sound or view its last location."
+    },
+    {
+      "heading": "Lock and display a message",
+      "body": "Use lost mode to lock the phone and show a callback number that is not the lost line. Do not put your home address or banking details in the message."
+    },
+    {
+      "heading": "Protect SIM and bank access",
+      "body": "Contact your network to block or suspend the SIM and tell your banks and fintechs the phone is lost, especially if banking apps were signed in. Change email and important passwords from a safe device."
+    },
+    {
+      "heading": "Erase only when necessary and report",
+      "body": "Remote erase protects data but may end location tracking, so use it when recovery looks unlikely. Report theft to the police with the phone's IMEI if you have it recorded."
+    }
+  ],
+  "notes": [
+    "Never share your account password or verification codes with anyone claiming they found the phone and need them to unlock it.",
+    "Record your IMEI and keep phone-finding features turned on before a loss happens."
+  ],
+  "faqs": [
+    {
+      "q": "Can I locate a phone that is switched off?",
+      "a": "You may see a last known location, and some devices report location briefly after powering down. Check the official finding service for what it shows."
+    },
+    {
+      "q": "Should I retrieve the SIM or get a new number?",
+      "a": "Retrieving the same number through your network keeps bank alerts working, after proper identity verification."
+    }
+  ],
+  "related": [
+    "retrieve-lost-sim-nigeria",
+    "block-lost-atm-card-nigeria",
+    "check-your-phone-number-nigeria"
+  ]
+},
+{
+  "slug": "back-up-photos-contacts-phone",
+  "title": "How to Back Up Photos and Contacts from Your Phone",
+  "category": "Phone & Data",
+  "summary": "Back up Android or iPhone photos and contacts to a trusted cloud account or computer, verify the backup, and avoid losing everything when a phone is lost or damaged.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Google Account Help",
+      "url": "https://support.google.com/accounts"
+    },
+    {
+      "label": "Apple Support",
+      "url": "https://support.apple.com/iphone"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Choose where backups will live",
+      "body": "Use your Google account or iCloud for automatic backup, or copy files to a computer or external drive. Consider data cost in Nigeria: run large first backups on trusted Wi-Fi."
+    },
+    {
+      "heading": "Turn on photo and contact sync",
+      "body": "Enable photo backup in Google Photos or iCloud Photos and confirm contacts sync to your account rather than only the SIM or phone memory. Check the account shown is one you control."
+    },
+    {
+      "heading": "Verify the backup",
+      "body": "Open the cloud service on another device or computer and confirm recent photos and contacts are present. A backup you have never checked may have stopped months ago."
+    },
+    {
+      "heading": "Keep a second copy of the irreplaceable",
+      "body": "For family photos, certificates, and business records, keep an additional copy on a computer or drive stored safely. Review backup settings after changing phones or accounts."
+    }
+  ],
+  "notes": [
+    "Protect the backup account with a strong password and two-factor authentication; it holds your private photos and contacts.",
+    "Free cloud storage fills up; check remaining space so backups do not silently stop."
+  ],
+  "faqs": [
+    {
+      "q": "Does backing up use my data bundle?",
+      "a": "Uploading photos uses data unless restricted to Wi-Fi. Set backup to Wi-Fi only if your bundle is limited."
+    },
+    {
+      "q": "Are WhatsApp chats included in phone backup?",
+      "a": "Chats have their own backup settings inside WhatsApp. Check them separately, including whether videos are included."
+    }
+  ],
+  "related": [
+    "retrieve-lost-sim-nigeria",
+    "register-new-sim-nigeria",
+    "check-your-phone-number-nigeria"
+  ]
+},
+{
+  "slug": "update-phone-software-safely",
+  "title": "How to Update Your Phone Software Safely",
+  "category": "Phone & Data",
+  "summary": "Install Android or iPhone software updates safely with backup, battery, and Wi-Fi checks, and avoid fake update prompts that install malware.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Google Android Help",
+      "url": "https://support.google.com/android"
+    },
+    {
+      "label": "Apple Support",
+      "url": "https://support.apple.com/iphone"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Back up and free space",
+      "body": "Back up photos and important files, then check storage, as updates need free space to download and install. Charge the phone or plug it in before starting."
+    },
+    {
+      "heading": "Use trusted Wi-Fi",
+      "body": "Download large updates on trusted Wi-Fi to protect your data bundle and reduce interruption. Avoid starting an update when you urgently need the phone for banking codes or travel."
+    },
+    {
+      "heading": "Update from settings only",
+      "body": "Open the software-update section in phone settings and install what the manufacturer offers there. Ignore browser pop-ups and messages claiming your phone is infected and must update through a link."
+    },
+    {
+      "heading": "Check apps after updating",
+      "body": "After restart, open banking, messaging, and network apps to confirm they work, and install app updates from the official store. Review permissions if the update introduced new privacy controls."
+    }
+  ],
+  "notes": [
+    "Never enter your bank PIN or password into a page reached from an update warning message.",
+    "If an update fails repeatedly, note the error and seek the manufacturer or network service centre rather than unofficial flashing."
+  ],
+  "faqs": [
+    {
+      "q": "Will updating delete my photos?",
+      "a": "Normal updates are designed to keep your data, but a backup beforehand protects you if something goes wrong."
+    },
+    {
+      "q": "My phone no longer receives updates. What should I do?",
+      "a": "Keep apps updated, avoid sensitive use if the phone is very old, and plan replacement when possible, especially for banking."
+    }
+  ],
+  "related": [
+    "check-mtn-data-balance-buy-data",
+    "load-recharge-card-pin-nigeria",
+    "check-airtime-balance-all-networks"
+  ]
+},
+{
+  "slug": "reduce-spam-calls-nigeria-phone",
+  "title": "How to Reduce Spam and Scam Calls in Nigeria",
+  "category": "Phone & Data",
+  "summary": "Cut down spam and scam calls on a Nigerian line with phone spam filters, Do Not Disturb registration, careful number sharing, and safe habits when unknown callers claim to be your bank.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Nigerian Communications Commission",
+      "url": "https://www.ncc.gov.ng"
+    },
+    {
+      "label": "Google Android Help",
+      "url": "https://support.google.com/android"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Turn on built-in spam protection",
+      "body": "Enable caller ID and spam protection in your phone app settings where available, and report spam numbers when prompted. Review blocked calls so legitimate delivery or bank numbers are not caught."
+    },
+    {
+      "heading": "Use Do Not Disturb for marketing",
+      "body": "Registering for the network Do Not Disturb service reduces unsolicited marketing messages and calls. Follow your network's official guidance and understand it may not stop fraudsters using personal numbers."
+    },
+    {
+      "heading": "Share your number carefully",
+      "body": "Avoid posting your main banking number publicly on social media and marketplaces. Consider a separate line for public business enquiries if spam becomes heavy."
+    },
+    {
+      "heading": "Handle bank-imposter calls safely",
+      "body": "If a caller claims to be your bank and asks for PIN, OTP, or card details, hang up and call the bank on the number from its official website or your card. Urgency and threats are classic scam tactics."
+    }
+  ],
+  "notes": [
+    "No genuine bank, network, or government agency needs your OTP or PIN to fix an account problem.",
+    "Blocking one number will not stop a scammer using others; reporting and caution matter more."
+  ],
+  "faqs": [
+    {
+      "q": "Why do I still get spam after Do Not Disturb?",
+      "a": "Do Not Disturb mainly controls legitimate marketing. Fraudulent callers ignore it, so keep using blocking and reporting tools."
+    },
+    {
+      "q": "Should I call back unknown missed numbers?",
+      "a": "Be cautious, especially with unfamiliar international numbers. Search the number or wait for a message if it is genuinely important."
+    }
+  ],
+  "related": [
+    "stop-unsolicited-sms-dnd-2442",
+    "check-your-phone-number-nigeria",
+    "block-lost-atm-card-nigeria"
+  ]
+},
+{
+  "slug": "jamb-caps-transfer-approval",
+  "title": "How to Approve a Transfer on JAMB CAPS",
+  "category": "School & JAMB",
+  "summary": "What a CAPS transfer approval means and how to accept or decline a change of programme or institution offered through JAMB CAPS.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "JAMB e-Facility",
+      "url": "https://efacility.jamb.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Check why you were transferred",
+      "body": "Sign in to your JAMB profile and open CAPS. Read the proposed institution, programme and reason shown carefully, and compare them with the choice you originally applied for."
+    },
+    {
+      "heading": "Confirm you meet the new requirements",
+      "body": "Check the subject combination and O'Level requirements for the proposed programme on the institution's or JAMB's official information before deciding. Do not approve a programme you do not want or cannot qualify for."
+    },
+    {
+      "heading": "Approve or decline in CAPS",
+      "body": "Use the transfer approval option shown in CAPS and choose to accept or decline. Follow the confirmation prompt exactly as displayed and confirm the current procedure on the portal before submitting."
+    },
+    {
+      "heading": "Save proof and follow up",
+      "body": "Screenshot or print the confirmation page and keep it with your admission documents. Then monitor CAPS and the receiving institution's portal for admission and screening instructions."
+    }
+  ],
+  "notes": [
+    "Approving a transfer is a decision about where and what you will study, so discuss it with a parent, guardian or adviser if you are unsure."
+  ],
+  "faqs": [
+    {
+      "q": "Can I reverse a transfer approval?",
+      "a": "Do not assume it can be reversed. Confirm the current rules on the JAMB portal or at a JAMB office before you approve or decline."
+    },
+    {
+      "q": "Does transfer approval mean I am admitted?",
+      "a": "No. It only records your response to the proposed change. Admission still depends on the institution and on what CAPS later shows."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "create-jamb-profile-code",
+  "title": "How to Create Your JAMB Profile Code",
+  "category": "School & JAMB",
+  "summary": "How JAMB profile creation works, why your personal details must match your other records, and how to keep your profile code safe.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Joint Admissions and Matriculation Board",
+      "url": "https://www.jamb.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Prepare accurate personal details",
+      "body": "Use your correct legal name, date of birth and other details exactly as they appear on your official records. A mismatch can cause problems later with admission, results and NYSC."
+    },
+    {
+      "heading": "Use only official JAMB channels",
+      "body": "Follow the profile-creation instructions published by JAMB for the current admission cycle and confirm them on the JAMB website. Avoid agents who ask for your password or promise a shortcut."
+    },
+    {
+      "heading": "Create the profile and save the code",
+      "body": "Complete the process using a phone number and email address you control. Write down the profile code returned to you and also save a screenshot in a safe place."
+    },
+    {
+      "heading": "Verify before registration",
+      "body": "Check that the name and details attached to the profile are correct before using the code for registration. If anything is wrong, seek correction through official JAMB channels before proceeding."
+    }
+  ],
+  "notes": [
+    "Never share your JAMB password or one-time codes with an agent or on social media."
+  ],
+  "faqs": [
+    {
+      "q": "What if I lose my profile code?",
+      "a": "Use the retrieval option or guidance currently published by JAMB, and confirm the method on the official portal."
+    },
+    {
+      "q": "Can I create two profiles?",
+      "a": "Avoid creating multiple profiles. If you think you already have one, confirm with JAMB before creating another."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "choose-utme-subject-combination",
+  "title": "How to Choose the Right UTME Subject Combination",
+  "category": "School & JAMB",
+  "summary": "How to check the UTME subjects required for your intended course so a wrong combination does not block your admission.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Joint Admissions and Matriculation Board",
+      "url": "https://www.jamb.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Start from the course, not guesswork",
+      "body": "Write down the exact course and institutions you want. Requirements can differ between institutions for similar-sounding programmes, so check each one separately."
+    },
+    {
+      "heading": "Check the official brochure",
+      "body": "Use the JAMB brochure or other official JAMB guidance for the current cycle to see the compulsory and optional UTME subjects for that course."
+    },
+    {
+      "heading": "Match your O'Level subjects too",
+      "body": "Confirm you also have the required O'Level subjects and grades. A correct UTME combination will not help if a compulsory O'Level subject is missing."
+    },
+    {
+      "heading": "Recheck before you submit",
+      "body": "Before completing registration, compare the subjects selected on your profile with the brochure entry one final time and save a copy of your registration details."
+    }
+  ],
+  "notes": [
+    "English Language is commonly compulsory, but always confirm the full combination for your specific course and institution on official sources."
+  ],
+  "faqs": [
+    {
+      "q": "What if my school subject differs from the brochure?",
+      "a": "Follow the brochure and the institution's published requirement, and ask JAMB or the institution for clarification before registering."
+    },
+    {
+      "q": "Can I change subjects after registration?",
+      "a": "Confirm whether and how changes are allowed for the current cycle on the JAMB portal; do not rely on old information."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "correct-jamb-profile-data",
+  "title": "How to Correct Wrong Data on Your JAMB Profile",
+  "category": "School & JAMB",
+  "summary": "What to do when your name, date of birth or other details on your JAMB profile do not match your official documents.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "JAMB e-Facility",
+      "url": "https://efacility.jamb.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Identify the exact error",
+      "body": "Compare your JAMB profile with your birth record, O'Level result and other official documents. Note precisely which field is wrong and what the correct entry should be."
+    },
+    {
+      "heading": "Check what JAMB allows you to change",
+      "body": "Sign in to the JAMB e-Facility portal and look for the data-correction options available for the current cycle. Confirm eligibility, required documents and any charge on the portal itself."
+    },
+    {
+      "heading": "Submit supporting evidence",
+      "body": "Provide clear copies of the documents JAMB requests to prove the correct detail. Make sure scans are readable and that names on the evidence match the correction you want."
+    },
+    {
+      "heading": "Track and re-verify",
+      "body": "Keep your payment and submission receipts, then check your profile again after processing. Confirm the corrected detail appears everywhere it is needed before admission or NYSC mobilisation."
+    }
+  ],
+  "notes": [
+    "Correct errors early; a name mismatch can delay admission letters, certificates and NYSC records."
+  ],
+  "faqs": [
+    {
+      "q": "Can an agent correct my data faster?",
+      "a": "Use official JAMB channels only. Giving your login details to an agent puts your profile at risk."
+    },
+    {
+      "q": "Will correction change my result slip?",
+      "a": "Ask JAMB how the correction reflects on already-printed documents and reprint only through official channels if advised."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "upload-olevel-result-jamb-caps",
+  "title": "How to Upload Your O'Level Result to JAMB CAPS",
+  "category": "School & JAMB",
+  "summary": "Why institutions need your O'Level result on CAPS and how to make sure the uploaded grades are complete and correct.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "JAMB e-Facility",
+      "url": "https://efacility.jamb.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Get your result details ready",
+      "body": "Have your examination body, year, exam number and grades for every sitting you are using. If you are combining results, prepare both sets of details."
+    },
+    {
+      "heading": "Use an approved centre or official route",
+      "body": "Follow the upload method JAMB directs for the current cycle, commonly through an accredited centre. Confirm the current instruction on the JAMB portal before paying anyone."
+    },
+    {
+      "heading": "Check every grade before submitting",
+      "body": "Read the screen carefully: subject names, grades, exam year and number must match your result exactly. Do not let anyone submit grades you have not seen."
+    },
+    {
+      "heading": "Verify on CAPS afterwards",
+      "body": "Sign in to CAPS later and confirm your O'Level grades are visible and correct. Keep the upload receipt and a screenshot for your records."
+    }
+  ],
+  "notes": [
+    "An awaiting-result entry is not the same as uploaded grades; update it once your result is released, following JAMB's current guidance."
+  ],
+  "faqs": [
+    {
+      "q": "Can I upload two sittings?",
+      "a": "Many institutions accept combinations, but confirm your institution's policy and make sure both results are uploaded correctly."
+    },
+    {
+      "q": "What if a grade is wrong on CAPS?",
+      "a": "Return through official JAMB channels with your result evidence and ask for the correction procedure."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "jamb-regularisation-nigeria",
+  "title": "How to Do JAMB Regularisation in Nigeria",
+  "category": "School & JAMB",
+  "summary": "When regularisation is needed for admissions done outside the normal JAMB process and how to regularise your record officially.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "JAMB e-Facility",
+      "url": "https://efacility.jamb.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Confirm you actually need it",
+      "body": "Regularisation is generally for candidates admitted through routes that were not properly captured by JAMB. Ask your institution's admissions office to confirm your status in writing."
+    },
+    {
+      "heading": "Gather your admission evidence",
+      "body": "Prepare your admission letter, school identity details, O'Level results and any JAMB documents you already have. Names and dates must be consistent across them."
+    },
+    {
+      "heading": "Apply through official JAMB channels",
+      "body": "Follow the regularisation procedure currently published on the JAMB e-Facility portal and confirm required documents and any charge there. Submit only accurate information."
+    },
+    {
+      "heading": "Confirm the outcome with your school",
+      "body": "Save the approval or confirmation you receive and give a copy to your institution. Verify that your record now supports graduation and NYSC mobilisation."
+    }
+  ],
+  "notes": [
+    "Do not pay anyone who promises regularisation without going through JAMB and your institution."
+  ],
+  "faqs": [
+    {
+      "q": "Does regularisation guarantee NYSC mobilisation?",
+      "a": "It helps regularise your admission record, but mobilisation also depends on your institution submitting correct data to NYSC."
+    },
+    {
+      "q": "How long does it take?",
+      "a": "Processing times vary. Confirm current timelines on the JAMB portal and keep your receipts for follow-up."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "waec-certificate-collection",
+  "title": "How to Collect Your WAEC Certificate",
+  "category": "School & JAMB",
+  "summary": "How to collect your original WAEC certificate from your school or WAEC office and what to check before you leave.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "West African Examinations Council, Nigeria",
+      "url": "https://www.waec.org.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Find out where your certificate is",
+      "body": "Certificates for school candidates are usually sent to the school where you sat the examination. Contact the school first; private candidates should confirm the collection point with WAEC."
+    },
+    {
+      "heading": "Take identification and result details",
+      "body": "Go with a valid means of identification and your examination details. If someone is collecting for you, ask the school or WAEC office first what authorisation they require."
+    },
+    {
+      "heading": "Check the certificate carefully",
+      "body": "Before leaving, confirm your name, examination number, year and subjects or grades are correct and that the certificate is signed and sealed as expected."
+    },
+    {
+      "heading": "Report errors immediately",
+      "body": "If anything is wrong, raise it at once through the school or WAEC office and ask for the official correction process. Keep photocopies and a clear scan of the certificate."
+    }
+  ],
+  "notes": [
+    "Your original certificate is a lifetime document; store it flat, dry and away from direct sunlight."
+  ],
+  "faqs": [
+    {
+      "q": "What if my school has closed?",
+      "a": "Contact the WAEC office for your state and ask where certificates for that school were transferred."
+    },
+    {
+      "q": "Can I get a replacement if it is lost?",
+      "a": "Ask WAEC about its current attestation or confirmation process; confirm requirements on the official WAEC website."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "neco-certificate-collection",
+  "title": "How to Collect Your NECO Certificate",
+  "category": "School & JAMB",
+  "summary": "How to trace and collect your original NECO certificate and verify the details printed on it.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "National Examinations Council",
+      "url": "https://neco.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Start with your examination centre or school",
+      "body": "Ask the school or centre where you wrote the examination whether certificates have been received. Have your examination year and candidate number ready."
+    },
+    {
+      "heading": "Confirm collection requirements",
+      "body": "Ask what identification or documents are needed for collection, especially if a parent or guardian will collect on your behalf. Confirm any charge officially; do not pay unofficial collectors."
+    },
+    {
+      "heading": "Inspect the certificate",
+      "body": "Check your full name, examination number, year and grades before signing any collection register. Note any error and report it immediately."
+    },
+    {
+      "heading": "Keep safe copies",
+      "body": "Make clear photocopies and a scan for applications, and keep the original in a waterproof folder. Use copies for everyday submissions unless an original is expressly requested."
+    }
+  ],
+  "notes": [
+    "If your certificate is not ready, ask for the expected channel for updates rather than relying on rumours."
+  ],
+  "faqs": [
+    {
+      "q": "What if I wrote as a private candidate?",
+      "a": "Confirm the collection point with NECO through its official website or state office."
+    },
+    {
+      "q": "My name is misspelt on the certificate. What next?",
+      "a": "Report it to NECO through your school or centre and follow the official correction guidance."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "nabteb-registration-nigeria",
+  "title": "How to Register for NABTEB Examinations",
+  "category": "School & JAMB",
+  "summary": "A plain guide to registering for NABTEB school or private candidate examinations through an approved centre.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "National Business and Technical Examinations Board",
+      "url": "https://www.nabteb.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Choose the right examination and subjects",
+      "body": "Decide whether you are entering as a school or private candidate and select subjects that match your technical, business or general education goals."
+    },
+    {
+      "heading": "Register through an approved centre",
+      "body": "Use a school or centre recognised for NABTEB registration and confirm the current registration window and requirements on the NABTEB website."
+    },
+    {
+      "heading": "Provide accurate biodata",
+      "body": "Ensure your name, date of birth and photograph are correct before submission. Errors here follow you onto your result and certificate."
+    },
+    {
+      "heading": "Keep your registration proof",
+      "body": "Collect and save your registration slip or candidate details, then confirm your subjects and centre before the examination timetable is released."
+    }
+  ],
+  "notes": [
+    "Confirm all fees and deadlines on the official NABTEB website or through your centre; do not rely on forwarded messages."
+  ],
+  "faqs": [
+    {
+      "q": "Is NABTEB accepted for admission?",
+      "a": "Many institutions accept NABTEB for relevant programmes, but confirm the requirement for your exact course and institution."
+    },
+    {
+      "q": "Can I register late?",
+      "a": "Late registration depends on NABTEB's current policy. Confirm on the official website."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "check-nabteb-result",
+  "title": "How to Check Your NABTEB Result",
+  "category": "School & JAMB",
+  "summary": "How to view your NABTEB result through official channels and what to do if a subject is missing or wrong.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "National Business and Technical Examinations Board",
+      "url": "https://www.nabteb.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Get your candidate details ready",
+      "body": "Have your examination number, year and other details requested by the official result-checking channel. Use the details exactly as registered."
+    },
+    {
+      "heading": "Use the official NABTEB channel",
+      "body": "Go to the NABTEB website and follow its current result-checking instructions. Confirm any scratch card or access requirement there rather than buying from unverified sellers."
+    },
+    {
+      "heading": "Save and verify your result",
+      "body": "Download or print the result slip and check your name, subjects and grades carefully. Keep a digital copy with your other school documents."
+    },
+    {
+      "heading": "Query problems officially",
+      "body": "If a subject is missing or a grade looks wrong, contact your centre or NABTEB through official channels and ask about the review or correction process."
+    }
+  ],
+  "notes": [
+    "A printed result slip is not your certificate; ask your centre when certificates will be available."
+  ],
+  "faqs": [
+    {
+      "q": "Why is my result not showing?",
+      "a": "Check that you entered the correct year and examination number, then confirm release status on the NABTEB website."
+    },
+    {
+      "q": "Can I use the result for JAMB?",
+      "a": "Upload it through the JAMB process if your institution accepts it for your course; confirm the requirement first."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "verify-waec-certificate-authenticity",
+  "title": "How to Verify a WAEC Result or Certificate",
+  "category": "School & JAMB",
+  "summary": "How employers and institutions confirm WAEC results, and how candidates can support a verification request.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "West African Examinations Council, Nigeria",
+      "url": "https://www.waec.org.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Prepare the exact examination details",
+      "body": "Verification needs accurate candidate name, examination number, year and type of examination. Small errors in these details can cause a failed match."
+    },
+    {
+      "heading": "Use WAEC's official verification route",
+      "body": "Institutions and employers should follow the verification service described on the WAEC Nigeria website. Candidates should not pay strangers who claim to verify results privately."
+    },
+    {
+      "heading": "Give consent where required",
+      "body": "If an employer or school asks for your consent or documents to verify your result, provide copies through their official channel and keep a record of what you sent."
+    },
+    {
+      "heading": "Resolve mismatches with evidence",
+      "body": "If verification fails because of a name or number error, contact WAEC or your school with supporting documents and ask for the correction procedure."
+    }
+  ],
+  "notes": [
+    "Never alter a result slip; verification compares it against WAEC's own records."
+  ],
+  "faqs": [
+    {
+      "q": "Can I verify my own result?",
+      "a": "Follow the candidate-facing options on the WAEC website, or ask the institution requesting verification what they need from you."
+    },
+    {
+      "q": "What if my school made a name error?",
+      "a": "Raise it with the school and WAEC early, with your birth record and other evidence."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "pay-school-fees-safely-nigeria",
+  "title": "How to Pay School Fees Safely in Nigeria",
+  "category": "School & JAMB",
+  "summary": "How to pay tuition and other school charges through official channels and keep proof that protects you if records go wrong.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Federal Ministry of Education",
+      "url": "https://education.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Confirm the official amount and channel",
+      "body": "Get the current fee schedule and payment instructions from your institution's portal or bursary. Confirm amounts there; do not rely on screenshots circulating on social media."
+    },
+    {
+      "heading": "Pay only through approved channels",
+      "body": "Use the payment portal, bank or platform your institution names. Check that the account name or payment page belongs to the institution before sending money."
+    },
+    {
+      "heading": "Use your correct student details",
+      "body": "Enter your matriculation or registration number, name, department and session exactly as required so the payment posts to the right record."
+    },
+    {
+      "heading": "Save and verify your receipt",
+      "body": "Download the electronic receipt, keep bank evidence, and later confirm on the student portal that the payment reflects. Report any mismatch to the bursary with your evidence."
+    }
+  ],
+  "notes": [
+    "Avoid paying fees into a personal account, even if the person claims to work in the school."
+  ],
+  "faqs": [
+    {
+      "q": "What if I paid but the portal shows unpaid?",
+      "a": "Take your receipt and bank evidence to the bursary or ICT unit and ask them to trace the transaction."
+    },
+    {
+      "q": "Can I pay in instalments?",
+      "a": "Only if your institution allows it. Confirm the instalment policy on the official portal or from the bursary."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "request-academic-transcript-nigeria",
+  "title": "How to Request Your Academic Transcript",
+  "category": "School & JAMB",
+  "summary": "How to apply for your transcript from a Nigerian institution and have it sent to another school, employer or evaluation body.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Federal Ministry of Education",
+      "url": "https://education.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Confirm the receiving body's requirements",
+      "body": "Ask the school or organisation receiving the transcript whether it must come directly from your institution, and note the exact address or upload portal they specify."
+    },
+    {
+      "heading": "Apply through your institution",
+      "body": "Use your institution's transcript application portal or records office. Provide your matriculation number, programme, years of study and graduation details accurately."
+    },
+    {
+      "heading": "Pay only official charges",
+      "body": "Confirm the current transcript and courier charges on the institution's official channel and keep your payment receipt. Do not pay personal accounts."
+    },
+    {
+      "heading": "Track delivery and keep copies",
+      "body": "Ask for the dispatch reference or confirmation, follow up with the receiving body, and keep copies of your application and receipt until they confirm receipt."
+    }
+  ],
+  "notes": [
+    "Start early; transcript processing and delivery can take longer than admission deadlines allow."
+  ],
+  "faqs": [
+    {
+      "q": "Can I collect my transcript by hand?",
+      "a": "Many receiving bodies require it sent directly. Confirm both institutions' rules before choosing hand delivery."
+    },
+    {
+      "q": "What if I still owe school fees?",
+      "a": "Your institution may withhold the transcript until records are cleared. Confirm your clearance status with the bursary."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "nelfund-student-loan-application",
+  "title": "How to Apply for the NELFUND Student Loan",
+  "category": "School & JAMB",
+  "summary": "How eligible students in Nigerian tertiary institutions apply for the federal student loan through the official NELFUND portal.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Nigerian Education Loan Fund",
+      "url": "https://nelf.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Confirm your institution is covered",
+      "body": "Check on the NELFUND website that your institution and programme are eligible for the current application cycle before you begin."
+    },
+    {
+      "heading": "Prepare your identity and school details",
+      "body": "Have your NIN, admission or matriculation details, and bank information ready. Your names should match across your school, NIN and bank records."
+    },
+    {
+      "heading": "Apply on the official portal",
+      "body": "Create your account and complete the application on the NELFUND portal, reviewing every field before submission. Confirm current requirements and deadlines on the portal."
+    },
+    {
+      "heading": "Monitor approval and disbursement",
+      "body": "Track your application status on the portal and through your institution. Read the loan terms carefully so you understand repayment obligations before accepting."
+    }
+  ],
+  "notes": [
+    "A student loan is debt, not a grant. Read the terms and discuss them with a trusted adviser."
+  ],
+  "faqs": [
+    {
+      "q": "Does NELFUND pay me or my school?",
+      "a": "Confirm the current disbursement method on the NELFUND portal, as arrangements are explained there for each cycle."
+    },
+    {
+      "q": "What if my details do not match?",
+      "a": "Correct mismatches with your school, NIMC or bank first, then follow NELFUND's guidance for updating your application."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "nysc-exemption-certificate",
+  "title": "How to Get an NYSC Exemption Certificate",
+  "category": "School & JAMB",
+  "summary": "Who qualifies for NYSC exemption, how to apply, and how to collect and verify the certificate.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "National Youth Service Corps",
+      "url": "https://www.nysc.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Confirm you qualify",
+      "body": "Exemption generally applies to categories defined by NYSC, such as graduates above the service age or certain professional and military categories. Confirm current eligibility on the NYSC website."
+    },
+    {
+      "heading": "Apply through your institution or NYSC",
+      "body": "Follow the application route NYSC directs for your category, usually beginning with your institution's mobilisation process. Provide accurate graduation and identity details."
+    },
+    {
+      "heading": "Submit supporting documents",
+      "body": "Provide the documents requested to prove your category, such as evidence of age or professional status, exactly as specified on official guidance."
+    },
+    {
+      "heading": "Collect and verify the certificate",
+      "body": "Collect through the channel NYSC announces, check your name and details on the certificate, and keep scanned copies for employment and further study."
+    }
+  ],
+  "notes": [
+    "Exemption is different from exclusion or a certificate of national service; employers may ask which one you hold."
+  ],
+  "faqs": [
+    {
+      "q": "Can I choose service instead of exemption?",
+      "a": "Ask NYSC about the rules for your category before mobilisation deadlines pass."
+    },
+    {
+      "q": "What if my name is wrong on the certificate?",
+      "a": "Report it through NYSC official channels with supporting documents and ask for the correction process."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "nysc-camp-registration-clearance",
+  "title": "How to Clear NYSC Camp Registration",
+  "category": "School & JAMB",
+  "summary": "Documents and checks to expect during NYSC orientation camp registration, and how to avoid clearance problems.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "National Youth Service Corps",
+      "url": "https://www.nysc.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Print and arrange your documents",
+      "body": "Bring your call-up letter, statement of result or certificate, school identity card and other documents listed in your call-up instructions. Keep originals and photocopies separate."
+    },
+    {
+      "heading": "Confirm your details match",
+      "body": "Your name, date of birth and institution details should agree across your documents and NYSC record. Resolve serious mismatches with your institution before camp if possible."
+    },
+    {
+      "heading": "Complete camp registration queues",
+      "body": "Follow officials' directions for verification, kit collection and platoon allocation. Keep your documents with you and do not hand originals to unofficial helpers."
+    },
+    {
+      "heading": "Keep your camp identity safe",
+      "body": "Guard your NYSC identity card and state code details. Report any loss or error in your recorded details to camp officials immediately."
+    }
+  ],
+  "notes": [
+    "Confirm the current document list in your call-up letter and on the NYSC website; requirements can change by batch."
+  ],
+  "faqs": [
+    {
+      "q": "What if I forget a document?",
+      "a": "Speak to camp officials promptly and follow their instruction; do not buy forged replacements."
+    },
+    {
+      "q": "Can someone register for me?",
+      "a": "No. Camp registration involves identity checks you must complete in person."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "nysc-monthly-clearance-biometrics",
+  "title": "How NYSC Monthly Clearance Works",
+  "category": "School & JAMB",
+  "summary": "How corps members complete monthly clearance and biometric verification so allowances and service records stay correct.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "National Youth Service Corps",
+      "url": "https://www.nysc.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Know your clearance schedule",
+      "body": "Confirm the clearance period and venue from your Local Government Inspector or NYSC state secretariat each month. Do not rely on dates from previous batches."
+    },
+    {
+      "heading": "Get your PPA clearance ready",
+      "body": "Obtain the required clearance from your Place of Primary Assignment as directed, ensuring your name and state code are written correctly."
+    },
+    {
+      "heading": "Complete biometric verification in person",
+      "body": "Attend the designated clearance point with your NYSC identity card and complete the biometric check yourself. Never send someone else in your place."
+    },
+    {
+      "heading": "Confirm your record afterwards",
+      "body": "Keep any clearance slip or confirmation and check that your status is correctly recorded. Report errors to your inspector immediately, before payment processing."
+    }
+  ],
+  "notes": [
+    "Missing clearance can affect your allowance and final passing-out; if you are ill or travelling, inform your inspector through official channels."
+  ],
+  "faqs": [
+    {
+      "q": "What if the biometric device rejects my fingerprint?",
+      "a": "Ask officials to try the approved alternative verification process and record the issue officially."
+    },
+    {
+      "q": "Can I clear in another state?",
+      "a": "Only with official approval. Confirm the procedure with your state secretariat first."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "nysc-cds-attendance",
+  "title": "How to Handle NYSC CDS Attendance",
+  "category": "School & JAMB",
+  "summary": "What Community Development Service requires of corps members and how to keep your attendance record clean.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "National Youth Service Corps",
+      "url": "https://www.nysc.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Join your assigned CDS group",
+      "body": "Report to the CDS group or schedule assigned by your Local Government Inspector and confirm the meeting day, venue and group executives."
+    },
+    {
+      "heading": "Attend and sign in properly",
+      "body": "Arrive on time, participate in group activities or projects, and ensure your attendance is recorded correctly each week. Check your name and state code on the register."
+    },
+    {
+      "heading": "Document approved absences",
+      "body": "If you cannot attend because of illness, official duty or an emergency, inform your inspector or group leader through the approved channel and keep evidence."
+    },
+    {
+      "heading": "Keep your CDS record for passing-out",
+      "body": "Retain any CDS card, clearance or project evidence given to you. Resolve missing attendance entries long before final clearance begins."
+    }
+  ],
+  "notes": [
+    "CDS is a core part of national service, not an optional social meeting."
+  ],
+  "faqs": [
+    {
+      "q": "Can I change my CDS group?",
+      "a": "Ask your inspector; changes usually need approval and a valid reason."
+    },
+    {
+      "q": "What if my attendance was not recorded?",
+      "a": "Raise it with your group executives and inspector promptly, with any evidence of attendance."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "nysc-saed-programme",
+  "title": "How to Join the NYSC SAED Programme",
+  "category": "School & JAMB",
+  "summary": "How corps members enrol in Skills Acquisition and Entrepreneurship Development training during and after orientation camp.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "National Youth Service Corps",
+      "url": "https://www.nysc.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Choose a skill with a market",
+      "body": "During camp SAED sensitisation, compare the skills offered with demand where you will serve and live afterwards. Pick training you can realistically practise and fund."
+    },
+    {
+      "heading": "Register through the official SAED channel",
+      "body": "Enrol with the accredited trainer or SAED unit as directed in camp and confirm the training schedule, venue and any materials you must provide."
+    },
+    {
+      "heading": "Attend consistently and practise",
+      "body": "Complete the in-camp and post-camp training sessions, keep attendance records, and practise the skill while serving so you finish with usable competence."
+    },
+    {
+      "heading": "Plan your next step",
+      "body": "Ask about certification, starter support, cooperative or loan information through official NYSC and partner channels, and verify any offer before paying money."
+    }
+  ],
+  "notes": [
+    "Be cautious of anyone charging unofficial fees for SAED placement or promising grants; confirm offers with the NYSC SAED unit."
+  ],
+  "faqs": [
+    {
+      "q": "Is SAED compulsory?",
+      "a": "Participation expectations are explained in camp. Confirm the current requirement with NYSC officials."
+    },
+    {
+      "q": "Can I learn more than one skill?",
+      "a": "Ask the SAED unit whether schedules allow it without clashing with CDS and PPA duties."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "correct-nin-details-nimc",
+  "title": "How to Correct Wrong Details on Your NIN",
+  "category": "Government & NIN",
+  "summary": "How to fix errors in your name, date of birth or other NIMC records so your NIN matches your other documents.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "National Identity Management Commission",
+      "url": "https://nimc.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Identify the mismatch",
+      "body": "Compare your NIN slip or NIMC record with your birth certificate and other official documents. Note exactly which field is wrong and what it should be."
+    },
+    {
+      "heading": "Confirm the correction route",
+      "body": "Check the NIMC website for the current correction process, required supporting documents and any official charge. Some changes may require visiting a NIMC enrolment centre."
+    },
+    {
+      "heading": "Submit evidence and biometrics if required",
+      "body": "Provide the documents NIMC requests, such as a birth certificate or court affidavit where applicable, and complete any identity verification asked of you."
+    },
+    {
+      "heading": "Verify the updated record",
+      "body": "After processing, confirm the corrected details reflect when your NIN is verified, and update banks, school or employers that hold the old details."
+    }
+  ],
+  "notes": [
+    "Correct your NIN before it blocks bank, passport, SIM or school transactions."
+  ],
+  "faqs": [
+    {
+      "q": "Can I correct my date of birth?",
+      "a": "Date-of-birth changes are tightly controlled. Confirm eligibility and evidence required on the NIMC website."
+    },
+    {
+      "q": "Will my NIN number change?",
+      "a": "Corrections normally update the record attached to your NIN; confirm with NIMC if you are told otherwise."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "use-nimc-mobile-id-app",
+  "title": "How to Use the NIMC Mobile ID App",
+  "category": "Government & NIN",
+  "summary": "How to access your digital identity through NIMC's official mobile app and keep your account secure.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "National Identity Management Commission",
+      "url": "https://nimc.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Download only the official app",
+      "body": "Get the NIMC app through the link or name published on the NIMC website. Avoid look-alike apps that ask for your NIN and passwords."
+    },
+    {
+      "heading": "Verify your identity to sign in",
+      "body": "Follow the app's sign-in and verification steps using your own NIN details. Confirm current access requirements on the NIMC website if sign-in fails."
+    },
+    {
+      "heading": "Check your displayed details",
+      "body": "Review your name, photograph and other identity details shown in the app. If anything is wrong, use NIMC's correction process rather than editing documents yourself."
+    },
+    {
+      "heading": "Protect your account",
+      "body": "Use a strong phone lock, never share one-time codes, and sign out or secure the app if you change or lose your phone."
+    }
+  ],
+  "notes": [
+    "Your digital ID does not replace correcting errors in the underlying NIMC record."
+  ],
+  "faqs": [
+    {
+      "q": "What if the app cannot verify me?",
+      "a": "Confirm your details match NIMC records and follow the support guidance on the NIMC website or visit an enrolment centre."
+    },
+    {
+      "q": "Is the app accepted everywhere?",
+      "a": "Acceptance varies by organisation. Carry other identification when an institution asks for it."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "link-bvn-and-nin",
+  "title": "How to Link Your BVN and NIN Records",
+  "category": "Government & NIN",
+  "summary": "How to make sure your Bank Verification Number and National Identification Number records match and are linked through your bank.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Check for name and date mismatches",
+      "body": "Compare the name, date of birth and phone number on your bank and NIMC records. Mismatches are the commonest reason linking fails."
+    },
+    {
+      "heading": "Ask your bank for its linking channel",
+      "body": "Use your bank's official app, internet banking, branch or other channel the bank publishes for NIN updates. Confirm the channel on the bank's official website."
+    },
+    {
+      "heading": "Submit your NIN and consent",
+      "body": "Provide your NIN through that official channel only and complete any verification the bank requests. Never send your BVN, NIN or codes to strangers on social media."
+    },
+    {
+      "heading": "Confirm the update",
+      "body": "Ask the bank to confirm your NIN is recorded and test that your accounts operate normally. If it fails, ask which record must be corrected, bank or NIMC, and fix that first."
+    }
+  ],
+  "notes": [
+    "Your bank will never need your PIN, password or one-time code to link your NIN."
+  ],
+  "faqs": [
+    {
+      "q": "What if I have accounts in several banks?",
+      "a": "Confirm with each bank whether your NIN is recorded, especially if your details differ between banks."
+    },
+    {
+      "q": "Can I link BVN and NIN myself online?",
+      "a": "Only through channels your bank or NIMC officially publish. Confirm the current method before entering your details anywhere."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "book-passport-biometrics-appointment",
+  "title": "How to Book a Nigerian Passport Biometrics Appointment",
+  "category": "Government & NIN",
+  "summary": "How to choose a passport office and appointment after applying online, and what to bring on the day.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Nigeria Immigration Service Passport Portal",
+      "url": "https://passport.immigration.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Complete the online application first",
+      "body": "Apply and pay through the official Nigeria Immigration Service passport portal, confirming current requirements and charges there before payment."
+    },
+    {
+      "heading": "Choose office and appointment",
+      "body": "Select your preferred passport office and an available appointment slot as the portal directs. Choose a date you can realistically attend with all documents ready."
+    },
+    {
+      "heading": "Print and arrange your documents",
+      "body": "Print the application and appointment slips and gather the supporting documents listed for your application type, with originals and copies."
+    },
+    {
+      "heading": "Attend and capture biometrics",
+      "body": "Arrive early with your documents, complete document verification and biometric capture, and keep every slip given to you for collection follow-up."
+    }
+  ],
+  "notes": [
+    "Book only through the official passport portal; agents cannot legitimately sell appointment slots."
+  ],
+  "faqs": [
+    {
+      "q": "Can I reschedule my appointment?",
+      "a": "Use the rescheduling option or guidance currently shown on the passport portal."
+    },
+    {
+      "q": "What if I miss my appointment?",
+      "a": "Follow the portal or passport office guidance for rebooking and confirm whether your application remains valid."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "collect-nigerian-passport",
+  "title": "How to Collect Your Nigerian Passport",
+  "category": "Government & NIN",
+  "summary": "How to know when your passport is ready, collect it in person and check the details before leaving the office.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Nigeria Immigration Service",
+      "url": "https://immigration.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Confirm readiness officially",
+      "body": "Track your application through the official passport portal or the collection notice from your passport office. Do not rely on unofficial messages asking for money."
+    },
+    {
+      "heading": "Go with your collection documents",
+      "body": "Take the slips issued at biometrics and a valid means of identification. Confirm with the office if anything else is required for your application type."
+    },
+    {
+      "heading": "Collect and inspect the passport",
+      "body": "Check your name spelling, date of birth, photograph and passport number against your documents before signing for collection."
+    },
+    {
+      "heading": "Report errors immediately",
+      "body": "If any detail is wrong, raise it at the passport office at once and ask for the official correction process. Keep a scan of the data page in a safe place."
+    }
+  ],
+  "notes": [
+    "Collection is normally in person because your identity must be verified."
+  ],
+  "faqs": [
+    {
+      "q": "Can someone collect my passport for me?",
+      "a": "Ask the passport office; do not assume a third party will be allowed."
+    },
+    {
+      "q": "How long will collection take?",
+      "a": "Timelines vary by office and application. Confirm current guidance on the Immigration website or at your office."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "collect-pvc-inec",
+  "title": "How to Collect Your Permanent Voter Card",
+  "category": "Government & NIN",
+  "summary": "How to find your PVC collection point, collect your card from INEC and check the details on it.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Independent National Electoral Commission",
+      "url": "https://www.inec.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Confirm collection has started in your area",
+      "body": "Follow INEC announcements for PVC collection in your state and local government area, and confirm the collection centre through official INEC channels."
+    },
+    {
+      "heading": "Go with your registration slip or ID",
+      "body": "Take the slip issued at registration or another identification INEC asks for. Go to the centre for the ward or polling unit where you registered."
+    },
+    {
+      "heading": "Verify your card before leaving",
+      "body": "Check your name, photograph, polling unit and other details on the PVC. Report errors to INEC officials at the centre immediately."
+    },
+    {
+      "heading": "Keep your PVC safe",
+      "body": "Store the card securely and do not sell, lend or hand it to anyone collecting cards on behalf of politicians or groups."
+    }
+  ],
+  "notes": [
+    "Collection arrangements and dates are announced by INEC; confirm them on the INEC website rather than social media."
+  ],
+  "faqs": [
+    {
+      "q": "What if my PVC is not at the centre?",
+      "a": "Ask officials to check the register and advise where unclaimed or transferred cards are held."
+    },
+    {
+      "q": "Can I collect for a family member?",
+      "a": "INEC generally requires personal collection. Confirm the current rule at your collection centre."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "check-polling-unit-inec",
+  "title": "How to Check Your Polling Unit with INEC",
+  "category": "Government & NIN",
+  "summary": "How to confirm where you are registered to vote so election day does not catch you at the wrong polling unit.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Independent National Electoral Commission",
+      "url": "https://www.inec.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Have your voter details ready",
+      "body": "Keep your PVC or voter registration details handy, including the name and date of birth used at registration."
+    },
+    {
+      "heading": "Use INEC's official voter services",
+      "body": "Go to the INEC website and follow its current voter verification or polling-unit locator service. Confirm the service address from the INEC site itself."
+    },
+    {
+      "heading": "Read your polling unit details carefully",
+      "body": "Note the state, local government area, ward and polling unit name or code shown, and compare them with your PVC."
+    },
+    {
+      "heading": "Resolve errors before election period",
+      "body": "If your details are missing or wrong, visit the INEC local government office for guidance on correction or transfer within the allowed window."
+    }
+  ],
+  "notes": [
+    "Check early; transfers and corrections are only possible within periods INEC announces."
+  ],
+  "faqs": [
+    {
+      "q": "My polling unit changed. Why?",
+      "a": "INEC sometimes creates or relocates polling units. Rely on the current INEC record and your PVC details."
+    },
+    {
+      "q": "Can I vote where I now live without transferring?",
+      "a": "You vote where you are registered. Ask INEC about transfer during the continuous voter registration period."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "prepare-driver-licence-driving-test",
+  "title": "How to Prepare for the Driver Licence Driving Test",
+  "category": "Government & NIN",
+  "summary": "What the FRSC and state licensing driving test assesses and how first-time applicants should prepare legitimately.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Federal Road Safety Corps",
+      "url": "https://frsc.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Train with an accredited driving school",
+      "body": "Enrol in a driving school recognised for licence applicants and complete the required training for your licence class. Confirm current requirements through FRSC or your state licensing authority."
+    },
+    {
+      "heading": "Learn the Highway Code",
+      "body": "Study road signs, markings, right-of-way rules and safe driving practices. The test assesses knowledge as well as vehicle control."
+    },
+    {
+      "heading": "Practise the test manoeuvres",
+      "body": "Practise starting, stopping, turning, reversing, parking and observing mirrors and signals under an instructor until you can do them calmly and safely."
+    },
+    {
+      "heading": "Attend the official test",
+      "body": "Go through the Vehicle Inspection Office or licensing process as directed, with the documents requested. If you do not pass, ask what to improve and when you may retake."
+    }
+  ],
+  "notes": [
+    "Never pay for a licence without training and testing; an untested licence puts you and others at risk."
+  ],
+  "faqs": [
+    {
+      "q": "What vehicle will I test with?",
+      "a": "Confirm with the testing authority whether a vehicle is provided or you must bring one in good condition."
+    },
+    {
+      "q": "Can I drive while waiting for my licence?",
+      "a": "Only drive as the law and your learner status permit. Confirm the rules with FRSC or the licensing authority."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "register-vehicle-first-time-nigeria",
+  "title": "How to Register a Vehicle for the First Time in Nigeria",
+  "category": "Government & NIN",
+  "summary": "The main steps for first-time vehicle registration, number plates and the documents motorists should keep.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Federal Road Safety Corps",
+      "url": "https://frsc.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Confirm ownership documents",
+      "body": "Gather proof of ownership, purchase or import documents and your identification. For imported vehicles, ensure customs clearance documents are complete."
+    },
+    {
+      "heading": "Apply through the state licensing authority",
+      "body": "Vehicle registration is handled through state motor vehicle administration offices working with FRSC systems. Confirm the current process and charges with your state authority."
+    },
+    {
+      "heading": "Complete inspection and plate issuance",
+      "body": "Present the vehicle for any required inspection, complete registration forms accurately, and obtain your number plates and registration documents through official channels."
+    },
+    {
+      "heading": "Keep documents and renew on time",
+      "body": "Keep registration, insurance and roadworthiness documents valid and accessible. Note renewal dates and confirm current requirements before they expire."
+    }
+  ],
+  "notes": [
+    "Verify a used vehicle's documents and plate history before paying for it."
+  ],
+  "faqs": [
+    {
+      "q": "Can I register in a different state from where I live?",
+      "a": "Ask the licensing authority about residency and address requirements before applying."
+    },
+    {
+      "q": "What if the vehicle was imported?",
+      "a": "Customs documents must be in order first. Confirm the checklist with the licensing authority and Nigeria Customs Service."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "land-certificate-of-occupancy-basics",
+  "title": "Land Certificate of Occupancy Basics in Nigeria",
+  "category": "Government & NIN",
+  "summary": "What a Certificate of Occupancy is, why it matters, and the basic route to applying through your state government.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Federal Ministry of Housing and Urban Development",
+      "url": "https://housing.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Understand what a C of O proves",
+      "body": "A Certificate of Occupancy evidences a statutory right of occupancy granted by the state governor. It strengthens title but does not remove the need to verify the land's history."
+    },
+    {
+      "heading": "Verify the land before applying",
+      "body": "Conduct a search at the state land registry, confirm the survey plan, and check for government acquisition, disputes or existing titles before committing money."
+    },
+    {
+      "heading": "Apply through the state lands authority",
+      "body": "Submit the application, survey and supporting documents your state requires, and confirm current fees and process at the state ministry or land bureau."
+    },
+    {
+      "heading": "Collect, register and safeguard it",
+      "body": "After approval and required payments, collect the certificate, ensure subsequent transactions are properly consented to and registered, and keep certified copies safely."
+    }
+  ],
+  "notes": [
+    "Land matters are state-specific and high-value; use a qualified lawyer and licensed surveyor."
+  ],
+  "faqs": [
+    {
+      "q": "Is a C of O the only valid title?",
+      "a": "Other registered titles and deeds exist. A lawyer can advise on the strength of the title offered to you."
+    },
+    {
+      "q": "Can family land have a C of O?",
+      "a": "Yes, if the title process is properly completed with the right consents. Verify ownership within the family first."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "swear-affidavit-court-nigeria",
+  "title": "How to Swear an Affidavit in a Nigerian Court",
+  "category": "Government & NIN",
+  "summary": "When an affidavit is used, how to prepare one truthfully and where to swear it before an authorised officer.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "National Judicial Council",
+      "url": "https://www.njc.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Be clear what fact you are declaring",
+      "body": "An affidavit is a sworn statement of facts within your knowledge, such as loss of a document or confirmation of identity details. Never swear to facts you know are false."
+    },
+    {
+      "heading": "Draft it accurately",
+      "body": "Prepare the statement with your correct name, address and the facts in clear paragraphs, attaching supporting documents where relevant. A lawyer can help for sensitive matters."
+    },
+    {
+      "heading": "Swear before an authorised officer",
+      "body": "Take the unsigned affidavit and identification to a court registry or other authorised commissioner for oaths as directed in your state, and sign in their presence."
+    },
+    {
+      "heading": "Keep copies and use it as directed",
+      "body": "Collect the stamped affidavit, make copies, and submit it to the organisation that requested it. Keep the original safely."
+    }
+  ],
+  "notes": [
+    "Swearing a false affidavit can have legal consequences."
+  ],
+  "faqs": [
+    {
+      "q": "Can an affidavit replace a lost certificate?",
+      "a": "It supports your explanation but does not replace the certificate. The issuing body decides what else is required."
+    },
+    {
+      "q": "Where exactly do I swear it?",
+      "a": "Confirm the authorised locations and current charges with your state judiciary or court registry."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "npc-birth-attestation",
+  "title": "How to Get an NPC Birth Attestation",
+  "category": "Government & NIN",
+  "summary": "How adults without a birth certificate obtain an attestation of birth from the National Population Commission.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "National Population Commission",
+      "url": "https://nationalpopulation.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Confirm attestation is what you need",
+      "body": "Birth attestation is generally for people whose birth was not registered at the time or who need NPC confirmation of birth details for official purposes."
+    },
+    {
+      "heading": "Visit an NPC office with evidence",
+      "body": "Go to the NPC office serving your area with identification and any supporting records of your birth or age. Confirm current requirements on the NPC website first."
+    },
+    {
+      "heading": "Complete the declaration process",
+      "body": "Provide accurate details of your name, date and place of birth and parents as requested, and complete any declaration the Commission requires."
+    },
+    {
+      "heading": "Check and safeguard the document",
+      "body": "Verify every detail on the attestation before leaving, then keep the original safe and use copies for applications."
+    }
+  ],
+  "notes": [
+    "Your attestation details should match your NIN, school and passport records to avoid future mismatches."
+  ],
+  "faqs": [
+    {
+      "q": "Is attestation the same as a birth certificate?",
+      "a": "They serve related purposes but are issued in different circumstances. Ask NPC which document fits your case."
+    },
+    {
+      "q": "Can I apply online?",
+      "a": "Confirm current online options on the NPC website; some steps may require an office visit."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "registry-marriage-notice-nigeria",
+  "title": "How to Give Notice for a Registry Marriage",
+  "category": "Government & NIN",
+  "summary": "The basic steps for statutory marriage at a federal marriage registry, from notice to the ceremony.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Federal Ministry of Interior",
+      "url": "https://interior.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Confirm the registry and requirements",
+      "body": "Statutory marriages are conducted through federal marriage registries under the Ministry of Interior. Confirm the registry serving your area and its current document requirements."
+    },
+    {
+      "heading": "File notice of marriage",
+      "body": "Both parties provide identification and required details and file the notice as directed. Confirm current fees and waiting period with the registry."
+    },
+    {
+      "heading": "Complete declarations and counselling steps",
+      "body": "Attend any interview, declaration or counselling the registry requires and resolve issues such as previous marriages honestly and lawfully."
+    },
+    {
+      "heading": "Attend the ceremony and collect certificate",
+      "body": "Appear with your witnesses on the appointed date, complete the ceremony, and check names and details on the marriage certificate before leaving."
+    }
+  ],
+  "notes": [
+    "A registry marriage is a legal marriage; understand its implications and seek legal advice if either party was previously married."
+  ],
+  "faqs": [
+    {
+      "q": "Can we marry immediately after notice?",
+      "a": "A waiting period normally applies. Confirm the current period and any special licence process with the registry."
+    },
+    {
+      "q": "Is a church or mosque wedding enough legally?",
+      "a": "Recognition depends on the type of marriage and registration. Confirm your position with the registry or a lawyer."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "police-report-lost-item-nigeria",
+  "title": "How to Make a Police Report for a Lost Item",
+  "category": "Government & NIN",
+  "summary": "How to report a lost phone, document or other item at a Nigerian police station and obtain an extract for official use.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Nigeria Police Force",
+      "url": "https://www.npf.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Go to the nearest police station promptly",
+      "body": "Report the loss as soon as possible, ideally where it occurred or where you live. For stolen items or emergencies, tell officers clearly that a crime may be involved."
+    },
+    {
+      "heading": "Give a clear, truthful account",
+      "body": "Provide your identification, describe the item, when and where it was last seen, and any serial or document numbers you have."
+    },
+    {
+      "heading": "Ask for the report extract",
+      "body": "Request the police extract or report copy that banks, schools or agencies may ask for, and confirm any official process for obtaining it."
+    },
+    {
+      "heading": "Use it to protect yourself",
+      "body": "Give copies to your bank, network provider, school or issuing agency as needed to block misuse and support replacement applications."
+    }
+  ],
+  "notes": [
+    "A police report does not by itself replace a lost document; the issuing agency sets replacement requirements."
+  ],
+  "faqs": [
+    {
+      "q": "Should I pay for a police report?",
+      "a": "Ask what official charges, if any, apply and request a receipt. Report extortion through police complaint channels."
+    },
+    {
+      "q": "What if my phone was stolen, not lost?",
+      "a": "Report it as theft with any suspect or tracking information you have, and also notify your network provider and bank."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "verify-vehicle-number-plate-frsc",
+  "title": "How to Verify a Vehicle Number Plate with FRSC",
+  "category": "Government & NIN",
+  "summary": "How to check that a Nigerian number plate is genuine and matches the vehicle before buying or travelling.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Federal Road Safety Corps",
+      "url": "https://frsc.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Note the plate and vehicle details",
+      "body": "Write down the plate number exactly and compare the vehicle make, model and colour with any documents the owner presents."
+    },
+    {
+      "heading": "Use FRSC's official verification channel",
+      "body": "Follow the number-plate verification service described on the FRSC website. Confirm the current channel there rather than using random websites."
+    },
+    {
+      "heading": "Compare the result with documents",
+      "body": "The verification result should be consistent with the registration documents. Investigate any mismatch in owner, vehicle or plate status before proceeding."
+    },
+    {
+      "heading": "Report suspected fake plates",
+      "body": "If a plate appears fake or cloned, do not buy the vehicle. Report to FRSC or the police and keep evidence of the offer."
+    }
+  ],
+  "notes": [
+    "Verification is a check, not a full title search; also verify ownership documents with the licensing authority."
+  ],
+  "faqs": [
+    {
+      "q": "What if the plate returns no record?",
+      "a": "Treat it as a red flag and confirm with FRSC or the state licensing authority before paying anything."
+    },
+    {
+      "q": "Can I verify someone else's plate?",
+      "a": "Use only the public verification FRSC provides and respect privacy; do not buy personal data from unofficial sources."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "verify-customs-duty-imported-vehicle",
+  "title": "How to Verify Customs Duty on an Imported Vehicle",
+  "category": "Government & NIN",
+  "summary": "How buyers check that customs duty was properly paid on an imported vehicle before purchase.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Nigeria Customs Service",
+      "url": "https://customs.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Ask for the customs documents",
+      "body": "Request the customs clearance documents for the vehicle and check that the chassis or VIN on them matches the vehicle itself."
+    },
+    {
+      "heading": "Use the Customs VIN verification channel",
+      "body": "Follow the vehicle duty verification service published on the Nigeria Customs Service website and enter the VIN exactly as shown."
+    },
+    {
+      "heading": "Compare duty status with the papers",
+      "body": "Confirm the verification result agrees with the documents presented. Any mismatch should be resolved with Customs before you pay for the vehicle."
+    },
+    {
+      "heading": "Keep the evidence after purchase",
+      "body": "Retain copies of customs and registration documents with your ownership papers for future registration, resale or road checks."
+    }
+  ],
+  "notes": [
+    "A cheap imported vehicle with unpaid duty can become expensive or be seized; verify before payment."
+  ],
+  "faqs": [
+    {
+      "q": "What if duty was underpaid?",
+      "a": "Ask Customs about regularisation and the amount payable through official channels before buying."
+    },
+    {
+      "q": "Does verification replace registration checks?",
+      "a": "No. Also verify registration and ownership with the state licensing authority and FRSC channels."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "ecowas-travel-certificate-nigeria",
+  "title": "How to Get an ECOWAS Travel Certificate",
+  "category": "Government & NIN",
+  "summary": "What the ECOWAS travel certificate is for and how Nigerians apply through the Immigration Service.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Nigeria Immigration Service",
+      "url": "https://immigration.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Confirm it suits your trip",
+      "body": "The ECOWAS travel certificate supports travel within ECOWAS member states. Confirm current acceptance and entry requirements for your destination before relying on it."
+    },
+    {
+      "heading": "Apply through Immigration",
+      "body": "Follow the application process published by the Nigeria Immigration Service, providing identification and supporting documents as directed."
+    },
+    {
+      "heading": "Complete verification and capture",
+      "body": "Attend any interview or biometric capture required and keep the slips or references issued to you."
+    },
+    {
+      "heading": "Collect and check the document",
+      "body": "Verify your name, photograph and document number on collection, and keep a copy separately from the original while travelling."
+    }
+  ],
+  "notes": [
+    "Border rules can change; confirm destination requirements with Immigration and the destination country before travel."
+  ],
+  "faqs": [
+    {
+      "q": "Can I use it outside ECOWAS?",
+      "a": "It is intended for ECOWAS travel. For other countries you generally need an international passport and any required visa."
+    },
+    {
+      "q": "Which is better, passport or travel certificate?",
+      "a": "A passport is more widely accepted. Ask Immigration which document fits your travel plans."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "file-annual-tax-return-nigeria",
+  "title": "How to File Your Annual Tax Return",
+  "category": "Government & NIN",
+  "summary": "How individuals and businesses in Nigeria file annual tax returns through the relevant tax authority.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Federal Inland Revenue Service",
+      "url": "https://www.firs.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Know which authority taxes you",
+      "body": "Employees and many individuals deal with their state internal revenue service, while companies and federal taxes involve the Federal Inland Revenue Service. Confirm where you must file."
+    },
+    {
+      "heading": "Gather income records",
+      "body": "Collect payslips, bank and business records, withholding tax credits and evidence of allowable expenses for the year. Accurate records make filing easier."
+    },
+    {
+      "heading": "File through the official portal or office",
+      "body": "Use the tax authority's official e-filing portal or office, complete the return truthfully, and confirm current deadlines and forms there."
+    },
+    {
+      "heading": "Pay assessed tax and keep evidence",
+      "body": "Pay through official channels only, keep receipts and filed-return acknowledgements, and respond promptly if the authority raises queries."
+    }
+  ],
+  "notes": [
+    "Filing a return and paying tax are related but separate duties; do both within the authority's deadlines."
+  ],
+  "faqs": [
+    {
+      "q": "My employer deducts PAYE. Must I still file?",
+      "a": "In many cases yes. Confirm the annual filing requirement with your state revenue service."
+    },
+    {
+      "q": "What if I earned no income?",
+      "a": "Ask the tax authority whether a nil return is required to keep your record current."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "open-pension-rsa-nigeria",
+  "title": "How to Open a Pension Retirement Savings Account",
+  "category": "Government & NIN",
+  "summary": "How employees open a Retirement Savings Account with a Pension Fund Administrator under Nigeria's contributory pension scheme.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "National Pension Commission",
+      "url": "https://www.pencom.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Choose a licensed PFA",
+      "body": "Select a Pension Fund Administrator licensed by the National Pension Commission. Compare service quality and access, not promises of unrealistic returns."
+    },
+    {
+      "heading": "Register with accurate details",
+      "body": "Complete the PFA's registration with your NIN and employment details, ensuring your name and date of birth match your official records."
+    },
+    {
+      "heading": "Give your RSA details to your employer",
+      "body": "Provide your RSA PIN to your employer so pension contributions are remitted to your account as required by law."
+    },
+    {
+      "heading": "Monitor your contributions",
+      "body": "Check statements from your PFA regularly and query missing or late remittances with your employer and PFA promptly. Keep your beneficiary details updated."
+    }
+  ],
+  "notes": [
+    "Your RSA is yours even when you change jobs; give the same PIN to a new employer."
+  ],
+  "faqs": [
+    {
+      "q": "Can I open an RSA if I am self-employed?",
+      "a": "Ask a licensed PFA about the micro pension plan and its current requirements."
+    },
+    {
+      "q": "Can I change my PFA?",
+      "a": "Transfers are allowed under PenCom rules. Confirm the current transfer window and process with PenCom or your PFA."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "enrol-nhia-health-insurance",
+  "title": "How to Enrol in NHIA Health Insurance",
+  "category": "Government & NIN",
+  "summary": "How Nigerians enrol in health insurance through the National Health Insurance Authority and accredited providers.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "National Health Insurance Authority",
+      "url": "https://www.nhia.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Find your enrolment route",
+      "body": "Enrolment may come through your employer, a state health insurance scheme, or an accredited Health Maintenance Organisation. Confirm options on the NHIA website."
+    },
+    {
+      "heading": "Provide identity and dependant details",
+      "body": "Submit accurate personal details and information for eligible dependants, with photographs or identification as requested."
+    },
+    {
+      "heading": "Choose an accredited provider",
+      "body": "Select a hospital or clinic accredited under the scheme near where you live, and confirm the services covered under your plan."
+    },
+    {
+      "heading": "Collect your card and learn the rules",
+      "body": "Keep your enrollee card or number safe, understand referral and authorisation rules, and confirm how to access care in an emergency."
+    }
+  ],
+  "notes": [
+    "Coverage and premiums differ by programme; confirm the current benefit package before enrolling or paying."
+  ],
+  "faqs": [
+    {
+      "q": "Can informal-sector workers enrol?",
+      "a": "Ask NHIA or your state scheme about programmes for self-employed and informal-sector enrolees."
+    },
+    {
+      "q": "What if my hospital refuses my card?",
+      "a": "Contact your HMO or scheme administrator immediately and keep records of the refusal."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "register-lasrra-lagos-resident-id",
+  "title": "How to Register for a LASRRA Lagos Resident ID",
+  "category": "Government & NIN",
+  "summary": "How Lagos residents register with the Lagos State Residents Registration Agency and keep their record updated.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Lagos State Residents Registration Agency",
+      "url": "https://lasrra.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Confirm you should register in Lagos",
+      "body": "LASRRA registration is for people resident in Lagos State. Confirm current eligibility and registration centres on the LASRRA website."
+    },
+    {
+      "heading": "Prepare your details and documents",
+      "body": "Have identification and accurate personal and address details ready. Your name and date of birth should match your other official records."
+    },
+    {
+      "heading": "Complete registration and capture",
+      "body": "Register through the channel LASRRA directs and complete biometric capture at a registration centre if required."
+    },
+    {
+      "heading": "Collect and update your ID",
+      "body": "Collect your resident card or confirmation as directed, check the details, and update LASRRA when your address or personal details change."
+    }
+  ],
+  "notes": [
+    "Other states run their own resident or identity schemes; confirm the correct agency where you live."
+  ],
+  "faqs": [
+    {
+      "q": "Is LASRRA the same as NIN?",
+      "a": "No. NIN is federal identity managed by NIMC; LASRRA is a Lagos State residents register."
+    },
+    {
+      "q": "What if my details are wrong?",
+      "a": "Ask LASRRA about its correction process and take supporting documents."
+    }
+  ],
+  "related": []
+},
+{
+  "slug": "word-to-pdf-free",
+  "title": "How to Convert Word to PDF Free",
+  "category": "Tech & Tools",
+  "summary": "Turn a Word document into a PDF that keeps its layout on any phone or computer, using Word, Google Docs or a free file tool.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Microsoft Word support",
+      "url": "https://support.microsoft.com/en-us/word"
+    },
+    {
+      "label": "Google Docs help",
+      "url": "https://support.google.com/docs"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Open the document and check page breaks, images and spelling before you convert it."
+    },
+    {
+      "heading": "Step 2",
+      "body": "In Word choose File, then Save As or Export, and select PDF; in Google Docs choose File, Download, then PDF Document."
+    },
+    {
+      "heading": "Step 3",
+      "body": "If you use an online converter, upload only documents you are allowed to share and delete the file from the tool afterwards."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Open the finished PDF and scroll through every page to confirm nothing moved or disappeared before sending it."
+    }
+  ],
+  "notes": [
+    "Keep the original Word file — a PDF is for sharing and printing, not easy editing."
+  ],
+  "faqs": [
+    {
+      "q": "Will fonts change in the PDF?",
+      "a": "Usually no, PDF keeps the layout, but check unusual fonts on the final file."
+    },
+    {
+      "q": "Can I convert on my phone?",
+      "a": "Yes, Word and Google Docs mobile apps can export or share a document as PDF."
+    }
+  ],
+  "related": [
+    "convert-pdf-to-word-free",
+    "merge-pdf-files-free",
+    "compress-pdf"
+  ]
+},
+{
+  "slug": "pdf-to-excel-free",
+  "title": "How to Convert PDF to Excel Free",
+  "category": "Tech & Tools",
+  "summary": "Extract tables from a PDF into an Excel spreadsheet you can sort, total and edit, then check the numbers carefully.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Microsoft Excel support",
+      "url": "https://support.microsoft.com/en-us/excel"
+    },
+    {
+      "label": "Adobe Acrobat online tools",
+      "url": "https://www.adobe.com/acrobat/online.html"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Check the PDF contains real text by trying to select a number; scanned image PDFs need OCR first."
+    },
+    {
+      "heading": "Step 2",
+      "body": "In Excel, use Data, Get Data, From File, From PDF if available, then choose the table you need."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Or upload the PDF to a trusted converter, choose Excel/XLSX output, and download the result."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Compare totals and a few rows against the original PDF, and fix merged cells or dates that changed format."
+    }
+  ],
+  "notes": [
+    "Never upload bank statements or ID documents to a converter you do not trust."
+  ],
+  "faqs": [
+    {
+      "q": "Why are numbers stored as text?",
+      "a": "The converter may keep formatting; use Excel number formats or VALUE carefully and re-check totals."
+    },
+    {
+      "q": "Can a scanned PDF convert?",
+      "a": "Yes with OCR, but accuracy is lower, so verify every important figure."
+    }
+  ],
+  "related": [
+    "excel-to-pdf-free",
+    "convert-pdf-to-word-free",
+    "compress-pdf"
+  ]
+},
+{
+  "slug": "excel-to-pdf-free",
+  "title": "How to Convert Excel to PDF Free",
+  "category": "Tech & Tools",
+  "summary": "Save a spreadsheet as a clean PDF for sharing or printing, with the right sheets, page size and print area.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Microsoft Excel support",
+      "url": "https://support.microsoft.com/en-us/excel"
+    },
+    {
+      "label": "Google Sheets help",
+      "url": "https://support.google.com/docs"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Select only the sheets you want to share and hide any private sheets or columns first."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Set the print area, page orientation and fit-to-page options so columns are not cut off."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Choose File, Save As or Export, then PDF; in Google Sheets use File, Download, PDF."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Preview the PDF page by page for cut-off columns, tiny text or extra blank pages before sending."
+    }
+  ],
+  "notes": [
+    "Formulas do not travel in a PDF — send the Excel file too if the receiver must edit figures."
+  ],
+  "faqs": [
+    {
+      "q": "Why is my sheet split over many pages?",
+      "a": "Adjust print area, orientation and scaling, or split the report into smaller sheets."
+    },
+    {
+      "q": "Can I password-protect it?",
+      "a": "Some PDF tools offer passwords, but share the password through a separate channel."
+    }
+  ],
+  "related": [
+    "pdf-to-excel-free",
+    "word-to-pdf-free",
+    "merge-pdf-files-free"
+  ]
+},
+{
+  "slug": "compress-image-without-losing-quality",
+  "title": "How to Compress an Image Without Losing Quality",
+  "category": "Tech & Tools",
+  "summary": "Reduce a photo or graphic file size for upload, email or a website while keeping it sharp enough for its purpose.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Google Photos help",
+      "url": "https://support.google.com/photos"
+    },
+    {
+      "label": "Adobe Express",
+      "url": "https://www.adobe.com/express/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Keep an untouched copy of the original photo before compressing anything."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Resize first: for web or WhatsApp, a width around 1600 pixels is usually plenty."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Export as JPG for photos and PNG for logos or screenshots with sharp text, at about 75–85% quality."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Compare the result at full size; if faces or text look blurry, raise quality and export again."
+    }
+  ],
+  "notes": [
+    "Compressing an already-compressed image again makes quality worse each time."
+  ],
+  "faqs": [
+    {
+      "q": "What size should a website image be?",
+      "a": "Aim for the smallest file that still looks sharp at the size it will display."
+    },
+    {
+      "q": "JPG or PNG?",
+      "a": "JPG suits photos; PNG suits logos, diagrams and transparent backgrounds."
+    }
+  ],
+  "related": [
+    "jpg-to-pdf",
+    "remove-image-background",
+    "crop-image-online-free"
+  ]
+},
+{
+  "slug": "crop-image-online-free",
+  "title": "How to Crop an Image Online Free",
+  "category": "Tech & Tools",
+  "summary": "Crop a photo to remove distractions or fit a profile picture, post or document size without installing software.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Google Photos help",
+      "url": "https://support.google.com/photos"
+    },
+    {
+      "label": "Adobe Express",
+      "url": "https://www.adobe.com/express/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Open the image in your phone gallery editor or a trusted online crop tool and keep the original."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Choose the aspect ratio you need, such as square for profiles or 4:5 for many social posts."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Drag the crop box so faces and important text stay inside, leaving a small margin at the edges."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Export at the highest quality offered and check the result before uploading it anywhere."
+    }
+  ],
+  "notes": [
+    "Cropping cannot restore detail outside the frame, so avoid cropping a small image too tightly."
+  ],
+  "faqs": [
+    {
+      "q": "What ratio for a profile photo?",
+      "a": "Square 1:1 works on most platforms, with the face centred."
+    },
+    {
+      "q": "Will cropping reduce quality?",
+      "a": "It removes pixels, so start from the largest original you have."
+    }
+  ],
+  "related": [
+    "compress-image-without-losing-quality",
+    "passport-photo-with-phone",
+    "remove-image-background"
+  ]
+},
+{
+  "slug": "convert-video-to-mp3-free",
+  "title": "How to Convert Video to MP3 Free",
+  "category": "Tech & Tools",
+  "summary": "Extract the audio from a video you own or have permission to use, for listening, transcription or editing.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "VLC media player",
+      "url": "https://www.videolan.org/vlc/"
+    },
+    {
+      "label": "Microsoft Clipchamp support",
+      "url": "https://support.microsoft.com/en-us/clipchamp"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Confirm you own the video or have permission to reuse its audio."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Open it in an editor such as Clipchamp or VLC and choose export or convert to audio/MP3."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Pick a bitrate around 128–192 kbps for speech or music unless you need a smaller file."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Play the MP3 from start to finish to check for silence, cut-offs or the wrong track."
+    }
+  ],
+  "notes": [
+    "Do not extract and redistribute copyrighted music or films you do not have rights to."
+  ],
+  "faqs": [
+    {
+      "q": "Why is the MP3 silent?",
+      "a": "The video may use a codec the tool cannot read; try another exporter or format."
+    },
+    {
+      "q": "What bitrate for voice notes?",
+      "a": "64–96 kbps mono is usually clear enough for speech."
+    }
+  ],
+  "related": [
+    "compress-video-for-whatsapp",
+    "check-data-usage-phone"
+  ]
+},
+{
+  "slug": "compress-video-for-whatsapp",
+  "title": "How to Compress a Video for WhatsApp",
+  "category": "Tech & Tools",
+  "summary": "Shrink a video so it sends faster and uses less data, while keeping faces and text readable.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "WhatsApp Help Center",
+      "url": "https://faq.whatsapp.com/"
+    },
+    {
+      "label": "VLC media player",
+      "url": "https://www.videolan.org/vlc/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Trim the start and end first — removing seconds saves more size than any setting."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Export at 720p for most phone videos, or 480p for long clips where detail matters less."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Use MP4 with H.264 video and AAC audio for the widest compatibility."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Send a short test to yourself or a friend and check picture, sound and file size before sharing widely."
+    }
+  ],
+  "notes": [
+    "WhatsApp compresses videos again, so do not over-compress before sending."
+  ],
+  "faqs": [
+    {
+      "q": "Why does WhatsApp reject my video?",
+      "a": "It may be too large or in an unsupported format; export MP4 and reduce length or resolution."
+    },
+    {
+      "q": "How do I keep quality for status?",
+      "a": "Use 1080x1920 for vertical status and keep clips short."
+    }
+  ],
+  "related": [
+    "convert-video-to-mp3-free",
+    "check-data-usage-phone",
+    "create-whatsapp-qr-code"
+  ]
+},
+{
+  "slug": "free-up-google-storage-gmail-drive-photos",
+  "title": "How to Free Up Google Storage in Gmail, Drive and Photos",
+  "category": "Tech & Tools",
+  "summary": "Find what is filling your Google account storage and safely clear space across Gmail, Drive and Google Photos.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Google Account storage help",
+      "url": "https://support.google.com/accounts"
+    },
+    {
+      "label": "Google Drive help",
+      "url": "https://support.google.com/drive"
+    },
+    {
+      "label": "Google Photos help",
+      "url": "https://support.google.com/photos"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Open Google One storage settings to see whether Gmail, Drive or Photos uses the most space."
+    },
+    {
+      "heading": "Step 2",
+      "body": "In Drive, sort by storage used and delete large duplicates, old backups and files in Trash."
+    },
+    {
+      "heading": "Step 3",
+      "body": "In Gmail, search for large attachments and old promotional mail, then empty Trash and Spam."
+    },
+    {
+      "heading": "Step 4",
+      "body": "In Photos, review large videos and blurry duplicates, download anything precious first, then empty the bin."
+    }
+  ],
+  "notes": [
+    "Deleting in Drive or Photos can remove synced copies everywhere — check before confirming."
+  ],
+  "faqs": [
+    {
+      "q": "Does emptying Trash matter?",
+      "a": "Yes, trashed items still count until permanently deleted."
+    },
+    {
+      "q": "What if I still need the files?",
+      "a": "Download them to a computer or external drive and verify the copies open."
+    }
+  ],
+  "related": [
+    "recover-gmail-account",
+    "backup-android-phone-before-repair",
+    "check-data-usage-phone"
+  ]
+},
+{
+  "slug": "backup-android-phone-before-repair",
+  "title": "How to Back Up an Android Phone Before Repair",
+  "category": "Tech & Tools",
+  "summary": "Save photos, chats, contacts and files before handing your Android phone to a technician or resetting it.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Android backup help",
+      "url": "https://support.google.com/android/answer/2819582"
+    },
+    {
+      "label": "Google Photos help",
+      "url": "https://support.google.com/photos"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Connect to Wi-Fi and a charger, then turn on Google backup for apps, contacts, messages and settings."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Open Google Photos and confirm backup is complete, not just switched on."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Back up WhatsApp chats inside WhatsApp settings and copy important files to Drive or a computer."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Write down account passwords, remove your SIM and memory card if advised, and sign out before repair."
+    }
+  ],
+  "notes": [
+    "A backup you have not verified is only a hope — spot-check photos and files on another device."
+  ],
+  "faqs": [
+    {
+      "q": "Will backup save banking apps?",
+      "a": "You will usually need to sign in again and re-verify banking and authenticator apps."
+    },
+    {
+      "q": "How long does backup take?",
+      "a": "It depends on data size and network speed; large photo libraries can take hours."
+    }
+  ],
+  "related": [
+    "backup-iphone-to-icloud-or-computer",
+    "free-up-google-storage-gmail-drive-photos",
+    "recover-gmail-account"
+  ]
+},
+{
+  "slug": "backup-iphone-to-icloud-or-computer",
+  "title": "How to Back Up an iPhone to iCloud or a Computer",
+  "category": "Tech & Tools",
+  "summary": "Protect photos, messages and app data with an iCloud or computer backup before repair, upgrade or reset.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Apple iCloud support",
+      "url": "https://support.apple.com/icloud"
+    },
+    {
+      "label": "Apple Support",
+      "url": "https://support.apple.com/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Connect to Wi-Fi and power, then open Settings, your name, iCloud, iCloud Backup."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Tap Back Up Now and wait until it shows a completed time and date."
+    },
+    {
+      "heading": "Step 3",
+      "body": "For a computer backup, connect by cable to Finder on Mac or Apple Devices/iTunes on Windows and choose Back Up Now."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Check you know your Apple ID password and passcode, which you will need to restore."
+    }
+  ],
+  "notes": [
+    "An encrypted computer backup also saves saved passwords and health data."
+  ],
+  "faqs": [
+    {
+      "q": "Why is iCloud full?",
+      "a": "Large photo libraries and old device backups are common causes; review iCloud storage settings."
+    },
+    {
+      "q": "Does iCloud sync equal backup?",
+      "a": "Not fully — synced deletions can spread, so a dated backup still matters."
+    }
+  ],
+  "related": [
+    "backup-android-phone-before-repair",
+    "free-up-google-storage-gmail-drive-photos"
+  ]
+},
+{
+  "slug": "set-up-password-manager-safely",
+  "title": "How to Set Up a Password Manager Safely",
+  "category": "Tech & Tools",
+  "summary": "Use one strong master password to protect unique passwords for every account, and keep recovery options safe.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "CISA password guidance",
+      "url": "https://www.cisa.gov/secure-our-world/use-strong-passwords"
+    },
+    {
+      "label": "NIST cybersecurity",
+      "url": "https://www.nist.gov/cybersecurity"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Choose a reputable password manager and install it only from its official site or app store listing."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Create a long master passphrase you can remember but nobody can guess, and never reuse it elsewhere."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Add your most important accounts first — email, banking, social media — and change reused passwords."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Save recovery codes offline in a safe place and turn on two-factor authentication for the manager itself."
+    }
+  ],
+  "notes": [
+    "Never share your master password; legitimate support will never ask for it."
+  ],
+  "faqs": [
+    {
+      "q": "What if I forget the master password?",
+      "a": "Recovery options vary and may be limited, which is why offline recovery codes matter."
+    },
+    {
+      "q": "Is the browser password saver enough?",
+      "a": "It is better than reuse, but a dedicated manager works across devices and browsers."
+    }
+  ],
+  "related": [
+    "turn-on-two-factor-authentication",
+    "spot-online-scams-nigeria",
+    "recover-gmail-account"
+  ]
+},
+{
+  "slug": "turn-on-two-factor-authentication",
+  "title": "How to Turn On Two-Factor Authentication",
+  "category": "Tech & Tools",
+  "summary": "Add a second sign-in step to email, banking and social accounts so a stolen password alone is not enough.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "CISA multifactor authentication",
+      "url": "https://www.cisa.gov/mfa"
+    },
+    {
+      "label": "Google Account help",
+      "url": "https://support.google.com/accounts"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Start with email, banking and social accounts, opening Security or Privacy settings in each app."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Choose an authenticator app or security key where offered; SMS codes are better than nothing."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Scan the setup code, enter the confirmation code, and test sign-in before closing settings."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Save backup/recovery codes offline so a lost phone does not lock you out."
+    }
+  ],
+  "notes": [
+    "Never read a one-time code to anyone who calls or messages asking for it."
+  ],
+  "faqs": [
+    {
+      "q": "Authenticator app or SMS?",
+      "a": "Authenticator apps resist SIM-swap and interception better than SMS."
+    },
+    {
+      "q": "What if I change phones?",
+      "a": "Transfer authenticator accounts first or use saved recovery codes, then re-enrol."
+    }
+  ],
+  "related": [
+    "whatsapp-two-step-verification",
+    "set-up-password-manager-safely",
+    "spot-online-scams-nigeria"
+  ]
+},
+{
+  "slug": "spot-online-scams-nigeria",
+  "title": "How to Spot Online Scams in Nigeria",
+  "category": "Tech & Tools",
+  "summary": "Recognise fake bank alerts, investment schemes, job offers and impersonation messages before you send money or codes.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "CISA phishing guidance",
+      "url": "https://www.cisa.gov/phishing"
+    },
+    {
+      "label": "EFCC Nigeria",
+      "url": "https://www.efcc.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Slow down when a message creates urgency, fear or a too-good-to-be-true profit promise."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Check the sender address, phone number and links carefully; contact the bank or company on its official number."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Never share OTPs, PINs, passwords or remote-access codes, even with someone claiming to be staff."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Verify investments and jobs through official channels, and confirm payment in your own banking app, not a screenshot."
+    }
+  ],
+  "notes": [
+    "If you already sent money or codes, contact your bank immediately and change passwords from a clean device."
+  ],
+  "faqs": [
+    {
+      "q": "How do I verify a bank alert?",
+      "a": "Open your banking app yourself instead of trusting an SMS or screenshot."
+    },
+    {
+      "q": "Should I pay a fee to release a prize or loan?",
+      "a": "That is a classic scam pattern — stop and verify independently."
+    }
+  ],
+  "related": [
+    "turn-on-two-factor-authentication",
+    "set-up-password-manager-safely"
+  ]
+},
+{
+  "slug": "restart-wifi-router-and-fix-no-internet",
+  "title": "How to Restart a Wi-Fi Router and Fix No Internet",
+  "category": "Tech & Tools",
+  "summary": "Restore a dropped home or office connection with safe restart steps and basic checks before calling your provider.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "FCC consumer guides",
+      "url": "https://www.fcc.gov/consumers"
+    },
+    {
+      "label": "Microsoft Windows support",
+      "url": "https://support.microsoft.com/en-us/windows"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Check power, cables and whether the provider app or status light shows an outage."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Unplug the router (and modem if separate) for 30 seconds, then plug the modem in first."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Wait several minutes for lights to stabilise, then reconnect one device and test a known website."
+    },
+    {
+      "heading": "Step 4",
+      "body": "If Wi-Fi connects but pages fail, forget and rejoin the network, then contact the provider with light status."
+    }
+  ],
+  "notes": [
+    "Do not press the factory-reset pinhole unless you know the settings and password needed to set it up again."
+  ],
+  "faqs": [
+    {
+      "q": "Restart or reset — what is the difference?",
+      "a": "Restart keeps settings; factory reset erases them."
+    },
+    {
+      "q": "Why is only one room slow?",
+      "a": "Distance, walls and interference affect signal; move the router centrally and higher."
+    }
+  ],
+  "related": [
+    "starlink-setup-basics-nigeria",
+    "check-data-usage-phone"
+  ]
+},
+{
+  "slug": "starlink-setup-basics-nigeria",
+  "title": "Starlink Setup Basics in Nigeria",
+  "category": "Home & Utilities",
+  "summary": "Set up a Starlink kit with a clear sky view, safe cable routing and basic checks when speed drops.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Starlink support",
+      "url": "https://www.starlink.com/support"
+    },
+    {
+      "label": "Nigerian Communications Commission",
+      "url": "https://www.ncc.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Use the Starlink app obstruction check to find a spot with the widest clear view of the sky."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Mount the dish securely, route the cable without sharp bends, and keep connectors dry."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Power on, connect to the new Wi-Fi, and complete setup in the official app with your account."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Run speed tests at different times and check the app for obstructions or updates if performance drops."
+    }
+  ],
+  "notes": [
+    "Keep the dish and cable away from generator exhaust, flooding and places where people trip over cables."
+  ],
+  "faqs": [
+    {
+      "q": "Why does rain affect speed?",
+      "a": "Heavy rain can weaken satellite signals temporarily."
+    },
+    {
+      "q": "Can I move the dish later?",
+      "a": "Yes, but re-check obstructions and update service location rules in your account if required."
+    }
+  ],
+  "related": [
+    "restart-wifi-router-and-fix-no-internet",
+    "generator-safety-at-home"
+  ]
+},
+{
+  "slug": "generator-safety-at-home",
+  "title": "Generator Safety at Home",
+  "category": "Home & Utilities",
+  "summary": "Run a petrol or diesel generator without carbon-monoxide poisoning, fire or damage to appliances.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "CDC carbon monoxide prevention",
+      "url": "https://www.cdc.gov/carbon-monoxide/"
+    },
+    {
+      "label": "WHO household energy",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/household-air-pollution"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Place the generator outdoors, far from windows, doors and vents — never inside a room, garage or balcony enclosure."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Let it cool before refuelling, keep fuel away from heat, and check cables for damage."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Start the generator before plugging in heavy loads, and add appliances one at a time."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Switch off and unplug before refuelling or moving it, and keep children away from hot parts."
+    }
+  ],
+  "notes": [
+    "Carbon monoxide has no smell; headache, dizziness or nausea near a generator means get to fresh air and seek help."
+  ],
+  "faqs": [
+    {
+      "q": "Can I run it under a canopy?",
+      "a": "Only if fully open-air and exhaust cannot drift into the house; when in doubt, move it further away."
+    },
+    {
+      "q": "Why do appliances trip it?",
+      "a": "Starting surges from fridges and pumps exceed small generator capacity."
+    }
+  ],
+  "related": [
+    "inverter-and-solar-basics-for-home",
+    "save-electricity-at-home-nigeria",
+    "change-cooking-gas-cylinder-safely"
+  ]
+},
+{
+  "slug": "inverter-and-solar-basics-for-home",
+  "title": "Inverter and Solar Basics for Home",
+  "category": "Home & Utilities",
+  "summary": "Understand loads, batteries and panels so an inverter system lasts longer and does not get overloaded.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "International Energy Agency solar",
+      "url": "https://www.iea.org/energy-system/renewables/solar-pv"
+    },
+    {
+      "label": "Nigerian Electricity Regulatory Commission",
+      "url": "https://nerc.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "List what you must power — lights, fans, TV, fridge — and add up their watts before buying."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Size the inverter and battery for that load with room to spare, using a qualified installer."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Keep batteries ventilated, terminals clean and tight, and follow the maker's charging guidance."
+    },
+    {
+      "heading": "Step 4",
+      "body": "During outages, switch off heavy appliances first to stretch backup time for essentials."
+    }
+  ],
+  "notes": [
+    "Never connect an inverter output into house wiring without proper changeover protection installed by an electrician."
+  ],
+  "faqs": [
+    {
+      "q": "Why does backup finish quickly?",
+      "a": "Overload, ageing batteries or incomplete charging are common causes."
+    },
+    {
+      "q": "Can solar replace grid power fully?",
+      "a": "It can for sized loads, but cost and battery capacity decide what is realistic."
+    }
+  ],
+  "related": [
+    "generator-safety-at-home",
+    "save-electricity-at-home-nigeria",
+    "prepaid-meter-token-not-accepting"
+  ]
+},
+{
+  "slug": "prepaid-meter-token-not-accepting",
+  "title": "What to Do When a Prepaid Meter Token Is Not Accepting",
+  "category": "Home & Utilities",
+  "summary": "Troubleshoot a rejected electricity token safely: check digits, meter number, old tokens and when to call your DisCo.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Nigerian Electricity Regulatory Commission",
+      "url": "https://nerc.gov.ng/"
+    },
+    {
+      "label": "Federal Competition and Consumer Protection Commission",
+      "url": "https://fccpc.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Confirm the token was bought for the exact meter number shown on your meter and receipt."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Re-enter all 20 digits slowly, checking for similar-looking numbers, with the meter powered."
+    },
+    {
+      "heading": "Step 3",
+      "body": "If you have older unused tokens, load them in order first, as some meters reject newer tokens before older ones."
+    },
+    {
+      "heading": "Step 4",
+      "body": "If it still rejects, photograph the error and receipt and contact your distribution company or vendor."
+    }
+  ],
+  "notes": [
+    "Do not open or bypass a meter — it is illegal and dangerous; report faults to your DisCo."
+  ],
+  "faqs": [
+    {
+      "q": "Why does it say used already?",
+      "a": "The token may already have loaded, or digits were mistyped; check units before and after."
+    },
+    {
+      "q": "Can a token expire?",
+      "a": "Policies vary; ask your DisCo with the receipt details if an old token fails."
+    }
+  ],
+  "related": [
+    "buy-electricity-token-prepaid",
+    "check-prepaid-meter-balance-nigeria",
+    "save-electricity-at-home-nigeria"
+  ]
+},
+{
+  "slug": "store-drinking-water-safely",
+  "title": "How to Store Drinking Water Safely at Home",
+  "category": "Home & Utilities",
+  "summary": "Keep stored water clean with covered containers, safe drawing methods and regular cleaning.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "WHO drinking-water fact sheet",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/drinking-water"
+    },
+    {
+      "label": "CDC water storage",
+      "url": "https://www.cdc.gov/drinking-water/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Use clean, food-grade containers with tight lids, kept off the floor and away from chemicals."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Draw water with a tap or clean dedicated cup; never dip hands or used cups into storage."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Label containers with the fill date and use older water first, refreshing stored water regularly."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Wash and rinse containers before refilling, and treat water from doubtful sources as advised locally."
+    }
+  ],
+  "notes": [
+    "Clear-looking water is not always safe; follow local health guidance after flooding or pipe repairs."
+  ],
+  "faqs": [
+    {
+      "q": "How long can I store water?",
+      "a": "In clean sealed containers it keeps for months, but rotate and inspect regularly."
+    },
+    {
+      "q": "Should I boil stored water?",
+      "a": "Boil if safety is in doubt, then cool and store covered."
+    }
+  ],
+  "related": [
+    "clean-overhead-water-tank",
+    "wash-hands-properly"
+  ]
+},
+{
+  "slug": "fix-small-plumbing-leak-at-home",
+  "title": "How to Fix a Small Plumbing Leak at Home",
+  "category": "Home & Utilities",
+  "summary": "Stop a dripping tap or small pipe leak, limit water damage and know when to call a plumber.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "US EPA WaterSense leaks",
+      "url": "https://www.epa.gov/watersense/fix-leak-week"
+    },
+    {
+      "label": "CDC water safety",
+      "url": "https://www.cdc.gov/drinking-water/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Turn off the water supply to the fixture or the main valve, then open a tap to drain pressure."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Dry the area and identify whether the leak is from a washer, joint, hose or cracked pipe."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Tighten loose fittings gently or replace a worn tap washer with the same size."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Turn water back on slowly and watch the joint; if leaking continues, shut off and call a plumber."
+    }
+  ],
+  "notes": [
+    "Burst pipes, sewage leaks and leaks near electricity need a professional immediately."
+  ],
+  "faqs": [
+    {
+      "q": "Why does my tap drip after closing?",
+      "a": "A worn washer or cartridge usually causes it."
+    },
+    {
+      "q": "Can tape fix a pipe leak?",
+      "a": "Plumber's tape seals threads; it is not a repair for cracked pipe."
+    }
+  ],
+  "related": [
+    "unblock-kitchen-sink-drain",
+    "store-drinking-water-safely"
+  ]
+},
+{
+  "slug": "fix-dstv-no-signal-error",
+  "title": "How to Fix DStv No Signal and Common Errors",
+  "category": "Home & Utilities",
+  "summary": "Clear DStv no-signal, E16 and similar errors by checking cables, weather, account status and decoder resets.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "DStv Nigeria",
+      "url": "https://www.dstv.com/en-ng/"
+    },
+    {
+      "label": "MultiChoice Africa",
+      "url": "https://www.multichoice.com/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Check the dish cable is tight at the decoder and wall plate, and look for obvious dish movement or damage."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Note the exact error code; for account errors such as E16, confirm subscription and payment status."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Restart the decoder by unplugging it for 30 seconds, then allow it to rescan fully."
+    },
+    {
+      "heading": "Step 4",
+      "body": "If signal stays weak in clear weather, book an accredited installer to check alignment and LNB."
+    }
+  ],
+  "notes": [
+    "Do not climb onto a roof in rain or near power lines to adjust a dish."
+  ],
+  "faqs": [
+    {
+      "q": "Why does rain cause no signal?",
+      "a": "Heavy rain weakens satellite signals; it usually returns as weather clears."
+    },
+    {
+      "q": "Payment made but channels locked?",
+      "a": "Keep proof of payment and contact DStv support with your smartcard number."
+    }
+  ],
+  "related": [
+    "renew-dstv-gotv",
+    "restart-wifi-router-and-fix-no-internet"
+  ]
+},
+{
+  "slug": "unblock-kitchen-sink-drain",
+  "title": "How to Unblock a Kitchen Sink Drain",
+  "category": "Home & Utilities",
+  "summary": "Clear a slow or blocked sink with a plunger and trap cleaning, without harsh chemicals or pipe damage.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "US EPA safer chemicals",
+      "url": "https://www.epa.gov/saferchoice"
+    },
+    {
+      "label": "CDC home safety",
+      "url": "https://www.cdc.gov/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Remove standing water and food debris, and check whether other drains are also slow."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Use a plunger over the drain with enough water to cover it, sealing the overflow hole with a cloth."
+    },
+    {
+      "heading": "Step 3",
+      "body": "If needed, place a bucket under the trap, unscrew it by hand and clear trapped grease and debris."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Refit the trap, run water and check for leaks; call a plumber for repeated or whole-house blockages."
+    }
+  ],
+  "notes": [
+    "Never mix drain chemicals, and avoid pouring boiling water into plastic pipes."
+  ],
+  "faqs": [
+    {
+      "q": "Why does grease block sinks?",
+      "a": "It cools and solidifies in pipes; wipe pans before washing."
+    },
+    {
+      "q": "Are chemical drain cleaners safe?",
+      "a": "They can damage pipes and injure skin; mechanical clearing is safer first."
+    }
+  ],
+  "related": [
+    "fix-small-plumbing-leak-at-home",
+    "store-drinking-water-safely"
+  ]
+},
+{
+  "slug": "test-smoke-alarm-and-change-battery",
+  "title": "How to Test a Smoke Alarm and Change Its Battery",
+  "category": "Home & Utilities",
+  "summary": "Keep smoke alarms working with monthly tests, battery changes and replacement when they age out.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "US Fire Administration smoke alarms",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/"
+    },
+    {
+      "label": "NFPA smoke alarms",
+      "url": "https://www.nfpa.org/education-and-research/home-fire-safety/smoke-alarms"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Press and hold the test button until the alarm sounds; test every alarm monthly."
+    },
+    {
+      "heading": "Step 2",
+      "body": "If it chirps or fails, replace the battery with the type printed inside the unit."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Vacuum dust gently from the cover and keep alarms away from steam-heavy spots that cause false alarms."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Replace the whole alarm by the date printed on it, commonly after about 10 years."
+    }
+  ],
+  "notes": [
+    "If an alarm sounds and you see or smell smoke, get everyone out first and call emergency services from outside."
+  ],
+  "faqs": [
+    {
+      "q": "Why does it chirp at night?",
+      "a": "A low battery is the usual cause; replace it promptly."
+    },
+    {
+      "q": "Where should alarms go?",
+      "a": "Inside and outside sleeping areas and on each level, per local fire guidance."
+    }
+  ],
+  "related": [
+    "generator-safety-at-home",
+    "first-aid-for-burns",
+    "change-cooking-gas-cylinder-safely"
+  ]
+},
+{
+  "slug": "clean-overhead-water-tank",
+  "title": "How to Clean an Overhead Water Tank",
+  "category": "Home & Utilities",
+  "summary": "Clean and disinfect a household storage tank safely, or prepare properly for a professional cleaner.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "WHO drinking-water fact sheet",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/drinking-water"
+    },
+    {
+      "label": "CDC drinking water",
+      "url": "https://www.cdc.gov/drinking-water/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Turn off inflow and power to pumps, then drain the tank through taps or its outlet."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Scrub walls and floor with a clean brush and water, removing sediment without entering a confined tank alone."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Disinfect only with products and doses meant for drinking-water tanks, following the label exactly."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Rinse, refill, run taps until clear, and keep the lid sealed against insects, dust and animals."
+    }
+  ],
+  "notes": [
+    "Tank cleaning at height is risky — hire a professional if access, ladders or entry are unsafe."
+  ],
+  "faqs": [
+    {
+      "q": "How often should tanks be cleaned?",
+      "a": "At least yearly for many homes, sooner if water tastes, smells or looks off."
+    },
+    {
+      "q": "Why is water brown after cleaning?",
+      "a": "Loosened sediment; flush taps until it clears before drinking."
+    }
+  ],
+  "related": [
+    "store-drinking-water-safely",
+    "fix-small-plumbing-leak-at-home"
+  ]
+},
+{
+  "slug": "wash-hands-properly",
+  "title": "How to Wash Hands Properly",
+  "category": "Health & Safety",
+  "summary": "Wash hands at the moments that matter, with soap and enough time to remove germs.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "WHO hand hygiene",
+      "url": "https://www.who.int/campaigns/world-hand-hygiene-day"
+    },
+    {
+      "label": "CDC handwashing",
+      "url": "https://www.cdc.gov/clean-hands/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Wet hands under clean running water and apply soap."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Scrub palms, backs, between fingers, thumbs and nails for at least 20 seconds."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Rinse well and dry with a clean towel or air dry."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Wash before eating or cooking, after toilet use, coughing, waste handling and caring for someone sick."
+    }
+  ],
+  "notes": [
+    "Hand sanitiser helps when soap is unavailable, but visibly dirty hands need soap and water."
+  ],
+  "faqs": [
+    {
+      "q": "Does water temperature matter?",
+      "a": "Comfortable water is fine; soap and scrubbing time matter more."
+    },
+    {
+      "q": "How do I help children remember?",
+      "a": "Sing a short song for the scrub time and keep soap within reach."
+    }
+  ],
+  "related": [
+    "store-drinking-water-safely",
+    "use-mosquito-net-correctly-prevent-malaria"
+  ]
+},
+{
+  "slug": "use-mosquito-net-correctly-prevent-malaria",
+  "title": "How to Use a Mosquito Net Correctly to Prevent Malaria",
+  "category": "Health & Safety",
+  "summary": "Hang, tuck and maintain an insecticide-treated net so it actually protects sleepers all night.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "WHO malaria fact sheet",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/malaria"
+    },
+    {
+      "label": "CDC malaria prevention",
+      "url": "https://www.cdc.gov/malaria/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Hang the net so it covers the whole bed or mat with no gaps at the sides."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Tuck edges under the mattress or mat before sleeping and check nobody is pressed against the net."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Repair small holes promptly and keep the net away from candles and cooking flames."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Wash gently only as directed on the label, and replace nets that are torn or worn out."
+    }
+  ],
+  "notes": [
+    "A net lowers risk but fever still needs prompt testing and care at a health facility."
+  ],
+  "faqs": [
+    {
+      "q": "Should babies sleep under nets?",
+      "a": "Yes, young children are at higher risk and should sleep under treated nets."
+    },
+    {
+      "q": "What if mosquitoes are inside the net?",
+      "a": "Check for holes and gaps, and tuck in carefully after entering."
+    }
+  ],
+  "related": [
+    "malaria-test-before-treatment",
+    "wash-hands-properly"
+  ]
+},
+{
+  "slug": "keep-vaccination-card-safe-and-replace-lost",
+  "title": "How to Keep a Vaccination Card Safe and Replace a Lost One",
+  "category": "Health & Safety",
+  "summary": "Protect immunisation records for children and adults, and ask the right facility about replacement.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "WHO immunization",
+      "url": "https://www.who.int/health-topics/vaccines-and-immunization"
+    },
+    {
+      "label": "UNICEF immunization",
+      "url": "https://www.unicef.org/immunization"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Photograph both sides of the card and store copies in your phone and a trusted cloud or email account."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Keep the original in a waterproof folder with other family health documents."
+    },
+    {
+      "heading": "Step 3",
+      "body": "If lost, return to the clinic or immunisation centre where vaccines were given with any copies or details you have."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Ask staff to verify records and advise on replacement or catch-up; do not guess past doses."
+    }
+  ],
+  "notes": [
+    "Bring the card to every clinic visit so doses are recorded correctly."
+  ],
+  "faqs": [
+    {
+      "q": "Can a photo replace the card?",
+      "a": "It helps staff trace records, but facilities may still issue an official replacement."
+    },
+    {
+      "q": "What if doses were missed?",
+      "a": "Ask the clinic about catch-up schedules rather than restarting on your own."
+    }
+  ],
+  "related": [
+    "wash-hands-properly",
+    "prepare-for-blood-pressure-check"
+  ]
+},
+{
+  "slug": "first-aid-choking-adult-child",
+  "title": "First Aid for Choking: Adults and Children",
+  "category": "Health & Safety",
+  "summary": "Recognise choking and respond with back blows and abdominal thrusts while calling for emergency help.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "NHS choking",
+      "url": "https://www.nhs.uk/conditions/choking/"
+    },
+    {
+      "label": "American Red Cross first aid",
+      "url": "https://www.redcross.org/take-a-class/first-aid"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Ask if they are choking; if they can cough strongly, encourage coughing and watch closely."
+    },
+    {
+      "heading": "Step 2",
+      "body": "If they cannot breathe, speak or cough effectively, call emergency services or send someone to call."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Give up to five firm back blows between the shoulder blades, checking after each."
+    },
+    {
+      "heading": "Step 4",
+      "body": "If still blocked, give up to five abdominal thrusts as trained, alternating with back blows until help arrives or the object clears."
+    }
+  ],
+  "notes": [
+    "For babies, pregnant people and larger bodies, technique differs — get first-aid training and follow emergency operator guidance."
+  ],
+  "faqs": [
+    {
+      "q": "Should I do a blind finger sweep?",
+      "a": "No, only remove an object you can clearly see and reach."
+    },
+    {
+      "q": "They recovered — still seek care?",
+      "a": "Yes, get checked after choking, especially if thrusts were used or coughing persists."
+    }
+  ],
+  "related": [
+    "cpr-basics",
+    "first-aid-stop-bleeding",
+    "first-aid-for-burns"
+  ]
+},
+{
+  "slug": "first-aid-stop-bleeding",
+  "title": "First Aid to Stop Bleeding",
+  "category": "Health & Safety",
+  "summary": "Control bleeding with direct pressure and elevation, and recognise when urgent hospital care is needed.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "American Red Cross first aid",
+      "url": "https://www.redcross.org/take-a-class/first-aid"
+    },
+    {
+      "label": "NHS cuts and grazes",
+      "url": "https://www.nhs.uk/conditions/cuts-and-grazes/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Call emergency services for heavy bleeding, then apply firm direct pressure with a clean cloth or dressing."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Keep pressing without repeatedly lifting to check; add more cloth on top if blood soaks through."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Raise the injured limb above heart level if possible and keep the person warm and still."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Do not remove embedded objects; pad around them and get urgent medical care."
+    }
+  ],
+  "notes": [
+    "Seek urgent care for spurting blood, deep wounds, numbness, or bleeding that will not slow with pressure."
+  ],
+  "faqs": [
+    {
+      "q": "Should I use a tourniquet?",
+      "a": "Only if trained and bleeding is life-threatening and uncontrolled, following emergency guidance."
+    },
+    {
+      "q": "How do I clean a minor cut?",
+      "a": "Rinse with clean water, cover with a sterile dressing and watch for infection signs."
+    }
+  ],
+  "related": [
+    "first-aid-for-burns",
+    "first-aid-choking-adult-child",
+    "cpr-basics"
+  ]
+},
+{
+  "slug": "get-mental-health-help-in-nigeria",
+  "title": "How to Get Mental Health Help in Nigeria",
+  "category": "Health & Safety",
+  "summary": "Find support for stress, anxiety, depression or crisis in Nigeria, with caution about unverified services.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "WHO mental health",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-strengthening-our-response"
+    },
+    {
+      "label": "Nigeria Ministry of Health",
+      "url": "https://health.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Talk to a trusted person and consider a primary-care doctor, who can assess and refer you."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Ask a teaching hospital, federal medical centre or state hospital about psychiatry or psychology clinics."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Verify any helpline or online therapist through official hospital, government or professional sources before paying."
+    },
+    {
+      "heading": "Step 4",
+      "body": "If you or someone else may act on thoughts of self-harm, stay with them and seek emergency help immediately, including calling 112."
+    }
+  ],
+  "notes": [
+    "This guide is general information, not diagnosis or treatment; a qualified professional should assess your situation."
+  ],
+  "faqs": [
+    {
+      "q": "Is feeling low always depression?",
+      "a": "No — only a qualified professional can assess causes and treatment."
+    },
+    {
+      "q": "How do I support someone struggling?",
+      "a": "Listen without judgement, encourage professional help and act urgently if safety is at risk."
+    }
+  ],
+  "related": [
+    "prepare-for-blood-pressure-check",
+    "wash-hands-properly"
+  ]
+},
+{
+  "slug": "prepare-for-blood-pressure-check",
+  "title": "How to Prepare for a Blood Pressure Check",
+  "category": "Health & Safety",
+  "summary": "Get a more reliable blood pressure reading by preparing properly and sharing results with a clinician.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "WHO hypertension fact sheet",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+    },
+    {
+      "label": "CDC high blood pressure",
+      "url": "https://www.cdc.gov/high-blood-pressure/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Avoid caffeine, smoking and exercise for at least 30 minutes before the check if possible."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Sit quietly for five minutes with back supported, feet flat and arm at heart level."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Use the correct cuff size on a bare arm and do not talk during measurement."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Record the readings, date, time and symptoms, and discuss patterns with a clinician rather than self-diagnosing."
+    }
+  ],
+  "notes": [
+    "One reading does not diagnose hypertension; seek urgent care for chest pain, weakness, speech change or severe headache."
+  ],
+  "faqs": [
+    {
+      "q": "Why do readings differ each time?",
+      "a": "Activity, stress, cuff size and technique all affect results."
+    },
+    {
+      "q": "Should I change medication based on home readings?",
+      "a": "No — discuss readings with the prescribing clinician first."
+    }
+  ],
+  "related": [
+    "check-blood-pressure",
+    "prepare-for-diabetes-screening-check"
+  ]
+},
+{
+  "slug": "prepare-for-diabetes-screening-check",
+  "title": "How to Prepare for a Diabetes Screening Check",
+  "category": "Health & Safety",
+  "summary": "Prepare for a blood sugar screening test, understand fasting instructions and follow up results with a clinician.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "WHO diabetes fact sheet",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+    },
+    {
+      "label": "CDC diabetes testing",
+      "url": "https://www.cdc.gov/diabetes/diabetes-testing/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Ask the facility whether your test needs fasting and for how many hours; follow their instruction exactly."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Tell staff about medicines, illness, pregnancy or symptoms that could affect results."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Bring previous results and a list of medicines so the clinician can interpret the test in context."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Collect your result and discuss what it means and next steps; do not start or stop treatment on one reading alone."
+    }
+  ],
+  "notes": [
+    "Screening is not a diagnosis by itself — confirmatory testing and clinical review may be needed."
+  ],
+  "faqs": [
+    {
+      "q": "Can I drink water while fasting?",
+      "a": "Usually plain water is allowed, but confirm with the facility."
+    },
+    {
+      "q": "What symptoms need prompt care?",
+      "a": "Excess thirst, frequent urination, weight loss, vomiting or confusion need medical advice promptly."
+    }
+  ],
+  "related": [
+    "prepare-for-blood-pressure-check",
+    "check-blood-pressure"
+  ]
+},
+{
+  "slug": "check-passport-validity-before-travel",
+  "title": "How to Check Passport Validity Before Travel",
+  "category": "Travel",
+  "summary": "Confirm your passport expiry, blank pages and name details meet your destination and airline rules.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Nigeria Immigration Service",
+      "url": "https://immigration.gov.ng/"
+    },
+    {
+      "label": "IATA travel documents",
+      "url": "https://www.iata.org/en/services/compliance/timatic/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Check the expiry date and count months remaining from your return date, not just departure."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Confirm you have enough blank pages and that names match your ticket and visa exactly."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Check destination and transit-country rules through official government or airline sources."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Renew early if validity is short, pages are few or the passport is damaged."
+    }
+  ],
+  "notes": [
+    "Many countries require six months validity beyond travel; rules differ, so verify for your exact route."
+  ],
+  "faqs": [
+    {
+      "q": "Can I travel with a damaged passport?",
+      "a": "Damage can cause refusal; ask immigration about replacement before booking."
+    },
+    {
+      "q": "Name differs by one letter?",
+      "a": "Fix the ticket or document before travel; airlines may deny boarding."
+    }
+  ],
+  "related": [
+    "apply-for-visa-general-steps",
+    "book-flight-in-nigeria",
+    "airport-check-in-without-stress"
+  ]
+},
+{
+  "slug": "apply-for-visa-general-steps",
+  "title": "How to Apply for a Visa: General Steps",
+  "category": "Travel",
+  "summary": "Prepare a visa application carefully with official requirements, honest documents and enough processing time.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Nigeria Immigration Service",
+      "url": "https://immigration.gov.ng/"
+    },
+    {
+      "label": "IATA travel documents",
+      "url": "https://www.iata.org/en/services/compliance/timatic/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Start from the destination country's official embassy or immigration website for your nationality and purpose."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Gather passport, photos, forms, proof of funds, itinerary and supporting letters exactly as listed."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Complete forms truthfully and consistently; names and dates must match your passport and documents."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Book biometrics or submission through official channels, pay only official fees and track the application."
+    }
+  ],
+  "notes": [
+    "No agent can guarantee a visa; false documents can lead to refusal and future bans."
+  ],
+  "faqs": [
+    {
+      "q": "How early should I apply?",
+      "a": "As early as the destination allows, allowing for delays and extra checks."
+    },
+    {
+      "q": "Should I buy tickets first?",
+      "a": "Check official advice; refundable bookings reduce risk if a visa is refused."
+    }
+  ],
+  "related": [
+    "check-passport-validity-before-travel",
+    "book-hotel-safely-online",
+    "choose-travel-insurance"
+  ]
+},
+{
+  "slug": "airport-check-in-without-stress",
+  "title": "How to Check In at the Airport Without Stress",
+  "category": "Travel",
+  "summary": "Arrive prepared with documents, baggage and timing so check-in, security and boarding go smoothly.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Federal Airports Authority of Nigeria",
+      "url": "https://faan.gov.ng/"
+    },
+    {
+      "label": "IATA passenger guidance",
+      "url": "https://www.iata.org/en/programs/passenger/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Check your airline's check-in deadline and arrive early, especially for international flights."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Keep passport, visa, ticket and any health documents in hand luggage, not checked bags."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Weigh bags at home, remove prohibited items and keep liquids and electronics easy to reach for security."
+    },
+    {
+      "heading": "Step 4",
+      "body": "After check-in, confirm gate and boarding time on screens and go through security promptly."
+    }
+  ],
+  "notes": [
+    "Boarding gates can change; keep checking airport screens and airline messages."
+  ],
+  "faqs": [
+    {
+      "q": "When does check-in close?",
+      "a": "It varies by airline and route — your booking confirmation states the deadline."
+    },
+    {
+      "q": "Can I check in online?",
+      "a": "Often yes, but document checks may still be required at the airport."
+    }
+  ],
+  "related": [
+    "pack-luggage-and-check-baggage-rules",
+    "check-flight-status",
+    "book-flight-in-nigeria"
+  ]
+},
+{
+  "slug": "pack-luggage-and-check-baggage-rules",
+  "title": "How to Pack Luggage and Check Baggage Rules",
+  "category": "Travel",
+  "summary": "Pack within weight and size limits, protect valuables and avoid prohibited items in checked and cabin bags.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "IATA baggage guidance",
+      "url": "https://www.iata.org/en/programs/ops-infra/baggage/"
+    },
+    {
+      "label": "FAAN Nigeria",
+      "url": "https://faan.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Read your ticket's cabin and checked baggage allowance, including weight and dimensions."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Put medicines, documents, chargers, valuables and a change of clothes in your cabin bag."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Check prohibited items rules for liquids, batteries, sharp objects and flammables before packing."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Weigh bags at home, label them inside and out, and photograph contents for reference."
+    }
+  ],
+  "notes": [
+    "Lithium batteries and power banks usually belong in cabin baggage, subject to airline limits."
+  ],
+  "faqs": [
+    {
+      "q": "What if my bag is overweight?",
+      "a": "Remove items or pay excess fees; repacking at the counter costs time and money."
+    },
+    {
+      "q": "Should I lock checked bags?",
+      "a": "Use approved locks where required and keep valuables with you."
+    }
+  ],
+  "related": [
+    "airport-check-in-without-stress",
+    "book-flight-in-nigeria",
+    "what-to-do-if-your-flight-is-delayed"
+  ]
+},
+{
+  "slug": "book-hotel-safely-online",
+  "title": "How to Book a Hotel Safely Online",
+  "category": "Travel",
+  "summary": "Compare total price, location, cancellation terms and reviews, and avoid fake booking sites.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "FTC travel guidance",
+      "url": "https://consumer.ftc.gov/articles/travel-scams"
+    },
+    {
+      "label": "Nigeria Tourism Development Authority",
+      "url": "https://ntda.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Book through the hotel's official site or a well-known platform you reached independently, not a random ad link."
+    },
+    {
+      "heading": "Step 2",
+      "body": "Compare the full price including taxes, service charges, breakfast, parking and cancellation terms."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Read recent reviews for cleanliness, safety, noise and whether photos match reality."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Save the confirmation, address and contact number offline, and confirm late-arrival arrangements."
+    }
+  ],
+  "notes": [
+    "Never pay by untraceable transfer to a personal account for a hotel you cannot verify."
+  ],
+  "faqs": [
+    {
+      "q": "Why is the final price higher?",
+      "a": "Taxes and fees may be added late; compare totals, not headline rates."
+    },
+    {
+      "q": "Can I cancel free?",
+      "a": "Only if your rate says so; screenshot the cancellation policy."
+    }
+  ],
+  "related": [
+    "apply-for-visa-general-steps",
+    "choose-travel-insurance",
+    "airport-check-in-without-stress"
+  ]
+},
+{
+  "slug": "what-to-do-if-your-flight-is-delayed",
+  "title": "What to Do If Your Flight Is Delayed",
+  "category": "Travel",
+  "summary": "Handle delays calmly: confirm status, protect connections, ask about care and keep receipts.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "Nigerian Civil Aviation Authority",
+      "url": "https://ncaa.gov.ng/"
+    },
+    {
+      "label": "IATA passenger guidance",
+      "url": "https://www.iata.org/en/programs/passenger/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Step 1",
+      "body": "Check the airline app, airport screens and messages for the new departure time and reason."
+    },
+    {
+      "heading": "Step 2",
+      "body": "If you have a connection, ask the airline desk about rebooking before leaving the airport."
+    },
+    {
+      "heading": "Step 3",
+      "body": "Ask what meals, hotel or transport the airline provides under its policy and applicable rules."
+    },
+    {
+      "heading": "Step 4",
+      "body": "Keep boarding passes, receipts and delay notices if you later claim expenses or compensation."
+    }
+  ],
+  "notes": [
+    "Do not leave the airport without confirming whether you must stay for rebooking or baggage."
+  ],
+  "faqs": [
+    {
+      "q": "Who pays for a hotel overnight?",
+      "a": "It depends on cause, airline policy and local rules; ask and get the answer in writing."
+    },
+    {
+      "q": "Should I book another airline myself?",
+      "a": "Check refund and rebooking options first to avoid losing your original ticket value."
+    }
+  ],
+  "related": [
+    "check-flight-status",
+    "airport-check-in-without-stress",
+    "pack-luggage-and-check-baggage-rules"
+  ]
+},
+{
+  "slug": "check-how-to-guide-sources-safely",
+  "title": "How to Check a Guide Against Official Sources",
+  "category": "Tech & Tools",
+  "summary": "Verify any online guide on the official website before you pay money or share personal details.",
+  "checked": "1 January 2027",
+  "sources": [
+    {
+      "label": "NITDA Nigeria",
+      "url": "https://nitda.gov.ng/"
+    }
+  ],
+  "steps": [
+    {
+      "heading": "Find the official site",
+      "body": "Type the agency or company name yourself and open its official domain, not a link sent by a stranger."
+    },
+    {
+      "heading": "Compare the steps",
+      "body": "Check that the portal name, documents and process in the guide match what the official site shows today."
+    },
+    {
+      "heading": "Confirm charges there",
+      "body": "Only trust fees, codes and deadlines shown on the official page or inside your own account."
+    },
+    {
+      "heading": "Stop if asked for secrets",
+      "body": "Leave any page that asks for your PIN, OTP, password or BVN to 'verify' you."
+    }
+  ],
+  "notes": [
+    "Official pages change; the date checked on each FideTV guide tells you when steps were last compared."
+  ],
+  "faqs": [
+    {
+      "q": "A site looks official but the address is strange. What should I do?",
+      "a": "Close it and type the known official address yourself."
+    },
+    {
+      "q": "Someone offers to fast-track it for a fee. Is that safe?",
+      "a": "Treat it as a scam risk and use the official channel only."
+    }
+  ],
+  "related": [
+    "recover-gmail-account"
+  ]
 }
 ];
