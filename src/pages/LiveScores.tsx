@@ -3,6 +3,13 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { SEO } from '@/components/SEO';
 import { LiveScoresBanner } from '@/components/FeaturedBanners';
+import {
+  diffFollowedMatches,
+  dueReminders,
+  matchKey,
+  type FollowMatch,
+  type ScoreEvent,
+} from './liveScoresNotify';
 
 // Live football scores. Data comes from /api/live-scores (a Cloudflare
 // Pages Function proxying ESPN, cached 25s). One batch request loads
@@ -436,6 +443,161 @@ function MatchDetailPanel({ match }: { match: Match }) {
   );
 }
 
+function MatchRow({
+  match,
+  selectedDate,
+  open,
+  onToggleOpen,
+  pinned,
+  reminded,
+  onPin,
+  onRemind,
+}: {
+  match: Match;
+  selectedDate: string;
+  open: boolean;
+  onToggleOpen: () => void;
+  pinned: boolean;
+  reminded: boolean;
+  onPin: () => void;
+  onRemind: () => void;
+}) {
+  const status = statusText(match, selectedDate);
+  const actionClass = (active: boolean) =>
+    `min-h-[44px] min-w-[40px] inline-flex items-center justify-center text-base rounded-[6px] transition-colors ${
+      active ? 'text-[#E10600]' : 'text-[#9AA3AF] hover:text-[#F5F7FA]'
+    }`;
+  return (
+    <li className="bg-[#0B0E13]">
+      <div className="grid grid-cols-[64px_1fr_auto] sm:grid-cols-[100px_1fr_auto] gap-2 items-center px-3 sm:px-4 py-2">
+        <span
+          className={`text-xs sm:text-sm tabular-nums ${
+            status.live ? 'text-[#E10600] font-semibold' : 'text-[#9AA3AF]'
+          }`}
+        >
+          {status.live && (
+            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#E10600] mr-1.5 align-middle" aria-hidden="true" />
+          )}
+          {status.text}
+        </span>
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={onToggleOpen}
+          className="min-w-0 text-left py-1"
+        >
+          <TeamRow match={match} team={match.home} />
+          <TeamRow match={match} team={match.away} />
+        </button>
+        <span className="flex items-center">
+          <button
+            type="button"
+            aria-pressed={pinned}
+            aria-label={pinned ? 'Unpin this match' : 'Pin this match to the top'}
+            title={pinned ? 'Unpin match' : 'Pin match'}
+            onClick={onPin}
+            className={actionClass(pinned)}
+          >
+            {pinned ? '📌' : '📍'}
+          </button>
+          <button
+            type="button"
+            aria-pressed={reminded}
+            aria-label={reminded ? 'Remove reminder for this match' : 'Remind me about this match'}
+            title={reminded ? 'Reminder on' : 'Set reminder'}
+            onClick={onRemind}
+            className={actionClass(reminded)}
+          >
+            {reminded ? '🔔' : '🔕'}
+          </button>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-label={open ? 'Hide match details' : 'Show match details'}
+            onClick={onToggleOpen}
+            className="min-h-[44px] min-w-[32px] text-xs text-[#9AA3AF]"
+          >
+            {open ? '▲' : '▼'}
+          </button>
+        </span>
+      </div>
+      {open && (
+        <div className="border-t border-[#1E242E]">
+          <MatchDetailPanel match={match} />
+        </div>
+      )}
+    </li>
+  );
+}
+
+type Toast = ScoreEvent & { toastId: number };
+type StoredFollow = {
+  pinned: string[];
+  reminders: string[];
+  meta: Record<string, FollowMatch>;
+  notified: string[];
+};
+const FOLLOW_KEY = 'fidetv_scores_follow_v1';
+
+function loadFollow(): StoredFollow {
+  try {
+    const raw = localStorage.getItem(FOLLOW_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        pinned: Array.isArray(parsed.pinned) ? parsed.pinned : [],
+        reminders: Array.isArray(parsed.reminders) ? parsed.reminders : [],
+        meta: parsed.meta && typeof parsed.meta === 'object' ? parsed.meta : {},
+        notified: Array.isArray(parsed.notified) ? parsed.notified : [],
+      };
+    }
+  } catch {
+    // storage unavailable: pin/reminder simply will not persist
+  }
+  return { pinned: [], reminders: [], meta: {}, notified: [] };
+}
+
+function toFollowMatch(match: Match): FollowMatch {
+  return {
+    id: match.id,
+    league: match.league,
+    label: match.label,
+    date: match.date,
+    state: match.state,
+    statusDetail: match.statusDetail,
+    clock: match.clock,
+    home: match.home ? { name: match.home.name, score: match.home.score } : null,
+    away: match.away ? { name: match.away.name, score: match.away.score } : null,
+  };
+}
+
+/** Real device notification via the service worker (falls back to the
+ *  Notification constructor). Only ever called after the visitor has
+ *  granted permission with the button below. */
+async function showDeviceNotification(event: ScoreEvent) {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  const options: NotificationOptions = {
+    body: event.body,
+    icon: '/icon-192.svg',
+    tag: `fidetv-score-${event.key}-${event.kind}`,
+    data: { url: '/live?category=Sports' },
+  };
+  try {
+    const registration = await navigator.serviceWorker?.ready;
+    if (registration) {
+      await registration.showNotification(`FideTV · ${event.title}`, options);
+      return;
+    }
+    throw new Error('no service worker');
+  } catch {
+    try {
+      new Notification(`FideTV · ${event.title}`, options);
+    } catch {
+      // browser refused; the in-page pop-up still shows
+    }
+  }
+}
+
 export default function LiveScores() {
   const today = lagosDateParam(0);
   const [selectedDate, setSelectedDate] = useState(today);
@@ -451,6 +613,112 @@ export default function LiveScores() {
   const [standingsLoading, setStandingsLoading] = useState(false);
   const hasData = useRef(false);
   const choseTab = useRef(false);
+  const [follow, setFollow] = useState<StoredFollow>(loadFollow);
+  const [toasts, setToasts] = useState<Toast[]>([]);
+  const [permission, setPermission] = useState<string>(
+    typeof Notification !== 'undefined' ? Notification.permission : 'unsupported',
+  );
+  const prevMatches = useRef<Map<string, FollowMatch>>(new Map());
+  const followRef = useRef(follow);
+  followRef.current = follow;
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(FOLLOW_KEY, JSON.stringify(follow));
+    } catch {
+      // ignore storage restrictions
+    }
+  }, [follow]);
+
+  const pushEvents = useCallback((events: ScoreEvent[]) => {
+    if (events.length === 0) return;
+    setToasts((current) => [
+      ...current,
+      ...events.map((event, i) => ({ ...event, toastId: Date.now() + i })),
+    ]);
+    events.forEach((event) => void showDeviceNotification(event));
+  }, []);
+
+  // Pop-ups + device notifications for pinned/reminded matches, driven
+  // by the same 30-second poll. First sighting only seeds the baseline.
+  useEffect(() => {
+    if (matches.length === 0) return;
+    const current = followRef.current;
+    const followed = new Set([...current.pinned, ...current.reminders]);
+    const asFollow = matches.map(toFollowMatch);
+    pushEvents(diffFollowedMatches(prevMatches.current, asFollow, followed));
+    prevMatches.current = new Map(asFollow.map((m) => [matchKey(m), m]));
+    // Keep stored meta fresh so pinned matches survive refresh/date change.
+    setFollow((state) => {
+      const meta = { ...state.meta };
+      let changed = false;
+      for (const match of asFollow) {
+        const key = matchKey(match);
+        if ((state.pinned.includes(key) || state.reminders.includes(key)) &&
+            JSON.stringify(meta[key]) !== JSON.stringify(match)) {
+          meta[key] = match;
+          changed = true;
+        }
+      }
+      return changed ? { ...state, meta } : state;
+    });
+    const due = dueReminders(
+      asFollow,
+      new Set(current.reminders),
+      new Set(current.notified),
+      Date.now(),
+    );
+    if (due.length > 0) {
+      pushEvents(due);
+      setFollow((state) => ({
+        ...state,
+        notified: [...state.notified, ...due.map((e) => `${e.key}:${e.kind}`)].slice(-100),
+      }));
+    }
+  }, [matches, pushEvents]);
+
+  // Toasts dismiss themselves.
+  useEffect(() => {
+    if (toasts.length === 0) return;
+    const timer = setTimeout(
+      () => setToasts((current) => current.slice(1)),
+      9000,
+    );
+    return () => clearTimeout(timer);
+  }, [toasts]);
+
+  const toggleFollow = (match: Match, kind: 'pinned' | 'reminders') => {
+    const key = matchKey(match);
+    setFollow((state) => {
+      const list = state[kind].includes(key)
+        ? state[kind].filter((k) => k !== key)
+        : [...state[kind], key];
+      return { ...state, [kind]: list, meta: { ...state.meta, [key]: toFollowMatch(match) } };
+    });
+  };
+
+  const enableNotifications = async () => {
+    if (!('Notification' in window)) {
+      setPermission('unsupported');
+      return;
+    }
+    try {
+      const result = await Notification.requestPermission();
+      setPermission(result);
+      if (result === 'granted') {
+        pushEvents([
+          {
+            kind: 'kickoff',
+            key: 'test',
+            title: 'Notifications on',
+            body: 'Pin a match or tap the bell and FideTV will alert you here on this device.',
+          },
+        ]);
+      }
+    } catch {
+      setPermission(Notification.permission);
+    }
+  };
 
   const isToday = selectedDate === today;
 
@@ -646,6 +914,37 @@ export default function LiveScores() {
 
   const selectedLeagueLabel = LEAGUES.find((l) => l.slug === leagueFilter)?.label;
 
+  // Pinned matches stay at the top, using live data when the match is
+  // in today's feed and the stored snapshot otherwise.
+  const pinnedMatches = useMemo(() => {
+    const byKey = new Map(matches.map((m) => [matchKey(m), m]));
+    return follow.pinned
+      .map((key) => {
+        const live = byKey.get(key);
+        if (live) return live;
+        const meta = follow.meta[key];
+        if (!meta) return null;
+        return {
+          ...meta,
+          leagueName: meta.label,
+          statusName: null,
+          statusDescription: null,
+          period: null,
+          venue: null,
+          venueCity: null,
+          attendance: null,
+          details: [],
+          home: meta.home
+            ? { id: null, name: meta.home.name, shortName: null, abbreviation: null, logo: null, score: meta.home.score, winner: false, form: null }
+            : null,
+          away: meta.away
+            ? { id: null, name: meta.away.name, shortName: null, abbreviation: null, logo: null, score: meta.away.score, winner: false, form: null }
+            : null,
+        } as Match;
+      })
+      .filter((m): m is Match => m !== null);
+  }, [follow.pinned, follow.meta, matches]);
+
   return (
     <div className="bg-[#0B0E13] text-[#F5F7FA] pb-16">
       <SEO
@@ -665,10 +964,10 @@ export default function LiveScores() {
           <LiveScoresBanner matchLine={bannerLine} />
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
             <Link
-              to="/live"
+              to="/live?category=Sports"
               className="min-h-[44px] px-4 inline-flex items-center justify-center bg-[#E10600] hover:bg-[#C10500] text-white text-sm font-semibold rounded-[6px] transition-colors"
             >
-              Watch live TV
+              Watch live sports
             </Link>
             <p className="text-sm text-[#9AA3AF]" aria-live="polite">
               {lastUpdated
@@ -779,6 +1078,63 @@ export default function LiveScores() {
             )}
           </div>
 
+          <div className="mt-5 border border-[#1E242E] rounded-lg px-4 py-4">
+            <p className="text-sm font-semibold text-[#F5F7FA]">Pin a match, get alerts on this device</p>
+            <p className="text-sm text-[#9AA3AF] mt-1">
+              Tap 📍 to pin a match to the top, 🔕 to set a reminder. You get a pop-up here and a
+              notification on this device at kickoff, for goals, half-time and full-time — while
+              FideTV is open in your browser. If you close the tab completely, alerts cannot
+              arrive until you open FideTV again.
+            </p>
+            {permission === 'granted' ? (
+              <p className="text-sm text-[#F5F7FA] mt-3">🔔 Device notifications are on for this browser.</p>
+            ) : permission === 'denied' ? (
+              <p className="text-sm text-[#9AA3AF] mt-3">
+                Notifications are blocked for this site in your browser settings. Pop-ups on this
+                page will still show.
+              </p>
+            ) : permission === 'unsupported' ? (
+              <p className="text-sm text-[#9AA3AF] mt-3">
+                This browser does not support device notifications. Pop-ups on this page will still show.
+              </p>
+            ) : (
+              <button
+                type="button"
+                onClick={enableNotifications}
+                className="mt-3 min-h-[44px] px-4 inline-flex items-center justify-center bg-[#E10600] hover:bg-[#C10500] text-white text-sm font-semibold rounded-[6px] transition-colors"
+              >
+                Turn on device notifications
+              </button>
+            )}
+          </div>
+
+          {pinnedMatches.length > 0 && (
+            <div className="mt-8">
+              <h2 className="font-display font-semibold text-base mb-3">📌 Pinned matches</h2>
+              <ul className="divide-y divide-[#1E242E] border border-[#E10600]/50 rounded-lg overflow-hidden">
+                {pinnedMatches.map((match) => (
+                  <MatchRow
+                    key={`pinned:${match.league}:${match.id}`}
+                    match={match}
+                    selectedDate={selectedDate}
+                    open={openMatch === `pinned:${match.league}:${match.id}`}
+                    onToggleOpen={() =>
+                      setOpenMatch(
+                        openMatch === `pinned:${match.league}:${match.id}`
+                          ? null
+                          : `pinned:${match.league}:${match.id}`,
+                      )
+                    }
+                    pinned
+                    reminded={follow.reminders.includes(matchKey(match))}
+                    onPin={() => toggleFollow(match, 'pinned')}
+                    onRemind={() => toggleFollow(match, 'reminders')}
+                  />
+                ))}
+              </ul>
+            </div>
+          )}
+
           {partialFailure && !error && (
             <p className="text-sm text-[#9AA3AF] mt-5">
               Some leagues could not be loaded just now. The scores below may be incomplete.
@@ -808,46 +1164,21 @@ export default function LiveScores() {
               <div key={group.slug} className="mt-8 first:mt-6">
                 <h2 className="font-display font-semibold text-base mb-3">{group.label}</h2>
                 <ul className="divide-y divide-[#1E242E] border border-[#1E242E] rounded-lg overflow-hidden">
-                  {group.matches.map((match) => {
-                    const status = statusText(match, selectedDate);
-                    const open = openMatch === `${match.league}:${match.id}`;
-                    return (
-                      <li key={`${match.league}:${match.id}`} className="bg-[#0B0E13]">
-                        <button
-                          type="button"
-                          aria-expanded={open}
-                          onClick={() => setOpenMatch(open ? null : `${match.league}:${match.id}`)}
-                          className="grid w-full grid-cols-[76px_1fr_auto] sm:grid-cols-[110px_1fr_auto] gap-3 items-center px-4 py-3 text-left hover:bg-[#12161D] transition-colors"
-                        >
-                          <span
-                            className={`text-xs sm:text-sm tabular-nums ${
-                              status.live ? 'text-[#E10600] font-semibold' : 'text-[#9AA3AF]'
-                            }`}
-                          >
-                            {status.live && (
-                              <span
-                                className="inline-block w-1.5 h-1.5 rounded-full bg-[#E10600] mr-1.5 align-middle"
-                                aria-hidden="true"
-                              />
-                            )}
-                            {status.text}
-                          </span>
-                          <span className="min-w-0">
-                            <TeamRow match={match} team={match.home} />
-                            <TeamRow match={match} team={match.away} />
-                          </span>
-                          <span className="text-xs text-[#9AA3AF]" aria-hidden="true">
-                            {open ? '▲' : '▼'}
-                          </span>
-                        </button>
-                        {open && (
-                          <div className="border-t border-[#1E242E]">
-                            <MatchDetailPanel match={match} />
-                          </div>
-                        )}
-                      </li>
-                    );
-                  })}
+                  {group.matches.map((match) => (
+                    <MatchRow
+                      key={`${match.league}:${match.id}`}
+                      match={match}
+                      selectedDate={selectedDate}
+                      open={openMatch === `${match.league}:${match.id}`}
+                      onToggleOpen={() =>
+                        setOpenMatch(openMatch === `${match.league}:${match.id}` ? null : `${match.league}:${match.id}`)
+                      }
+                      pinned={follow.pinned.includes(matchKey(match))}
+                      reminded={follow.reminders.includes(matchKey(match))}
+                      onPin={() => toggleFollow(match, 'pinned')}
+                      onRemind={() => toggleFollow(match, 'reminders')}
+                    />
+                  ))}
                 </ul>
               </div>
             ))
@@ -932,8 +1263,8 @@ export default function LiveScores() {
             </p>
             <p>
               Watching the game?{' '}
-              <Link to="/live" className="text-[#F5F7FA] font-medium hover:underline">
-                Watch live TV on FideTV
+              <Link to="/live?category=Sports" className="text-[#F5F7FA] font-medium hover:underline">
+                Watch live sports on FideTV
               </Link>{' '}
               ·{' '}
               <Link to="/news" className="text-[#F5F7FA] font-medium hover:underline">
@@ -948,6 +1279,28 @@ export default function LiveScores() {
           </div>
         </div>
       </section>
+      {toasts.length > 0 && (
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-50 space-y-2" role="status" aria-live="polite">
+          {toasts.map((toast) => (
+            <div key={toast.toastId} className="bg-[#12161D] border border-[#E10600] rounded-lg px-4 py-3 flex gap-3 items-start">
+              <span aria-hidden="true">🔔</span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-semibold text-[#F5F7FA]">{toast.title}</span>
+                <span className="block text-sm text-[#9AA3AF]">{toast.body}</span>
+                <Link to="/live?category=Sports" className="block text-sm font-semibold text-[#F5F7FA] mt-1 hover:underline">Watch live sports →</Link>
+              </span>
+              <button
+                type="button"
+                aria-label="Dismiss notification"
+                onClick={() => setToasts((c) => c.filter((t) => t.toastId !== toast.toastId))}
+                className="min-h-[32px] min-w-[32px] text-[#9AA3AF] hover:text-[#F5F7FA]"
+              >
+                ✕
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
