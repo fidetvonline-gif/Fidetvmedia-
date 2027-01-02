@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" role="img" aria-label="CARD step 1 illustration">
+<rect width="800" height="340" fill="#12161D"/><rect y="334" width="800" height="6" fill="#E10600"/>
+<g fill="none" stroke="#F5F7FA" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(-80,0)"><rect x="280" y="95" width="240" height="150" rx="16"/><line x1="280" y1="140" x2="520" y2="140"/><line x1="315" y1="205" x2="430" y2="205"/></g>
+<path d="M470 170 H600" stroke="#E10600" stroke-width="8" stroke-linecap="round"/><path d="M575 145 L605 170 L575 195" fill="none" stroke="#E10600" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="640" y="120" fill="#F5F7FA" font-family="Arial, sans-serif" font-size="30" font-weight="700">CARD</text>
+<text x="640" y="175" fill="#9AA3AF" font-family="Arial, sans-serif" font-size="24">1  PREPARE</text>
+<text x="640" y="220" fill="#9AA3AF" font-family="Arial, sans-serif" font-size="18">Illustration</text><circle cx="650" cy="285" r="14" fill="#E10600"/><circle cx="705" cy="285" r="14" fill="#2A323E"/><circle cx="760" cy="285" r="14" fill="#2A323E"/></svg>

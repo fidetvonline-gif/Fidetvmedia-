@@ -6,13 +6,19 @@ import { HOW_TO_CATEGORIES, HowToCategory, HowToGuide } from '@/data/howToMeta';
 
 type LightGuide = Pick<HowToGuide, 'slug' | 'title' | 'category' | 'summary'>;
 type FullGuide = HowToGuide & { relatedLight?: LightGuide[] };
-function shardFor(slug: string) { let h = 0; for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0; return h % 128; }
+function shardFor(slug: string) { let h = 0; for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0; return h % 512; }
 let indexCache: LightGuide[] | null = null;
 async function loadIndex(): Promise<LightGuide[]> {
   if (indexCache) return indexCache;
   const r = await fetch('/howto/index.json');
   if (!r.ok) throw new Error('index');
-  indexCache = await r.json();
+  const data = await r.json();
+  // Compact format: { categories, guides: [slug, title, categoryIndex, summary] }
+  indexCache = Array.isArray(data)
+    ? data
+    : data.guides.map((g: [string, string, number, string]) => ({
+        slug: g[0], title: g[1], category: data.categories[g[2]], summary: g[3],
+      }));
   return indexCache!;
 }
 
@@ -77,7 +83,7 @@ export function HowToHub() {
   return (
     <div className="bg-[#0B0E13] text-[#F5F7FA] pb-16">
       <SEO
-        title="How To Guides Nigeria – Step-by-Step Answers"
+        title="How To Guides Nigeria, Step-by-Step Answers"
         description="Plain step-by-step guides for Nigeria: check bank balance, buy data, JAMB and WAEC results, NIN, BVN, CAC business registration and more. Checked against official sources."
         url="/how-to"
       />
