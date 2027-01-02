@@ -52,19 +52,42 @@ export async function onRequestPost(context) {
   const headers = { accept: 'application/json', 'content-type': 'application/json' };
   if (context.env.COBALT_API_KEY) headers.authorization = `Api-Key ${context.env.COBALT_API_KEY}`;
 
-  let data;
-  try {
-    const res = await fetch(base + '/', {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({ url: parsed.toString(), videoQuality: '1080', filenameStyle: 'basic' }),
-      signal: AbortSignal.timeout(75000),
-    });
-    data = await res.json().catch(() => null);
-  } catch {
-    return json({ ok: false, message: CALM });
+  const isYouTube = /(^|\.)youtube\.com$/.test(parsed.hostname) || parsed.hostname === 'youtu.be';
+  // YouTube often refuses datacenter IPs at high quality; retry lower
+  // quality / h264, then audio, before giving up. Other platforms: one try.
+  const attempts = isYouTube
+    ? [
+        { videoQuality: '1080', filenameStyle: 'basic' },
+        { videoQuality: '720', filenameStyle: 'basic', youtubeVideoCodec: 'h264' },
+        { videoQuality: '480', filenameStyle: 'basic', youtubeVideoCodec: 'h264' },
+        { downloadMode: 'audio', audioFormat: 'mp3', filenameStyle: 'basic' },
+      ]
+    : [{ videoQuality: '1080', filenameStyle: 'basic' }];
+
+  let data = null;
+  let errorCode = '';
+  for (const opts of attempts) {
+    try {
+      const res = await fetch(base + '/', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ url: parsed.toString(), ...opts }),
+        signal: AbortSignal.timeout(75000),
+      });
+      data = await res.json().catch(() => null);
+    } catch { data = null; }
+    if (data && data.status !== 'error') break;
+    const code = String(data?.error?.code || '');
+    if (/^[a-z0-9._-]{1,80}$/i.test(code)) errorCode = code;
+    data = null;
   }
-  if (!data || data.status === 'error') return json({ ok: false, message: CALM });
+  if (!data) {
+    console.log('fidesave resolve failed', parsed.hostname, errorCode || 'no-response');
+    const message = isYouTube
+      ? 'YouTube is blocking downloads from our server right now. Open the original on YouTube, or paste a TikTok, Instagram or Facebook link instead.'
+      : CALM;
+    return json({ ok: false, message, ...(errorCode ? { code: errorCode } : {}) });
+  }
 
   // Tunnel links point at the Cobalt host, which times out direct from some
   // visitor networks. Rewrite them to our own download proxy on fidetv.online

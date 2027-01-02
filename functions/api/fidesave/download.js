@@ -66,6 +66,13 @@ async function proxy(context) {
   } catch {
     return calm();
   }
+  // Cobalt tunnels are generated streams and reject Range requests.
+  // Retry once without Range so resumable/range clients still get the file.
+  if (range && !res.ok && res.status !== 206) {
+    try {
+      res = await fetch(upstream.toString(), { method: 'GET', headers: { accept: '*/*' }, redirect: 'manual', signal: AbortSignal.timeout(120000) });
+    } catch { return calm(); }
+  }
 
   // Cobalt tunnels stream directly. Never follow a redirect off the
   // configured host; that would turn this into an open proxy.
