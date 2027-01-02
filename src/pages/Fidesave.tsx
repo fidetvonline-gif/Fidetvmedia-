@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { SEO } from '@/components/SEO';
 import { DownloadCloud, Info } from 'lucide-react';
-import SaveMediaSection from '@/components/media/SaveMediaSection';import FideSaveDownloadResolver from '@/components/FideSaveDownloadResolver';
+import SaveMediaSection from '@/components/media/SaveMediaSection';
 import { SectionErrorBoundary } from '@/components/SectionErrorBoundary';
 
 export default function Fidesave() {
@@ -18,7 +18,7 @@ export default function Fidesave() {
   return (
     <div className="min-h-screen bg-[#0B0E13] py-12 md:py-[72px] px-4 sm:px-6 lg:px-8">
       <SEO
-        title="FideSave, Preview and Save Media"
+        title="FideSave, Download a Video"
         description="FideSave by FideTV Media. Paste a TikTok, Instagram, Facebook, X, YouTube or Vimeo link, or a direct media file, and save your own, public domain or licensed content."
         url="/fidesave"
       />
@@ -32,36 +32,36 @@ export default function Fidesave() {
               <DownloadCloud className="w-5 h-5" />
             </div>
             <h1 className="text-[40px] sm:text-[56px] font-display font-bold text-[#F5F7FA] leading-[1.1] tracking-tight">
-              FideSave Media
+              Download a video
             </h1>
           </div>
           <p className="text-[16px] text-[#9AA3AF] leading-[1.55]">
-            Paste a social media link or direct media file, preview it here, and save content you own or are licensed to save.
+            One place, three steps: paste the link, preview it, download it. For content you own or are licensed to save.
           </p>
         </div>
 
         <SectionErrorBoundary sectionName="FideSave Media">
-          <FideSaveDownloadResolver /><SaveMediaSection initialUrl={prefilledUrlForSave} />
+          <SaveMediaSection initialUrl={prefilledUrlForSave} />
         </SectionErrorBoundary>
 
-        {/* Access & Features */}
+        {/* Good to know */}
         <div className="bg-[#12161D] border border-[#1E242E] rounded-[8px] p-6 sm:p-8 space-y-6">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-[6px] bg-[#171D27] border border-[#1E242E] flex items-center justify-center text-[#3B82F6]">
               <Info className="w-5 h-5" />
             </div>
-            <h2 className="text-[20px] font-display font-semibold text-[#F5F7FA]">Access & Features</h2>
+            <h2 className="text-[20px] font-display font-semibold text-[#F5F7FA]">Good to know</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2 p-5 bg-[#171D27] border border-[#1E242E] rounded-[8px]">
-              <h3 className="text-[16px] font-display font-semibold text-[#F5F7FA]">Preview, Play & Save</h3>
+              <h3 className="text-[16px] font-display font-semibold text-[#F5F7FA]">Which links work</h3>
               <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">
                 TikTok, Instagram, Facebook, X, YouTube and Vimeo links are supported for public posts you own or are licensed to save. Direct MP4, WebM and MP3 files download straight to your device.
               </p>
             </div>
             <div className="space-y-2 p-5 bg-[#171D27] border border-[#1E242E] rounded-[8px]">
-              <h3 className="text-[16px] font-display font-semibold text-[#F5F7FA]">Direct Quality Preservation</h3>
+              <h3 className="text-[16px] font-display font-semibold text-[#F5F7FA]">What cannot be saved</h3>
               <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">
                 Private, login only, DRM and paywalled content cannot be saved. Public posts only, with your rights confirmation.
               </p>

@@ -17,6 +17,12 @@ import { safeLocalStorage } from '@/lib/storage';
 import { parseResponseJson } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
 import { getFriendlyErrorMessage } from '@/lib/friendlyError';
+import { parseYouTubeId, resolveDownload } from '@/lib/downloads';
+
+export function extractUrl(text: string): string {
+  const m = String(text || '').match(/https?:\/\/[^\s<>"']+/i);
+  return (m ? m[0].replace(/[),.]+$/, '') : String(text || '')).trim();
+}
 
 export interface MediaItem {
   type: 'video' | 'audio' | 'image' | 'file';
@@ -86,7 +92,7 @@ export function classifyLink(urlStr:string):LinkKind{
   if(h==='youtu.be'||h.endsWith('youtube.com')){const id=h==='youtu.be'?u.pathname.slice(1):(u.searchParams.get('v')||u.pathname.match(/\/(?:shorts|embed|live)\/([\w-]{6,})/)?.[1]);if(id)return{kind:'youtube',platform:'YouTube',embedUrl:`https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1`};}
   if(h.endsWith('vimeo.com')){const id=u.pathname.match(/\/(\d+)/)?.[1];if(id)return{kind:'vimeo',platform:'Vimeo',embedUrl:`https://player.vimeo.com/video/${id}`};}
   if(/\.(mp4|webm|mov|mp3|wav|ogg|m4a|flac|jpg|jpeg|png|webp|gif)$/i.test(u.pathname))return{kind:'direct'};
-  const plats:[string,string][]=[['tiktok.com','TikTok'],['instagram.com','Instagram'],['facebook.com','Facebook'],['x.com','X'],['twitter.com','X'],['spotify.com','Spotify'],['soundcloud.com','SoundCloud'],['reddit.com','Reddit']];
+  const plats:[string,string][]=[['tiktok.com','TikTok'],['instagram.com','Instagram'],['facebook.com','Facebook'],['x.com','X'],['twitter.com','X'],['spotify.com','Spotify'],['soundcloud.com','SoundCloud'],['reddit.com','Reddit'],['fb.watch','Facebook'],['pinterest.com','Pinterest'],['snapchat.com','Snapchat'],['twitch.tv','Twitch'],['dailymotion.com','Dailymotion'],['bsky.app','Bluesky'],['streamable.com','Streamable'],['tumblr.com','Tumblr'],['loom.com','Loom'],['bilibili.com','Bilibili']];
   for(const[d,n]of plats)if(h===d||h.endsWith('.'+d))return{kind:'platform',platform:n};
  }catch{}
  return{kind:'other'};
@@ -145,7 +151,7 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
   const [history, setHistory] = useState<SavedRecord[]>([]);
 
   const performAnalysis = async (targetUrl: string) => {
-    const trimmed = targetUrl.trim();
+    const trimmed = extractUrl(targetUrl); if (trimmed !== targetUrl.trim()) setInputUrl(trimmed);
     if (!trimmed) return;
 
     setErrorMessage('');
@@ -239,14 +245,15 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
 
   const handlePasteClipboard = async () => {
     try {
-      if (navigator.clipboard && navigator.clipboard.readText) {
-        const text = await navigator.clipboard.readText();
-        if (text) {
-          setInputUrl(text.trim());
-          setErrorMessage('');
-        }
-      }
-    } catch (e) {}
+      const text = await navigator.clipboard.readText();
+      const url = extractUrl(text || '');
+      if (url) { setInputUrl(url); setErrorMessage(''); performAnalysis(url); return; }
+      throw new Error('empty');
+    } catch {
+      const box = document.getElementById('media-url-input') as HTMLInputElement | null;
+      box?.focus(); box?.select();
+      setErrorMessage('Tap the box above, long-press, then tap Paste. Your link will preview here.');
+    }
   };
 
   const handleAnalyze = async (e?: React.FormEvent) => {
@@ -258,6 +265,15 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
     if (!embed || !confirmedRights) return;
     setResolving(true); setResolveMsg(''); setResolvedItems([]);
     try {
+      const ytId = parseYouTubeId(embed.url);
+      if (ytId) {
+        const mapped = await resolveDownload(ytId).catch(() => null);
+        if (mapped?.download_url) {
+          const sep = mapped.download_url.includes('?') ? '&' : '?';
+          setResolvedItems([{ url: `${mapped.download_url}${sep}download=${encodeURIComponent(mapped.file_name || 'fidetv-video.mp4')}`, filename: mapped.file_name || 'fidetv-video.mp4' }]);
+          return;
+        }
+      }
       const res = await fetch('/api/fidesave/resolve', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ url: embed.url, rightsConfirmed: true }) });
       const data = await res.json().catch(() => null);
       if (data?.ok && Array.isArray(data.items) && data.items.length) setResolvedItems(data.items);
@@ -346,24 +362,25 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
       <div className="bg-[#12161D] border border-[#1E242E] p-6 sm:p-8 rounded-[8px] space-y-6">
         <div className="space-y-2">
           <h2 className="text-[24px] font-display font-bold text-[#F5F7FA]">
-            Preview & Save Media
+            1. Paste your link
           </h2>
           <p className="text-[14px] text-[#9AA3AF] leading-[1.55] max-w-2xl">
-            Paste a TikTok, Instagram, Facebook, X, YouTube or Vimeo link, or a direct MP4, WebM or MP3 file. Save only your own, public domain or licensed content.
+            TikTok, YouTube, Instagram, Facebook, X, Vimeo and more, or a direct MP4, WebM or MP3 file. Then preview, confirm, and download. Save only your own, public domain or licensed content.
           </p>
         </div>
 
         <form onSubmit={handleAnalyze} className="space-y-4">
           <div className="relative flex items-center">
             <input
-              type="text"
+              type="url" inputMode="url" autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
               id="media-url-input"
+              onPaste={(e) => { const url = extractUrl(e.clipboardData.getData('text')); if (url) { e.preventDefault(); setInputUrl(url); setErrorMessage(''); performAnalysis(url); } }}
               value={inputUrl}
               onChange={(e) => {
                 setInputUrl(e.target.value);
                 if (errorMessage) setErrorMessage('');
               }}
-              placeholder="https://..."
+              placeholder="Paste TikTok, YouTube, Instagram link here"
               disabled={analyzing || downloading}
               className="w-full min-h-[44px] bg-[#171D27] border border-[#1E242E] rounded-[6px] py-3 pl-4 pr-28 text-[#F5F7FA] placeholder:text-[#9AA3AF] font-mono text-[14px] focus:outline-none focus:border-[#3B82F6] disabled:opacity-50"
             />
@@ -413,7 +430,7 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
               className="w-full sm:w-auto min-h-[44px] px-6 bg-[#F5F7FA] hover:bg-white text-[#0B0E13] font-semibold text-[14px] rounded-[6px] flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
             >
               <Download size={16} />
-              <span>{analyzing ? 'Loading...' : 'Preview / Save'}</span>
+              <span>{analyzing ? 'Loading...' : '2. Preview'}</span>
             </button>
           </div>
         </form>
@@ -431,7 +448,7 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
 
       {embed && (
         <div className="bg-[#12161D] border border-[#1E242E] rounded-[8px] p-6 space-y-4">
-          <h3 className="text-[18px] font-display font-semibold text-[#F5F7FA]">{embed.platform} preview</h3>
+          <h3 className="text-[18px] font-display font-semibold text-[#F5F7FA]">2. Preview: {embed.platform}</h3>
           {embed.embedUrl ? (
             <div className="aspect-video w-full overflow-hidden rounded-[8px] bg-black">
               <iframe src={embed.embedUrl} title={`${embed.platform} player`} className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
@@ -446,14 +463,14 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
               <label htmlFor="rights-confirm-platform" className="text-xs text-[#9AA3AF] leading-relaxed cursor-pointer">I confirm this is my own content, public domain, or licensed for download.</label>
             </div>
             <div className="flex flex-wrap gap-3">
-              <button type="button" onClick={resolvePlatformDownload} disabled={!confirmedRights || resolving} className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-[#F5F7FA] px-5 font-semibold text-[#0B0E13] disabled:opacity-45"><Download size={16}/> {resolving ? 'Preparing...' : 'Get download'}</button>
+              <button type="button" onClick={resolvePlatformDownload} disabled={!confirmedRights || resolving} className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-[#F5F7FA] px-5 font-semibold text-[#0B0E13] disabled:opacity-45"><Download size={16}/> {resolving ? 'Preparing...' : '3. Get download'}</button>
               <a href={embed.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] border border-[#1E242E] px-5 font-semibold text-[#F5F7FA]"><ExternalLink size={16}/> Open original on {embed.platform}</a>
             </div>
             {resolveMsg && <p className="text-[13px] text-[#9AA3AF]">{resolveMsg}</p>}
             {resolvedItems.map((item, i) => (
-              <a key={i} href={item.url} download={item.filename} target="_blank" rel="noopener noreferrer" className="flex min-h-[44px] items-center gap-3 rounded-[6px] border border-[#1E242E] px-4 font-medium text-[#F5F7FA]">
+              <a key={i} href={item.url} download={item.filename} rel="noopener noreferrer" className="flex min-h-[44px] items-center gap-3 rounded-[6px] border border-[#1E242E] px-4 font-medium text-[#F5F7FA]">
                 {item.thumb ? <img src={item.thumb} alt="" className="h-10 w-10 rounded-[4px] object-cover" referrerPolicy="no-referrer" /> : <Download size={16} />}
-                <span className="truncate">Download {resolvedItems.length > 1 ? `item ${i + 1}` : 'video'}</span>
+                <span className="truncate">Download video{resolvedItems.length > 1 ? ` ${i + 1}` : ''} now</span>
               </a>
             ))}
           </div>

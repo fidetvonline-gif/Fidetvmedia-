@@ -66,14 +66,35 @@ export async function onRequestPost(context) {
   }
   if (!data || data.status === 'error') return json({ ok: false, message: CALM });
 
+  // Tunnel links point at the Cobalt host, which times out direct from some
+  // visitor networks. Rewrite them to our own download proxy on fidetv.online
+  // (signed params only, no API key). Direct CDN (redirect/picker) links stay.
+  const proxify = (rawUrl, filename) => {
+    try {
+      const u = new URL(rawUrl);
+      const baseUrl = new URL(base);
+      if (u.origin === baseUrl.origin && u.pathname === '/tunnel') {
+        const q = new URLSearchParams();
+        for (const k of ['id', 'exp', 'sig', 'sec', 'iv']) {
+          const v = u.searchParams.get(k);
+          if (v) q.set(k, v);
+        }
+        if (filename) q.set('filename', filename);
+        return '/api/fidesave/download?' + q.toString();
+      }
+    } catch { /* keep original */ }
+    return rawUrl;
+  };
+
   if ((data.status === 'tunnel' || data.status === 'redirect') && typeof data.url === 'string') {
-    return json({ ok: true, items: [{ url: data.url, filename: String(data.filename || 'fidetv-media.mp4') }] });
+    const filename = String(data.filename || 'fidetv-media.mp4');
+    return json({ ok: true, items: [{ url: proxify(data.url, filename), filename }] });
   }
   if (data.status === 'picker' && Array.isArray(data.picker)) {
     const items = data.picker
       .filter((p) => p && typeof p.url === 'string')
       .slice(0, 20)
-      .map((p, i) => ({ url: p.url, filename: `fidetv-media-${i + 1}`, thumb: typeof p.thumb === 'string' ? p.thumb : undefined, type: p.type }));
+      .map((p, i) => ({ url: proxify(p.url, `fidetv-media-${i + 1}`), filename: `fidetv-media-${i + 1}`, thumb: typeof p.thumb === 'string' ? p.thumb : undefined, type: p.type }));
     if (items.length) return json({ ok: true, items });
   }
   return json({ ok: false, message: CALM });
