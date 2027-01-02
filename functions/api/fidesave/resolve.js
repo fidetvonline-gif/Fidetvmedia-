@@ -58,7 +58,7 @@ export async function onRequestPost(context) {
       method: 'POST',
       headers,
       body: JSON.stringify({ url: parsed.toString(), videoQuality: '1080', filenameStyle: 'basic' }),
-      signal: AbortSignal.timeout(25000),
+      signal: AbortSignal.timeout(75000),
     });
     data = await res.json().catch(() => null);
   } catch {
