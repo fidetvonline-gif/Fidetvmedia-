@@ -2,13 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Download, Smartphone } from 'lucide-react';
 import { SEO } from '@/components/SEO';
 
-// APK link placeholder/config:
-// Once the EAS Android APK is built, set VITE_ANDROID_APK_URL in the
-// Cloudflare Pages environment variables (or paste the APK URL here as
-// the fallback string) and redeploy. While it is empty, the page shows
-// a coming-soon state instead of linking to a missing file.
+// FideTV Android app v1.2.0, tested and approved by Fidelis on 2 Jan 2027.
+// VITE_ANDROID_APK_URL can override this for a future release.
 const ANDROID_APK_URL: string =
-  ((import.meta as any).env?.VITE_ANDROID_APK_URL as string | undefined)?.trim() || '';
+  ((import.meta as any).env?.VITE_ANDROID_APK_URL as string | undefined)?.trim() ||
+  'https://expo.dev/artifacts/eas/hmJEC5DU-F09M8QpoNMUxTJBhfQiOeiz8X2_LBaaMuc.apk';
+const ANDROID_INSTALL_PAGE =
+  'https://expo.dev/accounts/fidetvonline/projects/fidetv/builds/a3ac16d8-6617-47ac-b61a-d7de5f951261';
+const ANDROID_APP_VERSION = '1.2.0';
 
 export default function DownloadApp() {
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
@@ -60,13 +61,14 @@ export default function DownloadApp() {
 
         <section className="mt-12 rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8">
           <h2 className="text-2xl font-semibold">Android</h2>
+          <p className="mt-2 text-sm text-gray-400">Version {ANDROID_APP_VERSION}. Same FideTV you know on the web, in an app.</p>
           {ANDROID_APK_URL ? (
             <a
               href={ANDROID_APK_URL}
               download
               className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-4 text-lg font-semibold text-white transition hover:bg-blue-500"
             >
-              <Download className="h-5 w-5" /> Download App (APK)
+              <Download className="h-5 w-5" /> Download App v{ANDROID_APP_VERSION} (APK)
             </a>
           ) : (
             <button
@@ -83,6 +85,12 @@ export default function DownloadApp() {
               or watch live TV in your browser.
             </p>
           )}
+          <p className="mt-3 text-sm text-gray-400">
+            Prefer the install page?{' '}
+            <a href={ANDROID_INSTALL_PAGE} target="_blank" rel="noreferrer" className="font-semibold text-blue-300 underline">
+              Open the FideTV app install page
+            </a>
+          </p>
           <h3 className="mt-8 font-semibold">How to install on Android</h3>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-gray-300">
             <li>Tap the Download App button above to download the FideTV APK file.</li>
