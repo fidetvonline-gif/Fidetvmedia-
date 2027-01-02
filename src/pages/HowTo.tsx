@@ -36,6 +36,7 @@ const ART: Record<HowToCategory, { label: string; glyph: string }> = {
   'Home & Utilities': { label: 'HOME', glyph: 'M8 24L24 8l16 16M14 22v18h20V22' },
   'Travel': { label: 'GO', glyph: 'M6 34L42 14l-8 20-8-8zM26 26l-6 12' },
   'Jobs & CV': { label: 'CV', glyph: 'M14 4h20v40H14zM20 16h8M20 24h8M20 32h5' },
+  'Food & Cooking': { label: 'COOK', glyph: 'M10 22h28M12 22a12 10 0 0 1 24 0M24 8v4M8 34h32M14 40h20' },
 };
 
 function GuideArt({ category, title }: { category: HowToCategory; title: string }) {

@@ -6,6 +6,7 @@
 import fs from 'fs';
 import path from 'path';
 import { expansionGuides } from './howto-expansion.mjs';
+import { cookingGuides } from './howto-cooking.mjs';
 
 const root = process.cwd();
 export function shardFor(slug) {
@@ -34,6 +35,9 @@ let guides = [...base];
 const expansion = expansionGuides();
 console.log(`[howto] expansion: ${expansion.length} guides`);
 guides.push(...expansion.map(noEmDash));
+const cooking = cookingGuides();
+console.log(`[howto] cooking: ${cooking.length} guides`);
+guides.push(...cooking.map(noEmDash));
 for (const f of batches) {
   const arr = JSON.parse(fs.readFileSync(path.join(batchDir, f), 'utf8'));
   console.log(`[howto] ${f}: ${arr.length} guides`);
