@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
 export const BOOK_URL = 'https://selar.com/734xi88432';
-export const WHATSAPP_INVITE_URL = 'https://wa.me/2348108889805?text=' + encodeURIComponent('Hi FideTV, I want updates. My name is ');
+export const WHATSAPP_INVITE_URL = 'https://wa.me/2348124323608?text=' + encodeURIComponent('Hi FideTV, I want updates. My name is ');
 
 export function BookSection() {
   return (
@@ -34,7 +34,7 @@ export function WhatsAppInvite() {
         <h2 className="mt-4 font-display text-[28px] font-semibold leading-[1.15] text-[#F5F7FA] md:text-[40px]">Get FideTV updates on WhatsApp</h2>
         <p className="mt-3 max-w-[640px] text-base leading-relaxed text-[#9AA3AF]">Message us first on WhatsApp and tell us your name. We reply to people who message us. No spam, and we will not add you without your message.</p>
         <a href={WHATSAPP_INVITE_URL} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-[#008751] px-5 text-sm font-semibold text-white">Message FideTV on WhatsApp <ArrowRight className="h-4 w-4" /></a>
-        <p className="mt-3 text-sm text-[#9AA3AF]">WhatsApp updates number: 08108889805</p>
+        <p className="mt-3 text-sm text-[#9AA3AF]">WhatsApp updates number: 08124323608</p>
       </div>
     </section>
   );
