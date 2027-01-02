@@ -18,8 +18,8 @@ export default function Fidesave() {
   return (
     <div className="min-h-screen bg-[#0B0E13] py-12 md:py-[72px] px-4 sm:px-6 lg:px-8">
       <SEO
-        title="FideSave – Preview & Save Media"
-        description="FideSave by FideTV Media: Paste a link to preview and play it here. Download direct MP4, WebM and MP3 files for your own, public-domain, or licensed content."
+        title="FideSave, Preview and Save Media"
+        description="FideSave by FideTV Media. Paste a TikTok, Instagram, Facebook, X, YouTube or Vimeo link, or a direct media file, and save your own, public domain or licensed content."
         url="/fidesave"
       />
       <div className="max-w-[1200px] mx-auto space-y-12">
@@ -36,7 +36,7 @@ export default function Fidesave() {
             </h1>
           </div>
           <p className="text-[16px] text-[#9AA3AF] leading-[1.55]">
-            Paste a link, preview and play it here, and download direct media files you own or are licensed to save.
+            Paste a social media link or direct media file, preview it here, and save content you own or are licensed to save.
           </p>
         </div>
 
@@ -57,13 +57,13 @@ export default function Fidesave() {
             <div className="space-y-2 p-5 bg-[#171D27] border border-[#1E242E] rounded-[8px]">
               <h3 className="text-[16px] font-display font-semibold text-[#F5F7FA]">Preview, Play & Save</h3>
               <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">
-                YouTube and Vimeo play inside FideSave. Direct MP4/WebM/MP3 files download straight to your device. Other platform videos open on their original platform.
+                TikTok, Instagram, Facebook, X, YouTube and Vimeo links are supported for public posts you own or are licensed to save. Direct MP4, WebM and MP3 files download straight to your device.
               </p>
             </div>
             <div className="space-y-2 p-5 bg-[#171D27] border border-[#1E242E] rounded-[8px]">
               <h3 className="text-[16px] font-display font-semibold text-[#F5F7FA]">Direct Quality Preservation</h3>
               <p className="text-[14px] text-[#9AA3AF] leading-[1.55]">
-                Requests extract original audio and video bitrates without unnecessary re-compression.
+                Private, login only, DRM and paywalled content cannot be saved. Public posts only, with your rights confirmation.
               </p>
             </div>
           </div>
