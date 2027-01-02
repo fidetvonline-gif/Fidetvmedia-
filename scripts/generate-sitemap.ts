@@ -117,9 +117,7 @@ async function fetchPostsFromNewsApi(): Promise<any[]> { const posts: any[] = []
     // Pages Function sitemap imports this generated list (single source: howToGuides.ts)
     fs.writeFileSync(path.join(process.cwd(), 'functions/how-to-slugs.json'), JSON.stringify(slugs, null, 2) + '\n', 'utf8');
     console.log(`[Generate Sitemap] Wrote functions/how-to-slugs.json with ${slugs.length} How-To guides.`);
-    for (const slug of slugs) { const m = [null, slug];
-      xml += `  <url>\n    <loc>${BASE_URL}/how-to/${m[1]}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
-    }
+    (globalThis as any).__howToSlugs = slugs;
   } catch (e: any) { console.warn('[Generate Sitemap] How-To slugs skipped:', e.message); }
 
   // Published news articles
@@ -164,14 +162,31 @@ async function fetchPostsFromNewsApi(): Promise<any[]> { const posts: any[] = []
     fs.mkdirSync(publicDir, { recursive: true });
   }
   const publicSitemapPath = path.join(publicDir, 'sitemap.xml');
-  fs.writeFileSync(publicSitemapPath, xml, 'utf8');
+  // Chunked sitemaps: main + How-To chunks of 10,000, index at /sitemap.xml
+  const slugs: string[] = (globalThis as any).__howToSlugs || [];
+  const chunkDir = path.join(publicDir, 'sitemaps');
+  fs.mkdirSync(chunkDir, { recursive: true });
+  fs.writeFileSync(path.join(chunkDir, 'main.xml'), xml, 'utf8');
+  const chunks = Math.max(1, Math.ceil(slugs.length / 10000));
+  for (let i = 0; i < chunks; i++) {
+    const part = slugs.slice(i * 10000, (i + 1) * 10000);
+    const chunkXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+      part.map((slug) => `  <url><loc>${BASE_URL}/how-to/${slug}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`).join('\n') +
+      `\n</urlset>\n`;
+    fs.writeFileSync(path.join(chunkDir, `how-to-${i + 1}.xml`), chunkXml, 'utf8');
+  }
+  const indexXml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    [`${BASE_URL}/sitemaps/main.xml`, ...Array.from({ length: chunks }, (_, i) => `${BASE_URL}/sitemaps/how-to-${i + 1}.xml`)]
+      .map((loc) => `  <sitemap><loc>${loc}</loc><lastmod>${today}</lastmod></sitemap>`).join('\n') +
+    `\n</sitemapindex>\n`;
+  fs.writeFileSync(publicSitemapPath, indexXml, 'utf8');
   console.log(`[Generate Sitemap] Successfully wrote public/sitemap.xml with ${staticPages.length} pages and ${articleCount} articles.`);
 
   // If dist/ exists, also write to dist/sitemap.xml
   const distDir = path.join(process.cwd(), 'dist');
   if (fs.existsSync(distDir)) {
     const distSitemapPath = path.join(distDir, 'sitemap.xml');
-    fs.writeFileSync(distSitemapPath, xml, 'utf8');
+    fs.writeFileSync(distSitemapPath, fs.readFileSync(publicSitemapPath, 'utf8'), 'utf8');
     console.log(`[Generate Sitemap] Synced dist/sitemap.xml`);
   }
 }
