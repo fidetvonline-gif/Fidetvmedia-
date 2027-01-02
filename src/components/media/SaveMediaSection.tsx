@@ -134,6 +134,9 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
   const [errorMessage, setErrorMessage] = useState('');
   const [confirmedRights, setConfirmedRights] = useState(false);
   const [embed, setEmbed] = useState<(LinkKind & {url:string})|null>(null);
+  const [resolvedItems, setResolvedItems] = useState<{url:string;filename:string;thumb?:string}[]>([]);
+  const [resolving, setResolving] = useState(false);
+  const [resolveMsg, setResolveMsg] = useState('');
 
   const [downloading, setDownloading] = useState(false);
   const [downloadStatus, setDownloadStatus] = useState<string>('');
@@ -147,7 +150,7 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
 
     setErrorMessage('');
     setAnalyzedMedia(null);
-    setEmbed(null);
+    setEmbed(null); setResolvedItems([]); setResolveMsg('');
 
     const validation = validateInput(trimmed);
     if (!validation.valid) {
@@ -251,6 +254,18 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
     await performAnalysis(inputUrl);
   };
 
+  const resolvePlatformDownload = async () => {
+    if (!embed || !confirmedRights) return;
+    setResolving(true); setResolveMsg(''); setResolvedItems([]);
+    try {
+      const res = await fetch('/api/fidesave/resolve', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ url: embed.url, rightsConfirmed: true }) });
+      const data = await res.json().catch(() => null);
+      if (data?.ok && Array.isArray(data.items) && data.items.length) setResolvedItems(data.items);
+      else setResolveMsg(data?.message || 'That video could not be saved here. Open the original and use the platform save option.');
+    } catch { setResolveMsg('That video could not be saved here. Open the original and use the platform save option.'); }
+    finally { setResolving(false); }
+  };
+
   const handleDownload = async (mediaToDownload?: MediaItem, asAudio = false) => {
     const targetMedia = mediaToDownload || analyzedMedia;
     if (!targetMedia) return;
@@ -334,7 +349,7 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
             Preview & Save Media
           </h2>
           <p className="text-[14px] text-[#9AA3AF] leading-[1.55] max-w-2xl">
-            Paste any link: YouTube/Vimeo play right here, direct MP4/WebM/MP3 files preview and download. Platform videos stay on their platform, open the original to use its own save options.
+            Paste a TikTok, Instagram, Facebook, X, YouTube or Vimeo link, or a direct MP4, WebM or MP3 file. Save only your own, public domain or licensed content.
           </p>
         </div>
 
@@ -422,10 +437,26 @@ export default function SaveMediaSection({ initialUrl }: SaveMediaSectionProps =
               <iframe src={embed.embedUrl} title={`${embed.platform} player`} className="h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
             </div>
           ) : (
-            <p className="text-[14px] text-[#9AA3AF]">{embed.platform} doesn't allow this video to play or download here. Open the original and use {embed.platform}'s own save/download option if available.</p>
+            <p className="text-[14px] text-[#9AA3AF]">Preview is not available here for {embed.platform}. Confirm your rights below to get the download, or open the original.</p>
           )}
-          {embed.embedUrl && <p className="text-[13px] text-[#9AA3AF]">Playing inside FideSave via {embed.platform}'s official player. Download isn't available for platform videos, use {embed.platform}'s own save option, or paste a direct MP4/WebM/MP3 file link to download.</p>}
-          <a href={embed.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-[#F5F7FA] px-5 font-semibold text-[#0B0E13]"><ExternalLink size={16}/> Open original on {embed.platform}</a>
+          {embed.embedUrl && <p className="text-[13px] text-[#9AA3AF]">Playing inside FideSave via the official {embed.platform} player. Confirm your rights below to get the download.</p>}
+          <div className="space-y-3">
+            <div className="flex items-start gap-2.5">
+              <input type="checkbox" id="rights-confirm-platform" checked={confirmedRights} onChange={(e)=>setConfirmedRights(e.target.checked)} className="mt-1 w-4 h-4 accent-[#3B82F6]" />
+              <label htmlFor="rights-confirm-platform" className="text-xs text-[#9AA3AF] leading-relaxed cursor-pointer">I confirm this is my own content, public domain, or licensed for download.</label>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <button type="button" onClick={resolvePlatformDownload} disabled={!confirmedRights || resolving} className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-[#F5F7FA] px-5 font-semibold text-[#0B0E13] disabled:opacity-45"><Download size={16}/> {resolving ? 'Preparing...' : 'Get download'}</button>
+              <a href={embed.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] border border-[#1E242E] px-5 font-semibold text-[#F5F7FA]"><ExternalLink size={16}/> Open original on {embed.platform}</a>
+            </div>
+            {resolveMsg && <p className="text-[13px] text-[#9AA3AF]">{resolveMsg}</p>}
+            {resolvedItems.map((item, i) => (
+              <a key={i} href={item.url} download={item.filename} target="_blank" rel="noopener noreferrer" className="flex min-h-[44px] items-center gap-3 rounded-[6px] border border-[#1E242E] px-4 font-medium text-[#F5F7FA]">
+                {item.thumb ? <img src={item.thumb} alt="" className="h-10 w-10 rounded-[4px] object-cover" referrerPolicy="no-referrer" /> : <Download size={16} />}
+                <span className="truncate">Download {resolvedItems.length > 1 ? `item ${i + 1}` : 'video'}</span>
+              </a>
+            ))}
+          </div>
         </div>
       )}
 
